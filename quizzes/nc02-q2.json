@@ -1,0 +1,306 @@
+{
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 3,
+   "e": "No 2007, os comandos de arquivo ficam no Botão Office. A guia Arquivo com Backstage veio no 2010.",
+   "h": "NC02-S7: tabela Office 2007 x 2010 x 2016, primeira linha.",
+   "o": [
+    "na guia Exibição, grupo Modos de Exibição de Documento",
+    "na guia Arquivo, que abre o modo Backstage",
+    "na guia Início, grupo Área de Transferência",
+    "no Botão Office, localizado no canto superior esquerdo da janela",
+    "na barra de status, no canto inferior direito"
+   ],
+   "q": "No Microsoft Office 2007, os comandos Novo, Abrir, Salvar, Salvar como e Imprimir ficam reunidos:",
+   "s": "NC02-S7",
+   "t": "Office 2007"
+  },
+  {
+   "c": 1,
+   "e": "O Backstage substituiu o Botão Office do 2007 e o menu Arquivo das versões anteriores.",
+   "h": "NC02-S7: ENTENDA sobre o botão do 2007 e a guia Arquivo do 2010.",
+   "o": [
+    "Painel de Navegação",
+    "Backstage",
+    "Modo de Compatibilidade",
+    "Slide Mestre",
+    "Modo de Leitura"
+   ],
+   "q": "No Office 2010, a guia Arquivo abre uma tela que reúne informações do documento, recentes, novo, imprimir e opções. Essa tela é chamada de:",
+   "s": "NC02-S7",
+   "t": "Office 2010"
+  },
+  {
+   "c": 1,
+   "e": "No Word 2007 e 2010: Layout da Página > Plano de Fundo da Página. A guia Design só existe a partir do Word 2013.",
+   "h": "NC02-S7: quando a guia Design apareceu no Word?",
+   "o": [
+    "Revisão, grupo Proteger",
+    "Layout da Página, grupo Plano de Fundo da Página",
+    "Inserir, grupo Texto",
+    "Página Inicial, grupo Estilos",
+    "Design, grupo Plano de Fundo da Página"
+   ],
+   "q": "No Microsoft Word 2010, em português, o comando Marca d'Água está localizado na guia:",
+   "s": "NC02-S7",
+   "t": "Word 2010"
+  },
+  {
+   "c": 0,
+   "e": "Guia Layout da Página, grupo Configurar Página.",
+   "h": "NC02-S7: tabela do Word 2007 e 2010.",
+   "o": [
+    "Layout da Página",
+    "Exibição",
+    "Inserir",
+    "Correspondências",
+    "Referências"
+   ],
+   "q": "No Word 2007, os comandos Margens, Orientação, Colunas, Quebras e Hifenização ficam no grupo Configurar Página da guia:",
+   "s": "NC02-S7",
+   "t": "Word 2007"
+  },
+  {
+   "c": 1,
+   "e": "A Faixa de Opções estreou no 2007; no 2010 chegou a todos os programas e passou a ser personalizável. O Backstage substituiu apenas o Botão Office.",
+   "h": "NC02-S7: linha \"Faixa de Opções\" da tabela de versões.",
+   "o": [
+    "só existe no Office 2016 e posteriores",
+    "surgiu no Office 2007 em programas como Word, Excel e PowerPoint e, no Office 2010, passou a ser personalizável",
+    "surgiu no Office 2010, substituindo os menus do Office 2007",
+    "foi removida no Office 2010 e substituída pelo Backstage",
+    "nunca pode ser personalizada pelo usuário"
+   ],
+   "q": "Sobre a Faixa de Opções do Microsoft Office, é correto afirmar:",
+   "s": "NC02-S7",
+   "t": "Faixa de Opções"
+  },
+  {
+   "c": 3,
+   "e": "Introduzida no Office 2007, junto com a Faixa de Opções.",
+   "h": "NC02-S7: tabela de versões do Office.",
+   "o": [
+    "365",
+    "2003",
+    "2013",
+    "2007",
+    "2016"
+   ],
+   "q": "A Barra de Ferramentas de Acesso Rápido, que fica no alto da janela e permite incluir comandos usados com frequência, foi introduzida no Office:",
+   "s": "NC02-S7",
+   "t": "Barra de Acesso Rápido"
+  },
+  {
+   "c": 3,
+   "e": "Desde 2007: .docx (sem macros). O .docm guarda macros; o .doc é o formato antigo, aberto em Modo de Compatibilidade.",
+   "h": "NC02-S7: box de NÚMEROS sobre formatos.",
+   "o": [
+    ".docm",
+    ".rtf",
+    ".odt",
+    ".docx",
+    ".doc"
+   ],
+   "q": "A partir do Office 2007, o formato padrão de um documento do Word sem macros é:",
+   "s": "NC02-S7",
+   "t": "Formatos de arquivo"
+  },
+  {
+   "c": 2,
+   "e": "Formatos com m no final (.xlsm, .docm, .pptm) guardam macros; o .xlsx e o modelo .xltx não guardam.",
+   "h": "NC02-S7: o que a letra m no final da extensão indica?",
+   "o": [
+    ".pdf",
+    ".xltx",
+    ".xlsm",
+    ".csv",
+    ".xlsx"
+   ],
+   "q": "Um usuário precisa salvar uma planilha do Excel 2010 que contém macros, mantendo as macros. Ele deve usar o formato:",
+   "s": "NC02-S7",
+   "t": "Macros"
+  },
+  {
+   "c": 3,
+   "e": "No 2007 original, exigia o suplemento \"Salvar como PDF ou XPS\" (o Service Pack 2 depois incluiu o recurso). No 2010 passou a ser nativo. Além disso, o 2007 não tinha guia Arquivo.",
+   "h": "NC02-S7: linha \"Salvar como PDF\" da tabela.",
+   "o": [
+    "a função é nativa e fica na guia Arquivo",
+    "não havia nenhuma forma de gerar PDF",
+    "bastava pressionar Ctrl + P e escolher Salvar como Web",
+    "a exportação para PDF ou XPS dependia de um suplemento da Microsoft baixado à parte",
+    "o PDF só podia ser gerado pela guia Revisão"
+   ],
+   "q": "Em relação a salvar documentos em PDF, é correto afirmar que, no Word 2007:",
+   "s": "NC02-S7",
+   "t": "PDF no Office 2007"
+  },
+  {
+   "c": 1,
+   "e": "1.048.576 linhas por 16.384 colunas (última coluna XFD). 65.536 por 256 era o Excel 2003.",
+   "h": "NC02-S7: tabela do Excel 2007 e 2010.",
+   "o": [
+    "65.536 linhas e 16.384 colunas",
+    "1.048.576 linhas e 16.384 colunas",
+    "16.384 linhas e 1.048.576 colunas",
+    "1.000.000 de linhas e 10.000 colunas",
+    "65.536 linhas e 256 colunas"
+   ],
+   "q": "Nas versões do Excel a partir da 2007, cada planilha possui:",
+   "s": "NC02-S7",
+   "t": "Excel: tamanho da planilha"
+  },
+  {
+   "c": 2,
+   "e": "Minigráficos (sparklines) são gráficos em miniatura inseridos em uma célula.",
+   "h": "NC02-S7: novidades do Excel 2010.",
+   "o": [
+    "Tabela Dinâmica",
+    "Formatação Condicional",
+    "Minigráfico",
+    "Validação de Dados",
+    "SmartArt"
+   ],
+   "q": "O recurso do Excel 2010 que insere um pequeno gráfico dentro de uma única célula, para mostrar a tendência de uma série de valores, é:",
+   "s": "NC02-S7",
+   "t": "Excel 2010"
+  },
+  {
+   "c": 0,
+   "e": "A guia Transições só existe a partir do PowerPoint 2010. No 2007, as transições ficavam na guia Animações.",
+   "h": "NC02-S7: PEGADINHA do PowerPoint 2007.",
+   "o": [
+    "Animações",
+    "Transições",
+    "Design",
+    "Apresentação de Slides",
+    "Inserir"
+   ],
+   "q": "No PowerPoint 2007, o grupo Transição para Este Slide, usado para aplicar efeitos de passagem entre slides, fica na guia:",
+   "s": "NC02-S7",
+   "t": "PowerPoint 2007"
+  },
+  {
+   "c": 2,
+   "e": "Aero Shake: sacudir a janela minimiza as outras. Aero Snap encaixa ou maximiza; Aero Peek mostra a área de trabalho.",
+   "h": "NC02-S7: tabela Windows 7 x Windows 8, linha \"Janelas\".",
+   "o": [
+    "Aero Peek",
+    "Flip 3D",
+    "Aero Shake",
+    "Lista de Atalhos",
+    "Aero Snap"
+   ],
+   "q": "No Windows 7, o recurso que permite minimizar todas as outras janelas abertas ao \"sacudir\" com o mouse a janela que se está arrastando pela barra de título chama-se:",
+   "s": "NC02-S7",
+   "t": "Windows 7"
+  },
+  {
+   "c": 2,
+   "e": "Aero Snap encaixa e redimensiona janelas pela borda da tela (ou com Win + setas).",
+   "h": "NC02-S7: recursos do Aero no Windows 7.",
+   "o": [
+    "Aero Shake",
+    "Windows Flip",
+    "Aero Snap",
+    "Aero Peek",
+    "Gadget"
+   ],
+   "q": "No Windows 7, ao arrastar uma janela até a borda superior da tela, ela é maximizada; ao arrastá-la até a borda lateral, ela ocupa metade da tela. Esse recurso é o:",
+   "s": "NC02-S7",
+   "t": "Windows 7"
+  },
+  {
+   "c": 4,
+   "e": "I e III corretas. II errada: a biblioteca apenas aponta para as pastas; apagá-la não apaga os arquivos.",
+   "h": "NC02-S7: linha \"Organizar arquivos\" da tabela do Windows.",
+   "o": [
+    "I e II, apenas",
+    "I, apenas",
+    "II e III, apenas",
+    "I, II e III",
+    "I e III, apenas"
+   ],
+   "q": "Sobre as Bibliotecas do Windows 7, analise: I. Reúnem em uma só exibição o conteúdo de pastas de locais diferentes, sem mover os arquivos. II. Excluir uma biblioteca apaga os arquivos das pastas incluídas nela. III. Documentos, Imagens, Músicas e Vídeos são bibliotecas padrão. Está correto o que se afirma em:",
+   "s": "NC02-S7",
+   "t": "Bibliotecas"
+  },
+  {
+   "c": 1,
+   "e": "Win + C abre a barra de Charms no Windows 8. No Windows 10/11 o atalho mudou de função.",
+   "h": "NC02-S7: tabela de atalhos do Windows 7 x Windows 8.",
+   "o": [
+    "o Gerenciador de Tarefas",
+    "a barra de Charms, com os botões Pesquisar, Compartilhar, Iniciar, Dispositivos e Configurações",
+    "a Central de Ações",
+    "o histórico da área de transferência",
+    "o Explorador de Arquivos"
+   ],
+   "q": "No Windows 8, o atalho tecla Windows + C abre:",
+   "s": "NC02-S7",
+   "t": "Windows 8"
+  },
+  {
+   "c": 0,
+   "e": "Win + PrtScn tira um print e salva em Imagens\\Capturas de Tela (recurso que surgiu no Windows 8).",
+   "h": "NC02-S7: atalhos do Windows 8.",
+   "o": [
+    "captura a tela inteira e salva automaticamente a imagem em Imagens\\Capturas de Tela",
+    "bloqueia o computador",
+    "grava um vídeo da tela",
+    "copia a janela ativa para a área de transferência, sem salvar arquivo",
+    "abre a Ferramenta de Captura"
+   ],
+   "q": "No Windows 8, o atalho tecla Windows + Print Screen:",
+   "s": "NC02-S7",
+   "t": "Windows 8"
+  },
+  {
+   "c": 1,
+   "e": "No Windows 8 o Windows Explorer virou Explorador de Arquivos, com Faixa de Opções. O menu Iniciar com pesquisa (desde o Vista), as Bibliotecas e o Aero Snap, Shake e Peek (do 7) já existiam antes do 8; a barra de Charms é do 8.",
+   "h": "NC02-S7: tabela Windows 7 x Windows 8, linha \"Gerenciador de arquivos\".",
+   "o": [
+    "o menu Iniciar com caixa de pesquisa foi criado no Windows 8",
+    "o Windows Explorer passou a se chamar Explorador de Arquivos e ganhou Faixa de Opções",
+    "as Bibliotecas foram criadas no Windows 8",
+    "a barra de Charms já existia no Windows 7",
+    "o Aero Shake foi criado no Windows 8"
+   ],
+   "q": "A respeito das mudanças introduzidas no Windows 8 em relação ao Windows 7, é correto afirmar:",
+   "s": "NC02-S7",
+   "t": "Windows 8"
+  },
+  {
+   "c": 1,
+   "e": "O 8.1 trouxe de volta o botão Iniciar e a opção de inicializar na área de trabalho.",
+   "h": "NC02-S7: linha \"Iniciar\" da tabela do Windows.",
+   "o": [
+    "o Explorador de Arquivos voltou a se chamar Windows Explorer",
+    "voltou o botão Iniciar na barra de tarefas e a opção de iniciar direto na área de trabalho",
+    "a barra de Charms passou a ser aberta por Win + X",
+    "os blocos dinâmicos foram transformados em gadgets",
+    "a Tela Inicial foi removida definitivamente"
+   ],
+   "q": "O Windows 8 substituiu o menu Iniciar pela Tela Inicial com blocos dinâmicos. Na versão 8.1:",
+   "s": "NC02-S7",
+   "t": "Windows 8.1"
+  },
+  {
+   "c": 0,
+   "e": "Win + L bloqueia o computador também no Windows 7. Win + V e Win + Shift + S são do Windows 10; Win + C (Charms) e Win + I (Configurações) chegaram no Windows 8.",
+   "h": "NC02-S7: PEGADINHA de atalhos por versão.",
+   "o": [
+    "Win + L (bloquear o computador)",
+    "Win + Shift + S (recorte de parte da tela)",
+    "Win + I (Configurações)",
+    "Win + C (barra de Charms)",
+    "Win + V (histórico da área de transferência)"
+   ],
+   "q": "Um candidato estudou atalhos do Windows 10 e precisa responder uma questão sobre o Windows 7. Qual dos atalhos abaixo já existia no Windows 7 com a mesma função?",
+   "s": "NC02-S7",
+   "t": "Atalhos e versões"
+  }
+ ],
+ "titulo": "Informática: versões antigas do edital (Windows 7 e 8, Office 2007 e 2010)"
+}

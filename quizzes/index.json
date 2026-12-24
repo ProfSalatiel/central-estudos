@@ -1,0 +1,98 @@
+[
+ {
+  "id": "MG01-Q",
+  "arquivo": "quizzes/mg01-q.json",
+  "titulo": "Estatuto Geral das Guardas Municipais - Lei 13.022/2014 (estilo CETAP)",
+  "questoes": 40
+ },
+ {
+  "id": "MG01-Q2",
+  "arquivo": "quizzes/mg01-q2.json",
+  "titulo": "Estatuto Geral das Guardas Municipais - Lei 13.022/2014 - 10 questões (estilo CETAP)",
+  "questoes": 10
+ },
+ {
+  "id": "MG02-Q",
+  "arquivo": "quizzes/mg02-q.json",
+  "titulo": "RJU dos Servidores de Marituba - Lei 036/1998 (estilo CETAP)",
+  "questoes": 40
+ },
+ {
+  "id": "MG03-Q",
+  "arquivo": "quizzes/mg03-q.json",
+  "titulo": "Guarda de Marituba: Leis 316 e 318/2015 (estilo CETAP)",
+  "questoes": 40
+ },
+ {
+  "id": "MG04-Q",
+  "arquivo": "quizzes/mg04-q.json",
+  "titulo": "Direito Penal: parte geral e crimes do edital (estilo CETAP)",
+  "questoes": 40
+ },
+ {
+  "id": "MG05-Q",
+  "arquivo": "quizzes/mg05-q.json",
+  "titulo": "Processo Penal: inquérito, ação penal, provas, prisões e HC (estilo CETAP)",
+  "questoes": 40
+ },
+ {
+  "id": "MG06-Q",
+  "arquivo": "quizzes/mg06-q.json",
+  "titulo": "Leis penais especiais: organização criminosa, lavagem, tortura, anticorrupção e abuso de autoridade (estilo CETAP)",
+  "questoes": 40
+ },
+ {
+  "id": "MG07-Q",
+  "arquivo": "quizzes/mg07-q.json",
+  "titulo": "ECA, Pessoa Idosa e PcD (estilo CETAP)",
+  "questoes": 40
+ },
+ {
+  "id": "NC01-Q",
+  "arquivo": "quizzes/nc01-q.json",
+  "titulo": "Língua Portuguesa: as pegadinhas da banca (estilo CETAP e FGV)",
+  "questoes": 40
+ },
+ {
+  "id": "NC02-Q",
+  "arquivo": "quizzes/nc02-q.json",
+  "titulo": "Informática (estilo CETAP/AOCP)",
+  "questoes": 40
+ },
+ {
+  "id": "NC02-Q2",
+  "arquivo": "quizzes/nc02-q2.json",
+  "titulo": "Informática: versões antigas do edital (Windows 7 e 8, Office 2007 e 2010)",
+  "questoes": 20
+ },
+ {
+  "id": "NC03-Q",
+  "arquivo": "quizzes/nc03-q.json",
+  "titulo": "Constituição Federal: direitos fundamentais, Municípios, Administração Pública e segurança pública (estilo CETAP e FGV)",
+  "questoes": 40
+ },
+ {
+  "id": "NC04-Q",
+  "arquivo": "quizzes/nc04-q.json",
+  "titulo": "NC04-Q | Direito Administrativo: organização, poderes, atos, agentes, responsabilidade, improbidade e processo",
+  "questoes": 40
+ },
+ {
+  "id": "NC05-Q",
+  "arquivo": "quizzes/nc05-q.json",
+  "titulo": "Os três Poderes: Legislativo, Executivo e Judiciário (estilo CETAP)",
+  "questoes": 20
+ },
+ {
+  "id": "NC08-Q",
+  "arquivo": "quizzes/nc08-q.json",
+  "titulo": "Matemática e Raciocínio Lógico (estilo CETAP e FGV)",
+  "questoes": 40
+ },
+ {
+  "id": "PROVA25-Q",
+  "arquivo": "quizzes/prova25-q.json",
+  "titulo": "Prova real CETAP 2025 - Guarda Municipal de Marituba (Tipo 1)",
+  "questoes": 50
+ }
+]

@@ -1,0 +1,566 @@
+{
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 2,
+   "e": "Nos crimes de ação pública, o art. 5º prevê três caminhos: de ofício, por requisição do juiz ou do MP e por requerimento do ofendido ou de seu representante. Quem preside o inquérito é a autoridade policial.",
+   "h": "Releia os incisos I e II do art. 5º, na seção S1, e confira quem pode provocar a abertura do inquérito.",
+   "o": [
+    "somente mediante requisição da autoridade judiciária ou do Ministério Público, vedada a instauração de ofício.",
+    "somente a requerimento do ofendido, por escrito e assinado por advogado.",
+    "de ofício, mediante requisição da autoridade judiciária ou do Ministério Público, ou a requerimento do ofendido ou de quem tiver qualidade para representá-lo.",
+    "de ofício pelo juiz, que presidirá as investigações até o relatório final."
+   ],
+   "q": "De acordo com o art. 5º do Código de Processo Penal, nos crimes de ação pública o inquérito policial será iniciado",
+   "s": "MG05-S1",
+   "t": "Inquérito: instauração"
+  },
+  {
+   "c": 3,
+   "e": "Art. 10 do CPP: 10 dias com indiciado preso em flagrante ou preventivamente e 30 dias quando solto, com ou sem fiança. Os prazos de 5 e 15 dias são do MP para oferecer denúncia (art. 46).",
+   "h": "Veja o box de prazos do inquérito, na S1. Não confunda com o prazo da denúncia, que está na S2.",
+   "o": [
+    "5 dias e 15 dias.",
+    "15 dias e 30 dias.",
+    "30 dias e 60 dias.",
+    "10 dias e 30 dias."
+   ],
+   "q": "Um homem foi preso em flagrante por roubo e permanece preso. Outro, investigado por furto, responde solto. Pela regra geral do art. 10 do CPP, os inquéritos deverão terminar, respectivamente, em",
+   "s": "MG05-S1",
+   "t": "Inquérito: prazos"
+  },
+  {
+   "c": 3,
+   "e": "Art. 17: a autoridade policial não poderá mandar arquivar autos de inquérito. Não há exceção por atipicidade, por concordância do chefe de Polícia nem por comunicação à vítima. É a indisponibilidade do inquérito.",
+   "h": "Releia o art. 17, na tabela \"Fim do inquérito\" da S1, e veja o que ele diz sobre a autoridade policial.",
+   "o": [
+    "poderá arquivar os autos, desde que comunique a vítima em 30 dias.",
+    "poderá arquivar os autos se houver concordância do chefe de Polícia.",
+    "deverá arquivar os autos e remeter cópia ao juiz.",
+    "não poderá mandar arquivar os autos do inquérito."
+   ],
+   "q": "Encerradas as investigações, o delegado concluiu que o fato não constitui crime. Segundo a letra do CPP, a autoridade policial",
+   "s": "MG05-S1",
+   "t": "Inquérito: arquivamento"
+  },
+  {
+   "c": 0,
+   "e": "I e II estão certas (arts. 12, 39, § 5º, 9º e 20). A III erra: pelo art. 14, a diligência requerida será realizada, ou não, a juízo da autoridade.",
+   "h": "Compare a afirmativa III com o art. 14, no quadro de características da S1.",
+   "o": [
+    "Apenas I e II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "q": "Sobre as características do inquérito policial, analise as afirmativas.\nI. É dispensável, pois a denúncia pode se basear em outros elementos.\nII. É peça escrita, e a autoridade assegurará nele o sigilo necessário à elucidação do fato ou exigido pelo interesse da sociedade.\nIII. A autoridade policial é obrigada a realizar toda diligência requerida pelo indiciado.\nEstá correto o que se afirma em",
+   "s": "MG05-S1",
+   "t": "Inquérito: características"
+  },
+  {
+   "c": 2,
+   "e": "Na cognição coercitiva, a notícia do crime chega com a apresentação do autor preso em flagrante. A imediata ocorre quando a autoridade descobre o fato em sua atividade de rotina.",
+   "h": "Na S1 há uma tabela com os tipos de notícia-crime. Pense no que chega junto com a notícia.",
+   "o": [
+    "imediata ou espontânea.",
+    "anônima ou inqualificada.",
+    "coercitiva.",
+    "ficta ou presumida."
+   ],
+   "q": "A guarda municipal apresenta na delegacia um homem preso em flagrante por furto. Quanto à forma como a autoridade policial tomou conhecimento do fato, a doutrina classifica essa notícia-crime como de cognição",
+   "s": "MG05-S1",
+   "t": "Notícia-crime"
+  },
+  {
+   "c": 1,
+   "e": "O § 2º prevê recurso para o chefe de Polícia. Sem representação, o inquérito não pode ser iniciado (§ 4º), e na ação privada depende de requerimento de quem tenha qualidade para intentá-la (§ 5º).",
+   "h": "Olhe os §§ 2º, 4º e 5º do art. 5º, na S1. Confira a quem o § 2º dirige o recurso.",
+   "o": [
+    "Do despacho que indeferir o requerimento de abertura de inquérito caberá recurso para o juiz competente.",
+    "Do despacho que indeferir o requerimento de abertura de inquérito caberá recurso para o chefe de Polícia.",
+    "O inquérito, nos crimes em que a ação pública depender de representação, poderá ser iniciado sem ela, que será juntada até o relatório.",
+    "Nos crimes de ação privada, a autoridade policial poderá proceder a inquérito de ofício, se houver interesse público."
+   ],
+   "q": "Assinale a alternativa que está de acordo com o art. 5º do CPP.",
+   "s": "MG05-S1",
+   "t": "Inquérito: recurso e representação"
+  },
+  {
+   "c": 2,
+   "e": "O art. 28-A exige confissão formal e circunstanciada, infração sem violência ou grave ameaça e pena mínima inferior a 4 anos. A pena máxima superior a 4 anos é critério da preventiva (art. 313, I).",
+   "h": "Na S1, atenção à pegadinha do número 4: aqui se olha a pena mínima ou a máxima?",
+   "o": [
+    "infração penal sem violência ou grave ameaça e com pena máxima inferior a 4 (quatro) anos.",
+    "infração penal com pena mínima superior a 4 (quatro) anos, ainda que praticada com violência.",
+    "infração penal sem violência ou grave ameaça e com pena mínima inferior a 4 (quatro) anos.",
+    "negativa de autoria, manifestada por escrito pelo investigado e por seu defensor."
+   ],
+   "q": "É requisito do acordo de não persecução penal, conforme o art. 28-A do CPP,",
+   "s": "MG05-S1",
+   "t": "Acordo de não persecução penal"
+  },
+  {
+   "c": 2,
+   "e": "Art. 24: ação pública começa por denúncia do MP e pode depender de representação ou requisição quando a lei exigir. Queixa é a peça da ação privada. Crime contra patrimônio ou interesse do Município é de ação pública (§ 2º).",
+   "h": "O art. 24, na S2, diz quem oferece denúncia. O § 2º fala do patrimônio público.",
+   "o": [
+    "A ação pública condicionada é promovida por queixa do ofendido, depois de autorizada pelo Ministério Público.",
+    "A ação penal privada é promovida por denúncia do ofendido, com autorização do juiz.",
+    "A ação pública é promovida por denúncia do Ministério Público e, quando a lei o exigir, dependerá de representação do ofendido ou de requisição do Ministro da Justiça.",
+    "A ação penal por crime praticado em detrimento do patrimônio do Município será privada, cabendo a queixa ao Prefeito."
+   ],
+   "q": "Quanto à titularidade da ação penal, assinale a alternativa correta.",
+   "s": "MG05-S2",
+   "t": "Ação pública e privada"
+  },
+  {
+   "c": 0,
+   "e": "A Lei 15.438/2026 incluiu o § 2º no art. 38: 12 meses, contados do conhecimento da autoria. A regra geral, de 6 meses, continua para os demais crimes.",
+   "h": "O § 2º do art. 38 é novidade de 2026. Confira o número e também o dia em que o prazo começa.",
+   "o": [
+    "12 (doze) meses, contado do dia em que vier a saber quem é o autor do crime.",
+    "6 (seis) meses, contado do dia em que vier a saber quem é o autor do crime.",
+    "12 (doze) meses, contado do dia em que o crime foi praticado.",
+    "6 (seis) meses, contado do dia em que o crime foi praticado."
+   ],
+   "q": "Maria sofreu crime de ação penal condicionada à representação, praticado no âmbito de violência doméstica e familiar contra a mulher. Segundo a redação atual do art. 38, § 2º, do CPP, ela decairá do direito de representação se não o exercer no prazo de",
+   "s": "MG05-S2",
+   "t": "Decadência"
+  },
+  {
+   "c": 2,
+   "e": "Art. 25: a representação será irretratável, depois de oferecida a denúncia. Até o oferecimento, a vítima pode se retratar. O marco não é o recebimento nem o inquérito.",
+   "h": "O art. 25 usa um verbo específico para o marco final. A banca costuma trocar esse verbo.",
+   "o": [
+    "depois de recebida a denúncia.",
+    "depois de instaurado o inquérito policial.",
+    "depois de oferecida a denúncia.",
+    "desde o momento em que for apresentada à autoridade."
+   ],
+   "q": "A vítima de crime de ação pública condicionada ofereceu a representação e, dias depois, quer voltar atrás. Pela regra geral do CPP, a representação será irretratável",
+   "s": "MG05-S2",
+   "t": "Retratação da representação"
+  },
+  {
+   "c": 1,
+   "e": "Art. 46: 5 dias se o réu estiver preso e 15 dias se estiver solto ou afiançado. Os prazos de 10 e 30 dias são os da conclusão do inquérito (art. 10).",
+   "h": "É prazo do MP, não do delegado. Veja o box de prazos da S2.",
+   "o": [
+    "10 dias e 30 dias.",
+    "5 dias e 15 dias.",
+    "5 dias e 10 dias.",
+    "15 dias e 30 dias."
+   ],
+   "q": "O Ministério Público recebeu os autos de dois inquéritos: em um, o réu está preso; no outro, está solto. Conforme o art. 46 do CPP, o prazo para oferecer denúncia é, respectivamente, de",
+   "s": "MG05-S2",
+   "t": "Prazos da denúncia"
+  },
+  {
+   "c": 1,
+   "e": "I corresponde ao art. 49 e II ao art. 51. A III contraria o art. 42: o Ministério Público não poderá desistir da ação penal.",
+   "h": "Compare a III com o art. 42. Para a I e a II, veja a tabela de renúncia, perdão e perempção.",
+   "o": [
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas I e III.",
+    "Apenas II e III."
+   ],
+   "q": "Sobre institutos próprios da ação penal privada, analise as afirmativas.\nI. A renúncia em relação a um dos autores do crime se estende a todos.\nII. O perdão concedido a um dos querelados aproveita a todos, sem produzir efeito em relação ao que o recusar.\nIII. O Ministério Público pode desistir da ação penal pública quando a vítima perdoar o acusado.\nEstá correto o que se afirma em",
+   "s": "MG05-S2",
+   "t": "Renúncia, perdão e perempção"
+  },
+  {
+   "c": 1,
+   "e": "No crime consumado vale o lugar da consumação; na tentativa, o lugar em que for praticado o último ato de execução. O domicílio do réu só entra quando o lugar da infração não é conhecido (art. 72).",
+   "h": "Releia o art. 70 na S3: a regra muda quando o crime não se consuma.",
+   "o": [
+    "por Ananindeua, lugar em que foi iniciada a execução.",
+    "por Marituba, lugar em que foi praticado o último ato de execução.",
+    "por Belém, lugar do domicílio do réu.",
+    "pelo domicílio da vítima, por se tratar de crime tentado."
+   ],
+   "q": "Um agente iniciou a execução de um crime em Ananindeua, praticou o último ato de execução em Marituba e foi impedido de consumá-lo por circunstâncias alheias à sua vontade. Ele mora em Belém. Pela regra do art. 70 do CPP, a competência será determinada",
+   "s": "MG05-S3",
+   "t": "Competência pelo lugar"
+  },
+  {
+   "c": 0,
+   "e": "O art. 69 lista: lugar da infração, domicílio ou residência do réu, natureza da infração, distribuição, conexão ou continência, prevenção e prerrogativa de função. Nacionalidade do ofendido não aparece.",
+   "h": "O art. 69 tem sete incisos, transcritos na S3. Procure o que não aparece lá.",
+   "o": [
+    "a nacionalidade do ofendido.",
+    "a prevenção.",
+    "a prerrogativa de função.",
+    "a natureza da infração."
+   ],
+   "q": "NÃO está entre os critérios que o art. 69 do CPP lista para determinar a competência jurisdicional:",
+   "s": "MG05-S3",
+   "t": "Critérios do art. 69"
+  },
+  {
+   "c": 1,
+   "e": "O § 4º do art. 70 fixa a competência pelo domicílio da vítima no estelionato por depósito, cheque sem fundos ou com pagamento frustrado e transferência de valores. Se houver pluralidade de vítimas, resolve-se pela prevenção.",
+   "h": "Veja a tabela de situações que a banca adora, na S3. É uma regra especial para esse crime.",
+   "o": [
+    "da agência bancária que recebeu o valor.",
+    "do domicílio da vítima.",
+    "do domicílio do réu.",
+    "em que o golpista for preso."
+   ],
+   "q": "Joana, moradora de Marituba, foi enganada e fez uma transferência bancária para a conta de um golpista em outro Estado. Tratando-se de estelionato praticado mediante transferência de valores, a competência, segundo o art. 70, § 4º, do CPP, será definida pelo local",
+   "s": "MG05-S3",
+   "t": "Estelionato por transferência"
+  },
+  {
+   "c": 0,
+   "e": "Art. 78, II, a: na mesma categoria, prevalece o lugar da pena mais grave. Entre categorias diversas, predomina a de maior graduação (III), e entre comum e especial prevalece a especial (IV).",
+   "h": "Na S3, a tabela \"Quem vence\" segue a ordem dos incisos do art. 78.",
+   "o": [
+    "Entre jurisdições da mesma categoria, preponderará a do lugar da infração à qual for cominada a pena mais grave.",
+    "Entre jurisdições da mesma categoria, preponderará sempre a do domicílio do réu.",
+    "No concurso entre a jurisdição comum e a especial, prevalecerá a comum.",
+    "No concurso entre jurisdições de diversas categorias, predominará a de menor graduação."
+   ],
+   "q": "No concurso de jurisdições, conforme o art. 78 do CPP, assinale a alternativa correta.",
+   "s": "MG05-S3",
+   "t": "Concurso de competências"
+  },
+  {
+   "c": 3,
+   "e": "Art. 158: havendo vestígios, o exame é indispensável e a confissão, judicial ou extrajudicial, não o supre. Se os vestígios desapareceram, a prova testemunhal poderá suprir a falta (art. 167).",
+   "h": "É a redação do art. 158, a primeira da tabela de perícias da S4.",
+   "o": [
+    "será dispensável, se houver confissão do acusado na presença de advogado.",
+    "será facultativo, a critério do Ministério Público.",
+    "será indispensável, podendo supri-lo apenas a confissão judicial do acusado.",
+    "será indispensável, não podendo supri-lo a confissão do acusado."
+   ],
+   "q": "Quando a infração deixar vestígios, o exame de corpo de delito, direto ou indireto,",
+   "s": "MG05-S4",
+   "t": "Exame de corpo de delito"
+  },
+  {
+   "c": 0,
+   "e": "A lei exige 2 pessoas idôneas, com curso superior, preferencialmente na área. Elas prestam compromisso (§ 2º). O perito oficial, quando existe, pode atuar sozinho.",
+   "h": "Confira o número de pessoas e a palavra que acompanha \"na área específica\".",
+   "o": [
+    "duas pessoas idôneas, portadoras de diploma de curso superior, preferencialmente na área específica.",
+    "uma pessoa idônea, portadora de diploma de curso superior obrigatoriamente na área específica.",
+    "três pessoas idôneas, dispensado o diploma de curso superior.",
+    "dois agentes da autoridade policial, com qualquer escolaridade."
+   ],
+   "q": "Na falta de perito oficial, o exame de corpo de delito será realizado, segundo o art. 159, § 1º, do CPP, por",
+   "s": "MG05-S4",
+   "t": "Peritos"
+  },
+  {
+   "c": 2,
+   "e": "O art. 158-B segue: reconhecimento, isolamento, fixação, coleta, acondicionamento, transporte, recebimento, processamento, armazenamento e descarte.",
+   "h": "Veja a tabela de etapas do art. 158-B, na S4, e compare a posição de cada etapa.",
+   "o": [
+    "isolamento, reconhecimento, coleta e fixação.",
+    "coleta, fixação, isolamento e transporte.",
+    "reconhecimento, isolamento, fixação e coleta.",
+    "reconhecimento, coleta, isolamento e acondicionamento."
+   ],
+   "q": "A cadeia de custódia compreende o rastreamento do vestígio em etapas definidas no art. 158-B do CPP. A sequência correta das quatro primeiras etapas é",
+   "s": "MG05-S4",
+   "t": "Cadeia de custódia: ordem"
+  },
+  {
+   "c": 1,
+   "e": "Art. 158-A, § 2º: o agente público que reconhecer um elemento como de potencial interesse para a prova pericial fica responsável por sua preservação. A coleta é feita preferencialmente por perito oficial (art. 158-C).",
+   "h": "O § 2º do art. 158-A fala em \"agente público\", na S4.",
+   "o": [
+    "deve recolher imediatamente a cápsula, guardá-la consigo e entregá-la ao delegado no fim do plantão.",
+    "fica responsável pela preservação do elemento que reconheceu como de potencial interesse para a prova pericial.",
+    "não tem dever algum quanto à cápsula, pois a preservação cabe só ao perito oficial.",
+    "deve limpar o local para facilitar a chegada dos peritos."
+   ],
+   "q": "Um guarda municipal chega primeiro ao local de um crime e percebe uma cápsula de munição no chão, que pode interessar à perícia. Segundo o art. 158-A do CPP, o guarda",
+   "s": "MG05-S4",
+   "t": "Cadeia de custódia: agente público"
+  },
+  {
+   "c": 2,
+   "e": "II (art. 157) e III (art. 182) estão certas. A I contraria o art. 155, que proíbe a decisão baseada exclusivamente nos elementos da investigação, ressalvadas as provas cautelares, não repetíveis e antecipadas.",
+   "h": "Na S4, leia o art. 155 com atenção ao advérbio \"exclusivamente\".",
+   "o": [
+    "Apenas I e II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "q": "Sobre a prova no processo penal, analise as afirmativas.\nI. O juiz pode fundamentar a condenação exclusivamente nos elementos informativos colhidos na investigação, ainda que repetíveis.\nII. As provas ilícitas são inadmissíveis e devem ser desentranhadas do processo.\nIII. O juiz não ficará adstrito ao laudo, podendo aceitá-lo ou rejeitá-lo, no todo ou em parte.\nEstá correto o que se afirma em",
+   "s": "MG05-S4",
+   "t": "Prova ilícita e livre apreciação"
+  },
+  {
+   "c": 1,
+   "e": "O art. 162 prevê no mínimo 6 horas depois do óbito, com exceção pela evidência dos sinais de morte, o que os peritos declaram no auto. O exame pode ocorrer em qualquer dia e hora (art. 161).",
+   "h": "Está na tabela de perícias específicas da S4. Observe se é \"pelo menos\" ou \"até\".",
+   "o": [
+    "pelo menos doze horas depois do óbito, sem exceção.",
+    "pelo menos seis horas depois do óbito, salvo se os peritos, pela evidência dos sinais de morte, julgarem que possa ser feita antes daquele prazo.",
+    "até seis horas depois do óbito, sob pena de nulidade.",
+    "somente durante o dia, em dias úteis, depois de autorização do juiz."
+   ],
+   "q": "Conforme o art. 162 do CPP, a autópsia será feita",
+   "s": "MG05-S4",
+   "t": "Autópsia"
+  },
+  {
+   "c": 2,
+   "e": "O § 2º do art. 158-C proíbe a entrada e a remoção antes da liberação do perito e trata a conduta como fraude processual.",
+   "h": "O próprio dispositivo diz qual é o crime. Está na tabela de lei seca da cadeia de custódia.",
+   "o": [
+    "permitidas à imprensa, desde que acompanhada por policial.",
+    "permitidas à autoridade policial, que pode remover vestígios antes do perito.",
+    "proibidas, sendo a conduta tipificada como fraude processual.",
+    "proibidas, sendo a conduta tipificada como desobediência."
+   ],
+   "q": "A entrada em local de crime isolado e a remoção de vestígios antes da liberação por parte do perito responsável, segundo o art. 158-C, § 2º, do CPP, são",
+   "s": "MG05-S4",
+   "t": "Local de crime isolado"
+  },
+  {
+   "c": 0,
+   "e": "Qualquer do povo poderá (flagrante facultativo) e as autoridades policiais e seus agentes deverão (flagrante obrigatório). O flagrante dispensa ordem judicial (art. 283).",
+   "h": "Atenção aos verbos do art. 301: um é faculdade, o outro é dever.",
+   "o": [
+    "poderá ser preso por qualquer do povo e deverá ser preso pelas autoridades policiais e seus agentes.",
+    "deverá ser preso por qualquer do povo e poderá ser preso pelas autoridades policiais e seus agentes.",
+    "só poderá ser preso por autoridade policial, vedada a atuação de qualquer do povo.",
+    "só poderá ser preso mediante ordem escrita do juiz competente."
+   ],
+   "q": "Segundo o art. 301 do CPP, quem quer que seja encontrado em flagrante delito",
+   "s": "MG05-S5",
+   "t": "Flagrante facultativo e obrigatório"
+  },
+  {
+   "c": 1,
+   "e": "Encontrado, logo depois, com instrumentos, armas, objetos ou papéis: flagrante presumido (art. 302, IV). No impróprio há perseguição logo após (inciso III). Os incisos I e II são o flagrante próprio.",
+   "h": "Na S5: perseguido é uma espécie; encontrado com objetos é outra.",
+   "o": [
+    "impróprio.",
+    "presumido.",
+    "próprio.",
+    "preparado."
+   ],
+   "q": "Logo depois de um roubo, sem que tenha havido perseguição, um homem é encontrado com a bolsa da vítima e a arma usada, em situação que faz presumir ser ele o autor. A doutrina chama essa hipótese do art. 302, IV, do CPP de flagrante",
+   "s": "MG05-S5",
+   "t": "Espécies de flagrante"
+  },
+  {
+   "c": 2,
+   "e": "O caput do art. 310 prevê videoconferência em tempo real e prazo máximo de 24 horas da prisão. A forma presencial ficou para situações excepcionais de força maior, com decisão justificada (§ 13).",
+   "h": "Consulte o quadro \"O que mudou\", no começo da ficha: prazo e forma.",
+   "o": [
+    "de forma presencial, no prazo máximo de até 24 horas após a realização da prisão, vedada a videoconferência.",
+    "por meio de videoconferência em tempo real, no prazo máximo de até 72 horas após a realização da prisão.",
+    "por meio de videoconferência em tempo real, no prazo máximo de até 24 horas após a realização da prisão.",
+    "de forma presencial, no prazo máximo de até 5 dias após a realização da prisão."
+   ],
+   "q": "Conforme a redação atual do art. 310 do CPP, dada pela Lei 15.358/2026, a audiência de custódia será promovida",
+   "s": "MG05-S5",
+   "t": "Audiência de custódia"
+  },
+  {
+   "c": 3,
+   "e": "Prisão ilegal se relaxa (art. 310, I, e CF, art. 5º, LXV). Revoga-se a preventiva cujo motivo acabou, e concede-se liberdade provisória quando o flagrante é legal, mas a prisão é desnecessária.",
+   "h": "Na S5 há uma tabela com três verbos. Qual deles se aplica à prisão ilegal?",
+   "o": [
+    "revogá-la.",
+    "convertê-la em prisão temporária, de ofício.",
+    "mantê-la até o fim do inquérito.",
+    "relaxá-la."
+   ],
+   "q": "Na audiência de custódia, o juiz verifica que não havia situação de flagrante e que a prisão foi ilegal. Nos termos do art. 310, I, do CPP, quanto a essa prisão, ele deverá",
+   "s": "MG05-S5",
+   "t": "Decisões na custódia"
+  },
+  {
+   "c": 0,
+   "e": "I e II estão no art. 306, caput e § 1º. A III erra: a nota de culpa é entregue no mesmo prazo de 24 horas, mediante recibo (§ 2º).",
+   "h": "Confira os passos 5 e 6 da tabela \"Da prisão até o juiz\", na S5.",
+   "o": [
+    "Apenas I e II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "q": "Depois da prisão em flagrante, analise as afirmativas à luz do art. 306 do CPP.\nI. A prisão e o local onde a pessoa se encontre serão comunicados imediatamente ao juiz competente, ao Ministério Público e à família do preso ou à pessoa por ele indicada.\nII. Se o autuado não informar o nome de seu advogado, cópia integral do auto será encaminhada à Defensoria Pública em até 24 horas após a realização da prisão.\nIII. A nota de culpa será entregue ao preso no prazo de 5 dias, sem necessidade de recibo.\nEstá correto o que se afirma em",
+   "s": "MG05-S5",
+   "t": "Comunicações e nota de culpa"
+  },
+  {
+   "c": 1,
+   "e": "A regra é não usar força. A exceção é a força indispensável em caso de resistência ou tentativa de fuga. A gravidade do crime ou a busca de confissão não autorizam.",
+   "h": "O art. 284 traz uma proibição com duas exceções. Está na primeira tabela da S5.",
+   "o": [
+    "será permitido sempre que o crime for inafiançável.",
+    "não será permitido, salvo a indispensável no caso de resistência ou de tentativa de fuga do preso.",
+    "será permitido para obter a confissão, desde que haja testemunhas.",
+    "não será permitido em nenhuma hipótese, nem no caso de resistência."
+   ],
+   "q": "Durante uma abordagem com prisão em flagrante, a guarnição avalia usar força contra o preso. De acordo com o art. 284 do CPP, o emprego de força",
+   "s": "MG05-S5",
+   "t": "Uso de força"
+  },
+  {
+   "c": 3,
+   "e": "O art. 311 admite a preventiva em qualquer fase da investigação ou do processo, sempre por decisão judicial provocada. A Súmula 676 do STJ afirma que não é mais possível decretar ou converter de ofício.",
+   "h": "Veja na S6 quem pede, quem decreta e em que fase.",
+   "o": [
+    "pode ser decretada de ofício pelo juiz durante o inquérito policial, se o crime for hediondo.",
+    "pode ser decretada pelo delegado, com comunicação ao juiz em 24 horas.",
+    "só cabe durante o processo, sendo vedada na fase de investigação.",
+    "é decretada pelo juiz, a requerimento do Ministério Público, do querelante ou do assistente, ou por representação da autoridade policial."
+   ],
+   "q": "A respeito da prisão preventiva, conforme o art. 311 do CPP e a Súmula 676 do STJ, é correto afirmar que ela",
+   "s": "MG05-S6",
+   "t": "Preventiva: quem pede e quem decreta"
+  },
+  {
+   "c": 0,
+   "e": "Art. 313, I: crimes dolosos com pena máxima superior a 4 anos. A pena mínima inferior a 4 anos é requisito do acordo de não persecução penal (art. 28-A).",
+   "h": "O inciso I combina três dados: dolo ou culpa, pena máxima ou mínima e o número.",
+   "o": [
+    "doloso punido com pena privativa de liberdade máxima superior a 4 (quatro) anos.",
+    "culposo punido com pena privativa de liberdade máxima superior a 2 (dois) anos.",
+    "doloso punido com pena privativa de liberdade mínima inferior a 4 (quatro) anos.",
+    "culposo praticado por agente primário, qualquer que seja a pena."
+   ],
+   "q": "É hipótese de admissão da prisão preventiva prevista no art. 313 do CPP o crime",
+   "s": "MG05-S6",
+   "t": "Preventiva: cabimento"
+  },
+  {
+   "c": 2,
+   "e": "O art. 318 fala em maior de 80 anos, pessoa menor de 6 anos ou com deficiência, mulher com filho de até 12 anos incompletos e homem único responsável por filho de até 12 anos incompletos.",
+   "h": "Compare as idades com a tabela de domiciliar da S6. Só uma está certa.",
+   "o": [
+    "maior de 60 (sessenta) anos.",
+    "mulher com filho de até 18 (dezoito) anos de idade incompletos.",
+    "homem, caso seja o único responsável pelos cuidados do filho de até 12 (doze) anos de idade incompletos.",
+    "imprescindível aos cuidados especiais de pessoa menor de 14 (catorze) anos de idade."
+   ],
+   "q": "Preenchidos os demais requisitos, o juiz poderá substituir a prisão preventiva pela domiciliar, segundo o art. 318 do CPP, quando o agente for",
+   "s": "MG05-S6",
+   "t": "Prisão domiciliar"
+  },
+  {
+   "c": 2,
+   "e": "Art. 322: o delegado concede fiança até a pena máxima de 4 anos; nos demais casos decide o juiz, em 48 horas. Racismo e tortura são inafiançáveis (art. 323).",
+   "h": "Na S6, confira os arts. 322 e 323 na tabela da fiança.",
+   "o": [
+    "a autoridade policial poderá concedê-la em qualquer crime, exceto nos hediondos.",
+    "ela é cabível nos crimes de racismo e de tortura, se o réu for primário.",
+    "a autoridade policial somente poderá concedê-la nos casos de infração com pena privativa de liberdade máxima não superior a 4 (quatro) anos.",
+    "requerida ao juiz, ela será decidida em até 10 (dez) dias."
+   ],
+   "q": "Sobre a fiança, é correto afirmar, com base no CPP, que",
+   "s": "MG05-S6",
+   "t": "Fiança"
+  },
+  {
+   "c": 3,
+   "e": "A regra é 5 + 5 dias, com prorrogação apenas em extrema e comprovada necessidade. O prazo de 30 + 30 dias vale para hediondos, tortura, tráfico e terrorismo (Lei 8.072/1990, art. 2º, § 4º).",
+   "h": "Veja o box de prazos da S7. O prazo maior existe, mas só para um grupo de crimes.",
+   "o": [
+    "5 (cinco) dias, improrrogável.",
+    "10 (dez) dias, prorrogável por igual período a critério do delegado.",
+    "30 (trinta) dias, prorrogável por igual período, qualquer que seja o crime.",
+    "5 (cinco) dias, prorrogável por igual período em caso de extrema e comprovada necessidade."
+   ],
+   "q": "Conforme o art. 2º da Lei 7.960/1989, a prisão temporária terá, em regra, o prazo de",
+   "s": "MG05-S7",
+   "t": "Temporária: prazo geral"
+  },
+  {
+   "c": 0,
+   "e": "Roubo consta do rol. Furto, receptação e homicídio culposo não aparecem na Lei 7.960/1989; no caso do homicídio, a lei exige que seja doloso.",
+   "h": "Procure na tabela de crimes da S7, no grupo patrimônio.",
+   "o": [
+    "o roubo.",
+    "o furto simples.",
+    "a receptação.",
+    "o homicídio culposo."
+   ],
+   "q": "Está no rol de crimes que admitem prisão temporária, previsto no art. 1º, III, da Lei 7.960/1989,",
+   "s": "MG05-S7",
+   "t": "Temporária: crimes"
+  },
+  {
+   "c": 0,
+   "e": "O § 7º manda soltar imediatamente, independentemente de nova ordem judicial, salvo se já comunicada a prorrogação ou a preventiva. O dia do cumprimento do mandado entra na contagem (§ 8º).",
+   "h": "O § 7º do art. 2º da Lei 7.960 responde. Está na tabela de lei seca da S7.",
+   "o": [
+    "pôr imediatamente o preso em liberdade, independentemente de nova ordem da autoridade judicial.",
+    "manter o preso até receber o alvará de soltura expedido pelo juiz.",
+    "manter o preso por mais 24 horas, para consultar o Ministério Público.",
+    "converter a prisão em flagrante e lavrar novo auto."
+   ],
+   "q": "Terminou o prazo fixado no mandado de prisão temporária, e não houve comunicação de prorrogação nem de decretação de preventiva. A autoridade responsável pela custódia deverá",
+   "s": "MG05-S7",
+   "t": "Temporária: fim do prazo"
+  },
+  {
+   "c": 3,
+   "e": "Art. 514: notificação para resposta escrita em 15 dias, antes do recebimento da denúncia. A citação só vem depois de recebida a acusação (art. 517).",
+   "h": "Na S8, veja o art. 514: o nome do ato, a forma da resposta e o prazo.",
+   "o": [
+    "a citação do acusado, para responder oralmente, dentro do prazo de quinze dias.",
+    "a notificação do acusado, para responder por escrito, dentro do prazo de cinco dias.",
+    "a prisão preventiva do acusado, até a apresentação da defesa.",
+    "a notificação do acusado, para responder por escrito, dentro do prazo de quinze dias."
+   ],
+   "q": "No processo dos crimes de responsabilidade dos funcionários públicos, sendo o crime afiançável e estando a denúncia em devida forma, o juiz mandará autuá-la e ordenará",
+   "s": "MG05-S8",
+   "t": "Resposta preliminar"
+  },
+  {
+   "c": 1,
+   "e": "Art. 516: convencido pela resposta, o juiz rejeita a acusação. Com residência desconhecida, nomeia-se defensor para a resposta (art. 514, parágrafo único), e a denúncia vem instruída com documentos ou justificação (art. 513).",
+   "h": "Compare com a ordem do rito no fim da S8, principalmente o art. 516.",
+   "o": [
+    "O juiz é obrigado a receber a denúncia, ainda que convencido, pela resposta, da inexistência do crime.",
+    "O juiz rejeitará a denúncia, em despacho fundamentado, se convencido, pela resposta do acusado ou do seu defensor, da inexistência do crime ou da improcedência da ação.",
+    "Se não for conhecida a residência do acusado, o processo será arquivado até a sua localização.",
+    "A denúncia não pode ser acompanhada de documentos, que só serão juntados depois da citação."
+   ],
+   "q": "Um servidor municipal foi denunciado por crime funcional. Considerando os arts. 513 a 518 do CPP, assinale a alternativa correta.",
+   "s": "MG05-S8",
+   "t": "Rito dos funcionários públicos"
+  },
+  {
+   "c": 3,
+   "e": "O art. 654 dá legitimidade a qualquer pessoa, em favor próprio ou de outrem, e também ao MP. Não se exige advogado nem parentesco com o paciente.",
+   "h": "Está na primeira tabela da S9. Confira se há alguma exclusão no texto do artigo.",
+   "o": [
+    "somente por advogado inscrito na Ordem dos Advogados do Brasil.",
+    "somente pelo próprio paciente ou por seu cônjuge, ascendente, descendente ou irmão.",
+    "por qualquer pessoa, em seu favor ou de outrem, vedada a impetração pelo Ministério Público.",
+    "por qualquer pessoa, em seu favor ou de outrem, bem como pelo Ministério Público."
+   ],
+   "q": "Segundo o art. 654 do CPP, o habeas corpus poderá ser impetrado",
+   "s": "MG05-S9",
+   "t": "Habeas corpus: legitimidade"
+  },
+  {
+   "c": 3,
+   "e": "As três estão certas: art. 647 (cabimento repressivo e preventivo), art. 648, II (excesso de prazo) e art. 660, § 4º (salvo-conduto no preventivo).",
+   "h": "Confira cada afirmativa na S9: art. 647, art. 648, II, e o quadro de espécies.",
+   "o": [
+    "Apenas I e II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "q": "Sobre o habeas corpus, analise as afirmativas.\nI. Protege quem sofre ou se acha na iminência de sofrer coação ilegal na liberdade de ir e vir.\nII. É ilegal a coação quando alguém estiver preso por mais tempo do que determina a lei.\nIII. Concedido para evitar ameaça de violência ou coação ilegal, dá-se ao paciente salvo-conduto assinado pelo juiz.\nEstá correto o que se afirma em",
+   "s": "MG05-S9",
+   "t": "Habeas corpus: cabimento e espécies"
+  }
+ ],
+ "titulo": "Processo Penal: inquérito, ação penal, provas, prisões e HC (estilo CETAP)"
+}

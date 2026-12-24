@@ -1,0 +1,567 @@
+{
+ "atualizado": "2026-12-24",
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 2,
+   "e": "Art. 1º: o regime é o estatutário, para o Município e suas autarquias e fundações, conforme o art. 39 da CF e o art. 30 da Constituição do Pará.",
+   "h": "MG02-S1, art. 1º: qual a natureza do regime e a quem ele se aplica?",
+   "o": [
+    "celetista, regido pela Consolidação das Leis do Trabalho",
+    "misto, estatutário para os efetivos e celetista para os comissionados",
+    "estatutário, instituído pela própria Lei 036/1998",
+    "estatutário apenas para a administração direta e celetista para autarquias e fundações"
+   ],
+   "q": "De acordo com a Lei Municipal nº 036/1998, o Regime Jurídico Único dos Servidores Públicos do Município de Marituba, bem como de suas autarquias e fundações públicas, quando criadas, é o:",
+   "s": "MG02-S1",
+   "t": "Regime jurídico"
+  },
+  {
+   "c": 0,
+   "e": "Art. 17, § 1º: posse em 30 dias improrrogáveis da publicação. Art. 19, § 1º: exercício em 3 dias improrrogáveis da posse. Perdidos os prazos, o ato de provimento fica sem efeito (art. 19, § 2º); a posse depende de inspeção médica (art. 18).",
+   "h": "MG02-S2: confira os §§ dos arts. 17 e 19 e o que acontece quando os prazos não são cumpridos.",
+   "o": [
+    "a posse deve ocorrer no prazo improrrogável de 30 dias, contados da publicação do ato de provimento, e o exercício em 3 dias improrrogáveis, contados da posse",
+    "a posse deve ocorrer em 30 dias, prorrogáveis por igual período, e o exercício em 15 dias, contados da posse",
+    "a posse independe de inspeção médica, que só é exigida antes do fim do estágio probatório",
+    "se não houver exercício no prazo legal, Carlos será demitido após processo administrativo disciplinar"
+   ],
+   "q": "Carlos foi aprovado em concurso e teve sua nomeação para cargo efetivo publicada no órgão oficial do Município de Marituba. Segundo a Lei Municipal nº 036/1998, é correto afirmar que:",
+   "s": "MG02-S2",
+   "t": "Posse e exercício"
+  },
+  {
+   "c": 3,
+   "e": "Art. 31: reintegração é a reinvestidura do servidor estável no cargo anteriormente ocupado, quando invalidada sua demissão por decisão administrativa ou judicial, com ressarcimento de todas as vantagens.",
+   "h": "MG02-S2, quadro \"reintegração x recondução x reversão\": qual delas pressupõe demissão invalidada?",
+   "o": [
+    "reversão",
+    "recondução",
+    "readaptação",
+    "reintegração"
+   ],
+   "q": "João, servidor estável do Município de Marituba, foi demitido. Posteriormente, a demissão foi invalidada por decisão judicial, e ele retornou ao cargo que ocupava, com ressarcimento de todas as vantagens. Conforme a Lei Municipal nº 036/1998, essa forma de provimento denomina-se:",
+   "s": "MG02-S2",
+   "t": "Formas de provimento"
+  },
+  {
+   "c": 1,
+   "e": "Art. 57: provento é a retribuição paga ao aposentado ou em disponibilidade. Vencimento é o do art. 54; remuneração, o do art. 56; vantagens, o do art. 55; diária é indenização.",
+   "h": "MG02-S4, tabela de conceitos (arts. 54 a 57). Quem recebe provento?",
+   "o": [
+    "a retribuição pecuniária pelo exercício de cargo público, com valor fixado em lei",
+    "a retribuição pecuniária paga ao servidor aposentado ou em disponibilidade",
+    "o vencimento do cargo efetivo acrescido das vantagens pecuniárias permanentes ou temporárias",
+    "a indenização paga ao servidor que se afasta da sede a serviço"
+   ],
+   "q": "Nos termos da Lei Municipal nº 036/1998, provento é:",
+   "s": "MG02-S4",
+   "t": "Conceitos de remuneração"
+  },
+  {
+   "c": 3,
+   "e": "Art. 86, § 2º: insalubridade 20% e periculosidade 30% do valor de referência inicial da tabela geral. Art. 87: não são acumuláveis, o servidor opta por um, e o direito cessa com a eliminação das condições.",
+   "h": "MG02-S4, tabela de adicionais e o art. 87. Os dois se somam?",
+   "o": [
+    "ela receberá os dois adicionais, somados, sobre o vencimento do cargo",
+    "ela receberá somente o adicional de insalubridade, de 30%, por ser o mais vantajoso",
+    "o adicional de periculosidade é de 20% e o de insalubridade, de 30%, calculados sobre a remuneração total",
+    "ela deverá optar por um dos adicionais, que não são acumuláveis, sendo de 20% o de insalubridade e de 30% o de periculosidade"
+   ],
+   "q": "Maria, servidora municipal de Marituba, trabalha em condições que, segundo perícia médica oficial, são ao mesmo tempo insalubres e perigosas. De acordo com a Lei Municipal nº 036/1998:",
+   "s": "MG02-S4",
+   "t": "Adicionais"
+  },
+  {
+   "c": 2,
+   "e": "Art. 101, I: não se concede licença-prêmio ao servidor que, no período aquisitivo, sofrer penalidade disciplinar de suspensão. Pelo art. 100, seriam 6 meses por decênio.",
+   "h": "MG02-S5, tabela das licenças, linha da licença-prêmio: quem não tem direito (art. 101)?",
+   "o": [
+    "ele terá direito a seis meses de licença, pois a suspensão só impede a conversão em dinheiro",
+    "ele terá direito a três meses de licença, reduzidos pela metade em razão da suspensão",
+    "não lhe será concedida a licença-prêmio, pois sofreu penalidade de suspensão no período aquisitivo",
+    "a licença será concedida, mas o tempo correspondente não poderá ser contado em dobro para aposentadoria"
+   ],
+   "q": "Marcos, servidor efetivo de Marituba, completou dez anos ininterruptos de exercício, mas, durante esse período aquisitivo, sofreu penalidade disciplinar de suspensão. Conforme a Lei Municipal nº 036/1998, quanto à licença-prêmio por assiduidade:",
+   "s": "MG02-S5",
+   "t": "Licença-prêmio"
+  },
+  {
+   "c": 2,
+   "e": "Art. 95, § 2º: licença com remuneração até 90 dias e, depois, sem remuneração. O art. 93, § 1º exige exame por médico ou junta médica oficial. Os 2 anos e a exigência de estabilidade são da licença para interesses particulares (art. 104).",
+   "h": "MG02-S5, primeira linha da tabela das licenças (art. 95, § 2º) e o § 1º do art. 93.",
+   "o": [
+    "é sempre sem remuneração, por se tratar de interesse particular",
+    "só pode ser concedida ao servidor estável, pelo prazo de até 2 anos",
+    "será concedida sem prejuízo da remuneração até 90 dias e, excedendo esse prazo, sem remuneração",
+    "dispensa exame médico, bastando declaração do próprio servidor"
+   ],
+   "q": "Ana, servidora municipal de Marituba, precisa se afastar para cuidar do filho doente, sendo sua assistência direta indispensável. Segundo a Lei Municipal nº 036/1998, essa licença:",
+   "s": "MG02-S5",
+   "t": "Licença por doença na família"
+  },
+  {
+   "c": 1,
+   "e": "A conduta é a do art. 129, I. O art. 141, I manda aplicar advertência por escrito às violações dos incisos I a III. Na reincidência, passaria a suspensão (art. 142, I).",
+   "h": "MG02-S6: em qual inciso do art. 129 está essa conduta? Depois veja o art. 141, I.",
+   "o": [
+    "demissão a bem do serviço público",
+    "advertência por escrito",
+    "suspensão de até 90 dias",
+    "suspensão convertida obrigatoriamente em multa de 50%"
+   ],
+   "q": "Antonieta, servidora pública municipal ocupante de cargo efetivo, ausentou-se do serviço durante o expediente, sem prévia autorização do superior imediato. Nesse caso, sem reincidência, conforme a Lei Municipal nº 036/1998, a penalidade aplicável é:",
+   "s": "MG02-S6",
+   "t": "Penalidades"
+  },
+  {
+   "c": 0,
+   "e": "Art. 147: 20 dias interpolados em 6 meses. Mais de 30 dias consecutivos é abandono de cargo (art. 146). 60 dias em 12 meses é a regra da Lei 8.112, não da Lei 036.",
+   "h": "MG02-S6, tabela de regras de aplicação: não confunda inassiduidade (art. 147) com abandono (art. 146).",
+   "o": [
+    "20 dias, interpoladamente, no período de 6 meses",
+    "30 dias consecutivos",
+    "60 dias, interpoladamente, no período de 12 meses",
+    "15 dias consecutivos ou 30 dias interpolados em um ano"
+   ],
+   "q": "Segundo a Lei Municipal nº 036/1998, entende-se por inassiduidade habitual a falta ao serviço, sem causa justificada, por:",
+   "s": "MG02-S6",
+   "t": "Inassiduidade e abandono"
+  },
+  {
+   "c": 3,
+   "e": "Art. 159: comissão de 3 servidores estáveis. Art. 157: afastamento de até 60 dias (prorrogável por igual prazo), sem prejuízo da remuneração. Julgamento fora do prazo não gera nulidade (art. 179, § 1º) e a revisão não agrava a pena (art. 192, parágrafo único).",
+   "h": "MG02-S7, tabela do PAD: arts. 157, 159, 179 e 192.",
+   "o": [
+    "O afastamento preventivo do servidor dura até 120 dias e ocorre sem remuneração.",
+    "O julgamento fora do prazo legal implica nulidade de todo o processo.",
+    "Da revisão do processo poderá resultar agravamento da penalidade, se surgirem fatos novos.",
+    "A comissão é composta por 3 servidores estáveis, e o afastamento preventivo pode durar até 60 dias, sem prejuízo da remuneração."
+   ],
+   "q": "Sobre o processo disciplinar previsto na Lei Municipal nº 036/1998, assinale a alternativa correta.",
+   "s": "MG02-S7",
+   "t": "Processo disciplinar"
+  },
+  {
+   "c": 1,
+   "e": "Art. 7º: é proibido o exercício gratuito de cargos públicos, salvo os casos previstos em lei.",
+   "h": "MG02-S1, art. 7º: há exceção?",
+   "o": [
+    "permitido, desde que o servidor manifeste concordância por escrito",
+    "proibido, salvo os casos previstos em lei",
+    "permitido apenas para cargos em comissão",
+    "proibido, sem qualquer exceção"
+   ],
+   "q": "Nos termos da Lei Municipal nº 036/1998, o exercício gratuito de cargos públicos é:",
+   "s": "MG02-S1",
+   "t": "Disposições preliminares"
+  },
+  {
+   "c": 1,
+   "e": "Art. 8º: aumento de salário só por lei, aprovada pela Câmara Municipal.",
+   "h": "MG02-S1, art. 8º: qual instrumento e quem aprova?",
+   "o": [
+    "por decreto do Prefeito",
+    "por meio de lei, devidamente aprovada pela Câmara Municipal de Marituba",
+    "por acordo coletivo com o sindicato da categoria",
+    "por resolução da Câmara, dispensada a sanção do Prefeito"
+   ],
+   "q": "Segundo a Lei Municipal nº 036/1998, qualquer aumento de salário pago pelo Município só poderá ser concedido:",
+   "s": "MG02-S1",
+   "t": "Disposições preliminares"
+  },
+  {
+   "c": 2,
+   "e": "Art. 16: validade de 2 anos, prorrogável uma única vez por igual período. O edital fixa o prazo e as condições (parágrafo único).",
+   "h": "MG02-S2, art. 16.",
+   "o": [
+    "1 ano, prorrogável uma vez por igual período",
+    "2 anos, improrrogáveis",
+    "2 anos, podendo ser prorrogado uma única vez, por igual período",
+    "o prazo que o edital fixar, sem limite legal"
+   ],
+   "q": "De acordo com a Lei Municipal nº 036/1998, o concurso público terá validade de:",
+   "s": "MG02-S2",
+   "t": "Concurso público"
+  },
+  {
+   "c": 3,
+   "e": "O art. 12 lista nomeação, progressão, promoção, ascensão, transferência, readaptação, reversão, aproveitamento, reintegração e recondução. Redistribuição (art. 40) é movimentação do servidor com o cargo, não provimento.",
+   "h": "MG02-S2, lista do art. 12: são 10 formas. Qual destas é tratada em outro capítulo?",
+   "o": [
+    "ascensão",
+    "readaptação",
+    "aproveitamento",
+    "redistribuição"
+   ],
+   "q": "NÃO é forma de provimento de cargo público prevista no art. 12 da Lei Municipal nº 036/1998:",
+   "s": "MG02-S2",
+   "t": "Formas de provimento"
+  },
+  {
+   "c": 1,
+   "e": "Art. 23, § 1º: a cada 90 dias. O § 2º manda enviar o relatório final 60 dias antes de vencer o estágio, que dura 3 anos.",
+   "h": "MG02-S2, art. 23, § 1º. Não confunda com os 60 dias do § 2º.",
+   "o": [
+    "60 dias",
+    "90 dias",
+    "180 dias",
+    "1 ano"
+   ],
+   "q": "Durante o estágio probatório, o chefe imediato deve pronunciar-se conclusivamente sobre o atendimento dos requisitos, sob pena de destituição de função, a cada período de:",
+   "s": "MG02-S2",
+   "t": "Estágio probatório"
+  },
+  {
+   "c": 3,
+   "e": "Art. 30: não reverte o aposentado com 70 anos. Reversão é o retorno do aposentado por invalidez quando a junta médica declara insubsistentes os motivos (art. 28).",
+   "h": "MG02-S2, art. 30.",
+   "o": [
+    "60 anos de idade",
+    "65 anos de idade",
+    "75 anos de idade",
+    "70 anos de idade"
+   ],
+   "q": "Conforme a Lei Municipal nº 036/1998, NÃO poderá reverter o aposentado que contar:",
+   "s": "MG02-S2",
+   "t": "Reversão"
+  },
+  {
+   "c": 1,
+   "e": "Art. 35: com mais de 6 meses em disponibilidade, exige-se junta médica; se apto, assume em 10 dias. Se não entrar em exercício no prazo, o aproveitamento fica sem efeito e a disponibilidade é cassada (art. 36).",
+   "h": "MG02-S2, art. 35, § 1º.",
+   "o": [
+    "3 dias",
+    "10 dias",
+    "15 dias",
+    "30 dias"
+   ],
+   "q": "O servidor que está em disponibilidade há mais de 6 meses e é julgado apto pela junta médica oficial deverá assumir o cargo, contado da publicação do ato de aproveitamento, no prazo de:",
+   "s": "MG02-S2",
+   "t": "Disponibilidade e aproveitamento"
+  },
+  {
+   "c": 0,
+   "e": "Art. 42: jornada de 44 h semanais; § 2º: extra até 60 h mensais e até 80 h em casos excepcionais. O acréscimo de 50% está no art. 74.",
+   "h": "MG02-S3, art. 42, § 2º.",
+   "o": [
+    "60 horas mensais, admitindo-se, em casos excepcionais, até 80 horas mensais",
+    "2 horas diárias, sem qualquer exceção",
+    "40 horas mensais",
+    "80 horas mensais, admitindo-se até 100 horas em casos excepcionais"
+   ],
+   "q": "Segundo a Lei Municipal nº 036/1998, a prestação de serviço extraordinário, previamente autorizada, não deve ultrapassar:",
+   "s": "MG02-S3",
+   "t": "Jornada de trabalho"
+  },
+  {
+   "c": 1,
+   "e": "Art. 43: acréscimo de 25%; noturno das 22h às 6h; hora noturna de 52 min e 30 s.",
+   "h": "MG02-S3, art. 43 e parágrafos: horário, percentual e duração da hora.",
+   "o": [
+    "é o prestado entre 20h e 5h, com acréscimo de 20%",
+    "é o prestado entre 22h de um dia e 6h do dia seguinte, com acréscimo de 25% e hora de 52 minutos e 30 segundos",
+    "é o prestado entre 22h e 5h, com acréscimo de 50%",
+    "a hora noturna é de 60 minutos, com acréscimo de 25%"
+   ],
+   "q": "Quanto ao trabalho noturno, a Lei Municipal nº 036/1998 estabelece que:",
+   "s": "MG02-S3",
+   "t": "Trabalho noturno"
+  },
+  {
+   "c": 2,
+   "e": "Exoneração de ofício: estágio probatório não satisfeito, prescrição da punição por abandono e não entrada em exercício no prazo. Inassiduidade gera demissão; \"a juízo da autoridade\" é a exoneração de cargo em comissão (art. 39).",
+   "h": "MG02-S3, art. 38, parágrafo único. Exoneração não é pena.",
+   "o": [
+    "como penalidade por inassiduidade habitual",
+    "a juízo da autoridade competente, a qualquer tempo",
+    "quando o servidor não entrar em exercício no prazo estabelecido",
+    "em caso de reincidência em falta punida com advertência"
+   ],
+   "q": "Conforme a Lei Municipal nº 036/1998, a exoneração de ofício do cargo efetivo será aplicada:",
+   "s": "MG02-S3",
+   "t": "Exoneração"
+  },
+  {
+   "c": 2,
+   "e": "Reintegração é forma de provimento (art. 12, IX): o servidor volta a ocupar o cargo. Promoção, readaptação, aposentadoria e posse em cargo inacumulável geram vacância.",
+   "h": "MG02-S3, lista do art. 37: o cargo fica vago ou é ocupado?",
+   "o": [
+    "promoção",
+    "aposentadoria",
+    "reintegração",
+    "posse em outro cargo inacumulável"
+   ],
+   "q": "NÃO é hipótese de vacância do cargo público prevista no art. 37 da Lei Municipal nº 036/1998:",
+   "s": "MG02-S3",
+   "t": "Vacância"
+  },
+  {
+   "c": 0,
+   "e": "Art. 77: 1/3 da remuneração do período de férias, paga sem necessidade de pedido. 1/12 é a fração da gratificação natalina.",
+   "h": "MG02-S4, art. 77.",
+   "o": [
+    "1/3 da remuneração correspondente ao período de férias",
+    "50% do vencimento",
+    "1/12 da remuneração de dezembro",
+    "1/3 do vencimento base, apenas se requerida"
+   ],
+   "q": "Por ocasião das férias, independentemente de solicitação, será paga ao servidor gratificação de:",
+   "s": "MG02-S4",
+   "t": "Gratificação de férias"
+  },
+  {
+   "c": 1,
+   "e": "Art. 79: 1/12 por mês de exercício, e fração de 15 dias ou mais conta como mês. Paga até 20 de dezembro (art. 80), devida proporcionalmente ao exonerado (art. 81) e não serve de base para outras vantagens (art. 82).",
+   "h": "MG02-S4, arts. 79 a 82.",
+   "o": [
+    "será paga até o dia 30 de dezembro",
+    "a fração igual ou superior a 15 dias será considerada como mês integral",
+    "não é devida ao servidor exonerado",
+    "serve de base de cálculo para as demais vantagens"
+   ],
+   "q": "Sobre a gratificação natalina prevista na Lei Municipal nº 036/1998, é correto afirmar:",
+   "s": "MG02-S4",
+   "t": "Gratificação natalina"
+  },
+  {
+   "c": 1,
+   "e": "Art. 84: 3% a cada três anos (triênio), incorporado aos proventos de aposentadoria (art. 85).",
+   "h": "MG02-S4, tabela de adicionais (art. 84): confira o percentual e de quanto em quanto tempo.",
+   "o": [
+    "1% ao ano",
+    "3% a cada três anos",
+    "5% a cada cinco anos",
+    "3% a cada ano"
+   ],
+   "q": "O adicional por tempo de serviço previsto na Lei Municipal nº 036/1998 é atribuído à razão de:",
+   "s": "MG02-S4",
+   "t": "Adicional por tempo de serviço"
+  },
+  {
+   "c": 3,
+   "e": "Art. 74: 50% sobre a hora normal, só para situações excepcionais e temporárias, até 2 h diárias ou conforme regulamento. 25% é o noturno (art. 43).",
+   "h": "MG02-S4, art. 74. Não confunda com o acréscimo do trabalho noturno.",
+   "o": [
+    "25% em relação à hora normal",
+    "30% em relação à hora normal",
+    "100% em relação à hora normal",
+    "50% em relação à hora normal"
+   ],
+   "q": "O serviço extraordinário será remunerado, segundo a Lei Municipal nº 036/1998, com acréscimo de:",
+   "s": "MG02-S4",
+   "t": "Serviço extraordinário"
+  },
+  {
+   "c": 0,
+   "e": "Art. 89: 30 dias consecutivos, acumuláveis até dois períodos. É vedado deduzir faltas (§ 2º) e transformar em tempo de serviço (§ 3º). Interrupção só por calamidade, comoção interna ou superior interesse público (art. 91).",
+   "h": "MG02-S5, art. 89 e parágrafos, e o art. 91.",
+   "o": [
+    "são de 30 dias consecutivos e podem ser acumuladas até o máximo de dois períodos, no caso de necessidade do servidor",
+    "podem ter faltas deduzidas dos dias de férias",
+    "podem ser transformadas em tempo de serviço",
+    "só podem ser interrompidas a pedido do servidor"
+   ],
+   "q": "Nos termos da Lei Municipal nº 036/1998, as férias do servidor:",
+   "s": "MG02-S5",
+   "t": "Férias"
+  },
+  {
+   "c": 3,
+   "e": "Art. 104: só para estável, a critério da administração, até 2 anos, sem remuneração e sem contar tempo. Nova licença só após 2 anos do fim da anterior (§ 2º).",
+   "h": "MG02-S5, art. 104 e parágrafos.",
+   "o": [
+    "pode ser concedida a qualquer servidor, estável ou não, por até 4 anos",
+    "conta como tempo de serviço para aposentadoria",
+    "pode ser renovada logo após o término da anterior",
+    "pode ser concedida ao servidor estável, a critério da administração, por até 2 anos consecutivos, sem remuneração"
+   ],
+   "q": "A licença para tratar de interesses particulares, segundo a Lei Municipal nº 036/1998:",
+   "s": "MG02-S5",
+   "t": "Licença para interesses particulares"
+  },
+  {
+   "c": 2,
+   "e": "Art. 109: 1 dia para doar sangue, até 2 dias para alistamento eleitoral e até 5 dias por casamento ou falecimento de cônjuge, pais, padrasto ou madrasta, filhos, enteados e irmão.",
+   "h": "MG02-S5, art. 109: um prazo para doar sangue, outro para o alistamento, outro para casamento e luto.",
+   "o": [
+    "1 dia",
+    "2 dias",
+    "até 5 dias",
+    "8 dias"
+   ],
+   "q": "Sem qualquer prejuízo, o servidor poderá ausentar-se do serviço, por motivo de casamento, por:",
+   "s": "MG02-S5",
+   "t": "Concessões"
+  },
+  {
+   "c": 3,
+   "e": "Art. 122: 5 anos para demissão, cassação de disponibilidade e créditos das relações de trabalho; 120 dias nos demais casos. Reconsideração e recurso têm prazo de 30 dias (art. 120).",
+   "h": "MG02-S5, art. 122, II.",
+   "o": [
+    "30 dias",
+    "60 dias",
+    "90 dias",
+    "120 dias"
+   ],
+   "q": "Segundo a Lei Municipal nº 036/1998, o direito de requerer prescreve em 5 anos quanto aos atos de demissão e de cassação de disponibilidade e, nos demais casos, salvo outro prazo fixado em lei, em:",
+   "s": "MG02-S5",
+   "t": "Direito de petição"
+  },
+  {
+   "c": 1,
+   "e": "Art. 102: no máximo 1/3 da lotação da unidade. O limite de 3 servidores por entidade é da licença para mandato classista (art. 105, § 1º).",
+   "h": "MG02-S5, art. 102. O limite de 3 é de outra licença.",
+   "o": [
+    "1/2 da lotação da unidade",
+    "1/3 da lotação da respectiva unidade administrativa",
+    "1/4 da lotação da unidade",
+    "3 servidores por unidade"
+   ],
+   "q": "O número de servidores em gozo simultâneo de licença-prêmio não poderá ser superior a:",
+   "s": "MG02-S5",
+   "t": "Licença-prêmio"
+  },
+  {
+   "c": 1,
+   "e": "Art. 152: 5 anos para demissão, cassação de disponibilidade e destituição; 2 anos para suspensão; 1 ano para advertência. O prazo corre da data do ilícito.",
+   "h": "MG02-S6, art. 152: um prazo para cada pena.",
+   "o": [
+    "180 dias",
+    "1 ano",
+    "2 anos",
+    "5 anos"
+   ],
+   "q": "A ação disciplinar, conforme a Lei Municipal nº 036/1998, prescreverá quanto à advertência em:",
+   "s": "MG02-S6",
+   "t": "Prescrição disciplinar"
+  },
+  {
+   "c": 0,
+   "e": "Art. 144: demissão de um dos cargos, com 15 dias para opção. § 1º: com má-fé, demissão de ambos e devolução do que recebeu.",
+   "h": "MG02-S6, art. 144 e § 1º: boa-fé x má-fé.",
+   "o": [
+    "a demissão de um dos cargos, dando-se ao servidor o prazo de 15 dias para opção; havendo má-fé, demissão de ambos e devolução do que recebeu",
+    "a demissão imediata de ambos os cargos, em qualquer caso",
+    "a suspensão de 90 dias e a escolha de um dos cargos",
+    "a simples advertência, se houver compatibilidade de horários"
+   ],
+   "q": "Constatada a acumulação ilegal de cargos, a Lei Municipal nº 036/1998 determina:",
+   "s": "MG02-S6",
+   "t": "Acumulação"
+  },
+  {
+   "c": 3,
+   "e": "Art. 149: demissão e cassação pelo Prefeito, Presidente da Câmara ou dirigente de autarquia e fundação; suspensão acima de 30 dias pela autoridade imediatamente inferior; advertência e suspensão até 30 dias pelo chefe da repartição.",
+   "h": "MG02-S6, art. 149: a autoridade muda conforme a gravidade da pena.",
+   "o": [
+    "pelo Prefeito, exclusivamente",
+    "pelo Presidente da Câmara Municipal",
+    "pelas autoridades de hierarquia imediatamente inferior ao Prefeito",
+    "pelo chefe da repartição, na forma dos regimentos ou regulamentos"
+   ],
+   "q": "Nos termos do art. 149 da Lei Municipal nº 036/1998, a penalidade de suspensão de até 30 dias será aplicada:",
+   "s": "MG02-S6",
+   "t": "Competência para punir"
+  },
+  {
+   "c": 2,
+   "e": "Art. 138: só a absolvição que nega o fato ou a autoria afasta as outras esferas. As sanções civis, penais e administrativas são independentes (art. 137).",
+   "h": "MG02-S6, art. 138: qual absolvição repercute fora do processo penal?",
+   "o": [
+    "absolvição criminal por falta de provas",
+    "arquivamento do inquérito policial",
+    "absolvição criminal que negue a existência do fato ou a sua autoria",
+    "extinção da punibilidade por qualquer motivo"
+   ],
+   "q": "A responsabilidade civil ou administrativa do servidor será afastada, segundo a Lei Municipal nº 036/1998, no caso de:",
+   "s": "MG02-S6",
+   "t": "Responsabilidades"
+  },
+  {
+   "c": 1,
+   "e": "Art. 171: 10 dias; com dois ou mais indiciados, 20 dias comuns; prorrogável pelo dobro para diligências indispensáveis. Citado por edital, 15 dias da última publicação (art. 173).",
+   "h": "MG02-S7, art. 171, §§ 1º a 3º.",
+   "o": [
+    "5 dias; havendo dois ou mais indiciados, 10 dias comuns",
+    "10 dias; havendo dois ou mais indiciados, prazo comum de 20 dias",
+    "15 dias, improrrogáveis",
+    "20 dias; havendo dois ou mais indiciados, 40 dias"
+   ],
+   "q": "No processo disciplinar, o indiciado será citado para apresentar defesa escrita no prazo de:",
+   "s": "MG02-S7",
+   "t": "Defesa escrita"
+  },
+  {
+   "c": 3,
+   "e": "Art. 154: identificação e endereço do denunciante, por escrito, com autenticidade confirmada. Se o fato não configurar infração, a denúncia é arquivada (parágrafo único).",
+   "h": "MG02-S7, art. 154.",
+   "o": [
+    "sejam feitas por qualquer meio, inclusive anonimamente",
+    "sejam assinadas por, no mínimo, três servidores",
+    "sejam apresentadas diretamente ao Prefeito",
+    "contenham a identificação e o endereço do denunciante e sejam formuladas por escrito, confirmada a autenticidade"
+   ],
+   "q": "Segundo a Lei Municipal nº 036/1998, as denúncias sobre irregularidades serão objeto de apuração desde que:",
+   "s": "MG02-S7",
+   "t": "Denúncia"
+  },
+  {
+   "c": 0,
+   "e": "Art. 155: arquivamento, advertência ou suspensão de até 30 dias, ou abertura de inquérito. Suspensão acima de 30 dias, demissão, cassação e destituição exigem processo disciplinar (art. 156).",
+   "h": "MG02-S7, arts. 155 e 156: o que a sindicância pode aplicar e o que exige processo disciplinar?",
+   "o": [
+    "aplicação de advertência ou de suspensão de até 30 dias",
+    "demissão do servidor",
+    "suspensão de até 90 dias",
+    "destituição de cargo em comissão"
+   ],
+   "q": "Da sindicância instaurada pela autoridade poderá resultar:",
+   "s": "MG02-S7",
+   "t": "Sindicância"
+  },
+  {
+   "c": 1,
+   "e": "Art. 218: 120 dias consecutivos, sem prejuízo da remuneração, podendo começar no 1º dia do 9º mês. Em aborto não criminoso, 30 dias de repouso remunerado (§ 4º).",
+   "h": "MG02-S8, art. 218.",
+   "o": [
+    "90 dias consecutivos",
+    "120 dias consecutivos, sem prejuízo da remuneração",
+    "180 dias, com metade da remuneração",
+    "120 dias úteis"
+   ],
+   "q": "A Lei Municipal nº 036/1998 concede à servidora gestante licença de:",
+   "s": "MG02-S8",
+   "t": "Licença à gestante"
+  },
+  {
+   "c": 2,
+   "e": "Art. 220: 90 dias para criança de até 1 ano; 30 dias se tiver mais de 1 ano.",
+   "h": "MG02-S8, art. 220 e parágrafo único: o prazo muda com a idade da criança.",
+   "o": [
+    "30 dias",
+    "60 dias",
+    "90 dias",
+    "120 dias"
+   ],
+   "q": "À servidora que adotar ou obtiver guarda judicial de criança de até 1 ano de idade será concedida licença remunerada de:",
+   "s": "MG02-S8",
+   "t": "Licença à adotante"
+  },
+  {
+   "c": 2,
+   "e": "Art. 208: 5% do menor salário pago no País. Filhos e enteados contam até 21 anos, ou até 24 se estudantes, ou se inválidos, de qualquer idade.",
+   "h": "MG02-S8, art. 208.",
+   "o": [
+    "10% do vencimento base",
+    "1/12 do salário mínimo",
+    "5% do menor salário pago no País",
+    "2% da remuneração"
+   ],
+   "q": "O salário-família é devido ao servidor ativo ou inativo, por dependente econômico, no valor de:",
+   "s": "MG02-S8",
+   "t": "Salário-família"
+  }
+ ],
+ "titulo": "RJU dos Servidores de Marituba - Lei 036/1998 (estilo CETAP)"
+}

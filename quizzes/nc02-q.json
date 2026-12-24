@@ -1,0 +1,607 @@
+{
+ "atualizado": "2026-12-23",
+ "criado": "2026-12-21",
+ "questoes": [
+  {
+   "c": 1,
+   "e": "Entre unidades diferentes, arrastar copia. Na mesma unidade, move. Ctrl força cópia, Shift força mover e Alt cria atalho.",
+   "h": "Veja na NC02-S1 a tabela \"Arrastar: copia ou move?\". O que muda quando as unidades são diferentes?",
+   "o": [
+    "mover o arquivo, apagando-o da unidade C:",
+    "copiar o arquivo para o pendrive, mantendo o original em C:",
+    "criar um atalho do arquivo no pendrive",
+    "enviar o arquivo para a Lixeira de C:",
+    "compactar o arquivo antes de gravá-lo no pendrive"
+   ],
+   "q": "No Explorador de Arquivos do Windows, um usuário arrasta, com o mouse e sem pressionar nenhuma tecla, um arquivo da unidade C: para um pendrive (unidade E:). O resultado padrão dessa ação é:",
+   "s": "NC02-S1",
+   "t": "Windows"
+  },
+  {
+   "c": 2,
+   "e": "Shift + Delete exclui direto, sem Lixeira (o Windows pede confirmação). Delete sozinho manda para a Lixeira.",
+   "h": "Releia a pegadinha da Lixeira na NC02-S1.",
+   "o": [
+    "envia o arquivo para a Lixeira",
+    "renomeia o arquivo",
+    "exclui o arquivo permanentemente, sem passar pela Lixeira",
+    "oculta o arquivo da pasta",
+    "move o arquivo para a área de trabalho"
+   ],
+   "q": "Ao selecionar um arquivo no disco local e pressionar Shift + Delete, o Windows:",
+   "s": "NC02-S1",
+   "t": "Windows"
+  },
+  {
+   "c": 1,
+   "e": "No Word em português, Ctrl + S = sublinhado, Ctrl + N = negrito e Ctrl + B = salvar. Em inglês, Ctrl + S é salvar, daí a pegadinha.",
+   "h": "Na NC02-S2, compare os atalhos do Word em português com os do Word em inglês.",
+   "o": [
+    "Salvar",
+    "Sublinhado",
+    "Selecionar tudo",
+    "Sobrescrito",
+    "Substituir"
+   ],
+   "q": "No Microsoft Word, versão em português, o atalho Ctrl + S aplica ao texto selecionado:",
+   "s": "NC02-S2",
+   "t": "Word"
+  },
+  {
+   "c": 2,
+   "e": "Layout > Configurar Página reúne Margens, Orientação, Tamanho, Colunas, Quebras, Números de Linha e Hifenização.",
+   "h": "Procure na tabela de guias da NC02-S2 o grupo que reúne Margens, Orientação e Quebras.",
+   "o": [
+    "Inserir > Texto",
+    "Revisão > Controle",
+    "Layout > Configurar Página",
+    "Referências > Legendas",
+    "Exibir > Mostrar"
+   ],
+   "q": "No Word (Microsoft 365), o recurso Números de Linha, que numera as linhas na margem do documento, fica em:",
+   "s": "NC02-S2",
+   "t": "Word"
+  },
+  {
+   "c": 2,
+   "e": "A parte relativa (A1) anda uma linha e vira A2; a absoluta ($B$1) não muda. Resultado: =A2*$B$1.",
+   "h": "NC02-S3, \"ENTENDA com um caso\": a fórmula andou uma linha. O que tem $ muda?",
+   "o": [
+    "=A1*$B$1",
+    "=A2*$B$2",
+    "=A2*$B$1",
+    "=B1*$B$1",
+    "=A2*B2"
+   ],
+   "q": "No Excel, a célula C1 contém a fórmula =A1*$B$1. Se essa fórmula for copiada para a célula C2, ela ficará:",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 2,
+   "e": "CONT.NÚM conta só números: 10, 7 e 3 = 3. CONT.VALORES contaria as não vazias (10, João, 7, 3) = 4.",
+   "h": "NC02-S3: CONT.NÚM conta só um tipo de conteúdo. Qual?",
+   "o": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "q": "O intervalo A1:A5 contém, nesta ordem: 10, João, 7, (célula vazia), 3. O resultado de =CONT.NÚM(A1:A5) é:",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 0,
+   "e": "Primeiro a potência (2^2 = 4), depois a multiplicação (3*4 = 12), por fim a soma (2+12 = 14).",
+   "h": "Veja a ordem das operações no box roxo da NC02-S3: o que vem antes da multiplicação?",
+   "o": [
+    "14",
+    "20",
+    "38",
+    "64",
+    "100"
+   ],
+   "q": "Qual o resultado da fórmula =2+3*2^2 no Excel?",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 1,
+   "e": "F5 inicia do primeiro slide; Shift + F5 inicia do slide atual. Ctrl + M insere um novo slide.",
+   "h": "NC02-S4: há um atalho para começar do início e outro para começar do slide atual.",
+   "o": [
+    "F5",
+    "Shift + F5",
+    "Ctrl + M",
+    "Ctrl + F5",
+    "Alt + F5"
+   ],
+   "q": "No PowerPoint, para iniciar a apresentação a partir do slide que está selecionado no momento, utiliza-se:",
+   "s": "NC02-S4",
+   "t": "PowerPoint"
+  },
+  {
+   "c": 3,
+   "e": "Intranet é rede privada com as mesmas tecnologias da internet (TCP/IP, HTTP, navegador). Pode ter acesso à internet. Extranet é a parte aberta a parceiros autorizados.",
+   "h": "NC02-S5: o que define a intranet é a tecnologia ou o tipo de acesso?",
+   "o": [
+    "É uma rede pública, acessível a qualquer pessoa conectada à internet.",
+    "Não pode, em nenhuma hipótese, ter conexão com a internet.",
+    "Utiliza protocolos exclusivos, diferentes dos usados na internet.",
+    "É uma rede privada de uma organização que utiliza as mesmas tecnologias da internet.",
+    "É sinônimo de extranet."
+   ],
+   "q": "Sobre intranet, assinale a alternativa correta.",
+   "s": "NC02-S5",
+   "t": "Internet"
+  },
+  {
+   "c": 1,
+   "e": "Worm se replica sozinho pela rede. Vírus precisa de arquivo hospedeiro e de execução. Phishing é golpe, não programa.",
+   "h": "NC02-S6: compare vírus e worm. Qual precisa de hospedeiro?",
+   "o": [
+    "vírus",
+    "worm",
+    "cavalo de Troia",
+    "spyware",
+    "phishing"
+   ],
+   "q": "O código malicioso capaz de se propagar automaticamente pela rede, enviando cópias de si mesmo de computador para computador, sem precisar se anexar a um arquivo hospedeiro, é o:",
+   "s": "NC02-S6",
+   "t": "Segurança"
+  },
+  {
+   "c": 2,
+   "e": "Windows + E abre o Explorador. Windows + D mostra a área de trabalho, Windows + L bloqueia, Windows + R abre o Executar e Windows + Tab mostra a Visão de Tarefas.",
+   "h": "NC02-S1, atalhos com a tecla Windows: pense na inicial de Explorer.",
+   "o": [
+    "Windows + D",
+    "Windows + L",
+    "Windows + E",
+    "Windows + R",
+    "Windows + Tab"
+   ],
+   "q": "No Windows 10/11, o atalho que abre diretamente o Explorador de Arquivos é:",
+   "s": "NC02-S1",
+   "t": "Windows"
+  },
+  {
+   "c": 1,
+   "e": "Windows + L bloqueia a sessão e mantém tudo aberto. Alt + F4 fecha a janela ativa; Windows + M minimiza as janelas.",
+   "h": "NC02-S1: qual letra com a tecla Windows lembra Lock (bloquear)?",
+   "o": [
+    "Alt + F4",
+    "Windows + L",
+    "Ctrl + Alt + Tab",
+    "Windows + M",
+    "Ctrl + Esc"
+   ],
+   "q": "Um servidor vai se ausentar da mesa e quer bloquear o computador sem fechar os programas abertos. No Windows, o atalho adequado é:",
+   "s": "NC02-S1",
+   "t": "Windows"
+  },
+  {
+   "c": 3,
+   "e": "Ctrl + Shift + Esc abre o Gerenciador direto. Ctrl + Alt + Del abre a tela de opções (de onde também se chega a ele). Ctrl + Shift + N cria nova pasta no Explorador.",
+   "h": "NC02-S1: um atalho abre a tela de segurança, outro vai direto ao Gerenciador.",
+   "o": [
+    "Ctrl + Alt + Del",
+    "Alt + Tab",
+    "Windows + X",
+    "Ctrl + Shift + Esc",
+    "Ctrl + Shift + N"
+   ],
+   "q": "Para abrir diretamente o Gerenciador de Tarefas do Windows, sem passar pela tela de opções de segurança, usa-se:",
+   "s": "NC02-S1",
+   "t": "Windows"
+  },
+  {
+   "c": 0,
+   "e": "F2 renomeia. F1 abre a ajuda, F3 a pesquisa, F5 atualiza e F11 alterna a tela cheia.",
+   "h": "NC02-S1, teclas de função no Explorador.",
+   "o": [
+    "F2",
+    "F1",
+    "F3",
+    "F5",
+    "F11"
+   ],
+   "q": "No Explorador de Arquivos, com um arquivo selecionado, a tecla que permite renomeá-lo é:",
+   "s": "NC02-S1",
+   "t": "Windows"
+  },
+  {
+   "c": 4,
+   "e": "Na mesma unidade, arrastar move. Entre unidades diferentes, copia. Ctrl força cópia, Shift força mover.",
+   "h": "NC02-S1, tabela \"Arrastar: copia ou move?\": e quando a unidade é a mesma?",
+   "o": [
+    "o arquivo é copiado, permanecendo também na pasta de origem",
+    "é criado um atalho na pasta de destino",
+    "o arquivo é enviado para a Lixeira",
+    "o Windows pergunta se o usuário deseja copiar ou mover",
+    "o arquivo é movido para a pasta de destino"
+   ],
+   "q": "No Explorador de Arquivos, o usuário arrasta, sem pressionar nenhuma tecla, um arquivo de uma pasta para outra dentro da mesma unidade C:. O resultado padrão é:",
+   "s": "NC02-S1",
+   "t": "Windows"
+  },
+  {
+   "c": 3,
+   "e": "Ctrl + T seleciona tudo no Word em português (em inglês, Ctrl + A). Ctrl + E centraliza.",
+   "h": "NC02-S2: no Word em inglês é Ctrl + A. E no português?",
+   "o": [
+    "insere uma tabela",
+    "abre a caixa Fonte",
+    "aplica tachado",
+    "seleciona todo o documento",
+    "centraliza o parágrafo"
+   ],
+   "q": "No Microsoft Word em português, o atalho Ctrl + T:",
+   "s": "NC02-S2",
+   "t": "Word"
+  },
+  {
+   "c": 1,
+   "e": "Ctrl + Enter insere quebra de página. Shift + Enter só quebra a linha, sem criar novo parágrafo.",
+   "h": "NC02-S2: diferencie quebra de linha e quebra de página.",
+   "o": [
+    "Shift + Enter",
+    "Ctrl + Enter",
+    "Alt + Enter",
+    "Ctrl + Shift + P",
+    "Tab + Enter"
+   ],
+   "q": "No Word, para forçar que o texto seguinte comece em uma nova página, sem inserir vários Enter, o usuário pode pressionar:",
+   "s": "NC02-S2",
+   "t": "Word"
+  },
+  {
+   "c": 4,
+   "e": "F7 inicia a verificação de ortografia e gramática (guia Revisão). Imprimir é Ctrl + P.",
+   "h": "NC02-S2, guia Revisão: qual tecla de função abre o Editor?",
+   "o": [
+    "a impressão do documento",
+    "o modo de leitura",
+    "a inserção de nota de rodapé",
+    "o salvamento automático",
+    "a verificação de ortografia e gramática"
+   ],
+   "q": "No Word, a tecla F7 aciona:",
+   "s": "NC02-S2",
+   "t": "Word"
+  },
+  {
+   "c": 0,
+   "e": "Ctrl + J justifica, Ctrl + E centraliza, Ctrl + G alinha à direita e Ctrl + Q à esquerda. Ctrl + U abre Substituir.",
+   "h": "NC02-S2, atalhos de alinhamento em português: um deles usa a própria inicial.",
+   "o": [
+    "Ctrl + J",
+    "Ctrl + E",
+    "Ctrl + G",
+    "Ctrl + Q",
+    "Ctrl + U"
+   ],
+   "q": "No Word em português, o atalho que justifica o parágrafo selecionado é:",
+   "s": "NC02-S2",
+   "t": "Word"
+  },
+  {
+   "c": 4,
+   "e": "Revisão reúne Ortografia, Comentários, Controlar Alterações e Comparar. Referências cuida de sumário, notas e citações.",
+   "h": "NC02-S2, tabela de guias: onde ficam comentários e alterações?",
+   "o": [
+    "Página Inicial",
+    "Inserir",
+    "Layout",
+    "Referências",
+    "Revisão"
+   ],
+   "q": "No Word, o recurso que registra inserções, exclusões e formatações feitas por diferentes revisores, permitindo aceitá-las ou rejeitá-las depois, é o Controlar Alterações, localizado na guia:",
+   "s": "NC02-S2",
+   "t": "Word"
+  },
+  {
+   "c": 1,
+   "e": "MÉDIA ignora células vazias: (10 + 20 + 30) / 3 = 20. Se a vazia contasse, daria 15.",
+   "h": "NC02-S3: a MÉDIA conta a célula vazia no divisor?",
+   "o": [
+    "15",
+    "20",
+    "30",
+    "60",
+    "#DIV/0!"
+   ],
+   "q": "As células A1, A2, A3 e A4 contêm, respectivamente, 10, 20, (vazia) e 30. O resultado de =MÉDIA(A1:A4) é:",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 2,
+   "e": "O teste 7>=7 é verdadeiro, então retorna o segundo argumento: Aprovado.",
+   "h": "NC02-S3, função SE: 7 é maior ou igual a 7?",
+   "o": [
+    "Reprovado",
+    "VERDADEIRO",
+    "Aprovado",
+    "7",
+    "#VALOR!"
+   ],
+   "q": "A célula A1 contém o valor 7. A fórmula =SE(A1>=7;\"Aprovado\";\"Reprovado\") retorna:",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 1,
+   "e": "De C3 para E6 são 2 colunas e 3 linhas. $A1 trava a coluna e vira $A4. B$2 trava a linha e vira D$2.",
+   "h": "NC02-S3, referências mistas: o $ trava só o que vem logo depois dele. Conte quantas colunas e linhas a fórmula andou.",
+   "o": [
+    "=$A1+B$2",
+    "=$A4+D$2",
+    "=$C4+D$5",
+    "=$A4+B$2",
+    "=A4+D2"
+   ],
+   "q": "A fórmula =$A1+B$2, escrita em C3, é copiada para E6. A fórmula resultante em E6 será:",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 3,
+   "e": "O & concatena (=A1&B1). A função CONCAT faz o mesmo. O + tenta somar e dá erro com texto.",
+   "h": "NC02-S3, operadores: há um operador próprio para texto.",
+   "o": [
+    "+",
+    "#",
+    "@",
+    "&",
+    "%"
+   ],
+   "q": "No Excel, o operador que une (concatena) o conteúdo de duas células em um único texto é:",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 2,
+   "e": "Só 10 e 7 são maiores que 5: resultado 2. Texto e célula vazia não entram.",
+   "h": "NC02-S3: CONT.SE conta as células que atendem ao critério. Quais números passam de 5?",
+   "o": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "q": "O intervalo A1:A5 contém: 10, João, 7, (vazia), 3. O resultado de =CONT.SE(A1:A5;\">5\") é:",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 3,
+   "e": "#DIV/0! é divisão por zero. #REF! é referência inválida, #NOME? é função escrita errada, #VALOR! é tipo de dado errado e #N/D é valor não encontrado.",
+   "h": "NC02-S3, box roxo de erros: qual deles trata de divisão, qual trata de nome e qual trata de referência?",
+   "o": [
+    "#VALOR!",
+    "#REF!",
+    "#NOME?",
+    "#DIV/0!",
+    "#N/D"
+   ],
+   "q": "Ao digitar =10/0 em uma célula, o Excel exibe o erro:",
+   "s": "NC02-S3",
+   "t": "Excel"
+  },
+  {
+   "c": 1,
+   "e": "Ctrl + M insere novo slide. Ctrl + D duplica e F5 inicia a apresentação.",
+   "h": "NC02-S4: atalho para criar slide.",
+   "o": [
+    "inicia a apresentação",
+    "insere um novo slide",
+    "duplica o slide atual",
+    "abre o Slide Mestre",
+    "oculta o slide"
+   ],
+   "q": "No PowerPoint, o atalho Ctrl + M:",
+   "s": "NC02-S4",
+   "t": "PowerPoint"
+  },
+  {
+   "c": 3,
+   "e": "Classificação de Slides mostra as miniaturas para reordenar. Normal é o de edição; Anotações mostra o slide com as notas do orador.",
+   "h": "NC02-S4, modos de exibição: qual serve para ordenar?",
+   "o": [
+    "Normal",
+    "Anotações",
+    "Modo de Leitura",
+    "Classificação de Slides",
+    "Apresentação de Slides"
+   ],
+   "q": "O modo de exibição do PowerPoint que mostra miniaturas de todos os slides lado a lado, facilitando reorganizar a ordem deles, é:",
+   "s": "NC02-S4",
+   "t": "PowerPoint"
+  },
+  {
+   "c": 0,
+   "e": "Transição atua na troca de slides; animação atua em objetos dentro do slide (texto, imagem).",
+   "h": "NC02-S4: diferencie efeito no slide inteiro e efeito em um objeto.",
+   "o": [
+    "Transições",
+    "Animações",
+    "Design",
+    "Inserir",
+    "Apresentação de Slides"
+   ],
+   "q": "No PowerPoint, o efeito aplicado à passagem de um slide para o seguinte é configurado na guia:",
+   "s": "NC02-S4",
+   "t": "PowerPoint"
+  },
+  {
+   "c": 2,
+   "e": "O Slide Mestre (Exibir > Slide Mestre) guarda layout, fontes, cores e elementos fixos aplicados a todos os slides.",
+   "h": "NC02-S4, guia Exibir: qual recurso controla o padrão de todos os slides?",
+   "o": [
+    "a Classificação de Slides",
+    "as Anotações",
+    "o Slide Mestre",
+    "a Transição",
+    "o Modo de Leitura"
+   ],
+   "q": "Para que todos os slides de uma apresentação recebam o mesmo logotipo, fonte e cor de fundo, alterando-se um único local, utiliza-se:",
+   "s": "NC02-S4",
+   "t": "PowerPoint"
+  },
+  {
+   "c": 1,
+   "e": "HTTPS é HTTP com criptografia (TLS), em geral na porta 443. Não garante que o site seja confiável nem livre de golpe.",
+   "h": "NC02-S5: o que o S acrescenta ao HTTP?",
+   "o": [
+    "o site é oficial do governo",
+    "a comunicação entre o navegador e o servidor é criptografada",
+    "o site está livre de qualquer vírus",
+    "a página não armazena cookies",
+    "a conexão não passa pela internet"
+   ],
+   "q": "Ao acessar um site cujo endereço começa com https://, o usuário sabe que:",
+   "s": "NC02-S5",
+   "t": "Internet"
+  },
+  {
+   "c": 2,
+   "e": "SMTP envia. POP3 e IMAP recebem (o IMAP mantém as mensagens sincronizadas no servidor). FTP transfere arquivos.",
+   "h": "NC02-S5: um protocolo envia, dois recebem.",
+   "o": [
+    "POP3",
+    "IMAP",
+    "SMTP",
+    "FTP",
+    "DNS"
+   ],
+   "q": "O protocolo usado para o ENVIO de mensagens de correio eletrônico é o:",
+   "s": "NC02-S5",
+   "t": "Internet"
+  },
+  {
+   "c": 4,
+   "e": "Cco (cópia carbono oculta) esconde aquele destinatário dos outros. Quem está em Para e Cc fica visível a todos.",
+   "h": "NC02-S5: diferença entre cópia e cópia oculta.",
+   "o": [
+    "Para",
+    "Cc",
+    "Assunto",
+    "Responder a",
+    "Cco"
+   ],
+   "q": "Ao enviar um e-mail, o remetente quer que um destinatário receba a mensagem sem que os demais saibam disso. Ele deve colocar o endereço no campo:",
+   "s": "NC02-S5",
+   "t": "Internet"
+  },
+  {
+   "c": 1,
+   "e": "DNS converte nomes em endereços IP. DHCP distribui IPs automaticamente na rede local.",
+   "h": "NC02-S5: qual serviço funciona como uma lista telefônica da internet?",
+   "o": [
+    "DHCP",
+    "DNS",
+    "HTTP",
+    "SMTP",
+    "VPN"
+   ],
+   "q": "O serviço da internet responsável por traduzir nomes de domínio, como www.pa.gov.br, em endereços IP é o:",
+   "s": "NC02-S5",
+   "t": "Internet"
+  },
+  {
+   "c": 3,
+   "e": "Ela só deixa de gravar histórico, cookies e formulários no próprio computador ao fechar a janela. Provedor, empregador e sites ainda veem o acesso. Downloads e favoritos ficam salvos.",
+   "h": "NC02-S5: a navegação anônima protege de quem, das outras pessoas do computador ou da rede?",
+   "o": [
+    "impede que o provedor de internet saiba quais sites foram acessados",
+    "protege o computador contra vírus e malwares",
+    "oculta o endereço IP do usuário para os sites visitados",
+    "não salva localmente o histórico, os cookies e os dados de formulários da sessão",
+    "bloqueia automaticamente todos os anúncios"
+   ],
+   "q": "Sobre a navegação anônima (janela privada) dos navegadores, é correto afirmar que ela:",
+   "s": "NC02-S5",
+   "t": "Internet"
+  },
+  {
+   "c": 2,
+   "e": "Ransomware sequestra os dados e cobra resgate. A melhor proteção é backup atualizado e guardado fora da máquina.",
+   "h": "NC02-S6, tabela de malware: compare o que cada um faz com os arquivos da vítima.",
+   "o": [
+    "spyware",
+    "adware",
+    "ransomware",
+    "worm",
+    "rootkit"
+   ],
+   "q": "O código malicioso que criptografa os arquivos da vítima e exige pagamento, geralmente em criptomoeda, para devolver o acesso é o:",
+   "s": "NC02-S6",
+   "t": "Segurança"
+  },
+  {
+   "c": 0,
+   "e": "Phishing é golpe que usa mensagem e página falsas para roubar dados. Não é um programa que se instala sozinho.",
+   "h": "NC02-S6: é programa malicioso ou golpe de engenharia social?",
+   "o": [
+    "phishing",
+    "worm",
+    "backdoor",
+    "DoS",
+    "keylogger"
+   ],
+   "q": "Um servidor recebe e-mail que imita o banco, com link para \"atualizar o cadastro\" em uma página falsa que pede a senha. Trata-se de:",
+   "s": "NC02-S6",
+   "t": "Segurança"
+  },
+  {
+   "c": 1,
+   "e": "Keylogger grava o teclado; screenlogger grava a tela ou a posição do mouse (criado para driblar teclados virtuais).",
+   "h": "NC02-S6, linha dos programas espiões: um grava o que se digita, outro grava a tela.",
+   "o": [
+    "screenlogger",
+    "keylogger",
+    "adware",
+    "bot",
+    "cavalo de Troia"
+   ],
+   "q": "O programa que registra as teclas digitadas pelo usuário, podendo capturar senhas, é um tipo de spyware chamado:",
+   "s": "NC02-S6",
+   "t": "Segurança"
+  },
+  {
+   "c": 2,
+   "e": "Firewall filtra o tráfego de entrada e saída conforme regras. Não é antivírus: não remove malware já instalado.",
+   "h": "NC02-S6: o firewall trabalha nos arquivos ou nas conexões?",
+   "o": [
+    "remover vírus já instalados no computador",
+    "fazer cópias de segurança automáticas",
+    "controlar o tráfego de rede, permitindo ou bloqueando conexões conforme regras",
+    "criptografar os arquivos do disco",
+    "acelerar a conexão com a internet"
+   ],
+   "q": "O firewall tem como principal função:",
+   "s": "NC02-S6",
+   "t": "Segurança"
+  },
+  {
+   "c": 1,
+   "e": "Incremental copia o que mudou desde o último backup de qualquer tipo (rápido para fazer, lento para restaurar). Diferencial copia o que mudou desde o último completo, acumulando.",
+   "h": "NC02-S6: compare incremental e diferencial. A partir de qual backup cada um conta?",
+   "o": [
+    "todos os arquivos, sempre",
+    "apenas os arquivos alterados desde o último backup, seja ele completo ou incremental",
+    "apenas os arquivos alterados desde o último backup completo, acumulando as alterações",
+    "nenhum arquivo, apenas compacta os existentes",
+    "os arquivos sem precisar de um backup completo inicial"
+   ],
+   "q": "Sobre o backup incremental, é correto afirmar que ele copia:",
+   "s": "NC02-S6",
+   "t": "Segurança"
+  }
+ ],
+ "titulo": "Informática (estilo CETAP/AOCP)"
+}

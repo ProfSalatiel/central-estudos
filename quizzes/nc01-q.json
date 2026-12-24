@@ -1,0 +1,606 @@
+{
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 1,
+   "e": "O peixe era vendido em Alenquer, \"e de que tiravam ambos o sustento\"; o cacau \"mal chegava\" para a roupa e o tabaco. Rosa já não cuidava da lavoura, e quem pescava era o filho. O texto fala em venda, não em troca.",
+   "h": "NC01-S1: separe o que é dito do peixe do que é dito do cacau.",
+   "o": [
+    "do cacau, que garantia a roupa, o tabaco e a comida da casa",
+    "da venda do pescado em Alenquer, já que o cacau rendia pouco",
+    "da lavoura deixada pelo marido, que Rosa ainda cultivava",
+    "da pesca feita por Rosa em companhia do marido",
+    "da troca de peixe por roupa e tabaco no porto de Alenquer"
+   ],
+   "q": "Leia o trecho de \"O Voluntário\" (Inglês de Sousa, Contos amazônicos, 1893): \"A velha tapuia Rosa já não podia cuidar da pequena lavoura que lhe deixara o marido. Vivia só com o filho, que passava os dias na pesca do pirarucu e do peixe-boi, vendidos no porto de Alenquer e de que tiravam ambos o sustento, pois o cacau mal chegava para a roupa e para o tabaco.\" Segundo o trecho, Rosa e o filho tiravam o sustento:",
+   "s": "NC01-S1",
+   "t": "Informação explícita"
+  },
+  {
+   "c": 4,
+   "e": "\"Ter em conta\" é considerar, dar valor. O terreiro \"bem varrido\" confirma: apesar da pobreza, Rosa prezava a limpeza (asseio).",
+   "h": "NC01-S1: a frase seguinte, sobre o terreiro, mostra o que ela fazia.",
+   "o": [
+    "calcular o custo da limpeza",
+    "cobrar limpeza dos vizinhos",
+    "fazer a limpeza apenas de vez em quando",
+    "ganhar a vida com serviços de limpeza",
+    "dar valor à limpeza"
+   ],
+   "q": "Leia o trecho de \"O Voluntário\" (Inglês de Sousa, Contos amazônicos, 1893): \"Apesar da pobreza rústica da casa [...], tinha a tapuia em alguma conta o asseio. Trazia o terreiro bem varrido.\" A expressão \"ter em alguma conta o asseio\" significa, no trecho:",
+   "s": "NC01-S1",
+   "t": "Sentido de expressão no contexto"
+  },
+  {
+   "c": 2,
+   "e": "\"O que exige\" retoma a ideia de que a criminalidade não respeita divisas nem limites, e daí vem a cooperação. As outras contradizem o texto (a autonomia não é comprometida), extrapolam ou atribuem à agência uma opinião que ela não deu.",
+   "h": "NC01-S1: a que ideia se refere \"o que exige\"? Cuidado com quem vai além do texto.",
+   "o": [
+    "a atuação coordenada retira a autonomia de estados e municípios",
+    "os municípios devem deixar a segurança pública a cargo da União",
+    "a necessidade de cooperação decorre de o crime organizado ultrapassar as divisas e os limites dos entes",
+    "a criminalidade organizada só atua em áreas de divisa entre estados",
+    "a Agência Senado considera inviável a integração entre os entes"
+   ],
+   "q": "Leia o trecho da Agência Senado (03/12/2026): \"O presidente do Congresso ressaltou que a atuação coordenada das forças de segurança não compromete a autonomia dos entes federativos. Segundo ele, a criminalidade organizada não respeita divisas estaduais nem limites municipais, o que exige compartilhamento de informações, inteligência e cooperação entre União, estados, Distrito Federal e municípios.\" É correto concluir do trecho que:",
+   "s": "NC01-S1",
+   "t": "Inferência"
+  },
+  {
+   "c": 0,
+   "e": "Dizer que uma forma é \"mais eficiente\" que todas só faz sentido se houver outras formas com que comparar. Ele não diz que as outras não funcionam, nem fala de custo.",
+   "h": "NC01-S1: o que o superlativo relativo deixa marcado sobre os outros elementos?",
+   "o": [
+    "existem outras formas de combater o crime, consideradas menos eficientes",
+    "nenhuma outra forma de combater o crime funciona",
+    "o combate ao crime nunca havia sido feito antes",
+    "seguir o dinheiro é a forma mais barata de combater o crime",
+    "o crime já foi vencido com o corte do dinheiro"
+   ],
+   "q": "Na fala \"A forma mais eficiente de combater o crime é cortar o fluxo do dinheiro, é seguir o dinheiro e isolá-lo.\" (Geraldo Alckmin, Agência Senado, 03/12/2026), a expressão \"mais eficiente\" permite pressupor que:",
+   "s": "NC01-S1",
+   "t": "Pressuposto (estilo FGV)"
+  },
+  {
+   "c": 3,
+   "e": "EI e OI abertos perderam o acento só nas paroxítonas (ideia, heroico), e nas oxítonas ele continua (papéis). \"Veem\" perdeu o circunflexo. Os erros das outras: heróico, idéia, enjôo e feiúra.",
+   "h": "NC01-S2: ditongo aberto depende da posição da sílaba tônica; confira também os hiatos.",
+   "o": [
+    "assembleia, heróico, chapéu, leem",
+    "idéia, jiboia, herói, creem",
+    "voo, enjôo, papéis, deem",
+    "ideia, heroico, papéis, veem",
+    "feiúra, plateia, céu, preveem"
+   ],
+   "q": "Assinale a alternativa em que todas as palavras estão grafadas de acordo com o Acordo Ortográfico em vigor:",
+   "s": "NC01-S2",
+   "t": "Acordo Ortográfico: acentuação"
+  },
+  {
+   "c": 1,
+   "e": "Utensílios, indústria, história e série têm a penúltima sílaba tônica e terminam em ditongo crescente (o Acordo as chama de proparoxítonas aparentes). Nas outras: ditongo aberto em oxítona; I e U tônicos em hiato; paroxítona terminada em R; proparoxítona.",
+   "h": "NC01-S2: olhe a terminação das duas palavras do enunciado.",
+   "o": [
+    "herói e papéis",
+    "história e série",
+    "saída e baú",
+    "cadáver e açúcar",
+    "médico e público"
+   ],
+   "q": "As palavras \"utensílios\" e \"indústria\", presentes em \"O Voluntário\", recebem acento pelo mesmo motivo que:",
+   "s": "NC01-S2",
+   "t": "Acordo Ortográfico: justificativa do acento"
+  },
+  {
+   "c": 4,
+   "e": "Vogal igual pede hífen (micro-ondas); vogal com R ou S, letra dobrada (antirreligioso); vogal diferente, junto (autoestrada); antes de H, hífen (super-homem). Cada uma das outras tem um erro: microondas, anti-religioso, auto-estrada, superhomem.",
+   "h": "NC01-S2: use as três perguntas da tabela: vogal igual, vogal diferente, R ou S; e o caso do H.",
+   "o": [
+    "microondas, antissocial, extraescolar, anti-higiênico",
+    "micro-ondas, anti-religioso, autoestrada, super-homem",
+    "anti-inflamatório, minissaia, auto-estrada, super-homem",
+    "anti-inflamatório, contrarregra, extraescolar, superhomem",
+    "micro-ondas, antirreligioso, autoestrada, super-homem"
+   ],
+   "q": "Assinale a alternativa em que o emprego ou a ausência do hífen está correta em todas as palavras:",
+   "s": "NC01-S2",
+   "t": "Hífen com prefixo"
+  },
+  {
+   "c": 2,
+   "e": "Pergunta indireta: \"por que\" (= por qual motivo). Com artigo, é substantivo: \"o porquê\". No fim da frase: \"por quê\".",
+   "h": "NC01-S2: veja o teste de cada forma: motivo, artigo, pausa final.",
+   "o": [
+    "porque - porquê - por quê",
+    "por que - por quê - porque",
+    "por que - porquê - por quê",
+    "porque - por quê - por que",
+    "por que - porquê - porque"
+   ],
+   "q": "Complete com as formas corretas: \"Ninguém sabia ___ o rapaz ajudava os viajantes. Ele nunca explicou o ___ e, um dia, foi embora sem dizer ___.\"",
+   "s": "NC01-S2",
+   "t": "Uso dos porquês"
+  },
+  {
+   "c": 0,
+   "e": "Ratificar é confirmar (retificar é corrigir). O certo nas outras: mandado de busca; infringe a lei; perigo iminente; discriminado.",
+   "h": "NC01-S3: releia a tabela de parônimos e teste o sinônimo dentro da frase.",
+   "o": [
+    "O chefe RATIFICOU o relatório, confirmando tudo o que estava escrito.",
+    "O juiz expediu o MANDATO de busca, e a equipe entrou na casa.",
+    "Quem INFLIGE a lei de trânsito recebe multa.",
+    "A ponte ia cair a qualquer momento: o perigo era EMINENTE.",
+    "O candidato foi DESCRIMINADO por causa da cor da pele."
+   ],
+   "q": "Assinale a alternativa em que a palavra destacada em maiúsculas está empregada com o sentido correto:",
+   "s": "NC01-S3",
+   "t": "Parônimos"
+  },
+  {
+   "c": 3,
+   "e": "Desempenado é o que não está torto: direito, aprumado, de boa postura. A semelhança com \"desemprego\" é só de som.",
+   "h": "NC01-S3: o adjetivo vem somado a \"forte\" para descrever o corpo do rapaz.",
+   "o": [
+    "desempregado",
+    "desajeitado",
+    "desanimado",
+    "aprumado",
+    "endividado"
+   ],
+   "q": "No trecho \"Pedro era em 1865 um rapagão de dezenove anos, desempenado e forte.\" (Inglês de Sousa, \"O Voluntário\"), a palavra \"desempenado\" pode ser substituída, sem mudança de sentido, por:",
+   "s": "NC01-S3",
+   "t": "Sinônimo no contexto"
+  },
+  {
+   "c": 1,
+   "e": "No trecho e na resposta, \"mal\" é advérbio com o sentido de quase não, apenas. Nas outras é conjunção temporal (assim que), substantivo (duas vezes) e advérbio de modo.",
+   "h": "NC01-S4: troque por \"quase não\" e veja onde continua fazendo sentido.",
+   "o": [
+    "Mal o sol nasceu, a canoa partiu.",
+    "De tão cansado, o pescador mal conseguia falar.",
+    "O mal daquela vila era a falta de água.",
+    "O conserto da ponte ficou mal feito.",
+    "Ninguém deve desejar o mal aos outros."
+   ],
+   "q": "Em \"o cacau mal chegava para a roupa e para o tabaco\" (Inglês de Sousa, \"O Voluntário\"), a palavra \"mal\" tem o mesmo valor que em:",
+   "s": "NC01-S4",
+   "t": "Valor de MAL"
+  },
+  {
+   "c": 4,
+   "e": "\"Canaranas que\" = canaranas as quais: pronome relativo, que retoma o substantivo. Nas demais, o \"que\" é conjunção integrante e a oração inteira pode virar \"isso\".",
+   "h": "NC01-S4: faça a troca por \"as quais\" e, nas outras, por \"isso\".",
+   "o": [
+    "Motta afirmou que a violência não pode determinar a rotina das famílias.",
+    "O senador ressaltou que a atuação coordenada não compromete a autonomia.",
+    "É preciso que a lei seja cumprida por todos.",
+    "A chefe tinha certeza de que a equipe chegaria cedo.",
+    "Trazia o porto livre das canaranas que a corrente do rio vinha ali depositando."
+   ],
+   "q": "Assinale a alternativa em que o \"que\" é pronome relativo:",
+   "s": "NC01-S4",
+   "t": "QUE: relativo ou integrante"
+  },
+  {
+   "c": 2,
+   "e": "Futuro do subjuntivo de ver: vir. Correções: se mantiver; interveio; reouve; requereu.",
+   "h": "NC01-S4: futuro do subjuntivo de VER e derivados de ter, vir e haver.",
+   "o": [
+    "Se o condutor manter a velocidade, chegará a tempo.",
+    "A equipe interviu rapidamente na briga.",
+    "Quando o guarda vir o suspeito, avisará a central.",
+    "O dono reaveu a bicicleta furtada.",
+    "O motorista requis a devolução do documento."
+   ],
+   "q": "Quanto à flexão verbal, está de acordo com a norma-padrão:",
+   "s": "NC01-S4",
+   "t": "Verbos irregulares"
+  },
+  {
+   "c": 0,
+   "e": "Quem deixara a lavoura? O marido, sujeito depois do verbo. \"Que\" (a lavoura) é objeto direto e \"lhe\" (a Rosa) é objeto indireto.",
+   "h": "NC01-S5: pergunte ao verbo quem praticou a ação, sem se guiar pela ordem.",
+   "o": [
+    "o marido",
+    "a pequena lavoura",
+    "que",
+    "lhe",
+    "indeterminado"
+   ],
+   "q": "Em \"a pequena lavoura que lhe deixara o marido\" (Inglês de Sousa, \"O Voluntário\"), o sujeito da forma verbal \"deixara\" é:",
+   "s": "NC01-S5",
+   "t": "Função sintática: sujeito"
+  },
+  {
+   "c": 3,
+   "e": "Polícias são criadas e a floresta é defendida: sentido passivo, complemento nominal. Barco, Congresso e senador praticam a ação, e guarda indica posse: adjuntos adnominais.",
+   "h": "NC01-S5: o termo pratica ou sofre a ação do substantivo?",
+   "o": [
+    "A chegada do barco atrasou.",
+    "A decisão do Congresso saiu ontem.",
+    "O uniforme do guarda é novo.",
+    "Todos apoiaram a defesa da floresta.",
+    "A fala do senador foi breve."
+   ],
+   "q": "Em \"permite a criação de polícias municipais\" (Agência Senado, 03/12/2026), o termo \"de polícias municipais\" tem a mesma função sintática que o termo iniciado por \"da\" ou \"do\" em:",
+   "s": "NC01-S5",
+   "t": "Função sintática do termo"
+  },
+  {
+   "c": 1,
+   "e": "\"Apesar de\" indica concessão, como \"embora\" + subjuntivo (fosse). As outras expressam causa, conclusão, condição e proporção.",
+   "h": "NC01-S5: identifique a relação de \"apesar de\" e o modo verbal que a conjunção equivalente exige.",
+   "o": [
+    "Porque a casa era pobre e rústica, a tapuia dava valor ao asseio.",
+    "Embora a casa fosse pobre e rústica, a tapuia dava valor ao asseio.",
+    "A casa era pobre e rústica; portanto, a tapuia dava valor ao asseio.",
+    "Caso a casa fosse pobre e rústica, a tapuia daria valor ao asseio.",
+    "A tapuia dava valor ao asseio à medida que a casa ficava pobre e rústica."
+   ],
+   "q": "Assinale a reescrita que mantém o sentido e a correção de \"Apesar da pobreza rústica da casa, tinha a tapuia em alguma conta o asseio\" (Inglês de Sousa, \"O Voluntário\"):",
+   "s": "NC01-S5",
+   "t": "Reescrita de período"
+  },
+  {
+   "c": 4,
+   "e": "Acompanhar alguém a algum lugar (preposição) + a vila (artigo). Troque por masculino: \"acompanhar ao povoado\". Palavra feminina sozinha não basta, e nome de lugar nem sempre aceita artigo.",
+   "h": "NC01-S6: a justificativa correta cita as duas peças.",
+   "o": [
+    "\"vila\" é palavra feminina, e toda palavra feminina exige crase",
+    "\"à vila\" é uma locução adverbial de modo, como \"às pressas\"",
+    "o verbo \"oferecer\" exige a preposição \"a\" antes do infinitivo",
+    "\"vila\" é nome próprio de lugar, e nomes de lugar exigem crase",
+    "o verbo pede a preposição \"a\" para indicar o lugar, e \"vila\" aceita o artigo \"a\""
+   ],
+   "q": "Em \"se oferecia o rapaz para os acompanhar à vila\" (Inglês de Sousa, \"O Voluntário\"), o acento grave é obrigatório porque:",
+   "s": "NC01-S6",
+   "t": "Justificativa da crase"
+  },
+  {
+   "c": 2,
+   "e": "\"Critérios\" é masculino: só preposição. \"Informações\" está no plural e o \"a\", no singular: só preposição. \"Prestar contas a\" + \"a sociedade\" = à.",
+   "h": "NC01-S6: masculino; \"a\" no singular diante de plural; e o teste do AO.",
+   "o": [
+    "à - a - à",
+    "a - às - a",
+    "a - a - à",
+    "às - às - à",
+    "a - à - à"
+   ],
+   "q": "Assinale a alternativa que completa corretamente a frase: \"As polícias municipais ficam sujeitas ___ critérios de formação, têm acesso ___ informações sigilosas e prestam contas ___ sociedade.\"",
+   "s": "NC01-S6",
+   "t": "Preenchimento de lacunas"
+  },
+  {
+   "c": 0,
+   "e": "Facultativo antes de possessivo feminino singular com substantivo (I) e depois de \"até\" (II). Antes do pronome pessoal \"ela\" (III), a crase é proibida.",
+   "h": "NC01-S6: são três os casos facultativos; confira se cada item é um deles.",
+   "o": [
+    "I e II, apenas",
+    "I, apenas",
+    "II e III, apenas",
+    "I e III, apenas",
+    "I, II e III"
+   ],
+   "q": "Analise as frases quanto ao \"a\" entre parênteses: I. O relator respondeu às críticas feitas (a) sua proposta. II. A patrulha foi até (a) praça. III. O guarda entregou o documento (a) ela. O emprego do acento grave é facultativo em:",
+   "s": "NC01-S6",
+   "t": "Crase facultativa"
+  },
+  {
+   "c": 3,
+   "e": "Volto de Ponta de Pedras (sem artigo) e da Ilha de Cotijuba (com artigo). Certo nas outras: foi a Ponta de Pedras; voltei a Belém; visita à Belém das mangueiras e a Santarém; viajaram à Bahia.",
+   "h": "NC01-S6: faça o teste do \"volto de\" e \"volto da\"; veja se o lugar está determinado.",
+   "o": [
+    "O barco foi à Ponta de Pedras e depois à Ilha de Cotijuba.",
+    "Voltei à Belém ontem à noite.",
+    "Fizemos uma visita a Belém das mangueiras de nossa infância e à Santarém.",
+    "O barco foi a Ponta de Pedras e depois à Ilha de Cotijuba.",
+    "Eles viajaram a Bahia em dezembro."
+   ],
+   "q": "Assinale a alternativa correta quanto ao emprego do acento grave:",
+   "s": "NC01-S6",
+   "t": "Crase com nomes de lugar"
+  },
+  {
+   "c": 1,
+   "e": "\"De\" sem artigo pede \"a\" sem artigo: de segunda a sexta. Em \"das 8h às 17h\" há artigo nos dois lados. Hora determinada, \"aquele\" com preposição e locução feminina levam o acento.",
+   "h": "NC01-S6: compare a preposição que abre o intervalo com a que o fecha.",
+   "o": [
+    "O posto funciona das 8h às 17h.",
+    "O posto atende de segunda à sexta.",
+    "A reunião começa à uma hora.",
+    "Refiro-me àquele guarda.",
+    "A equipe saiu às pressas."
+   ],
+   "q": "Assinale a alternativa INCORRETA quanto ao emprego do acento grave:",
+   "s": "NC01-S6",
+   "t": "Crase: alternativa incorreta"
+  },
+  {
+   "c": 4,
+   "e": "Existir concorda com o sujeito, e o auxiliar acompanha (devem existir soluções). Haver = existir é impessoal, com o auxiliar no singular (deve haver). Correções: havia; deve haver; faz; existem.",
+   "h": "NC01-S7: qual dos três verbos tem sujeito? E o auxiliar, segue quem?",
+   "o": [
+    "Haviam muitos viajantes no porto.",
+    "Devem haver vagas para o próximo ano.",
+    "Já fazem dois anos que o posto abriu.",
+    "Existe motivos para a mudança.",
+    "Devem existir outras soluções, e deve haver recursos para elas."
+   ],
+   "q": "Quanto à concordância verbal, está correta a frase:",
+   "s": "NC01-S7",
+   "t": "Haver, existir e fazer"
+  },
+  {
+   "c": 2,
+   "e": "Com preposição (precisar de, tratar de), sujeito indeterminado e verbo no singular. Sem preposição (contratar, vender, alugar), a voz é passiva e o verbo concorda: contratam-se, vendem-se, alugam-se.",
+   "h": "NC01-S7: depois do verbo + SE vem preposição? A resposta muda o tipo de SE.",
+   "o": [
+    "Tratam-se de casos isolados.",
+    "Vende-se redes de tucum.",
+    "Precisa-se de guardas e contratam-se instrutores.",
+    "Precisam-se de voluntários na vila.",
+    "Aluga-se canoas para passeio."
+   ],
+   "q": "Assinale a frase correta quanto à concordância verbal:",
+   "s": "NC01-S7",
+   "t": "Verbo com SE"
+  },
+  {
+   "c": 0,
+   "e": "Quem se oferecia? O rapaz, sujeito depois do verbo. Com \"os rapazes\", o imperfeito vai para o plural: ofereciam. O \"se\" é reflexivo e não indetermina nada, e \"os rapazes\" é sujeito simples, com um núcleo só.",
+   "h": "NC01-S7: ache primeiro o sujeito; a posição dele não muda a regra.",
+   "o": [
+    "passaria a \"ofereciam\", porque concordaria com o novo sujeito",
+    "permaneceria \"oferecia\", porque concorda com \"afabilidade\"",
+    "permaneceria \"oferecia\", porque o SE indetermina o sujeito",
+    "passaria a \"oferecerão\", no futuro do presente",
+    "poderia ficar no singular ou no plural, porque o sujeito é composto"
+   ],
+   "q": "No trecho \"ficavam cativos da doçura e da afabilidade com que se oferecia o rapaz para os acompanhar à vila\" (Inglês de Sousa, \"O Voluntário\"), se \"o rapaz\" fosse substituído por \"os rapazes\", a forma verbal \"oferecia\":",
+   "s": "NC01-S7",
+   "t": "Substituição do sujeito (estilo FGV)"
+  },
+  {
+   "c": 3,
+   "e": "\"Meio\" (= um pouco) é advérbio e não varia; \"azul-marinho\" também não. Correções: seguem anexas; é proibida a entrada; menos pessoas; meio cansadas.",
+   "h": "NC01-S7: cor composta, \"meio\" como advérbio e expressão com determinante.",
+   "o": [
+    "Seguem anexo as fotos da operação.",
+    "É proibido a entrada de pessoas estranhas.",
+    "Hoje havia menas pessoas na praça.",
+    "As guardas, meio cansadas, vestiam calças azul-marinho.",
+    "As guardas estavam meia cansadas."
+   ],
+   "q": "Está de acordo com a norma-padrão a frase:",
+   "s": "NC01-S7",
+   "t": "Concordância nominal"
+  },
+  {
+   "c": 1,
+   "e": "Com \"a maioria de\" + plural, o verbo concorda com \"maioria\" ou com \"viajantes\". Nas outras só cabe uma forma: houve; faz; faltaram; chegaram.",
+   "h": "NC01-S7: procure a expressão partitiva.",
+   "o": [
+    "(Houve / Houveram) muitos feridos no acidente.",
+    "A maioria dos viajantes (elogiava / elogiavam) Pedro.",
+    "(Faz / Fazem) três dias que o barco partiu.",
+    "Mais de dez guardas (faltou / faltaram) ontem.",
+    "Já (chegou / chegaram) os reforços."
+   ],
+   "q": "Assinale a frase em que as duas formas verbais entre parênteses são aceitas pela norma-padrão:",
+   "s": "NC01-S7",
+   "t": "Dupla concordância"
+  },
+  {
+   "c": 4,
+   "e": "Aspirar (desejar), obedecer e assistir (ver) pedem A: o cargo a que aspiro; a lei a que obedecemos; o filme a que assistimos; normas a que todos devem obedecer.",
+   "h": "NC01-S8: ache o verbo da oração do QUE e a preposição que ele pede.",
+   "o": [
+    "O cargo que aspiro exige curso de formação.",
+    "A lei que obedecemos é de 2014.",
+    "O filme que assistimos ontem era longo.",
+    "São normas de que todos devem obedecer.",
+    "O cargo a que aspiro exige curso de formação."
+   ],
+   "q": "Em \"do pirarucu e do peixe-boi [...] de que tiravam ambos o sustento\" (Inglês de Sousa, \"O Voluntário\"), a preposição antes do \"que\" é exigida pelo verbo \"tirar\". O pronome relativo também está empregado de acordo com a norma-padrão em:",
+   "s": "NC01-S8",
+   "t": "Preposição antes do relativo"
+  },
+  {
+   "c": 2,
+   "e": "Preferir algo A algo: \"Prefiro a ronda a pé ao trabalho na sala\". Assistir (ver) pede A; implicar (acarretar) é direto; obedecer pede A; pagar, com pessoa, pede A.",
+   "h": "NC01-S8: um dos verbos da tabela não aceita comparação.",
+   "o": [
+    "Os guardas assistiram à palestra.",
+    "A mudança implicará novos custos.",
+    "Prefiro a ronda a pé do que o trabalho na sala.",
+    "Todos devem obedecer ao regulamento.",
+    "Ela pagou ao barqueiro na chegada."
+   ],
+   "q": "De acordo com a norma-padrão, assinale a frase INCORRETA quanto à regência verbal:",
+   "s": "NC01-S8",
+   "t": "Regência verbal: alternativa incorreta"
+  },
+  {
+   "c": 0,
+   "e": "Informar alguém (o) de algo, ou algo a alguém (lhe). \"Lhe de\", \"lhe da\" e \"ao guarda de\" somam dois indiretos; \"o a mudança\" soma dois diretos.",
+   "h": "NC01-S8: o verbo pede um complemento direto e um indireto; conte os dois.",
+   "o": [
+    "Informei-o de que a reunião seria adiada.",
+    "Informei-lhe de que a reunião seria adiada.",
+    "Informei-lhe da mudança de data.",
+    "Informei ao guarda de que haveria mudança.",
+    "Informei-o a mudança de data."
+   ],
+   "q": "Está de acordo com a norma-padrão a frase:",
+   "s": "NC01-S8",
+   "t": "Regência de informar"
+  },
+  {
+   "c": 3,
+   "e": "Aspirar o ar é respirar; aspirar ao ar da serra é desejar estar nele. Nos outros pares muda a construção, mas o sentido do verbo é o mesmo.",
+   "h": "NC01-S8: em qual par o verbo ganha outro significado, e não só outra construção?",
+   "o": [
+    "Esqueci o nome da rua. / Esqueci-me do nome da rua.",
+    "Avisei o chefe do atraso. / Avisei o atraso ao chefe.",
+    "O funcionário atendeu o telefone. / O funcionário atendeu ao telefone.",
+    "Ele aspirava o ar da serra. / Ele aspirava ao ar da serra.",
+    "Lembrei a senha. / Lembrei-me da senha."
+   ],
+   "q": "Assinale o par de frases em que a troca de regência muda o sentido do verbo:",
+   "s": "NC01-S8",
+   "t": "Regência e sentido (estilo FGV)"
+  },
+  {
+   "c": 1,
+   "e": "Pronome relativo é palavra atrativa: próclise obrigatória. \"Deixara\" é mais-que-perfeito, e a posição do sujeito não interfere na regra.",
+   "h": "NC01-S9: qual palavra, logo antes, está na lista das que atraem?",
+   "o": [
+    "o verbo está no futuro do pretérito",
+    "o pronome relativo \"que\" atrai o pronome átono",
+    "o sujeito \"o marido\" vem depois do verbo",
+    "a frase começa com um substantivo",
+    "a ênclise só é possível com verbo no infinitivo"
+   ],
+   "q": "Em \"a pequena lavoura que lhe deixara o marido\" (Inglês de Sousa, \"O Voluntário\"), o pronome \"lhe\" está antes do verbo porque:",
+   "s": "NC01-S9",
+   "t": "Justificativa da próclise"
+  },
+  {
+   "c": 4,
+   "e": "\"Nunca\" atrai: próclise. Correções: avisaram-me (início de frase); não se apresentou; quem te avisou; que se hospedaram.",
+   "h": "NC01-S9: procure o ímã antes do verbo e veja o início da frase.",
+   "o": [
+    "Me avisaram da mudança ontem.",
+    "O guarda não apresentou-se ao chefe.",
+    "Quem avisou-te da reunião?",
+    "Os viajantes que hospedaram-se ali eram de Alenquer.",
+    "Nunca se viu tanta gente no porto."
+   ],
+   "q": "Está de acordo com a norma-padrão a colocação do pronome em:",
+   "s": "NC01-S9",
+   "t": "Posição do pronome"
+  },
+  {
+   "c": 2,
+   "e": "Futuro abrindo a frase, sem palavra atrativa: mesóclise. Ênclise com futuro é proibida (direi-lhe, diria-se), pronome não abre frase, e \"não\" exigiria próclise: \"Não lhe direi\".",
+   "h": "NC01-S9: siga os passos 1 e 2: tem ímã? Se não tem, o que o futuro exige?",
+   "o": [
+    "Direi-lhe a verdade amanhã.",
+    "Lhe direi a verdade amanhã.",
+    "Dir-lhe-ei a verdade amanhã.",
+    "Não dir-lhe-ei a verdade amanhã.",
+    "Diria-se que o porto estava vazio."
+   ],
+   "q": "Assinale a alternativa correta quanto à colocação pronominal, segundo a norma-padrão:",
+   "s": "NC01-S9",
+   "t": "Verbo no futuro"
+  },
+  {
+   "c": 0,
+   "e": "Infinitivo com preposição aceita próclise ou ênclise. Acompanhar é direto, então o pronome é \"os\", e o R final cai: acompanhá-los. \"Lhes\" é forma de objeto indireto, e \"eles\" como objeto foge da norma-padrão.",
+   "h": "NC01-S9: a posição é livre, mas a forma do pronome depende da regência do verbo.",
+   "o": [
+    "para acompanhá-los",
+    "para acompanhar-lhes",
+    "para lhes acompanhar",
+    "para acompanhar-os",
+    "para acompanhar eles"
+   ],
+   "q": "No trecho \"se oferecia o rapaz para os acompanhar à vila\" (Inglês de Sousa, \"O Voluntário\"), \"para os acompanhar\" pode ser reescrito, sem erro e sem mudança de sentido, como:",
+   "s": "NC01-S9",
+   "t": "Infinitivo com preposição"
+  },
+  {
+   "c": 3,
+   "e": "Com vírgula, a oração é adjetiva explicativa: acrescenta um dado sobre o único filho. Sem ela, seria restritiva: \"o filho que passava os dias na pesca\", e não outro. O \"que\" retomaria \"filho\" nos dois casos.",
+   "h": "NC01-S10: compare explicativa e restritiva: quantos filhos cada uma supõe?",
+   "o": [
+    "não alteraria o sentido, pois a vírgula é facultativa nesse caso",
+    "criaria erro, pois separaria o sujeito do verbo",
+    "alteraria o sentido, pois \"que\" passaria a retomar \"Rosa\"",
+    "alteraria o sentido, pois sugeriria que Rosa tinha mais de um filho",
+    "transformaria a oração em subordinada adverbial de causa"
+   ],
+   "q": "Em \"Vivia só com o filho, que passava os dias na pesca\" (Inglês de Sousa, \"O Voluntário\"), a retirada da vírgula:",
+   "s": "NC01-S10",
+   "t": "Retirada da vírgula"
+  },
+  {
+   "c": 1,
+   "e": "O sujeito é \"Os guardas que concluíram o curso\", e não se separa sujeito de verbo por vírgula. Nas outras há vocativo, expressão explicativa, verbo omitido e oração adverbial anteposta.",
+   "h": "NC01-S10: ponha na ordem direta e localize o sujeito inteiro.",
+   "o": [
+    "Guarda, feche o portão, por favor.",
+    "Os guardas que concluíram o curso, receberão a carteira.",
+    "O edital, ou seja, a regra do concurso, saiu ontem.",
+    "Rosa tecia redes; Pedro, canoas.",
+    "Encerrado o prazo, ninguém mais se inscreveu."
+   ],
+   "q": "Assinale a alternativa INCORRETA quanto ao emprego da vírgula:",
+   "s": "NC01-S10",
+   "t": "Vírgula: alternativa incorreta"
+  },
+  {
+   "c": 4,
+   "e": "O trecho final diz qual foi a mensagem, com valor de aposto. Não há causa, oposição, lista nem retificação.",
+   "h": "NC01-S10: o que vem depois responde a qual pergunta sobre a primeira parte?",
+   "o": [
+    "a causa de a mensagem ter sido clara",
+    "uma ideia oposta à da primeira oração",
+    "a enumeração de várias mensagens",
+    "uma correção do que foi dito antes",
+    "o esclarecimento do conteúdo de \"mensagem\""
+   ],
+   "q": "Em \"A mensagem foi clara: a vida do nosso povo está acima de qualquer divergência política.\" (Davi Alcolumbre, citado pela Agência Senado, 03/12/2026), os dois-pontos introduzem:",
+   "s": "NC01-S10",
+   "t": "Dois-pontos"
+  },
+  {
+   "c": 2,
+   "e": "Os sujeitos são \"Rosa\" e \"os produtos da sua pequena indústria\". O \"e\" é aditivo, aparece uma vez só, e as orações são coordenadas.",
+   "h": "NC01-S10: pergunte quem tecia e quem gozava de boa fama.",
+   "o": [
+    "o \"e\" tem valor de oposição",
+    "a conjunção \"e\" exige vírgula em qualquer situação",
+    "as duas orações têm sujeitos diferentes",
+    "a segunda oração é subordinada à primeira",
+    "há repetição enfática da conjunção"
+   ],
+   "q": "Em \"Rosa tecia redes, e os produtos da sua pequena indústria gozavam de boa fama nos arredores\" (Inglês de Sousa, \"O Voluntário\"), a vírgula antes do \"e\" justifica-se porque:",
+   "s": "NC01-S10",
+   "t": "Vírgula antes de E"
+  },
+  {
+   "c": 0,
+   "e": "O autor aparece no lugar da obra: relação de proximidade, metonímia. As outras trazem metáfora, personificação, hipérbole e paradoxo.",
+   "h": "NC01-S11: procure a troca por relação real, e não por semelhança.",
+   "o": [
+    "Passei a noite lendo Dalcídio Jurandir.",
+    "O rio é uma estrada de água.",
+    "A maré suspirou na beira do trapiche.",
+    "Chorei um rio de lágrimas.",
+    "Havia ali um silêncio ensurdecedor."
+   ],
+   "q": "Assinale a frase em que ocorre metonímia:",
+   "s": "NC01-S11",
+   "t": "Metonímia"
+  },
+  {
+   "c": 3,
+   "e": "O verbo \"ter\", já expresso no verso anterior, foi omitido: \"Nossa vida [tem] mais amores\". Omissão de termo já dito é zeugma.",
+   "h": "NC01-S11: compare os dois versos e veja qual palavra não foi repetida.",
+   "o": [
+    "polissíndeto",
+    "eufemismo",
+    "catacrese",
+    "zeugma",
+    "hipérbole"
+   ],
+   "q": "Nos versos \"Nossos bosques têm mais vida, / Nossa vida mais amores\" (Gonçalves Dias, \"Canção do exílio\"), há no segundo verso:",
+   "s": "NC01-S11",
+   "t": "Figura em versos"
+  }
+ ],
+ "titulo": "Língua Portuguesa: as pegadinhas da banca (estilo CETAP e FGV)"
+}

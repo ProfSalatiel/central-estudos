@@ -1,0 +1,495 @@
+/* Central de Estudos - site estático. Progresso salvo só no aparelho (localStorage). */
+(() => {
+"use strict";
+
+const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
+const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
+const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
+const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
+const TABS = ["inicio", "quizzes", "erros", "prazos", "taf", "materiais", "backup"];
+
+const app = document.getElementById("app");
+
+/* ---------- utilidades ---------- */
+const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const hoje = () => iso(new Date());
+const parseD = s => { const [a, m, d] = String(s).split("-").map(Number); return new Date(a, (m || 1) - 1, d || 1); };
+const addD = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return iso(d); };
+const br = s => { if (!s) return ""; const [a, m, d] = String(s).slice(0, 10).split("-"); return d + "/" + m + "/" + a; };
+const diasAte = s => Math.round((parseD(s) - parseD(hoje())) / 864e5);
+const base = c => String(c || "").split("-")[0].toUpperCase();
+const url = u => /^https:\/\//.test(u || "") ? u : "";
+const mm = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + pad(m) : m) + ":" + pad(x); };
+const virg = n => String(n).replace(".", ",");
+const embaralha = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+/* ---------- dados do aparelho ---------- */
+let semStorage = false;
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] } }; }
+function normaliza(d) {
+  const v = vazio();
+  if (!d || typeof d !== "object") return v;
+  return {
+    versao: 1,
+    progresso: d.progresso && typeof d.progresso === "object" ? d.progresso : {},
+    tentativas: Array.isArray(d.tentativas) ? d.tentativas : [],
+    erros: Array.isArray(d.erros) ? d.erros : [],
+    taf: { metas: { ...METAS0, ...(d.taf?.metas || {}) }, registros: Array.isArray(d.taf?.registros) ? d.taf.registros : [] }
+  };
+}
+function carregaLocal() {
+  try { return normaliza(JSON.parse(localStorage.getItem(KEY) || "null")); }
+  catch (e) { semStorage = true; return vazio(); }
+}
+let D = carregaLocal();
+function salva() {
+  try { localStorage.setItem(KEY, JSON.stringify(D)); }
+  catch (e) { semStorage = true; aviso("Não foi possível salvar neste aparelho. Baixe um backup em Backup."); }
+}
+function aviso(t) {
+  let el = document.getElementById("toast");
+  if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "aviso"; el.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9;max-width:600px;margin:0 auto"; document.body.appendChild(el); }
+  el.textContent = t; clearTimeout(aviso.t); aviso.t = setTimeout(() => el.remove(), 5000);
+}
+
+/* ---------- conteúdo compartilhado (arquivos do site) ---------- */
+let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [];
+async function jget(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.json(); }
+function validaQuiz(d) {
+  if (!d || !Array.isArray(d.questoes)) return null;
+  const qs = d.questoes.filter(q => q && typeof q.q === "string" && Array.isArray(q.o) && q.o.length >= 2 && q.o.length <= 5 && Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length);
+  return qs.length ? { ...d, questoes: qs, invalidas: d.questoes.length - qs.length } : null;
+}
+async function carregaConteudo() {
+  let idx = [];
+  try { idx = await jget("quizzes/index.json"); } catch (e) { FALHAS.push("quizzes/index.json"); }
+  [MAT, PRZ] = await Promise.all([jget("materiais.json").catch(() => (FALHAS.push("materiais.json"), [])), jget("prazos.json").catch(() => (FALHAS.push("prazos.json"), []))]);
+  if (!Array.isArray(MAT)) MAT = []; if (!Array.isArray(PRZ)) PRZ = [];
+  await Promise.all((Array.isArray(idx) ? idx : []).map(async x => {
+    if (!x || !x.id || !x.arquivo) return;
+    const arq = /\//.test(x.arquivo) ? x.arquivo : "quizzes/" + x.arquivo;
+    try {
+      const d = validaQuiz(await jget(arq));
+      if (!d) { FALHAS.push(arq + " (sem questões válidas)"); return; }
+      if (d.invalidas) FALHAS.push(arq + " (" + d.invalidas + " questão(ões) com formato inválido foram ignoradas)");
+      QUIZ[x.id] = { ...d, id: x.id, titulo: d.titulo || x.titulo || x.id };
+    } catch (e) { FALHAS.push(arq); }
+  }));
+  LISTA = Object.values(QUIZ).sort((a, b) => a.id < b.id ? -1 : 1);
+}
+const quizPorHash = h => LISTA.find(q => q.id.toLowerCase() === h);
+const nomeMat = c => (MAT.find(m => String(m.codigo).toUpperCase() === base(c)) || {}).titulo || base(c);
+
+/* ---------- sessão de quiz ---------- */
+let play = null, tick = null;
+const tempo = () => play ? play.elapsed + (play.t0 ? (Date.now() - play.t0) / 1000 : 0) : 0;
+const letra = (k, idx) => L[play.perm[k].indexOf(idx)];
+const txtAlt = (k, idx) => idx === null || idx === undefined ? "(em branco)" : letra(k, idx) + ") " + play.items[k].o[idx];
+
+function novaSessao(q, modo, p) {
+  const n = q.questoes.length;
+  const okP = p && Array.isArray(p.ord) && p.ord.length === n && p.ord.every(j => Number.isInteger(j) && j >= 0 && j < n) &&
+    Array.isArray(p.perm) && p.perm.length === n && p.perm.every((pm, k) => Array.isArray(pm) && pm.length === q.questoes[p.ord[k]].o.length);
+  if (p && !okP) p = null; // o quiz mudou desde a última vez: começa de novo
+  const ord = p ? p.ord.slice() : q.ordemFixa ? [...Array(n).keys()] : embaralha(n);
+  const items = ord.map(j => ({ ...q.questoes[j], j, qid: q.id }));
+  return {
+    qid: q.id, titulo: q.titulo, modo: p ? p.modo : modo, minq: +q.minq || MINQ, salvar: true,
+    items, ord, perm: p ? p.perm.map(x => x.slice()) : items.map(it => embaralha(it.o.length)),
+    i: p ? Math.min(p.i || 0, n - 1) : 0,
+    ans: Array.from({ length: n }, (_, k) => { const a = p?.ans?.[k]; return Number.isInteger(a) && a >= 0 && a < items[k].o.length ? a : null; }),
+    chute: Array.from({ length: n }, (_, k) => !!p?.chute?.[k]),
+    risc: Array.from({ length: n }, (_, k) => Array.isArray(p?.risc?.[k]) ? p.risc[k].slice() : []),
+    elapsed: p ? +p.elapsed || 0 : 0, t0: Date.now(), hint: false, fim: false, confirmar: false
+  };
+}
+function sessaoAvulsa(titulo, modo, items, qid) {
+  return {
+    qid: qid || (modo === "revisao" ? "REVISÃO" : "REFAZER"), titulo, modo, minq: MINQ, salvar: false,
+    items, perm: items.map(it => it.flash ? [] : embaralha(it.o.length)),
+    i: 0, ans: Array(items.length).fill(null), chute: Array(items.length).fill(false), risc: items.map(() => []),
+    show: [], elapsed: 0, t0: Date.now(), hint: false, fim: false
+  };
+}
+function salvaProgresso() {
+  if (!play || !play.salvar || play.fim) return;
+  D.progresso[play.qid] = { modo: play.modo, ord: play.ord, perm: play.perm, i: play.i, ans: play.ans, chute: play.chute, risc: play.risc, elapsed: Math.round(tempo()), quando: new Date().toISOString() };
+  salva();
+}
+function encerra() { if (play && !play.fim) salvaProgresso(); clearInterval(tick); play = null; }
+const prova = () => play.modo === "prova";
+const corrigeNaHora = () => play.modo !== "prova";
+
+function iniciaRelogio() {
+  clearInterval(tick);
+  tick = setInterval(() => {
+    const el = document.getElementById("timer");
+    if (!play || play.fim || !el) { clearInterval(tick); return; }
+    const t = tempo(), alvo = play.items.length * play.minq * 60;
+    el.textContent = mm(t) + " de " + mm(alvo);
+    el.classList.toggle("over", t > alvo);
+  }, 1000);
+}
+document.addEventListener("visibilitychange", () => {
+  if (!play || play.fim) return;
+  if (document.hidden) { play.elapsed = tempo(); play.t0 = null; salvaProgresso(); }
+  else play.t0 = Date.now();
+});
+addEventListener("pagehide", () => { if (play && !play.fim) salvaProgresso(); });
+
+function telaQuestao() {
+  const its = play.items, i = play.i, it = its[i];
+  if (it.flash) return telaFlash(it, i);
+  const a = play.ans[i], corrigida = corrigeNaHora() && a !== null, risc = play.risc[i] || [];
+  const alvo = its.length * play.minq * 60;
+  const rot = play.modo === "revisao" ? "Revisão rápida" : play.modo === "refazer" ? "Refazendo" : play.modo === "prova" ? "Modo prova" : "Modo estudo";
+  const respondidas = play.ans.filter(x => x !== null).length;
+  let h = `<div class="card"><div class="qhead"><span><span class="code">${esc(it.s || it.qid)}</span>${esc(it.t || "")}</span>
+    <span>${rot} · ${i + 1} de ${its.length}${prova() ? ` · <span class="timer ${tempo() > alvo ? "over" : ""}" id="timer">${mm(tempo())} de ${mm(alvo)}</span>` : ""}</span></div>
+    <div class="q">${i + 1}. ${esc(it.q)}</div><div class="opts">`;
+  play.perm[i].forEach((k, pos) => {
+    let c = "";
+    if (corrigida) { if (k === it.c) c = "ok"; else if (k === a) c = "bad"; }
+    else if (k === a) c = "sel";
+    if (risc.includes(k)) c += " riscada";
+    h += `<div class="orow"><button class="opt ${c}" data-alt="${k}" ${corrigida ? "disabled" : ""} aria-pressed="${k === a}"><b>${L[pos]}</b><span>${esc(it.o[k])}</span></button>${corrigida ? "" : `<button class="risc" data-risc="${k}" aria-pressed="${risc.includes(k)}" aria-label="Riscar alternativa ${L[pos]}">✕</button>`}</div>`;
+  });
+  h += `</div>`;
+  if (!corrigida && !prova() && play.hint && it.h) h += `<div class="box hint"><strong>Dica:</strong> ${esc(it.h)}</div>`;
+  if (corrigida) h += `<div class="box ${a === it.c ? "good" : "wrong"}"><strong>${a === it.c ? (play.chute[i] ? "Certo, mas no chute." : "Certo!") : "Errado."}</strong> Resposta: ${letra(i, it.c)}.${it.e ? " " + esc(it.e) : ""}</div>`;
+  h += `<div class="row"><button class="btn chute" data-act="chute" aria-pressed="${play.chute[i]}">${play.chute[i] ? "✓ Chutei" : "Chutei"}</button>`;
+  if (prova()) {
+    if (i > 0) h += `<button class="btn" data-act="ant">Anterior</button>`;
+    h += i + 1 < its.length ? `<button class="btn main" data-act="prox">Próxima</button><button class="btn" data-act="fim">Finalizar</button>` : `<button class="btn main" data-act="fim">Finalizar</button>`;
+  } else if (corrigida) {
+    h += `<button class="btn main" data-act="prox">${i + 1 < its.length ? "Próxima" : "Ver resultado"}</button>`;
+  } else if (it.h) {
+    h += `<button class="btn" data-act="dica">${play.hint ? "Esconder dica" : "Ver dica"}</button>`;
+  }
+  h += `<button class="btn" data-act="sair">${play.salvar ? "Sair (continua depois)" : "Sair"}</button></div>`;
+  if (prova()) {
+    if (play.confirmar) {
+      const br_ = play.ans.map((x, k) => x === null ? k + 1 : 0).filter(Boolean);
+      h += `<div class="aviso" style="margin-top:12px"><strong>${br_.length ? br_.length + " questão(ões) em branco:" : "Tudo respondido."}</strong> ${br_.length ? br_.join(", ") + "." : ""} Finalizar a prova agora?<div class="row"><button class="btn main sm" data-act="confirma">Finalizar mesmo assim</button><button class="btn sm" data-act="volta">Voltar à prova</button></div></div>`;
+    }
+    h += `<p class="muted" style="margin-bottom:0">${respondidas} de ${its.length} respondidas. Dá para trocar a resposta até finalizar (toque de novo para deixar em branco).</p>
+      <div class="mapa" aria-label="Ir para a questão">${its.map((_, k) => `<button data-ir="${k}" class="${play.ans[k] !== null ? "r" : ""} ${k === i ? "at" : ""} ${play.chute[k] ? "c" : ""}" aria-label="Questão ${k + 1}${play.ans[k] !== null ? ", respondida" : ", em branco"}">${k + 1}</button>`).join("")}</div>`;
+  }
+  app.innerHTML = h + `</div>`;
+  if (prova()) iniciaRelogio();
+}
+function telaFlash(it, i) {
+  const e = it.erro, sh = play.show[i];
+  app.innerHTML = `<div class="card"><div class="qhead"><span><span class="code">${esc(e.codigo)}</span>${esc(e.assunto)}</span><span>Revisão rápida · ${i + 1} de ${play.items.length}</span></div>
+  <div class="q">${esc(e.enunciado || "Lembra da regra deste erro?")}</div><p class="muted">Você marcou: ${esc(e.marquei || "-")}</p>
+  ${sh ? `<div class="box hint"><strong>Certo:</strong> ${esc(e.certo || "-")}${e.explicacao ? "\n" + esc(e.explicacao) : ""}</div>
+  <div class="row"><button class="btn main" data-flash="1">Lembrei</button><button class="btn" data-flash="0">Não lembrei</button><button class="btn" data-act="sair">Sair</button></div>`
+    : `<div class="row"><button class="btn main" data-act="mostrar">Mostrar resposta</button><button class="btn" data-act="sair">Sair</button></div>`}</div>`;
+}
+
+function finaliza() {
+  play.elapsed = tempo(); play.t0 = null; play.fim = true; clearInterval(tick);
+  const its = play.items;
+  play.ok = its.map((it, k) => it.flash ? !!play.flashOk?.[k] : play.ans[k] === it.c);
+  if (play.salvar && !play.gravado) {
+    const d = hoje(), secoes = {};
+    its.forEach((it, k) => { const s = it.s || it.qid; (secoes[s] = secoes[s] || { a: 0, t: 0 }).t++; if (play.ok[k]) secoes[s].a++; });
+    const nch = its.filter((_, k) => play.chute[k]).length, nchOk = its.filter((_, k) => play.chute[k] && play.ok[k]).length;
+    D.tentativas.push({ id: uid(), quiz: play.qid, titulo: play.titulo, modo: play.modo, data: d, quando: new Date().toISOString(), tempo: Math.round(play.elapsed), acertos: play.ok.filter(Boolean).length, total: its.length, chutes: nch, acertosNoChute: nchOk, emBranco: play.ans.filter(a => a === null).length, secoes });
+    its.forEach((it, k) => {
+      const a = play.ans[k];
+      let tipo = null;
+      if (a === null) tipo = "em branco";
+      else if (!play.ok[k]) tipo = play.chute[k] ? "erro no chute" : "erro";
+      else if (play.chute[k]) tipo = "acerto no chute";
+      if (!tipo) return;
+      const reg = { data: d, codigo: it.s || it.qid, assunto: it.t || "", enunciado: it.q, marquei: txtAlt(k, a), certo: txtAlt(k, it.c), explicacao: it.e || "", tipo, quiz: it.qid, qn: it.j, modo: play.modo, rev: { base: d, etapa: 0 } };
+      const ant = D.erros.find(x => x.quiz === it.qid && x.qn === it.j && x.rev && x.rev.etapa < 3);
+      if (ant) Object.assign(ant, reg, { vezes: (ant.vezes || 1) + 1 }); else D.erros.push({ id: uid(), vezes: 1, ...reg });
+    });
+    delete D.progresso[play.qid];
+    play.gravado = true; salva();
+  }
+  telaResultado();
+}
+function telaResultado() {
+  const its = play.items, ok = play.ok, n = ok.filter(Boolean).length, tot = its.length;
+  const nch = its.filter((_, k) => play.chute[k]).length, nchOk = its.filter((_, k) => play.chute[k] && ok[k]).length;
+  const branco = its.filter((it, k) => !it.flash && play.ans[k] === null).length;
+  const refazer = its.map((_, k) => k).filter(k => !its[k].flash && (!ok[k] || play.chute[k]));
+  const t = play.elapsed, alvo = tot * play.minq * 60;
+  let h = `<div class="card"><div class="qhead"><span><span class="code">${esc(play.qid)}</span>${esc(play.titulo)}</span><span>Resultado${prova() ? " · modo prova" : ""}</span></div>
+  <div class="row" style="align-items:baseline;gap:14px"><div class="big">${n}/${tot}</div><div class="muted">${tot ? Math.round(n / tot * 100) : 0}% de acerto</div></div>
+  <div class="grid" style="margin:14px 0 0">
+   <div class="stat"><b>${mm(t)}</b><span>tempo${play.modo !== "revisao" ? " · " + virg((t / 60 / tot).toFixed(1)) + " min/questão" : ""}</span></div>
+   <div class="stat"><b>${n - nchOk}</b><span>acertos sem chute</span></div>
+   <div class="stat"><b>${nchOk}</b><span>acertos no chute (de ${nch} chute${nch === 1 ? "" : "s"})</span></div>
+   <div class="stat"><b>${tot - n - branco}${branco ? " + " + branco : ""}</b><span>erros${branco ? " + em branco" : ""}</span></div></div>
+  ${prova() ? `<p>${t > alvo ? `<span style="color:var(--badb);font-weight:700">Acima do tempo-alvo</span> (${mm(alvo)}, ${virg(play.minq)} min por questão).` : `Dentro do tempo-alvo (${mm(alvo)}).`}</p>` : ""}
+  ${play.salvar ? `<p class="muted">${refazer.length || branco ? "Erros, chutes e questões em branco foram para o caderno de erros e entram na revisão de 1, 7 e 30 dias." : "Nenhum erro: nada foi para o caderno."}</p>` : ""}
+  ${play.modo === "revisao" ? `<p class="muted">O que você acertou avança para a próxima revisão. O que errou volta para amanhã.</p>` : ""}
+  <div class="row">${refazer.length && play.modo !== "revisao" ? `<button class="btn main" data-act="refazer">Refazer erradas e chutadas (${refazer.length})</button>` : ""}
+   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a></div></div>`;
+  if (play.modo !== "revisao") {
+    h += `<div class="card"><h2>Correção completa</h2>${its.map((it, k) => {
+      const a = play.ans[k];
+      return `<details class="item corr"><summary><span class="pill ${ok[k] ? "ok" : "bad"}">${ok[k] ? "certo" : a === null ? "em branco" : "errado"}</span>${play.chute[k] ? ' <span class="pill ch">chute</span>' : ""} <b>${k + 1}.</b> ${esc(it.q.length > 100 ? it.q.slice(0, 100) + "…" : it.q)}</summary>
+      <p style="white-space:pre-line">${esc(it.q)}</p><p class="muted">Marquei: ${esc(txtAlt(k, a))}<br>Certo: ${esc(txtAlt(k, it.c))}</p>${it.e ? `<p>${esc(it.e)}</p>` : ""}</details>`;
+    }).join("")}</div>`;
+  }
+  app.innerHTML = h;
+}
+
+/* ---------- revisão rápida dos erros (1, 7 e 30 dias) ---------- */
+const revDe = e => e.rev && e.rev.base ? e.rev : { base: e.data || hoje(), etapa: 0 };
+const ativo = e => revDe(e).etapa < 3;
+const proxRev = e => addD(revDe(e).base, INT[revDe(e).etapa]);
+const vencido = e => ativo(e) && proxRev(e) <= hoje();
+function marcaRev(id, acertou) {
+  const e = D.erros.find(x => x.id === id); if (!e) return;
+  const r = revDe(e);
+  e.rev = { base: hoje(), etapa: acertou ? r.etapa + 1 : 0 };
+  if (e.rev.etapa >= 3) e.concluido = hoje();
+  salva();
+}
+function itemDoErro(e) {
+  const q = QUIZ[e.quiz], it = q && Number.isInteger(e.qn) && q.questoes[e.qn];
+  return it ? { ...it, j: e.qn, qid: q.id, erroId: e.id } : { flash: true, erro: e, erroId: e.id };
+}
+
+/* ---------- raio-x ---------- */
+function raioX() {
+  const agg = {};
+  for (const t of D.tentativas) for (const [s, v] of Object.entries(t.secoes || {})) { const a = agg[s] = agg[s] || { a: 0, t: 0 }; a.a += v.a; a.t += v.t; }
+  return Object.entries(agg).map(([s, v]) => ({ s, p: Math.round(v.a / v.t * 100), t: v.t })).sort((a, b) => a.p - b.p || b.t - a.t);
+}
+const barras = (rows) => `<div class="bars">${rows.map(r => `<div class="r"><span>${esc(r.rot)}</span><div class="t"><i class="${r.cls || ""}" style="width:${Math.max(0, Math.min(100, r.p))}%"></i></div><b>${esc(r.val)}</b></div>`).join("")}</div>`;
+
+/* ---------- telas ---------- */
+function prazosFuturos() { return PRZ.filter(p => p && p.data && diasAte(p.data) >= 0).sort((a, b) => a.data < b.data ? -1 : 1); }
+function linhaPrazo(p) {
+  const n = diasAte(p.data);
+  return `<div class="item"><div class="grow"><strong>${esc(p.titulo)}</strong><div class="muted">${br(p.data)}</div></div><span class="pill ${n <= 7 ? "bad" : "n"}">${n === 0 ? "hoje" : n === 1 ? "amanhã" : "faltam " + n + " dias"}</span></div>`;
+}
+const V = {};
+V.inicio = () => {
+  const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
+  const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 3);
+  app.innerHTML = `${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
+  <div class="grid">
+   <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
+   <div class="stat"><b>${D.tentativas.length}</b><span>quizzes feitos</span></div>
+   <div class="stat"><b>${venc.length}</b><span>erros para revisar hoje</span></div>
+   <div class="stat"><b>${D.tentativas.reduce((a, t) => a + (t.acertosNoChute || 0), 0)}</b><span>acertos no chute</span></div></div>
+  <div class="card"><h2>Revisão rápida dos erros</h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
+  ${pz.length ? `<div class="card"><h2>Próximos prazos</h2>${pz.map(linhaPrazo).join("")}<div class="row"><a class="btn sm" href="#prazos">Ver todos</a></div></div>` : ""}
+  <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. Em vermelho, abaixo de 60%.</p>${barras(rx.slice(0, 12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}
+   ${rx.length > 12 ? `<details><summary class="muted">Ver todas as ${rx.length} seções</summary>${barras(rx.slice(12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}</details>` : ""}` : `<p class="muted">Faça um quiz para ver o acerto por seção.</p>`}</div>
+  ${!D.tentativas.length ? `<div class="card"><h2>Como começar</h2><p>Escolha um quiz em <a href="#quizzes">Quizzes</a>. Tudo o que você fizer fica salvo só neste aparelho. Ninguém mais vê.</p></div>` : ""}`;
+};
+function ultimaTent(id) { return D.tentativas.filter(t => t.quiz === id).sort((a, b) => a.quando < b.quando ? 1 : -1)[0]; }
+function botoesQuiz(q) {
+  const p = D.progresso[q.id];
+  const resp = p ? (p.ans || []).filter(a => a !== null && a !== undefined).length : 0;
+  return `${p ? `<button class="btn main sm" data-cont="${esc(q.id)}">Continuar ${p.modo === "prova" ? "prova" : "estudo"} (${resp}/${q.questoes.length})</button>` : ""}
+  <button class="btn ${p ? "" : "main "}sm" data-play="${esc(q.id)}|estudo">Modo estudo</button><button class="btn sm" data-play="${esc(q.id)}|prova">⏱ Modo prova</button>`;
+}
+function linhaQuiz(q) {
+  const u = ultimaTent(q.id);
+  return `<div class="item"><div class="grow"><span class="code">${esc(q.id)}</span><strong>${esc(q.titulo)}</strong>
+   <div class="muted">${q.questoes.length} questões · ${q.questoes[0].o.length} alternativas${q.ordemFixa ? " · ordem fixa (prova real)" : ""}${u ? " · última: " + u.acertos + "/" + u.total + " em " + br(u.data) : ""}</div>
+   <div class="row" style="margin-top:6px">${botoesQuiz(q)}</div></div></div>`;
+}
+V.quizzes = () => {
+  app.innerHTML = `<div class="card"><h2>Quizzes</h2>${LISTA.length ? LISTA.map(linhaQuiz).join("") : `<p class="muted">Nenhum quiz encontrado.</p>`}</div>
+  <div class="card"><h2>Como funciona</h2><p class="muted"><b>Modo estudo:</b> dica opcional e correção logo após cada resposta.<br><b>Modo prova:</b> sem dica e sem correção até o fim, com cronômetro e tempo-alvo.<br>Nos dois: alternativas embaralhadas a cada tentativa, ✕ para riscar alternativa, botão Chutei e progresso salvo a cada resposta.</p></div>`;
+};
+V.quiz = (q) => {
+  const ts = D.tentativas.filter(t => t.quiz === q.id).sort((a, b) => a.quando < b.quando ? 1 : -1).slice(0, 5);
+  app.innerHTML = `<div class="card"><span class="code">${esc(q.id)}</span><h2 style="margin-top:8px">${esc(q.titulo)}</h2>
+  <p class="muted">${q.questoes.length} questões · tempo-alvo no modo prova: ${mm(q.questoes.length * (+q.minq || MINQ) * 60)} (${virg(+q.minq || MINQ)} min por questão)${q.ordemFixa ? " · ordem das questões fixa" : ""}</p>
+  <div class="row">${botoesQuiz(q)}</div>
+  ${ts.length ? `<h3 style="font-size:16px;margin:16px 0 4px">Suas últimas tentativas</h3>${ts.map(t => `<div class="item"><div class="grow">${br(t.data)} · ${t.modo === "prova" ? "prova" : "estudo"} · <b>${t.acertos}/${t.total}</b> · ${mm(t.tempo || 0)}${t.acertosNoChute ? " · " + t.acertosNoChute + " no chute" : ""}</div></div>`).join("")}` : ""}
+  <div class="row"><a class="btn sm" href="#quizzes">Todos os quizzes</a></div></div>`;
+};
+let filtroErro = "", filtroTipo = "";
+V.erros = () => {
+  const f = filtroErro.toLowerCase();
+  const lista = D.erros.filter(e => (!filtroTipo || e.tipo === filtroTipo || (filtroTipo === "revisar" && ativo(e)))
+    && (!f || [e.codigo, e.assunto, e.enunciado, e.explicacao, e.quiz].join(" ").toLowerCase().includes(f))).sort((a, b) => (a.data || "") < (b.data || "") ? 1 : -1);
+  const ops = [["", "Todos"], ["revisar", "Em revisão"], ["erro", "Erros"], ["erro no chute", "Erros no chute"], ["acerto no chute", "Acertos no chute"], ["em branco", "Em branco"]];
+  app.innerHTML = `<div class="card"><h2>Caderno de erros</h2>
+  <div class="f2"><div><label for="busca">Buscar</label><input id="busca" type="search" placeholder="Código ou assunto" value="${esc(filtroErro)}"></div>
+  <div><label for="tipo">Mostrar</label><select id="tipo">${ops.map(([v, t]) => `<option value="${v}" ${v === filtroTipo ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
+  <p class="muted">${lista.length} registro(s) · ${D.erros.filter(ativo).length} em revisão</p><div id="lista">
+  ${lista.slice(0, 200).map(e => `<details class="item"><summary><span class="code">${esc(e.codigo)}</span><strong>${esc(e.assunto || e.quiz)}</strong> <span class="pill ${e.tipo === "acerto no chute" ? "ch" : e.tipo === "em branco" ? "n" : "bad"}">${esc(e.tipo)}</span>${e.vezes > 1 ? ` <span class="pill n">${e.vezes}x</span>` : ""}
+   <div class="muted">${br(e.data)} · ${ativo(e) ? "próxima revisão: " + br(proxRev(e)) : "revisão concluída"}</div></summary>
+   <p style="white-space:pre-line">${esc(e.enunciado)}</p><p class="muted">Marquei: ${esc(e.marquei)}<br>Certo: ${esc(e.certo)}</p>${e.explicacao ? `<p>${esc(e.explicacao)}</p>` : ""}
+   <div class="row"><button class="btn sm perigo" data-apaga="${esc(e.id)}">Apagar registro</button></div></details>`).join("") || `<p class="muted">Nenhum registro.</p>`}
+  ${lista.length > 200 ? `<p class="muted">Mostrando 200 de ${lista.length}. Use a busca.</p>` : ""}</div></div>`;
+};
+V.prazos = () => {
+  const fut = prazosFuturos(), pas = PRZ.filter(p => p && p.data && diasAte(p.data) < 0).sort((a, b) => a.data < b.data ? 1 : -1);
+  app.innerHTML = `<div class="card"><h2>Prazos e provas</h2>${fut.length ? fut.map(linhaPrazo).join("") : `<p class="muted">Nenhum prazo pela frente.</p>`}<p class="muted">Em vermelho: 7 dias ou menos.</p></div>
+  ${pas.length ? `<div class="card"><h2>Já passaram</h2>${pas.map(p => `<div class="item"><div class="grow">${esc(p.titulo)}<div class="muted">${br(p.data)}</div></div></div>`).join("")}</div>` : ""}`;
+};
+V.taf = () => {
+  const reg = D.taf.registros.slice().sort((a, b) => a.data < b.data ? -1 : 1), M = D.taf.metas;
+  const ult = k => { for (let i = reg.length - 1; i >= 0; i--) if (reg[i][k] !== undefined && reg[i][k] !== null) return reg[i][k]; };
+  app.innerHTML = `<div class="card"><h2>Treino do TAF</h2><div class="grid" style="margin:0">${TESTES.map(([k, n, u]) => {
+    const v = ult(k), ok = v !== undefined && v >= M[k];
+    return `<div class="stat"><b style="${v === undefined ? "" : ok ? "color:var(--okb)" : "color:var(--badb)"}">${v === undefined ? "-" : esc(v)}</b><span>${n}: meta ${esc(M[k])} ${u}${v === undefined ? "" : ok ? " ✓" : " · faltam " + (M[k] - v)}</span></div>`;
+  }).join("")}</div></div>
+  ${TESTES.map(([k, n, u]) => {
+    const pts = reg.filter(r => r[k] !== undefined && r[k] !== null).slice(-10);
+    return pts.length ? `<div class="card"><h2>${n}</h2>${barras(pts.map(r => ({ rot: br(r.data).slice(0, 5), p: M[k] ? r[k] / M[k] * 100 : 0, val: r[k], cls: r[k] >= M[k] ? "ok" : "" })))}<p class="muted">Barra cheia = meta (${esc(M[k])} ${u}).</p></div>` : "";
+  }).join("")}
+  <div class="card"><h2>Registrar treino</h2><form id="ftaf"><div class="f2"><div><label for="t_data">Data</label><input id="t_data" type="date" value="${hoje()}" required></div>
+  ${TESTES.map(([k, n, u]) => `<div><label for="t_${k}">${n} (${u})</label><input id="t_${k}" type="number" inputmode="numeric" min="0" step="1"></div>`).join("")}</div>
+  <div class="row"><button class="btn main">Salvar treino</button></div></form>
+  ${reg.length ? `<details style="margin-top:12px"><summary class="muted">Ver registros (${reg.length})</summary>${reg.slice().reverse().map(r => `<div class="item"><div class="grow">${br(r.data)} · ${TESTES.filter(([k]) => r[k] !== undefined && r[k] !== null).map(([k, n]) => n.split(" ")[0] + ": " + esc(r[k])).join(" · ")}</div><button class="btn sm" data-deltaf="${esc(r.id)}" aria-label="Apagar registro">✕</button></div>`).join("")}</details>` : ""}</div>
+  <div class="card"><h2>Minhas metas</h2><form id="fmetas"><div class="f2">${TESTES.map(([k, n, u]) => `<div><label for="m_${k}">${n} (${u})</label><input id="m_${k}" type="number" inputmode="numeric" min="1" step="1" value="${esc(M[k])}" required></div>`).join("")}</div>
+  <div class="row"><button class="btn sm">Salvar metas</button></div></form><p class="muted">Confira as metas do seu edital (variam por sexo e idade).</p></div>`;
+};
+V.materiais = () => {
+  const lista = MAT.filter(m => m && m.codigo).slice().sort((a, b) => String(a.codigo) < String(b.codigo) ? -1 : 1);
+  const links = (m, rx, nome) => Object.keys(m).filter(k => rx.test(k) && url(m[k])).sort().map((k, i, a) => `<a class="btn sm" href="${esc(m[k])}" target="_blank" rel="noopener">${nome}${a.length > 1 ? " " + (i + 1) : ""}</a>`).join("");
+  app.innerHTML = `<div class="card"><h2>Materiais</h2>${lista.map(m => {
+    const qs = LISTA.filter(q => base(q.id) === String(m.codigo).toUpperCase());
+    return `<div class="item"><div class="grow"><span class="code">${esc(m.codigo)}</span><strong>${esc(m.titulo)}</strong><div class="row" style="margin-top:6px">
+    ${links(m, /^ficha/, "Ficha")}${links(m, /^mapa/, "Mapa")}${links(m, /^leiseca/, "Lei seca")}
+    ${qs.map((q, i) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${qs.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div></div></div>`;
+  }).join("") || `<p class="muted">Nenhum material cadastrado.</p>`}</div><p class="muted">Fichas, mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
+};
+V.backup = () => {
+  app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
+  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com suas tentativas, caderno de erros, revisões, quizzes em andamento e treinos do TAF.</p>
+  <div class="row"><button class="btn main" data-act="baixar">Baixar backup</button></div></div>
+  <div class="card"><h2>Restaurar backup</h2><p class="muted">Escolha um arquivo baixado antes. Ele substitui o progresso atual deste aparelho.</p>
+  <label for="arq">Arquivo de backup</label><input id="arq" type="file" accept=".json,application/json"></div>
+  <div class="card"><h2>Neste aparelho</h2><p class="muted">${D.tentativas.length} tentativa(s), ${D.erros.length} registro(s) no caderno, ${Object.keys(D.progresso).length} quiz(zes) em andamento, ${D.taf.registros.length} treino(s).</p>
+  <div class="row"><button class="btn sm perigo" data-act="zerar">Apagar meu progresso</button></div></div>`;
+};
+
+/* ---------- navegação ---------- */
+let view = "inicio";
+function render() {
+  document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + (view === "quiz" ? "quizzes" : view) ? "page" : "false"));
+  if (play) return play.fim ? telaResultado() : telaQuestao();
+  if (view.startsWith("quiz-")) { const q = quizPorHash(view.slice(5)); if (q) return V.quiz(q); view = "quizzes"; }
+  (V[view] || V.inicio)();
+}
+function rota() {
+  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if (play) encerra();
+  view = TABS.includes(h) ? h : h.startsWith("quiz-") ? h : "inicio";
+  render(); scrollTo({ top: 0 });
+}
+addEventListener("hashchange", rota);
+document.getElementById("nav").addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); rota(); } });
+function abre(s) { play = s; render(); scrollTo({ top: 0 }); }
+
+/* ---------- ações ---------- */
+app.addEventListener("click", e => {
+  const b = e.target.closest("button,a"); if (!b) return;
+  const ds = b.dataset;
+  if (ds.play) { const [id, modo] = ds.play.split("|"); const q = QUIZ[id]; if (!q) return; if (D.progresso[id] && !confirm("Você tem este quiz em andamento. Começar de novo e descartar o andamento?")) return; delete D.progresso[id]; abre(novaSessao(q, modo)); salvaProgresso(); return; }
+  if (ds.cont) { const q = QUIZ[ds.cont]; if (q) abre(novaSessao(q, "estudo", D.progresso[ds.cont])); return; }
+  if (ds.act === "revisar") { const its = D.erros.filter(vencido).sort((a, b) => proxRev(a) < proxRev(b) ? -1 : 1).slice(0, 40).map(itemDoErro); if (its.length) abre(sessaoAvulsa("Revisão rápida", "revisao", its)); return; }
+  if (ds.apaga) { if (confirm("Apagar este registro do caderno?")) { D.erros = D.erros.filter(x => x.id !== ds.apaga); salva(); render(); } return; }
+  if (ds.deltaf) { D.taf.registros = D.taf.registros.filter(x => x.id !== ds.deltaf); salva(); render(); return; }
+  if (ds.act === "baixar") return baixar();
+  if (ds.act === "zerar") { if (confirm("Apagar todo o seu progresso deste aparelho? Baixe um backup antes, se quiser guardar.")) { D = vazio(); salva(); render(); } return; }
+  if (!play) return;
+  const i = play.i, it = play.items[i];
+  if (ds.act === "sairlink") { play = null; if (b.getAttribute("href") === location.hash) { e.preventDefault(); rota(); } return; }
+  if (ds.risc !== undefined) { const k = +ds.risc, r = play.risc[i]; const p = r.indexOf(k); p < 0 ? r.push(k) : r.splice(p, 1); salvaProgresso(); return telaQuestao(); }
+  if (ds.alt !== undefined && !b.disabled) {
+    const k = +ds.alt;
+    play.ans[i] = prova() && play.ans[i] === k ? null : k;
+    play.hint = false;
+    if (play.modo === "revisao" && it.erroId) marcaRev(it.erroId, k === it.c);
+    salvaProgresso(); return telaQuestao();
+  }
+  if (ds.ir !== undefined) { play.i = +ds.ir; play.confirmar = false; salvaProgresso(); telaQuestao(); return scrollTo({ top: 0 }); }
+  if (ds.act === "mostrar") { play.show[i] = true; return telaQuestao(); }
+  if (ds.flash !== undefined) { const ok = ds.flash === "1"; (play.flashOk = play.flashOk || [])[i] = ok; play.ans[i] = ok ? -1 : -2; marcaRev(it.erroId, ok); return avanca(); }
+  if (ds.act === "dica") { play.hint = !play.hint; return telaQuestao(); }
+  if (ds.act === "chute") { play.chute[i] = !play.chute[i]; salvaProgresso(); return telaQuestao(); }
+  if (ds.act === "ant") { play.i--; play.confirmar = false; salvaProgresso(); telaQuestao(); return scrollTo({ top: 0 }); }
+  if (ds.act === "prox") return avanca();
+  if (ds.act === "fim") { play.confirmar = true; telaQuestao(); return document.querySelector(".aviso")?.scrollIntoView({ block: "center" }); }
+  if (ds.act === "volta") { play.confirmar = false; return telaQuestao(); }
+  if (ds.act === "confirma") { finaliza(); return scrollTo({ top: 0 }); }
+  if (ds.act === "refazer") { const its = play.items.filter((x, k) => !x.flash && (!play.ok[k] || play.chute[k])).map(x => ({ ...x })); abre(sessaoAvulsa(play.titulo + " (refazendo)", "refazer", its, play.qid)); return; }
+  if (ds.act === "sair") { encerra(); render(); return scrollTo({ top: 0 }); }
+});
+function avanca() {
+  if (play.i + 1 < play.items.length) { play.i++; play.hint = false; salvaProgresso(); telaQuestao(); }
+  else finaliza();
+  scrollTo({ top: 0 });
+}
+app.addEventListener("input", e => {
+  if (e.target.id === "busca") { filtroErro = e.target.value; const pos = e.target.selectionStart; V.erros(); const n = document.getElementById("busca"); n.focus(); n.setSelectionRange(pos, pos); }
+});
+app.addEventListener("change", e => {
+  if (e.target.id === "tipo") { filtroTipo = e.target.value; V.erros(); }
+  if (e.target.id === "arq") restaurar(e.target.files[0]);
+});
+app.addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if (e.target.id === "ftaf") {
+    const r = { id: uid(), data: v("t_data") }; let tem = false;
+    for (const [k] of TESTES) { const x = v("t_" + k); if (x !== "") { r[k] = Math.max(0, Math.round(+x)); tem = true; } }
+    if (!tem) return aviso("Preencha pelo menos um teste.");
+    D.taf.registros.push(r); salva(); render(); aviso("Treino salvo.");
+  }
+  if (e.target.id === "fmetas") {
+    for (const [k] of TESTES) { const x = +v("m_" + k); if (x > 0) D.taf.metas[k] = Math.round(x); }
+    salva(); render(); aviso("Metas salvas.");
+  }
+});
+
+/* ---------- backup ---------- */
+function baixar() {
+  const blob = new Blob([JSON.stringify({ app: "central-estudos", versao: 1, exportado: new Date().toISOString(), dados: D }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "backup-central-estudos-" + hoje() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function restaurar(f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const o = JSON.parse(r.result), d = o && o.app === "central-estudos" ? o.dados : null;
+      if (!d) throw 0;
+      const n = normaliza(d);
+      if (!confirm(`Restaurar backup de ${br((o.exportado || "").slice(0, 10)) || "data desconhecida"}? Ele tem ${n.tentativas.length} tentativa(s) e ${n.erros.length} registro(s) no caderno e vai substituir o progresso atual.`)) return render();
+      D = n; salva(); render(); aviso("Backup restaurado.");
+    } catch (e) { aviso("Esse arquivo não é um backup da Central de Estudos."); render(); }
+  };
+  r.readAsText(f);
+}
+
+/* ---------- tema ---------- */
+const temaBtn = document.getElementById("tema");
+function mostraTema() { const t = document.documentElement.dataset.theme; temaBtn.textContent = "Tema: " + (t === "light" ? "claro" : t === "dark" ? "escuro" : "automático"); }
+temaBtn.addEventListener("click", () => {
+  const ord = [undefined, "light", "dark"], t = document.documentElement.dataset.theme;
+  const nt = ord[(ord.indexOf(t) + 1) % 3];
+  if (nt) document.documentElement.dataset.theme = nt; else delete document.documentElement.dataset.theme;
+  try { nt ? localStorage.setItem(KEY_TEMA, nt) : localStorage.removeItem(KEY_TEMA); } catch (e) { }
+  mostraTema();
+});
+mostraTema();
+
+/* ---------- início ---------- */
+carregaConteudo().then(rota);
+})();

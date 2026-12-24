@@ -1,0 +1,709 @@
+{
+ "titulo": "Prova real CETAP 2025 - Guarda Municipal de Marituba (Tipo 1)",
+ "criado": "2026-12-23",
+ "ordemFixa": true,
+ "minq": 4.2,
+ "fonte": "Concurso 001/2025, gabarito oficial definitivo",
+ "questoes": [
+  {
+   "s": "NC01",
+   "t": "Português: análise linguística",
+   "q": "(Questão 01) Omar Khayyam: “Por mais seguro e firme que sejas, cuida para não causares dano a ninguém; que ninguém precise sofrer o peso da tua cólera. Se o desejo de paz eterna existe dentro de ti, sofre sozinho, sem que possam, ó vítima, chamar-te de algoz.”\nTodas as alternativas estão corretas, EXCETO:",
+   "o": [
+    "“Vítima” e “algoz” são antônimos.",
+    "“Seguro” e “firme” exercem função sintática de predicativo do sujeito.",
+    "“Vítima” e “cólera”, como todas as proparoxítonas, são acentuadas.",
+    "A ausência do acento grave em “dano a ninguém” é erro de regência."
+   ],
+   "c": 3,
+   "h": "Pense se a palavra “ninguém” aceita artigo feminino antes dela.",
+   "e": "Não há crase antes de “ninguém”: é pronome indefinido e não admite artigo. Então a ausência do acento grave está correta, e a afirmação é a falsa. As demais estão certas: vítima x algoz são opostos, “seguro e firme” se referem ao sujeito (tu) por meio do verbo de ligação “sejas”, e toda proparoxítona é acentuada."
+  },
+  {
+   "s": "NC01",
+   "t": "Português: interpretação",
+   "q": "(Questão 02) Sammy Davis Jr: “Minha celebridade permite que eu seja insultado em lugares onde nenhum negro tem esperança de ser insultado.”\nA frase do cantor, dançarino e ator norte-americano traz implícita uma denúncia de restrição espacial por questão:",
+   "o": [
+    "de raça.",
+    "de gênero.",
+    "de orientação sexual.",
+    "de acessibilidade arquitetônica."
+   ],
+   "c": 0,
+   "h": "Que palavra da frase indica o grupo que sofre a restrição de lugares?",
+   "e": "A palavra “negro” mostra que a restrição de acesso a lugares é racial: a fama permitia a ele entrar onde negros eram barrados."
+  },
+  {
+   "s": "NC01",
+   "t": "Português: morfologia",
+   "q": "(Questão 03) Sammy Davis Jr: “Minha celebridade permite que eu seja insultado em lugares onde nenhum negro tem esperança de ser insultado.”\nAssinale a afirmação INCOMPATÍVEL com a classificação morfológica das palavras da frase:",
+   "o": [
+    "“Negro” é um substantivo comum, primitivo.",
+    "“Ser” é verbo regular no infinitivo.",
+    "“Onde” é um pronome relativo.",
+    "“Minha” e “nenhum” são pronomes adjetivos."
+   ],
+   "c": 1,
+   "h": "Conjugue o verbo da alternativa no presente: o radical se mantém?",
+   "e": "“Ser” é verbo irregular (anômalo): sou, és, é, fui. Por isso a afirmação de que é regular está errada. “Onde” retoma “lugares” (pronome relativo) e “minha”/“nenhum” acompanham substantivos (pronomes adjetivos)."
+  },
+  {
+   "s": "NC01",
+   "t": "Português: interpretação e semântica",
+   "q": "(Questão 04) Oscar Wilde: “Há momentos em que é preciso escolher entre viver a própria vida de maneira plena, inteira, completa, ou prolongar a existência degradante, vazia e falsa que o mundo, em sua hipocrisia, nos impõe.”\nJulgue os itens em C (certo) ou E (errado):\nI. Autogerência existencial é o tema da citação.\nII. A partícula “ou” denota alternância.\nIII. “Viver a vida plena” é um pleonasmo.\nIV. Os adjetivos ligados “à vida” e “à existência” são semanticamente antitéticos.\nV. O emprego das vírgulas obedeceu ao padrão culto da língua.\nA sequência correta é:",
+   "o": [
+    "C-C-C-C-C.",
+    "C-E-C-C-C.",
+    "C-C-E-E-C.",
+    "E-E-C-C-E."
+   ],
+   "c": 0,
+   "h": "Releia cada item com calma: a banca considerou que todos se sustentam.",
+   "e": "Gabarito definitivo: todos certos. I: o tema é escolher como conduzir a própria existência. II: “ou” liga duas opções que se excluem. III: “viver a vida” repete a mesma ideia (pleonasmo). IV: plena, inteira, completa x degradante, vazia, falsa são opostos (antítese). V: as vírgulas separam adjetivos coordenados e o aposto “em sua hipocrisia”."
+  },
+  {
+   "s": "NC01",
+   "t": "Português: conectivos",
+   "q": "(Questão 05) Omar Khayyam: “Por mais seguro e firme que sejas, cuida para não causares dano a ninguém; que ninguém precise sofrer o peso da tua cólera. Se o desejo de paz eterna existe dentro de ti, sofre sozinho, sem que possam, ó vítima, chamar-te de algoz.”\nOs conectivos “para” e “se” podem ser substituídos, sem alteração de sentido, por:",
+   "o": [
+    "a fim de, caso.",
+    "que, não obstante.",
+    "logo, caso.",
+    "todavia, mesmo."
+   ],
+   "c": 0,
+   "h": "Identifique a ideia de cada conectivo: um indica objetivo, o outro indica hipótese.",
+   "e": "“Para” indica finalidade (= a fim de) e “se” indica condição (= caso). “Logo” é conclusão; “todavia” e “não obstante” são adversativos."
+  },
+  {
+   "s": "NC08",
+   "t": "Matemática: velocidade média",
+   "q": "(Questão 06) Duas pessoas começaram juntas uma maratona de 42 km. A primeira percorreu em média 10,5 km por hora e demorou 4 horas para concluir. A segunda só concluiu 2 horas depois da chegada da primeira. A velocidade média da segunda pessoa foi:",
+   "o": [
+    "10,0 km/h.",
+    "7,0 km/h.",
+    "6,0 km/h.",
+    "8,5 km/h."
+   ],
+   "c": 1,
+   "h": "Some as horas da segunda pessoa e divida a distância por esse tempo.",
+   "e": "A segunda levou 4 + 2 = 6 horas. Velocidade = 42 ÷ 6 = 7 km/h."
+  },
+  {
+   "s": "NC08",
+   "t": "Matemática: proporcionalidade",
+   "q": "(Questão 07) Três guardas realizam uma tarefa em 4 horas de trabalho. Quatro guardas, com a mesma capacidade, realizariam essa mesma tarefa em:",
+   "o": [
+    "3h00.",
+    "5h20.",
+    "12h00.",
+    "5h33."
+   ],
+   "c": 0,
+   "h": "Mais pessoas, menos tempo: é direta ou inversa?",
+   "e": "Grandezas inversamente proporcionais: 3 × 4 = 12 horas de trabalho no total; 12 ÷ 4 guardas = 3 horas."
+  },
+  {
+   "s": "NC08",
+   "t": "Matemática: porcentagem",
+   "q": "(Questão 08) Dez amigos pediram 5 pizzas, uma de cada sabor (calabresa, 4 queijos, frango com catupiry, margherita e pepperoni), do mesmo tamanho, com 8 pedaços iguais cada. Rafael comeu 4 pedaços, um de cada pizza, exceto a de pepperoni. O percentual que ele comeu da pizza de calabresa corresponde a:",
+   "o": [
+    "12,50%.",
+    "20,00%.",
+    "10,00%.",
+    "15,00%."
+   ],
+   "c": 0,
+   "h": "Quantos pedaços de calabresa ele comeu, de quantos?",
+   "e": "Ele comeu 1 dos 8 pedaços da calabresa: 1/8 = 12,5%."
+  },
+  {
+   "s": "NC08",
+   "t": "Estatística: moda, média e mediana",
+   "q": "(Questão 09) Número de ocorrências de um posto da guarda civil:\njan/25: 400 · fev/25: 520 · mar/25: 460 · abr/25: 380 · mai/25: 400 · jun/25: 240\nOs valores da moda, da média e da mediana são, respectivamente:",
+   "o": [
+    "400, 400 e 400.",
+    "380, 400 e 520.",
+    "520, 400 e 380.",
+    "400, 380 e 520."
+   ],
+   "c": 0,
+   "h": "Para a mediana, ponha os 6 valores em ordem e faça a média dos dois do meio.",
+   "e": "Moda: 400 (aparece duas vezes). Média: 2.400 ÷ 6 = 400. Mediana: em ordem (240, 380, 400, 400, 460, 520), os dois do meio são 400 e 400, então 400."
+  },
+  {
+   "s": "NC08",
+   "t": "Matemática financeira: juros compostos",
+   "q": "(Questão 10) Uma senhora aplicou R$ 20.000,00 a 2% ao mês, em juros compostos, por 2 meses. O valor dos juros é de:",
+   "o": [
+    "R$ 200,00.",
+    "R$ 20.800,00.",
+    "R$ 808,00.",
+    "R$ 800,00."
+   ],
+   "c": 2,
+   "h": "Calcule o montante com (1,02)² e subtraia o capital.",
+   "e": "Montante = 20.000 × 1,02² = 20.000 × 1,0404 = 20.808. Juros = 20.808 − 20.000 = R$ 808. R$ 800 seria juros simples."
+  },
+  {
+   "s": "NC02",
+   "t": "Windows 11",
+   "q": "(Questão 11) No Windows 11, qual funcionalidade permite encaixar janelas abertas em layouts predefinidos, como dividir a tela ao meio, em três ou quatro seções, conforme o tamanho e a resolução da tela?",
+   "o": [
+    "Central de Ações.",
+    "Cortana.",
+    "Snap Layouts.",
+    "Aero Snap."
+   ],
+   "c": 2,
+   "h": "É um recurso novo do Windows 11 que aparece ao passar o mouse no botão maximizar.",
+   "e": "Snap Layouts (Windows + Z ou passando o mouse no botão maximizar) mostra os modelos de divisão. Aero Snap é o encaixe antigo, do Windows 7, só arrastando a janela para a borda."
+  },
+  {
+   "s": "NC02",
+   "t": "Excel: ÍNDICE e CORRESP",
+   "q": "(Questão 12) No Excel 2016, a planilha tem, nas linhas 2 a 6: coluna B (Descrição) e coluna C (Preço):\nPão com Manteiga, R$ 2,50 · Pão com Queijo, R$ 5,00 · Cafezinho, R$ 3,00 · Café com Leite, R$ 5,00 · Suco de laranja, R$ 7,00\nNa célula B7 foi digitada =ÍNDICE(B2:B6; CORRESP(MÍNIMO(C2:C6); C2:C6; 0)). O resultado é:",
+   "o": [
+    "R$ 2,50",
+    "Suco de Laranja",
+    "Pão com Manteiga",
+    "R$ 7,00"
+   ],
+   "c": 2,
+   "h": "Resolva de dentro para fora: MÍNIMO, depois CORRESP, depois ÍNDICE.",
+   "e": "MÍNIMO(C2:C6) = 2,50. CORRESP acha 2,50 na posição 1 do intervalo. ÍNDICE(B2:B6; 1) devolve o 1º item da coluna B: Pão com Manteiga."
+  },
+  {
+   "s": "NC02",
+   "t": "Word: Mala Direta",
+   "q": "(Questão 13) Funcionalidade do Word 2016 usada para criar documentos personalizados em massa, como cartas, etiquetas ou e-mails, combinando um modelo com dados de uma fonte externa (por exemplo, Excel):",
+   "o": [
+    "Sumário Automático.",
+    "Mala Direta.",
+    "Campos de Formulário.",
+    "Controle de Alterações."
+   ],
+   "c": 1,
+   "h": "Fica na guia Correspondências.",
+   "e": "Mala Direta (guia Correspondências) junta um modelo com uma lista de dados. Sumário fica em Referências e Controlar Alterações em Revisão."
+  },
+  {
+   "s": "NC02",
+   "t": "Windows: Firewall",
+   "q": "(Questão 14) Qual comando no Windows 10 abre a interface de configuração do Firewall do Windows, permitindo configurar permissões de entrada e saída de programas na rede?",
+   "o": [
+    "ipconfig",
+    "fw.mod",
+    "tracert",
+    "firewall.cpl"
+   ],
+   "c": 3,
+   "h": "Arquivos .cpl são itens do Painel de Controle.",
+   "e": "firewall.cpl abre o Firewall do Windows Defender no Painel de Controle. ipconfig mostra a configuração de IP e tracert traça a rota até um endereço."
+  },
+  {
+   "s": "NC02",
+   "t": "Windows: exclusão",
+   "q": "(Questão 15) Um usuário com direito total de administrador numa pasta do Windows seleciona um arquivo e pressiona SHIFT+DELETE. O que acontece com o arquivo?",
+   "o": [
+    "Será feita uma cópia do arquivo na pasta \"backup\" do Windows.",
+    "O arquivo será excluído do sistema sem passar pela Lixeira do Windows.",
+    "O arquivo será movido para a pasta \"temp\" do Windows.",
+    "Irá para a Lixeira do Windows e poderá ser recuperado."
+   ],
+   "c": 1,
+   "h": "Releia na NC02 a pegadinha da Lixeira.",
+   "e": "Shift + Delete exclui definitivamente, sem passar pela Lixeira (o Windows pede confirmação). Delete sozinho manda para a Lixeira."
+  },
+  {
+   "s": "MG02",
+   "t": "RJU: proibições e penalidades",
+   "q": "(Questão 16) Antonieta, servidora municipal ocupante de cargo efetivo, ausentou-se do serviço durante o expediente, sem prévia autorização do superior imediato. Conforme a Lei municipal nº 036/1998:",
+   "o": [
+    "Antonieta violou proibição legal e está sujeita à penalidade de suspensão.",
+    "Antonieta violou proibição legal e está sujeita à penalidade de advertência.",
+    "A conduta de Antonieta é atípica e não está sujeita a penalidade disciplinar.",
+    "Antonieta violou proibição legal e está sujeita à penalidade de demissão."
+   ],
+   "c": 1,
+   "h": "Veja o art. 129, I, e qual penalidade o art. 141 manda aplicar aos primeiros incisos.",
+   "e": "Ausentar-se sem autorização é proibição do art. 129, I. O art. 141 manda aplicar advertência às violações dos incisos I a III. Na reincidência, vira suspensão (art. 142)."
+  },
+  {
+   "s": "MG01",
+   "t": "Lei 13.022: criação da guarda",
+   "q": "(Questão 17) Acerca da criação da guarda municipal, conforme a Lei nº 13.022/2014, é correto afirmar:",
+   "o": [
+    "Municípios limítrofes podem, mediante consórcio público, utilizar reciprocamente os serviços da guarda municipal de maneira compartilhada.",
+    "Em um Município de 150.000 habitantes, a guarda municipal deve ter efetivo de, no mínimo, 0,3% da população.",
+    "O Município pode criar sua guarda municipal por decreto do chefe do Poder Executivo.",
+    "O Município pode delegar ao Estado a competência para criar a guarda municipal."
+   ],
+   "c": 0,
+   "h": "Arts. 6º a 8º da Lei 13.022. Atenção à palavra “mínimo”.",
+   "e": "Art. 8º: limítrofes, mediante consórcio público, podem compartilhar a guarda. Os percentuais do art. 7º são limites MÁXIMOS, não mínimos. A criação é por lei (art. 6º), não por decreto."
+  },
+  {
+   "s": "MG03",
+   "t": "Lei 316: estrutura da guarda",
+   "q": "(Questão 18) De acordo com a Lei municipal nº 316/2015, NÃO integra a estrutura da Guarda Municipal de Marituba:",
+   "o": [
+    "Inspetoria Geral.",
+    "Diretoria de Assuntos Jurídicos.",
+    "Chefia de Divisão do Grupamento Ambiental.",
+    "Chefia de Divisão de Logística."
+   ],
+   "c": 1,
+   "h": "Veja a lista do art. 5º da Lei 316: ela tem Inspetoria, Gerências e Chefias de Divisão.",
+   "e": "O art. 5º lista Inspetoria Geral, Subinspetoria, Gerências (Administrativa, Operacional, Saúde, Corregedoria) e Chefias de Divisão (Pessoal, Inteligência, Planejamento, Logística, Grupamento Ambiental etc.). Não existe Diretoria de Assuntos Jurídicos."
+  },
+  {
+   "s": "MG01",
+   "t": "Lei 13.022: capacitação",
+   "q": "(Questão 19) Sobre a capacitação dos guardas municipais, conforme a Lei nº 13.022/2014:\nI. A capacitação deve ser específica, vedada a adaptação da matriz curricular nacional para formação em segurança pública elaborada pela Senasp.\nII. É facultada ao Município a criação de órgão de formação, treinamento e aperfeiçoamento, tendo como princípios norteadores os do art. 3º.\nIII. O Estado poderá, mediante convênio com os Municípios interessados, manter órgão de formação e aperfeiçoamento centralizado, em cujo conselho gestor seja assegurada a participação dos Municípios conveniados.\nEstão corretos:",
+   "o": [
+    "os itens I, II e III.",
+    "apenas os itens I e III.",
+    "apenas os itens I e II.",
+    "apenas os itens II e III."
+   ],
+   "c": 3,
+   "h": "Art. 11, parágrafo único: a matriz da Senasp é vedada ou permitida?",
+   "e": "O item I está errado: o art. 11, parágrafo único, diz que a matriz da Senasp PODERÁ ser adaptada. II (art. 12) e III (art. 12, § 2º) estão certos."
+  },
+  {
+   "s": "MG02",
+   "t": "RJU: proibições",
+   "q": "(Questão 20) De acordo com a Lei municipal nº 036/1998, a prática de comércio de compra e venda de bens ou serviços no recinto da repartição, por servidor público municipal:",
+   "o": [
+    "somente pode ser feita fora do horário normal de expediente.",
+    "é direito do servidor público municipal.",
+    "deverá ser autorizada pela autoridade máxima do órgão.",
+    "é proibida."
+   ],
+   "c": 3,
+   "h": "Procure no rol de proibições do art. 129.",
+   "e": "Praticar comércio de compra e venda no recinto da repartição está entre as proibições do servidor no RJU, sem exceção por horário ou autorização."
+  },
+  {
+   "s": "MG02",
+   "t": "RJU: provimento e requisitos",
+   "q": "(Questão 21) Renato, sem vínculo anterior com a administração municipal, foi nomeado para cargo em confiança, de livre nomeação e exoneração, em Marituba. Conforme a Lei municipal nº 036/1998:",
+   "o": [
+    "a nomeação de Renato se deu em caráter efetivo.",
+    "Renato necessariamente foi aprovado em concurso de provas ou de provas e títulos.",
+    "para ingressar no serviço público, Renato deve estar em gozo dos direitos políticos.",
+    "a nomeação não é forma de provimento, pois o provimento só ocorre com a posse."
+   ],
+   "c": 2,
+   "h": "Os requisitos básicos de investidura valem para qualquer cargo, efetivo ou em comissão.",
+   "e": "Gozo dos direitos políticos é requisito básico para investidura em qualquer cargo público. Cargo em comissão é de livre nomeação (não efetivo, sem concurso), e a nomeação é forma de provimento (art. 12)."
+  },
+  {
+   "s": "MG03",
+   "t": "Lei 316: competências",
+   "q": "(Questão 22) Sobre as competências específicas da Guarda Municipal de Marituba:\nI. Atuar, preventiva e permanentemente, no território do Município, para a proteção sistêmica da população que utiliza os bens, serviços e instalações municipais.\nII. Proteger o patrimônio ecológico, histórico, cultural, arquitetônico e ambiental do Município, inclusive adotando medidas educativas e preventivas.\nIII. Encaminhar ao Prefeito, diante de flagrante delito, o autor da infração, preservando o local do crime, quando possível e sempre que necessário.\nIV. Contribuir no estudo de impacto na segurança local, conforme plano diretor municipal, por ocasião da construção de empreendimentos de pequeno, médio e grande porte.\nEstão corretos, de acordo com a Lei municipal nº 316/2015, apenas os itens:",
+   "o": [
+    "I e III.",
+    "I, II e IV.",
+    "I e II.",
+    "III e IV."
+   ],
+   "c": 2,
+   "h": "Para quem a guarda encaminha o autor em flagrante? E o estudo de impacto vale para qual porte de empreendimento?",
+   "e": "III está errado: o autor é encaminhado ao DELEGADO DE POLÍCIA. IV está errado: o estudo de impacto é para empreendimentos de GRANDE porte. Corretos: I e II."
+  },
+  {
+   "s": "MG02",
+   "t": "RJU: reintegração",
+   "q": "(Questão 23) Joana teve sua demissão anulada por decisão judicial transitada em julgado e retornou ao cargo que ocupava. Conforme a Lei municipal nº 036/1998, Joana foi:",
+   "o": [
+    "colocada em disponibilidade.",
+    "reintegrada.",
+    "readaptada.",
+    "reconduzida."
+   ],
+   "c": 1,
+   "h": "Qual forma de provimento é a volta após demissão invalidada?",
+   "e": "Reintegração (art. 31): reinvestidura do estável no cargo anterior quando invalidada a demissão, com ressarcimento das vantagens."
+  },
+  {
+   "s": "MG03",
+   "t": "Lei 316: natureza e competência",
+   "q": "(Questão 24) Sobre a Guarda Municipal de Marituba, conforme a Lei municipal nº 316/2015, é correto afirmar:",
+   "o": [
+    "É subordinada ao Chefe de Gabinete do Prefeito e integra a Secretaria Especial de Governo.",
+    "Em razão da sua especificidade, não está sujeita aos princípios do art. 37 da Constituição Federal.",
+    "Tem competência geral de proteger os bens, serviços e logradouros públicos municipais e instalações do Município.",
+    "É instituição de caráter militar."
+   ],
+   "c": 2,
+   "h": "Releia o art. 1º da Lei 316.",
+   "e": "Art. 1º: instituição civil, uniformizada, armada, com competência geral de proteger bens, serviços, logradouros e instalações do Município, sujeita ao art. 37 da CF. É subordinada à Secretaria Municipal de Segurança Pública e Mobilidade Urbana (art. 3º)."
+  },
+  {
+   "s": "MG02",
+   "t": "RJU: licença à gestante",
+   "q": "(Questão 25) Cassandra, servidora municipal ocupante de cargo em comissão, deu à luz um natimorto. Conforme a Lei municipal nº 036/1998:",
+   "o": [
+    "Cassandra não terá direito à licença à gestante porque não ocupa cargo efetivo.",
+    "decorridos 30 dias do evento, a servidora será submetida a exame médico e, se julgada apta, reassumirá o exercício.",
+    "Cassandra não terá direito à licença porque a lei não contempla a hipótese de natimorto.",
+    "Cassandra terá direito à licença à gestante de 120 dias consecutivos, contados do evento, sem prejuízo da remuneração."
+   ],
+   "c": 1,
+   "h": "Veja os parágrafos do art. 218 do RJU.",
+   "e": "No caso de natimorto, o RJU prevê exame médico após 30 dias do evento; se apta, a servidora reassume. Não são os 120 dias da licença normal."
+  },
+  {
+   "s": "MG03",
+   "t": "Lei 316: controle",
+   "q": "(Questão 26) Sobre o acompanhamento do funcionamento da Guarda Municipal de Marituba, conforme o art. 8º da Lei municipal nº 316/2015, é correto afirmar:",
+   "o": [
+    "O controle interno será exercido pela Subinspetoria Geral.",
+    "O controle interno terá por finalidade a análise de conformidade das contratações realizadas pela Guarda.",
+    "O controle externo será exercido por Ouvidoria independente em relação à direção da guarda.",
+    "No controle externo, as denúncias sobre a conduta dos integrantes serão recebidas pela Chefia de Relações Comunitárias."
+   ],
+   "c": 2,
+   "h": "Mesma lógica do art. 13 da Lei 13.022: quem faz o controle interno e quem faz o externo?",
+   "e": "Controle interno = Corregedoria (apura infrações disciplinares). Controle externo = Ouvidoria, independente da direção da guarda, que recebe reclamações e denúncias."
+  },
+  {
+   "s": "MG02",
+   "t": "RJU: licença-prêmio",
+   "q": "(Questão 27) Evandro, servidor estável, completou 10 anos de serviço no Município e, no sexto ano, sofreu suspensão de 60 dias. Conforme a Lei municipal nº 036/1998:",
+   "o": [
+    "Evandro tem direito a três licenças-prêmio por assiduidade.",
+    "Evandro só tem direito a 4 meses de licença-prêmio, descontados os 60 dias de suspensão.",
+    "não será concedida licença-prêmio por assiduidade a Evandro.",
+    "Evandro tem direito aos 6 meses de licença-prêmio, pois a suspensão foi inferior a 90 dias."
+   ],
+   "c": 2,
+   "h": "Art. 101, I: o que acontece se houver suspensão no período aquisitivo?",
+   "e": "Art. 101, I: não se concede licença-prêmio a quem sofreu suspensão no período aquisitivo, qualquer que seja a duração."
+  },
+  {
+   "s": "MG02",
+   "t": "RJU: sindicância",
+   "q": "(Questão 28) Foi instaurada sindicância para apurar falta funcional de servidor estável. Conforme a Lei municipal nº 036/1998:",
+   "o": [
+    "da sindicância poderá resultar penalidade de suspensão de até 30 dias.",
+    "se da sindicância resultar demissão, ela será convertida em inquérito administrativo.",
+    "a instauração de sindicância ou processo disciplinar, diante de notícia de falta funcional, é facultativa.",
+    "da sindicância não poderá resultar arquivamento, pois a notícia deve ser apurada mesmo que o fato não configure infração."
+   ],
+   "c": 0,
+   "h": "Art. 155: quais são os três resultados possíveis da sindicância?",
+   "e": "Art. 155: a sindicância pode resultar em arquivamento, advertência ou suspensão de até 30 dias, ou abertura de inquérito. Demissão exige processo disciplinar (art. 156), e a apuração é obrigatória."
+  },
+  {
+   "s": "MG01",
+   "t": "Lei 13.022: carreira",
+   "q": "(Questão 29) De acordo com a Lei nº 13.022/2014, é correto afirmar:",
+   "o": [
+    "Deverá ser garantida a progressão funcional da carreira em todos os níveis.",
+    "Deverá ser observado percentual mínimo para o sexo feminino, definido em decreto do Chefe do Poder Executivo.",
+    "Deverá ser observado percentual mínimo para pretos, pardos, indígenas e quilombolas, definido em lei nacional.",
+    "A guarda com mais de 5 anos de funcionamento pode ser dirigida por profissional estranho aos seus quadros, com experiência em segurança pública."
+   ],
+   "c": 0,
+   "h": "Art. 15, §§ 1º a 3º.",
+   "e": "Art. 15, § 3º: garantida a progressão em todos os níveis. O percentual feminino é definido em LEI MUNICIPAL (§ 2º). Profissional estranho aos quadros só nos PRIMEIROS 4 anos (§ 1º)."
+  },
+  {
+   "s": "MG03",
+   "t": "Lei 316: requisitos de investidura",
+   "q": "(Questão 30) Carlos, 20 anos, 1,61 m, brasileiro nato, em gozo dos direitos políticos, com nível médio completo e sem habilitação para conduzir veículos. De acordo com a redação atual da Lei municipal nº 316/2015, Carlos não poderá investir no cargo de Guarda Municipal porque:",
+   "o": [
+    "não possui habilitação nacional para condução de veículos de, no mínimo, Categoria B.",
+    "não tem a altura mínima de 1,65 m.",
+    "não possui nível superior.",
+    "não possui 21 anos completos."
+   ],
+   "c": 0,
+   "h": "Que requisito a Lei 704/2023 incluiu no art. 6º da Lei 316?",
+   "e": "A Lei 704/2023 incluiu no art. 6º, IX, da Lei 316 a CNH de no mínimo categoria B. A altura mínima no art. 6º é 1,60 m (homem), a idade é de 18 a 50 anos e o nível é médio."
+  },
+  {
+   "s": "NC04",
+   "t": "Improbidade (Lei 8.429)",
+   "q": "(Questão 31) À luz da Lei nº 8.429/1992:\nI. O mero exercício da função ou desempenho de competências públicas, sem comprovação de ato doloso com fim ilícito, é suficiente para a responsabilidade por improbidade.\nII. Independentemente de integrar a administração indireta, estão sujeitos às sanções desta Lei os atos de improbidade contra o patrimônio de entidade privada para cuja criação ou custeio o erário haja concorrido ou concorra, limitado o ressarcimento à repercussão do ilícito sobre a contribuição dos cofres públicos.\nIII. Se houver indícios de ato de improbidade, a autoridade que conhecer dos fatos representará ao Ministério Público competente.\nEstão corretos:",
+   "o": [
+    "apenas os itens II e III.",
+    "todos os itens.",
+    "apenas os itens I e II.",
+    "apenas os itens I e III."
+   ],
+   "c": 0,
+   "h": "Depois da Lei 14.230/2021, a improbidade exige dolo?",
+   "e": "I está errado: após a Lei 14.230/2021, o mero exercício da função sem dolo com fim ilícito AFASTA a improbidade (art. 1º, § 3º). II (art. 1º, § 7º) e III (art. 7º) estão certos."
+  },
+  {
+   "s": "MG06",
+   "t": "Abuso de autoridade (Lei 13.869)",
+   "q": "(Questão 32) Leandro, servidor municipal ocupante de cargo em comissão, submeteu testemunha de crime violento a procedimentos repetitivos que a levaram a reviver, sem estrita necessidade, a situação de violência. Conforme a Lei nº 13.869/2019:",
+   "o": [
+    "Leandro pode ser submetido a pena de detenção de até 10 anos.",
+    "Leandro não pode ser sujeito ativo de crime da Lei 13.869 porque não ocupa cargo efetivo.",
+    "Leandro cometeu crime de violência institucional.",
+    "Leandro cometeu crime de constrangimento ilegal."
+   ],
+   "c": 2,
+   "h": "Art. 15-A da Lei 13.869 (incluído em 2022).",
+   "e": "Art. 15-A: violência institucional é submeter vítima ou testemunha de crime violento a procedimentos desnecessários, repetitivos ou invasivos que a façam reviver a violência. Pena: detenção de 3 meses a 1 ano. Ocupante de cargo em comissão também é agente público."
+  },
+  {
+   "s": "MG04",
+   "t": "Direito Penal: erro de proibição",
+   "q": "(Questão 33) De acordo com o Código Penal, o erro sobre a ilicitude do fato, quando inevitável:",
+   "o": [
+    "isenta de pena.",
+    "poderá diminuir a pena de um sexto a um terço.",
+    "exclui o dolo, mas permite a punição por crime culposo, se previsto em lei.",
+    "caracteriza erro de tipo que, se escusável, é causa de exclusão da ilicitude."
+   ],
+   "c": 0,
+   "h": "Art. 21 do CP: inevitável x evitável.",
+   "e": "Art. 21 (erro de proibição): se inevitável, isenta de pena; se evitável, diminui de 1/6 a 1/3. Excluir o dolo e permitir culpa é efeito do erro de TIPO (art. 20)."
+  },
+  {
+   "s": "MG07",
+   "t": "Estatuto da Pessoa Idosa",
+   "q": "(Questão 34) Conforme o Estatuto da Pessoa Idosa (Lei nº 10.741/2003), a participação das pessoas idosas em atividades culturais e de lazer será proporcionada mediante:",
+   "o": [
+    "descontos de pelo menos 50% nos ingressos para eventos artísticos, culturais, esportivos e de lazer, bem como o acesso preferencial aos respectivos locais.",
+    "descontos de até 50% nos ingressos para eventos artísticos, culturais, esportivos e de lazer.",
+    "descontos, para a pessoa idosa e um acompanhante, de pelo menos 50% nos ingressos, bem como o acesso preferencial.",
+    "gratuidade nos ingressos para eventos artísticos, culturais, esportivos e de lazer."
+   ],
+   "c": 0,
+   "h": "Art. 23: “pelo menos” ou “até”? Inclui acompanhante?",
+   "e": "Art. 23: descontos de PELO MENOS 50% e acesso preferencial, só para a pessoa idosa (sem acompanhante)."
+  },
+  {
+   "s": "MG06",
+   "t": "Organizações criminosas (Lei 12.850)",
+   "q": "(Questão 35) No contexto da Lei nº 12.850/2013:\nI. Organização criminosa é a associação de 4 ou mais pessoas estruturalmente ordenada e com divisão de tarefas, ainda que informalmente, para obter vantagem de qualquer natureza mediante infrações penais com penas máximas superiores a 4 anos, ou de caráter transnacional.\nII. Se houver indícios de participação policial nos crimes desta Lei, o Delegado-Geral de Polícia instaurará sindicância e comunicará ao Ministério Público.\nIII. O juiz poderá conceder perdão judicial, reduzir em até 2/3 a pena privativa de liberdade ou substituí-la por restritiva de direitos de quem colaborou efetiva e voluntariamente, desde que advenha um ou mais resultados do art. 4º; o colaborador renunciará ao direito ao silêncio e estará sujeito ao compromisso de dizer a verdade.\nEstão corretos:",
+   "o": [
+    "apenas os itens I e III.",
+    "apenas os itens I e II.",
+    "todos os itens.",
+    "apenas os itens II e III."
+   ],
+   "c": 0,
+   "h": "Art. 2º, § 7º: quem instaura o procedimento quando há policial envolvido, e que procedimento é?",
+   "e": "II está errado: a CORREGEDORIA de Polícia instaura INQUÉRITO policial e comunica ao MP (art. 2º, § 7º). I (art. 1º, § 1º) e III (art. 4º, caput e § 14) estão certos."
+  },
+  {
+   "s": "NC03",
+   "t": "CF: segurança pública",
+   "q": "(Questão 36) Sobre segurança pública à luz da CF/88:\nI. A segurança pública é dever e responsabilidade exclusiva do Estado, exercida para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio.\nII. O exercício exclusivo das funções de polícia judiciária da União é feito pela União.\nIII. Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei.\nIV. A segurança viária compete exclusivamente aos Estados e ao DF, por meio de autarquias criadas para essa finalidade.\nEstão corretos apenas os itens:",
+   "o": [
+    "II e IV.",
+    "I e III.",
+    "II e III.",
+    "I e IV."
+   ],
+   "c": 2,
+   "h": "Art. 144, caput: dever do Estado e responsabilidade de quem? E o § 10 inclui os Municípios?",
+   "e": "I está errado: segurança pública é dever do Estado, direito e responsabilidade DE TODOS. IV está errado: a segurança viária cabe aos órgãos de trânsito dos Estados, DF e MUNICÍPIOS (art. 144, § 10). II (polícia judiciária da União, exercida pela Polícia Federal) e III (§ 8º) estão certos."
+  },
+  {
+   "s": "MG06",
+   "t": "Lavagem de dinheiro (Lei 9.613)",
+   "q": "(Questão 37) Acerca do Cadastro Nacional de Pessoas Expostas Politicamente (CNPEP), conforme a Lei nº 9.613/1998:",
+   "o": [
+    "O órgão gestor do CNPEP indicará, apenas mediante requerimento do interessado, os órgãos que deixem de enviar as informações sobre pessoas expostas politicamente.",
+    "O CNPEP será disponibilizado pelo Portal da Transparência.",
+    "A disciplina e o funcionamento do CNPEP serão regulamentados por lei federal e de cada ente subnacional.",
+    "Apenas os órgãos e entidades dos Poderes da União deverão enviar ao gestor do CNPEP as informações sobre pessoas expostas politicamente."
+   ],
+   "c": 1,
+   "h": "Procure na Lei 9.613 o artigo que trata do CNPEP: onde ele fica disponível?",
+   "e": "A Lei 9.613 prevê que o CNPEP é disponibilizado pelo Portal da Transparência, regulamentado por ato do Poder Executivo federal. Órgãos de todos os Poderes e entes enviam as informações, e o gestor aponta os que descumprem."
+  },
+  {
+   "s": "MG05",
+   "t": "Processo Penal: flagrante",
+   "q": "(Questão 38) Roberto foi encontrado, logo depois da prática de um delito, com instrumentos e objetos que façam presumir ser ele o autor da infração. De acordo com o CPP, a autoridade policial deverá realizar:",
+   "o": [
+    "prisão em flagrante.",
+    "prisão temporária.",
+    "prisão preventiva.",
+    "prisão definitiva."
+   ],
+   "c": 0,
+   "h": "Art. 302 do CPP: hipóteses em que se considera flagrante.",
+   "e": "Art. 302, IV: é flagrante (presumido ou ficto) quando o agente é encontrado, logo depois, com instrumentos, armas ou objetos que façam presumir ser ele o autor."
+  },
+  {
+   "s": "NC03",
+   "t": "CF: nacionalidade",
+   "q": "(Questão 39) Edward, irlandês de origem, adquiriu a nacionalidade brasileira a pedido, por residir no Brasil há mais de 15 anos ininterruptos e não ter condenação penal. Conforme a CF/88:",
+   "o": [
+    "Edward é brasileiro nato.",
+    "Edward pode ser Ministro de Estado da Defesa, pois a Constituição veda distinção entre natos e naturalizados.",
+    "Edward poderá requerer expressamente a perda da nacionalidade brasileira perante autoridade competente, desde que não acarrete apatridia.",
+    "Edward poderá ter cancelada a naturalização por decisão da autoridade administrativa caso pratique atentado contra a ordem constitucional e o Estado Democrático."
+   ],
+   "c": 2,
+   "h": "Art. 12, § 4º, com a redação da EC 131/2023.",
+   "e": "Art. 12, § 4º, II: perde a nacionalidade quem faz pedido expresso, ressalvada a apatridia. O cancelamento da naturalização exige SENTENÇA JUDICIAL (§ 4º, I). Ele é naturalizado, e Ministro da Defesa é cargo privativo de nato (art. 12, § 3º, VII)."
+  },
+  {
+   "s": "MG07",
+   "t": "ECA: certidões de antecedentes",
+   "q": "(Questão 40) Um estabelecimento educacional privado que desenvolve atividades com crianças e adolescentes, mas não recebe recursos públicos, solicitou de seus colaboradores certidões de antecedentes criminais atualizadas. De acordo com o ECA, essa solicitação:",
+   "o": [
+    "é ilegal, pois só pode ser feita por estabelecimentos públicos de ensino.",
+    "é legal, pois o estabelecimento deve manter fichas cadastrais e certidões de antecedentes criminais atualizadas de todos os seus colaboradores.",
+    "é ilegal, pois só pode ser feita se o estabelecimento receber recursos públicos.",
+    "deve ser solicitada a cada 4 meses."
+   ],
+   "c": 1,
+   "h": "Art. 59-A do ECA (incluído em 2024), especialmente o parágrafo único.",
+   "e": "Art. 59-A, parágrafo único: estabelecimentos educacionais públicos ou privados, independentemente de recursos públicos, devem manter fichas cadastrais e certidões de antecedentes atualizadas de todos os colaboradores. A atualização a cada 6 meses é a do caput."
+  },
+  {
+   "s": "MG05",
+   "t": "Processo Penal: ação penal",
+   "q": "(Questão 41) Conforme o CPP, nos crimes de ação penal pública, se esta não for intentada no prazo legal:",
+   "o": [
+    "ocorrerá perempção.",
+    "será imediatamente extinta a punibilidade do acusado.",
+    "será admitida ação privada.",
+    "a autoridade policial deverá pedir ao juiz a prisão provisória do réu."
+   ],
+   "c": 2,
+   "h": "Art. 29 do CPP e art. 5º, LIX, da CF.",
+   "e": "Se o MP não oferece a denúncia no prazo, cabe a ação penal privada subsidiária da pública (art. 29 do CPP). Perempção é instituto da ação privada."
+  },
+  {
+   "s": "NC04",
+   "t": "Processo administrativo (Lei 9.784)",
+   "q": "(Questão 42) Num processo regido pela Lei nº 9.784/1999, a parte interpôs recurso administrativo contra decisão da autoridade competente. É correto afirmar:",
+   "o": [
+    "o órgão competente para decidir o recurso poderá confirmar, modificar, anular ou revogar, total ou parcialmente, a decisão recorrida, se a matéria for de sua competência.",
+    "o prazo do recurso é de 15 dias úteis.",
+    "o recurso tramitará por, no máximo, quatro instâncias administrativas.",
+    "interposto o recurso, a autoridade que proferiu a decisão não poderá reconsiderá-la."
+   ],
+   "c": 0,
+   "h": "Arts. 56, 57, 59 e 64 da Lei 9.784.",
+   "e": "Art. 64: o órgão do recurso pode confirmar, modificar, anular ou revogar. Prazo do recurso: 10 dias (art. 59). Máximo de TRÊS instâncias (art. 57). A autoridade pode reconsiderar em 5 dias (art. 56, § 1º)."
+  },
+  {
+   "s": "MG04",
+   "t": "Direito Penal: dano",
+   "q": "(Questão 43) Otto inutilizou dolosamente um bem do patrimônio do Município. De acordo com o Código Penal, a conduta:",
+   "o": [
+    "caracteriza esbulho possessório.",
+    "caracteriza crime de dano em coisa de valor artístico, arqueológico ou histórico.",
+    "caracteriza crime de dano qualificado.",
+    "é fato atípico."
+   ],
+   "c": 2,
+   "h": "Art. 163, parágrafo único, III, do CP.",
+   "e": "Destruir, inutilizar ou deteriorar patrimônio da União, Estado, DF ou MUNICÍPIO é dano qualificado (art. 163, parágrafo único, III)."
+  },
+  {
+   "s": "MG04",
+   "t": "Direito Penal: feminicídio",
+   "q": "(Questão 44) Sobre o feminicídio no Código Penal:\nI. Considera-se que há razões da condição do sexo feminino quando o crime envolve violência doméstica e menosprezo ou discriminação à condição de mulher.\nII. A pena é aumentada de 1/6 até 1/3 se o crime é praticado na presença física ou virtual de descendente ou ascendente da vítima.\nIII. O feminicídio sujeita o agente a reclusão de 20 a 40 anos.\nEstão corretos:",
+   "o": [
+    "apenas os itens I e III.",
+    "apenas os itens II e III.",
+    "apenas os itens I e II.",
+    "todos os itens."
+   ],
+   "c": 0,
+   "h": "Art. 121-A do CP (Lei 14.994/2024): pena e fração de aumento.",
+   "e": "Desde a Lei 14.994/2024, o feminicídio é crime autônomo (art. 121-A), com reclusão de 20 a 40 anos. O aumento na presença de descendente ou ascendente é de 1/3 ATÉ A METADE, por isso II está errado. A banca deu o item I como correto."
+  },
+  {
+   "s": "MG07",
+   "t": "Estatuto da Pessoa com Deficiência",
+   "q": "(Questão 45) De acordo com o Estatuto da Pessoa com Deficiência (Lei nº 13.146/2015), o cordão de fita com desenhos de girassóis:",
+   "o": [
+    "é de uso obrigatório para as pessoas com autismo.",
+    "dispensa a apresentação de documento comprobatório da deficiência.",
+    "é símbolo oficial dos pais de crianças com deficiência.",
+    "é símbolo nacional de identificação de pessoas com deficiências ocultas."
+   ],
+   "c": 3,
+   "h": "Art. 2º-A, incluído pela Lei 14.624/2023.",
+   "e": "O cordão de girassóis é símbolo nacional de identificação de pessoas com deficiências ocultas. O uso é opcional e não dispensa documento comprobatório, se solicitado."
+  },
+  {
+   "s": "MG05",
+   "t": "Processo Penal: inquérito",
+   "q": "(Questão 46) De acordo com o CPP, nos crimes de ação penal privada, a autoridade policial poderá instaurar inquérito:",
+   "o": [
+    "somente a requerimento da autoridade judiciária.",
+    "de ofício.",
+    "somente a requerimento de quem tenha qualidade para intentá-la.",
+    "a requerimento de qualquer interessado e do Ministério Público."
+   ],
+   "c": 2,
+   "h": "Art. 5º, § 5º, do CPP.",
+   "e": "Art. 5º, § 5º: na ação privada, o inquérito só se instaura a requerimento de quem tem qualidade para propor a ação (a vítima ou seu representante)."
+  },
+  {
+   "s": "MG04",
+   "t": "Direito Penal: abolitio criminis",
+   "q": "(Questão 47) Pietra praticou conduta tipificada como crime. Lei posterior deixou de considerar o fato como criminoso. De acordo com o Código Penal:",
+   "o": [
+    "foi extinta a punibilidade de Pietra.",
+    "a abolitio criminis não exclui nem a culpabilidade, nem a punibilidade.",
+    "foi extinta a culpabilidade de Pietra, mas mantida a punibilidade.",
+    "a pena de Pietra será reduzida à metade."
+   ],
+   "c": 0,
+   "h": "Arts. 2º e 107, III, do CP.",
+   "e": "Abolitio criminis extingue a punibilidade (art. 107, III) e cessa a execução e os efeitos penais da sentença (art. 2º). Os efeitos civis permanecem."
+  },
+  {
+   "s": "MG06",
+   "t": "Tortura (Lei 9.455)",
+   "q": "(Questão 48) Otaviano submeteu pessoa com deficiência sob sua autoridade, com grave ameaça, a sofrimento mental, por meio de ato não previsto em lei. Jorge, que tinha o dever de evitar, omitiu-se. Conforme a Lei nº 9.455/1997:",
+   "o": [
+    "Otaviano e Jorge cometeram crime da lei antitortura e incorrerão na mesma pena.",
+    "Otaviano praticou crime de tortura, mas a conduta de Jorge é atípica.",
+    "Otaviano terá a pena aumentada de um sexto até um terço por ter sido cometido contra pessoa com deficiência.",
+    "a condenação de Otaviano não acarretará perda do cargo, mas ele não receberá remuneração durante a pena."
+   ],
+   "c": 2,
+   "h": "Art. 1º, §§ 2º, 4º e 5º.",
+   "e": "§ 4º, II: aumenta de 1/6 até 1/3 se contra criança, gestante, pessoa com deficiência, adolescente ou maior de 60. A omissão de Jorge é crime, mas com pena menor (detenção de 1 a 4 anos, § 2º). A condenação acarreta perda do cargo (§ 5º)."
+  },
+  {
+   "s": "NC04",
+   "t": "Administração indireta",
+   "q": "(Questão 49) O Município Sigma quer criar pessoa jurídica de direito público para executar atividades típicas da administração, com gestão administrativa e financeira descentralizada. O Município deverá:",
+   "o": [
+    "criar órgão público por decreto do Prefeito.",
+    "criar autarquia por lei específica.",
+    "criar órgão público por lei específica.",
+    "criar sociedade de economia mista, por lei."
+   ],
+   "c": 1,
+   "h": "Art. 37, XIX, da CF: qual entidade tem personalidade de direito público e é CRIADA por lei?",
+   "e": "Autarquia: pessoa jurídica de direito público, para atividades típicas, criada por lei específica (art. 37, XIX). Órgão não tem personalidade jurídica; sociedade de economia mista é de direito privado e tem criação AUTORIZADA por lei."
+  },
+  {
+   "s": "MG05",
+   "t": "Processo Penal: cadeia de custódia",
+   "q": "(Questão 50) De acordo com o CPP, na cadeia de custódia, a fase de FIXAÇÃO consiste:",
+   "o": [
+    "no exame pericial em si, com manipulação do vestígio conforme a metodologia adequada, formalizado em laudo.",
+    "no ato de evitar que se altere o estado das coisas, isolando e preservando o ambiente imediato, mediato e relacionado aos vestígios.",
+    "no ato de distinguir um elemento como de potencial interesse para a produção da prova pericial.",
+    "na descrição detalhada do vestígio conforme se encontra no local de crime ou no corpo de delito, e sua posição na área de exames, podendo ser ilustrada por fotografias, filmagens ou croqui."
+   ],
+   "c": 3,
+   "h": "Art. 158-B do CPP: reconhecimento, isolamento, fixação, coleta, processamento...",
+   "e": "Art. 158-B, III: fixação é a descrição detalhada do vestígio e da sua posição, com fotos, filmagens ou croqui. As outras são processamento (exame), isolamento e reconhecimento."
+  }
+ ]
+}

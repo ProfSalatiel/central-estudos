@@ -1,0 +1,606 @@
+{
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 3,
+   "e": "Art. 5º, caput: \"garantindo-se aos brasileiros e aos estrangeiros residentes no País\".",
+   "h": "NC03-S1: releia quem o caput nomeia como titulares.",
+   "o": [
+    "a todos os eleitores alistados",
+    "aos brasileiros e aos estrangeiros com visto permanente há mais de 15 anos",
+    "aos brasileiros natos e naturalizados, exclusivamente",
+    "aos brasileiros e aos estrangeiros residentes no País",
+    "apenas aos brasileiros natos"
+   ],
+   "q": "Segundo o caput do art. 5º da Constituição Federal, a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade é garantida:",
+   "s": "NC03-S1",
+   "t": "Caput do art. 5º"
+  },
+  {
+   "c": 3,
+   "e": "Flagrante, desastre e socorro: a qualquer hora. Ordem judicial: só durante o dia.",
+   "h": "NC03-S1, art. 5º, XI: qual das hipóteses tem restrição de horário?",
+   "o": [
+    "somente em caso de desastre, mediante ordem do Prefeito",
+    "a qualquer hora, por determinação judicial",
+    "apenas com autorização escrita do delegado de polícia",
+    "em caso de flagrante delito, a qualquer hora, e por determinação judicial apenas durante o dia",
+    "somente durante o dia, em qualquer hipótese"
+   ],
+   "q": "Uma equipe da guarda municipal precisa entrar em uma casa sem o consentimento do morador. De acordo com o art. 5º, XI, da CF, isso é possível:",
+   "s": "NC03-S1",
+   "t": "Inviolabilidade do domicílio"
+  },
+  {
+   "c": 4,
+   "e": "\"independentemente de autorização ... sendo apenas exigido prévio aviso à autoridade competente\".",
+   "h": "NC03-S1, art. 5º, XVI: aviso ou autorização?",
+   "o": [
+    "dependem de autorização judicial",
+    "dependem de autorização prévia da Prefeitura",
+    "só podem reunir-se em locais fechados",
+    "podem reunir-se armados, desde que de forma pacífica",
+    "precisam apenas dar prévio aviso à autoridade competente, sem frustrar reunião anteriormente convocada para o mesmo local"
+   ],
+   "q": "Moradores querem fazer uma manifestação pacífica na praça central de Marituba. Conforme a Constituição, eles:",
+   "s": "NC03-S1",
+   "t": "Direito de reunião"
+  },
+  {
+   "c": 0,
+   "e": "I (XVIII) e II (XIX) corretas. III errada: é vedada a associação de caráter paramilitar (XVII).",
+   "h": "NC03-S1, art. 5º, XVII a XIX: qual tipo de associação é vedado?",
+   "o": [
+    "I e II, apenas",
+    "I e III, apenas",
+    "I, II e III",
+    "I, apenas",
+    "II e III, apenas"
+   ],
+   "q": "Sobre as associações, analise: I. A criação de associações independe de autorização. II. Elas só podem ser compulsoriamente dissolvidas por decisão judicial transitada em julgado. III. É plena a liberdade de associação, inclusive a de caráter paramilitar. Está correto o que se afirma em:",
+   "s": "NC03-S1",
+   "t": "Associações"
+  },
+  {
+   "c": 1,
+   "e": "Racismo (XLII) e ação de grupos armados (XLIV) são imprescritíveis. Tortura, tráfico, terrorismo e hediondos (XLIII) são inafiançáveis e insuscetíveis de graça ou anistia, mas prescrevem.",
+   "h": "NC03-S1: lembre o macete RAÇÃO.",
+   "o": [
+    "a tortura e o terrorismo",
+    "a prática do racismo e a ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado Democrático",
+    "todos os crimes hediondos",
+    "o tráfico ilícito de entorpecentes e os crimes hediondos",
+    "a tortura e a ação de grupos armados"
+   ],
+   "q": "De acordo com o art. 5º da Constituição, constituem crimes inafiançáveis e imprescritíveis:",
+   "s": "NC03-S1",
+   "t": "Crimes imprescritíveis"
+  },
+  {
+   "c": 2,
+   "e": "Texto literal: \"comunicados imediatamente ao juiz competente e à família do preso ou à pessoa por ele indicada\".",
+   "h": "NC03-S1, art. 5º, LXII: prazo e dois destinatários.",
+   "o": [
+    "imediatamente ao delegado de polícia e ao advogado do preso",
+    "imediatamente ao Ministério Público e à família do preso",
+    "imediatamente ao juiz competente e à família do preso ou à pessoa por ele indicada",
+    "em até 48 horas ao juiz competente",
+    "em até 24 horas ao Ministério Público e à Defensoria Pública"
+   ],
+   "q": "Conforme o art. 5º, LXII, a prisão de qualquer pessoa e o local onde se encontre serão comunicados:",
+   "s": "NC03-S1",
+   "t": "Comunicação da prisão"
+  },
+  {
+   "c": 4,
+   "e": "Nato nunca é extraditado; naturalizado, nas duas hipóteses do LI. Estrangeiro não é extraditado por crime político ou de opinião (LII).",
+   "h": "NC03-S1, art. 5º, LI e LII.",
+   "o": [
+    "o estrangeiro pode ser extraditado por crime político",
+    "o brasileiro nato pode ser extraditado em caso de tráfico ilícito de entorpecentes",
+    "o naturalizado nunca pode ser extraditado",
+    "a extradição de estrangeiro por crime de opinião é permitida mediante decisão do STF",
+    "nenhum brasileiro será extraditado, salvo o naturalizado, em caso de crime comum praticado antes da naturalização ou de comprovado envolvimento em tráfico ilícito de entorpecentes"
+   ],
+   "q": "Sobre a extradição, a Constituição estabelece que:",
+   "s": "NC03-S1",
+   "t": "Extradição"
+  },
+  {
+   "c": 2,
+   "e": "Art. 5º, LXXII, b: habeas data para a retificação de dados.",
+   "h": "NC03-S1: qual remédio trata de informações relativas à pessoa do impetrante?",
+   "o": [
+    "habeas corpus",
+    "mandado de segurança coletivo",
+    "habeas data",
+    "ação popular",
+    "mandado de injunção"
+   ],
+   "q": "Um cidadão deseja corrigir dados incorretos sobre a sua própria pessoa constantes de um banco de dados de entidade governamental. A ação constitucional adequada é o:",
+   "s": "NC03-S1",
+   "t": "Remédios constitucionais"
+  },
+  {
+   "c": 3,
+   "e": "\"em funcionamento há pelo menos um ano, em defesa dos interesses de seus membros ou associados\".",
+   "h": "NC03-S1, art. 5º, LXX, b.",
+   "o": [
+    "cinco anos",
+    "três anos",
+    "dois anos",
+    "um ano",
+    "seis meses"
+   ],
+   "q": "O mandado de segurança coletivo pode ser impetrado por associação legalmente constituída e em funcionamento há pelo menos:",
+   "s": "NC03-S1",
+   "t": "Mandado de segurança coletivo"
+  },
+  {
+   "c": 3,
+   "e": "Art. 6º: educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância, assistência aos desamparados. Internet, cultura, esporte e meio ambiente não estão nessa lista.",
+   "h": "NC03-S2: procure o intruso em cada lista.",
+   "o": [
+    "saúde, meio ambiente, lazer e moradia",
+    "educação, saúde, internet e lazer",
+    "trabalho, cultura, esporte e previdência social",
+    "alimentação, moradia, transporte e segurança",
+    "educação, cultura, transporte e alimentação"
+   ],
+   "q": "Assinale a alternativa que contém apenas direitos sociais expressamente listados no art. 6º da Constituição Federal:",
+   "s": "NC03-S2",
+   "t": "Direitos sociais (art. 6º)"
+  },
+  {
+   "c": 4,
+   "e": "A redação atual do inciso XIII fala em 8 horas diárias e 40 semanais. As 42 horas são só uma etapa de transição prevista no texto da emenda; 44 era o texto antigo.",
+   "h": "NC03-S2: confira a tabela de números do art. 7º e o aviso sobre a EC 141.",
+   "o": [
+    "6 horas diárias e 36 semanais",
+    "8 horas diárias e 44 semanais",
+    "8 horas diárias e 42 semanais, em caráter definitivo",
+    "10 horas diárias e 40 semanais",
+    "8 horas diárias e 40 semanais"
+   ],
+   "q": "Com a redação dada pela Emenda Constitucional nº 141/2026, o art. 7º, XIII, da CF prevê duração do trabalho normal não superior a:",
+   "s": "NC03-S2",
+   "t": "Jornada de trabalho (EC 141/2026)"
+  },
+  {
+   "c": 1,
+   "e": "Redação da EC 141/2026: \"repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos\". Atenção: esse inciso só entrou em vigor em dezembro de 2026, depois do edital de Marituba (item 11.8.1). Na prova de Marituba, o texto é \"repouso semanal remunerado, preferencialmente aos domingos\".",
+   "h": "NC03-S2: o inciso XV foi alterado em 2026.",
+   "o": [
+    "repouso semanal de 1 dia e meio, sem remuneração",
+    "repouso semanal remunerado de 2 dias, um dos quais preferencialmente aos domingos",
+    "repouso quinzenal remunerado de 3 dias",
+    "repouso semanal remunerado de 1 (um) dia, preferencialmente aos domingos",
+    "repouso semanal remunerado de 2 dias, obrigatoriamente sábado e domingo"
+   ],
+   "q": "Segundo a redação atual do art. 7º, XV, é direito do trabalhador:",
+   "s": "NC03-S2",
+   "t": "Repouso semanal (EC 141/2026)"
+  },
+  {
+   "c": 4,
+   "e": "XXXIII: proibido qualquer trabalho a menores de 16, salvo aprendiz a partir de 14. Gestante: 120 dias; hora extra: no mínimo 50%; aviso prévio: no mínimo 30 dias; creche: até 5 anos.",
+   "h": "NC03-S2: tabela de números do art. 7º (incisos XVI, XVIII, XXI, XXV e XXXIII).",
+   "o": [
+    "a assistência gratuita em creches vai do nascimento até seis anos de idade",
+    "a licença à gestante tem a duração de cento e oitenta dias",
+    "o aviso prévio será de, no máximo, trinta dias",
+    "a remuneração do serviço extraordinário será superior, no mínimo, em trinta por cento à do normal",
+    "é proibido qualquer trabalho a menores de dezesseis anos, salvo na condição de aprendiz, a partir de quatorze anos"
+   ],
+   "q": "De acordo com o art. 7º da Constituição, é correto afirmar que:",
+   "s": "NC03-S2",
+   "t": "Trabalho do menor e outros números"
+  },
+  {
+   "c": 0,
+   "e": "Art. 12, I, c. O estrangeiro com 15 anos e o originário de país lusófono são naturalizados; o filho de estrangeiros a serviço do seu país não é nato; o português equiparado não vira brasileiro.",
+   "h": "NC03-S3: separe as hipóteses de nato (inciso I) das de naturalizado (inciso II).",
+   "o": [
+    "o nascido no estrangeiro de pai brasileiro ou de mãe brasileira, desde que registrado em repartição brasileira competente",
+    "o português com residência permanente no País, havendo reciprocidade",
+    "o originário de país de língua portuguesa com um ano de residência ininterrupta",
+    "o nascido no Brasil, filho de pais estrangeiros que estejam a serviço de seu país",
+    "o estrangeiro residente no Brasil há mais de quinze anos ininterruptos, sem condenação penal, que requeira a nacionalidade"
+   ],
+   "q": "É considerado brasileiro nato, segundo o art. 12 da CF:",
+   "s": "NC03-S3",
+   "t": "Brasileiro nato"
+  },
+  {
+   "c": 0,
+   "e": "Art. 12, § 3º: Presidente e Vice, Presidentes da Câmara e do Senado, Ministro do STF, carreira diplomática, oficial das Forças Armadas e Ministro de Estado da Defesa.",
+   "h": "NC03-S3: use o macete MP3.COM.",
+   "o": [
+    "Presidente da Câmara dos Deputados e Ministro de Estado da Defesa",
+    "Ministro de Estado da Justiça e oficial da Polícia Militar",
+    "Senador e Deputado Federal",
+    "Governador de Estado e Prefeito",
+    "Ministro do Superior Tribunal de Justiça e Procurador-Geral da República"
+   ],
+   "q": "São privativos de brasileiro nato os cargos de:",
+   "s": "NC03-S3",
+   "t": "Cargos privativos de nato"
+  },
+  {
+   "c": 3,
+   "e": "\"exigidas aos originários de países de língua portuguesa apenas residência por um ano ininterrupto e idoneidade moral\".",
+   "h": "NC03-S3, art. 12, II, a.",
+   "o": [
+    "reciprocidade e residência permanente",
+    "residência por quatro anos e domínio do idioma",
+    "residência por quinze anos ininterruptos e ausência de condenação penal",
+    "residência por um ano ininterrupto e idoneidade moral",
+    "residência por dois anos e aprovação em exame de cidadania"
+   ],
+   "q": "Para os originários de países de língua portuguesa, a Constituição exige, para a naturalização, apenas:",
+   "s": "NC03-S3",
+   "t": "Naturalização de originários de língua portuguesa"
+  },
+  {
+   "c": 1,
+   "e": "Facultativos: analfabetos, maiores de 70 e maiores de 16 e menores de 18. Estrangeiros e conscritos não podem alistar-se.",
+   "h": "NC03-S4, art. 14, § 1º, II.",
+   "o": [
+    "os estrangeiros residentes há mais de quinze anos",
+    "os analfabetos, os maiores de setenta anos e os maiores de dezesseis e menores de dezoito anos",
+    "os analfabetos e os maiores de sessenta e cinco anos",
+    "os maiores de sessenta anos e os conscritos",
+    "os maiores de dezoito anos que residam no exterior"
+   ],
+   "q": "O alistamento eleitoral e o voto são facultativos para:",
+   "s": "NC03-S4",
+   "t": "Voto facultativo"
+  },
+  {
+   "c": 4,
+   "e": "21 anos: Deputado Federal, Estadual ou Distrital, Prefeito, Vice-Prefeito e juiz de paz.",
+   "h": "NC03-S4: tabela de idades do art. 14, § 3º, VI.",
+   "o": [
+    "vinte e cinco anos",
+    "dezoito anos",
+    "trinta anos",
+    "trinta e cinco anos",
+    "vinte e um anos"
+   ],
+   "q": "A idade mínima exigida como condição de elegibilidade para Prefeito é de:",
+   "s": "NC03-S4",
+   "t": "Idade mínima"
+  },
+  {
+   "c": 2,
+   "e": "I e II corretas (II é o inciso III do art. 15). III errada: é vedada a cassação; a improbidade gera suspensão dos direitos políticos (art. 15, V, combinado com o art. 37, § 4º).",
+   "h": "NC03-S4, art. 15: confira o verbo do caput e a lista de incisos.",
+   "o": [
+    "II e III, apenas",
+    "III, apenas",
+    "I e II, apenas",
+    "I, II e III",
+    "I, apenas"
+   ],
+   "q": "Considerando a redação atual do art. 15 da CF, analise: I. É vedada a cassação de direitos políticos. II. A condenação criminal transitada em julgado, enquanto durarem seus efeitos, é hipótese de perda ou suspensão dos direitos políticos. III. A improbidade administrativa autoriza a cassação dos direitos políticos. Está correto o que se afirma em:",
+   "s": "NC03-S4",
+   "t": "Perda e suspensão (art. 15)"
+  },
+  {
+   "c": 0,
+   "e": "\"votada em dois turnos, com o interstício mínimo de dez dias, e aprovada por dois terços dos membros da Câmara Municipal, que a promulgará\".",
+   "h": "NC03-S5, caput do art. 29.",
+   "o": [
+    "dez dias, e aprovada por dois terços dos membros da Câmara Municipal, que a promulgará",
+    "quinze dias, e aprovada por dois terços dos membros da Câmara",
+    "trinta dias, e aprovada por maioria simples, com sanção do Prefeito",
+    "dez dias, e aprovada por três quintos dos membros da Câmara, com sanção do Prefeito",
+    "cinco dias, e aprovada por maioria absoluta da Câmara Municipal"
+   ],
+   "q": "A lei orgânica do Município deve ser votada em dois turnos, com interstício mínimo de:",
+   "s": "NC03-S5",
+   "t": "Lei orgânica"
+  },
+  {
+   "c": 2,
+   "e": "Art. 29, XIII: 5% do eleitorado. Prefeito: julgado pelo TJ; posse em 1º de janeiro; segundo turno com mais de 200 mil eleitores; inviolabilidade do Vereador na circunscrição do Município.",
+   "h": "NC03-S5: tabela de números dos Municípios.",
+   "o": [
+    "a posse do Prefeito ocorre no dia 1º de fevereiro do ano seguinte ao da eleição",
+    "os Vereadores têm inviolabilidade por suas opiniões, palavras e votos em todo o território nacional",
+    "a iniciativa popular de projetos de lei de interesse específico do Município exige manifestação de, pelo menos, cinco por cento do eleitorado",
+    "o Prefeito será julgado perante o Superior Tribunal de Justiça",
+    "o segundo turno para Prefeito ocorre nos Municípios com mais de duzentos mil habitantes"
+   ],
+   "q": "De acordo com o art. 29 da Constituição, é correto afirmar que:",
+   "s": "NC03-S5",
+   "t": "Preceitos municipais"
+  },
+  {
+   "c": 3,
+   "e": "§ 2º: dois terços. Controle externo: Câmara, com auxílio dos Tribunais de Contas; interno: Executivo. Contas: 60 dias. É vedada a criação de órgãos de contas municipais (§ 4º).",
+   "h": "NC03-S5, art. 31, §§ 2º a 4º.",
+   "o": [
+    "é permitida a criação de Tribunais de Contas Municipais por lei municipal",
+    "é exercida exclusivamente pelo Tribunal de Contas do Estado",
+    "as contas dos Municípios ficarão à disposição de qualquer contribuinte durante trinta dias, anualmente",
+    "o parecer prévio sobre as contas do Prefeito só deixará de prevalecer por decisão de dois terços dos membros da Câmara Municipal",
+    "o controle interno é exercido pela Câmara Municipal"
+   ],
+   "q": "Sobre a fiscalização do Município (art. 31 da CF), é correto afirmar:",
+   "s": "NC03-S5",
+   "t": "Fiscalização do Município"
+  },
+  {
+   "c": 2,
+   "e": "Caput do art. 37: legalidade, impessoalidade, moralidade, publicidade e eficiência.",
+   "h": "NC03-S6, caput do art. 37: compare cada lista com o macete, letra por letra.",
+   "o": [
+    "legalidade, impessoalidade, proporcionalidade, publicidade e economicidade",
+    "legalidade, impessoalidade, moralidade, probidade e eficiência",
+    "legalidade, impessoalidade, moralidade, publicidade e eficiência",
+    "supremacia do interesse público, legalidade, moralidade, motivação e eficiência",
+    "legalidade, razoabilidade, moralidade, publicidade e eficiência"
+   ],
+   "q": "São princípios expressos no caput do art. 37 da Constituição Federal:",
+   "s": "NC03-S6",
+   "t": "Princípios do art. 37"
+  },
+  {
+   "c": 2,
+   "e": "III: \"até dois anos, prorrogável uma vez, por igual período\". II: concurso de provas ou de provas e títulos.",
+   "h": "NC03-S6, art. 37, II e III.",
+   "o": [
+    "o prazo de validade será de até quatro anos, prorrogável uma vez",
+    "o prazo de validade é de exatamente dois anos, improrrogável",
+    "o prazo de validade será de até dois anos, prorrogável uma vez, por igual período",
+    "o concurso pode ser prorrogado quantas vezes a Administração entender necessário",
+    "a investidura em cargo efetivo pode ocorrer por concurso apenas de títulos"
+   ],
+   "q": "Em relação ao concurso público, a Constituição dispõe que:",
+   "s": "NC03-S6",
+   "t": "Concurso público"
+  },
+  {
+   "c": 0,
+   "e": "Função de confiança: só servidor efetivo. Cargo em comissão: por servidores de carreira nos casos, condições e percentuais mínimos da lei. Ambos: direção, chefia e assessoramento.",
+   "h": "NC03-S6: tabela do art. 37, inciso V.",
+   "o": [
+    "as funções de confiança são exercidas exclusivamente por servidores ocupantes de cargo efetivo e, como os cargos em comissão, destinam-se apenas às atribuições de direção, chefia e assessoramento",
+    "as funções de confiança podem ser exercidas por qualquer pessoa, servidora ou não",
+    "os cargos em comissão destinam-se a quaisquer atribuições, inclusive técnicas",
+    "os cargos em comissão são preenchidos exclusivamente por servidores de carreira",
+    "as funções de confiança dependem de aprovação em concurso específico"
+   ],
+   "q": "Conforme o art. 37, V, da CF:",
+   "s": "NC03-S6",
+   "t": "Funções de confiança e cargos em comissão"
+  },
+  {
+   "c": 2,
+   "e": "EC 138/2025: \"a de um cargo de professor com outro de qualquer natureza\". A expressão \"técnico ou científico\" é do texto antigo.",
+   "h": "NC03-S6: a alínea b do inciso XVI foi alterada em dezembro de 2025.",
+   "o": [
+    "de um cargo de professor com outro, desde que técnico ou científico, apenas",
+    "de dois cargos de professor com um técnico",
+    "de um cargo de professor com outro de qualquer natureza",
+    "de quaisquer dois cargos públicos, independentemente da natureza",
+    "de três cargos privativos de profissionais de saúde"
+   ],
+   "q": "Considerando a redação atual do art. 37, XVI, da CF, havendo compatibilidade de horários, é permitida a acumulação remunerada:",
+   "s": "NC03-S6",
+   "t": "Acumulação de cargos (EC 138/2025)"
+  },
+  {
+   "c": 2,
+   "e": "A pessoa jurídica de direito público responde pelos danos que seus agentes, nessa qualidade, causarem a terceiros; regresso contra o agente só se houver dolo ou culpa.",
+   "h": "NC03-S6, § 6º: quem responde perante a vítima e em que casos o agente paga depois?",
+   "o": [
+    "o particular só será indenizado se provar a culpa do guarda",
+    "o Município só responde se o guarda for condenado criminalmente",
+    "o Município responde pelos danos, assegurado o direito de regresso contra o guarda nos casos de dolo ou culpa",
+    "o guarda responde pessoal e diretamente, sem responsabilidade do Município",
+    "o Município responde e pode cobrar do guarda em qualquer caso, independentemente de dolo ou culpa"
+   ],
+   "q": "Um guarda municipal, em serviço, colide a viatura com o carro de um particular. Segundo o art. 37, § 6º, da CF:",
+   "s": "NC03-S6",
+   "t": "Responsabilidade civil do Estado"
+  },
+  {
+   "c": 3,
+   "e": "I (§ 4º) e II (inciso VIII) corretas. III errada: nos Municípios o teto é o subsídio do Prefeito (inciso XI).",
+   "h": "NC03-S6: confira o § 4º, o inciso VIII e o inciso XI do art. 37.",
+   "o": [
+    "II e III, apenas",
+    "I, II e III",
+    "III, apenas",
+    "I e II, apenas",
+    "I, apenas"
+   ],
+   "q": "Analise: I. Os atos de improbidade importarão a suspensão dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário, sem prejuízo da ação penal cabível. II. A lei reservará percentual dos cargos e empregos públicos para as pessoas portadoras de deficiência e definirá os critérios de sua admissão. III. Nos Municípios, o teto remuneratório é o subsídio dos Vereadores. Está correto o que se afirma em:",
+   "s": "NC03-S6",
+   "t": "Improbidade, PcD e teto"
+  },
+  {
+   "c": 0,
+   "e": "\"São estáveis após três anos de efetivo exercício\".",
+   "h": "NC03-S7: atenção à expressão que acompanha o número.",
+   "o": [
+    "três anos de efetivo exercício",
+    "dois anos de efetivo exercício",
+    "cinco anos de efetivo exercício",
+    "dois anos de exercício e avaliação periódica",
+    "três anos contados da nomeação"
+   ],
+   "q": "De acordo com o art. 41 da CF, são estáveis os servidores nomeados para cargo de provimento efetivo em virtude de concurso público após:",
+   "s": "NC03-S7",
+   "t": "Estabilidade"
+  },
+  {
+   "c": 3,
+   "e": "Três hipóteses: sentença transitada em julgado; processo administrativo com ampla defesa; avaliação periódica de desempenho, na forma de lei complementar, com ampla defesa.",
+   "h": "NC03-S7, art. 41, § 1º.",
+   "o": [
+    "mediante sindicância sumária, sem contraditório",
+    "mediante avaliação periódica de desempenho, na forma de lei ordinária, sem direito de defesa",
+    "por decisão do chefe do Poder Executivo, a qualquer tempo",
+    "em virtude de sentença judicial transitada em julgado, mediante processo administrativo com ampla defesa ou mediante avaliação periódica de desempenho, na forma de lei complementar",
+    "apenas por sentença judicial transitada em julgado"
+   ],
+   "q": "O servidor público estável só perderá o cargo:",
+   "s": "NC03-S7",
+   "t": "Perda do cargo do servidor estável"
+  },
+  {
+   "c": 4,
+   "e": "\"ficará em disponibilidade, com remuneração proporcional ao tempo de serviço, até seu adequado aproveitamento em outro cargo\".",
+   "h": "NC03-S7, art. 41, § 3º.",
+   "o": [
+    "ficará em disponibilidade, com remuneração integral, até ser aproveitado",
+    "será exonerado, com indenização",
+    "será reintegrado ao cargo de origem",
+    "será aposentado compulsoriamente",
+    "ficará em disponibilidade, com remuneração proporcional ao tempo de serviço, até seu adequado aproveitamento em outro cargo"
+   ],
+   "q": "Extinto o cargo ou declarada a sua desnecessidade, o servidor estável:",
+   "s": "NC03-S7",
+   "t": "Disponibilidade e reintegração"
+  },
+  {
+   "c": 2,
+   "e": "Art. 38, III. Sem compatibilidade, aplica-se a regra do Prefeito: afasta-se e pode optar pela remuneração.",
+   "h": "NC03-S7: tabela do art. 38.",
+   "o": [
+    "terá o tempo de mandato contado apenas para aposentadoria",
+    "será obrigatoriamente afastado do cargo",
+    "perceberá as vantagens de seu cargo, sem prejuízo da remuneração do cargo eletivo",
+    "perderá o cargo efetivo",
+    "deverá optar entre a remuneração do cargo e a do mandato"
+   ],
+   "q": "Servidor público municipal eleito Vereador, havendo compatibilidade de horários:",
+   "s": "NC03-S7",
+   "t": "Servidor eleito Vereador"
+  },
+  {
+   "c": 1,
+   "e": "Redação da EC 142/2026: \"é exercida em regime de cooperação federativa ... por meio da atuação integrada e descentralizada dos seguintes órgãos\". Conteúdo da EC 142, de 3/12/2026, posterior ao edital de Marituba (item 11.8.1): serve para outros concursos.",
+   "h": "NC03-S8: compare o caput novo com o antigo.",
+   "o": [
+    "pelos Municípios, por meio das guardas municipais, de forma subsidiária",
+    "em regime de cooperação federativa, para a preservação da ordem pública, da incolumidade das pessoas e do patrimônio, por meio da atuação integrada e descentralizada dos órgãos que enumera",
+    "exclusivamente pela União, por meio da polícia federal",
+    "pelas Forças Armadas e pelas polícias militares, de forma centralizada",
+    "pelos Estados, com exclusividade, por meio das polícias civis e militares"
+   ],
+   "q": "Com a redação dada pela EC 142/2026, o caput do art. 144 da Constituição dispõe que a segurança pública, dever do Estado, direito e responsabilidade de todos, é exercida:",
+   "s": "NC03-S8",
+   "t": "Caput do art. 144 (EC 142/2026)"
+  },
+  {
+   "c": 4,
+   "e": "Na data do edital, os incisos eram: polícia federal, rodoviária federal, ferroviária federal, polícias civis, militares e bombeiros, e penais. As polícias municipais só entraram com a EC 142, de 3/12/2026, que também revogou o inciso da ferroviária; essa mudança é posterior ao edital (item 11.8.1).",
+   "h": "NC03-S8: confira a lista de incisos que valia em 21/10/2026.",
+   "o": [
+    "a polícia rodoviária federal",
+    "a polícia ferroviária federal",
+    "os corpos de bombeiros militares",
+    "as polícias penais federal, estaduais e distrital",
+    "as polícias municipais"
+   ],
+   "q": "Considerando a redação do art. 144 da CF vigente na data do edital de Marituba (21/10/2026), NÃO figura entre os órgãos de segurança pública enumerados nos incisos do caput:",
+   "s": "NC03-S8",
+   "t": "Órgãos do art. 144"
+  },
+  {
+   "c": 0,
+   "e": "Texto literal do § 8º: \"Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei.\"",
+   "h": "NC03-S8: \"poderão\" ou \"deverão\"? Qual a finalidade?",
+   "o": [
+    "os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei",
+    "os Municípios deverão constituir guardas municipais destinadas ao policiamento ostensivo",
+    "os Municípios poderão constituir guardas municipais de natureza militar",
+    "as guardas municipais são forças auxiliares e reserva do Exército",
+    "os Estados poderão constituir guardas municipais nos Municípios com mais de 50 mil habitantes"
+   ],
+   "q": "De acordo com o art. 144, § 8º, da Constituição:",
+   "s": "NC03-S8",
+   "t": "Guardas municipais (§ 8º)"
+  },
+  {
+   "c": 4,
+   "e": "I e II corretas. III errada: \"é vedada a coexistência, no âmbito do mesmo Município, de órgão municipal de segurança pública com atribuições sobrepostas\". Conteúdo da EC 142, de 3/12/2026, posterior ao edital de Marituba (item 11.8.1): serve para outros concursos.",
+   "h": "NC03-S8: leia o § 8º-A até o inciso III.",
+   "o": [
+    "I, II e III",
+    "III, apenas",
+    "II e III, apenas",
+    "I, apenas",
+    "I e II, apenas"
+   ],
+   "q": "Sobre as polícias municipais, incluídas pela EC 142/2026, analise: I. Têm natureza civil e são organizadas em carreira, para ações de policiamento ostensivo e comunitário. II. Um dos requisitos de elegibilidade é o Município demonstrar capacidade financeira, por meio de receita própria. III. É permitida a coexistência, no mesmo Município, de órgãos municipais de segurança com atribuições sobrepostas. Está correto o que se afirma em:",
+   "s": "NC03-S8",
+   "t": "Polícias municipais (§ 8º-A)"
+  },
+  {
+   "c": 4,
+   "e": "\"§ 8º-B. As guardas e as polícias municipais estão sujeitas ao controle externo pelo Ministério Público.\" Conteúdo da EC 142, de 3/12/2026, posterior ao edital de Marituba (item 11.8.1): serve para outros concursos. O controle externo da guarda pelo Ministério Público já constava da tese do Tema 656 do STF (fev/2025).",
+   "h": "NC03-S8, § 8º-B.",
+   "o": [
+    "da Câmara Municipal, exclusivamente",
+    "do Tribunal de Contas do Estado",
+    "da Polícia Federal",
+    "do conselho estadual de segurança pública",
+    "do Ministério Público"
+   ],
+   "q": "Segundo a redação dada pela EC 142/2026 ao art. 144, as guardas e as polícias municipais estão sujeitas ao controle externo:",
+   "s": "NC03-S8",
+   "t": "Controle externo (§ 8º-B)"
+  },
+  {
+   "c": 3,
+   "e": "As três estão corretas: § 4º (polícias civis), § 1º, IV (PF, com exclusividade) e § 5º (polícias militares).",
+   "h": "NC03-S8: tabela de órgãos e §§ 1º, 4º e 5º.",
+   "o": [
+    "I e II, apenas",
+    "II e III, apenas",
+    "I, apenas",
+    "I, II e III",
+    "I e III, apenas"
+   ],
+   "q": "Analise: I. Às polícias civis, dirigidas por delegados de polícia de carreira, incumbem as funções de polícia judiciária e a apuração de infrações penais, exceto as militares. II. A polícia federal exerce, com exclusividade, as funções de polícia judiciária da União. III. Às polícias militares cabem a polícia ostensiva e a preservação da ordem pública. Está correto o que se afirma em:",
+   "s": "NC03-S8",
+   "t": "Competências dos órgãos policiais"
+  },
+  {
+   "c": 3,
+   "e": "Art. 225, § 4º: Floresta Amazônica brasileira, Mata Atlântica, Serra do Mar, Pantanal Mato-Grossense e Zona Costeira.",
+   "h": "NC03-S9: são cinco, e dois biomas famosos ficaram de fora.",
+   "o": [
+    "a Floresta Amazônica, a Zona Costeira e o Cerrado",
+    "a Floresta Amazônica brasileira, o Cerrado, a Caatinga, o Pantanal e os Pampas",
+    "a Mata Atlântica, o Cerrado, a Zona Costeira e a Serra da Mantiqueira",
+    "a Floresta Amazônica brasileira, a Mata Atlântica, a Serra do Mar, o Pantanal Mato-Grossense e a Zona Costeira",
+    "apenas a Floresta Amazônica e a Mata Atlântica"
+   ],
+   "q": "Segundo o art. 225, § 4º, da CF, são patrimônio nacional:",
+   "s": "NC03-S9",
+   "t": "Patrimônio nacional"
+  },
+  {
+   "c": 3,
+   "e": "Art. 230, § 1º. Inimputáveis: menores de 18; gratuidade: maiores de 65; idade mínima para o trabalho: 14 (art. 227, § 3º, I); o dever é da família, da sociedade e do Estado.",
+   "h": "NC03-S9: tabela de números dos arts. 227 a 230.",
+   "o": [
+    "aos maiores de sessenta anos é garantida a gratuidade dos transportes coletivos urbanos",
+    "é dever apenas do Estado assegurar à criança, com absoluta prioridade, o direito à vida",
+    "são penalmente inimputáveis os menores de dezesseis anos",
+    "os programas de amparo aos idosos serão executados preferencialmente em seus lares",
+    "a idade mínima para admissão ao trabalho é de dezesseis anos, sem exceções"
+   ],
+   "q": "De acordo com os arts. 227 a 230 da Constituição, é correto afirmar:",
+   "s": "NC03-S9",
+   "t": "Criança, adolescente e idoso"
+  }
+ ],
+ "titulo": "Constituição Federal: direitos fundamentais, Municípios, Administração Pública e segurança pública (estilo CETAP e FGV)"
+}

@@ -1,0 +1,606 @@
+{
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 4,
+   "e": "Quem administra (órgãos, entidades e agentes) é o sentido subjetivo, formal ou orgânico. O objetivo, material ou funcional olha para a atividade.",
+   "h": "Pergunte se o enunciado descreve quem faz ou o que é feito. Seção S1.",
+   "o": [
+    "subjetivo, material ou funcional.",
+    "político, também chamado de governamental.",
+    "objetivo, material ou funcional.",
+    "objetivo, formal ou orgânico.",
+    "subjetivo, formal ou orgânico."
+   ],
+   "q": "A expressão \"Administração Pública\", quando usada para indicar o conjunto de órgãos, entidades e agentes que exercem a função administrativa, está empregada no sentido:",
+   "s": "NC04-S1",
+   "t": "Sentidos de Administração Pública"
+  },
+  {
+   "c": 4,
+   "e": "I e II descrevem os dois pilares. III está errada: o agente não é dono da coisa pública e não pode renunciar a ela.",
+   "h": "Um pilar dá poderes, o outro impõe limites. Releia a S1.",
+   "o": [
+    "Apenas III.",
+    "Apenas I.",
+    "Apenas II e III.",
+    "I, II e III.",
+    "Apenas I e II."
+   ],
+   "q": "Sobre os dois pilares do regime jurídico-administrativo, analise:\nI. A supremacia do interesse público fundamenta prerrogativas da Administração, como a de aplicar sanções.\nII. A indisponibilidade do interesse público fundamenta limitações, como a exigência de licitação e de concurso.\nIII. A supremacia autoriza o agente a renunciar a bens públicos quando julgar conveniente.\nEstá correto o que se afirma em:",
+   "s": "NC04-S1",
+   "t": "Regime jurídico-administrativo"
+  },
+  {
+   "c": 4,
+   "e": "Divisão interna que cria órgão, sem personalidade jurídica, é desconcentração. Descentralização envolve outra pessoa.",
+   "h": "Nasceu um órgão ou uma entidade? Macete da S2.",
+   "o": [
+    "descentralização por colaboração.",
+    "delegação a particular.",
+    "descentralização por serviços.",
+    "privatização.",
+    "desconcentração."
+   ],
+   "q": "A Prefeitura cria, dentro de sua própria estrutura e sem gerar nova pessoa jurídica, a Secretaria Municipal de Segurança. Trata-se de:",
+   "s": "NC04-S2",
+   "t": "Desconcentração x descentralização"
+  },
+  {
+   "c": 1,
+   "e": "O inciso XIX diz que a lei específica cria a autarquia e autoriza as demais. A lei complementar serve para definir a área de atuação da fundação.",
+   "h": "Compare os verbos \"criada\" e \"autorizada\" na lei seca da S2.",
+   "o": [
+    "a criação de empresa pública dispensa participação do Poder Legislativo.",
+    "a autarquia é criada por lei específica, e a empresa pública tem sua instituição autorizada por lei específica.",
+    "a sociedade de economia mista é criada diretamente por lei específica, sem outro ato.",
+    "a autarquia tem sua instituição autorizada por decreto, e a empresa pública é criada por lei complementar.",
+    "a lei complementar define as áreas de atuação das autarquias."
+   ],
+   "q": "De acordo com o art. 37, XIX, da Constituição Federal, é correto afirmar que:",
+   "s": "NC04-S2",
+   "t": "Criação das entidades (CF, art. 37, XIX)"
+  },
+  {
+   "c": 2,
+   "e": "O texto legal fala em \"atividades típicas da Administração Pública\". Atividade econômica é campo das empresas estatais.",
+   "h": "Lembre a palavra que define o tipo de atividade da autarquia na lei seca da S2.",
+   "o": [
+    "atividades econômicas em regime de concorrência.",
+    "atividades privadas de interesse coletivo.",
+    "atividades típicas da Administração Pública.",
+    "atividades comerciais com finalidade de lucro.",
+    "atividades de cunho exclusivamente político."
+   ],
+   "q": "Conforme o art. 5º, I, do Decreto-Lei 200/1967, autarquia é o serviço autônomo, criado por lei, com personalidade jurídica, patrimônio e receita próprios, para executar:",
+   "s": "NC04-S2",
+   "t": "Autarquia"
+  },
+  {
+   "c": 0,
+   "e": "Capital misto, maioria votante do poder público e forma de S.A. caracterizam a economia mista. A empresa pública tem capital inteiramente público e admite qualquer forma.",
+   "h": "Observe o capital e a forma societária na tabela de entidades da S2.",
+   "o": [
+    "sociedade de economia mista.",
+    "fundação pública de direito público.",
+    "empresa pública.",
+    "organização social.",
+    "autarquia de regime especial."
+   ],
+   "q": "Uma entidade da Administração indireta tem personalidade jurídica de direito privado, foi constituída como sociedade anônima e possui ações com direito a voto pertencentes, em sua maioria, ao poder público e, em parte, a investidores particulares. Essa entidade é uma:",
+   "s": "NC04-S2",
+   "t": "Empresa pública x economia mista"
+  },
+  {
+   "c": 3,
+   "e": "Entre a Administração direta e a indireta não há hierarquia, e sim vinculação, controlada pela tutela ou controle finalístico.",
+   "h": "Há hierarquia entre pessoas jurídicas diferentes? Tabela da S2.",
+   "o": [
+    "coordenação, sem nenhum controle.",
+    "hierarquia mitigada por contrato.",
+    "subordinação hierárquica.",
+    "vinculação, com controle finalístico.",
+    "dependência disciplinar entre servidores."
+   ],
+   "q": "A relação entre um Município e a autarquia municipal por ele criada é de:",
+   "s": "NC04-S2",
+   "t": "Relação com a Administração indireta"
+  },
+  {
+   "c": 4,
+   "e": "INSS é autarquia e Caixa é empresa pública. O Sistema S e as organizações sociais são do terceiro setor e não integram a indireta.",
+   "h": "Separe quem é entidade do Estado de quem só colabora com ele. ENTENDA da S2.",
+   "o": [
+    "I e II.",
+    "I, II e III.",
+    "II e IV.",
+    "III e IV.",
+    "I e III."
+   ],
+   "q": "Considere: I. INSS; II. Senai; III. Caixa Econômica Federal; IV. organização social contratada por um Estado. Integram a Administração Pública indireta apenas:",
+   "s": "NC04-S2",
+   "t": "Quem integra a Administração indireta"
+  },
+  {
+   "c": 2,
+   "e": "O artigo usa os verbos \"limitando ou disciplinando\" e os objetos \"direito, interesse ou liberdade\". Não se trata de suprimir direitos nem de investigar crimes.",
+   "h": "Os dois verbos estão na lei seca da S3.",
+   "o": [
+    "punindo ou demitindo servidor, empregado ou contratado.",
+    "suprimindo ou extinguindo direito, propriedade ou liberdade.",
+    "limitando ou disciplinando direito, interesse ou liberdade.",
+    "fomentando ou subsidiando atividade, serviço ou empresa.",
+    "investigando ou reprimindo crime, contravenção ou desordem."
+   ],
+   "q": "Segundo o art. 78 do Código Tributário Nacional, considera-se poder de polícia a atividade da Administração Pública que, em razão de interesse público, regula a prática de ato ou a abstenção de fato:",
+   "s": "NC04-S3",
+   "t": "Definição legal de poder de polícia"
+  },
+  {
+   "c": 2,
+   "e": "Quem tem vínculo especial, como o contrato, está sujeito ao poder disciplinar. O poder de polícia alcança particulares em geral.",
+   "h": "Existe vínculo especial entre quem pune e quem é punido? Tabela da S3.",
+   "o": [
+    "hierárquico.",
+    "de polícia.",
+    "disciplinar.",
+    "normativo.",
+    "regulamentar."
+   ],
+   "q": "A Administração multa uma empresa contratada para fornecer uniformes à Guarda Municipal porque ela atrasou a entrega prevista em contrato. O poder exercido é o:",
+   "s": "NC04-S3",
+   "t": "Disciplinar x polícia"
+  },
+  {
+   "c": 2,
+   "e": "Autoexecutoriedade é executar a decisão sem prévia autorização judicial, quando a lei prevê ou há urgência.",
+   "h": "Procure o atributo que dispensa o juiz. S3.",
+   "o": [
+    "presunção absoluta de veracidade.",
+    "imperatividade negocial.",
+    "autoexecutoriedade.",
+    "tipicidade.",
+    "vinculação."
+   ],
+   "q": "A vigilância sanitária apreende imediatamente alimentos estragados à venda em uma feira, sem ordem judicial prévia. O atributo do poder de polícia que permite executar a medida diretamente é a:",
+   "s": "NC04-S3",
+   "t": "Atributos do poder de polícia"
+  },
+  {
+   "c": 4,
+   "e": "Havia competência, mas o ato buscou fim diverso do previsto: desvio de poder ou de finalidade. Vício de finalidade não se convalida.",
+   "h": "A autoridade tinha competência? Então olhe para qual fim o ato foi praticado. Tabela de abuso de poder da S3.",
+   "o": [
+    "abuso por omissão, com vício de forma.",
+    "regularidade, porque a remoção é ato discricionário.",
+    "excesso de poder, com vício de competência.",
+    "mera irregularidade, sanável por convalidação.",
+    "desvio de poder, com vício de finalidade."
+   ],
+   "q": "Um diretor com competência legal para remover servidores transfere uma servidora para outro distrito com o único propósito de puni-la por ter feito uma denúncia. O ato apresenta:",
+   "s": "NC04-S3",
+   "t": "Abuso de poder"
+  },
+  {
+   "c": 1,
+   "e": "O STF exige lei, entidade da Administração indireta, capital majoritariamente público, prestação exclusiva de serviço público próprio do Estado e ausência de concorrência.",
+   "h": "São requisitos somados, não um só. ENTENDA da S3.",
+   "o": [
+    "explorar atividade econômica em concorrência com o mercado e tiver ações em bolsa.",
+    "integrar a Administração indireta, ter capital social majoritariamente público e prestar exclusivamente serviço público próprio do Estado, em regime não concorrencial.",
+    "for concessionária privada vencedora de licitação, com contrato superior a cinco anos.",
+    "integrar a Administração indireta, qualquer que seja a composição do seu capital social.",
+    "for organização da sociedade civil sem fins lucrativos com termo de fomento."
+   ],
+   "q": "Conforme a tese do STF no Tema 532, a delegação do poder de polícia a pessoa jurídica de direito privado é constitucional quando feita por meio de lei e a entidade:",
+   "s": "NC04-S3",
+   "t": "Delegação do poder de polícia (Tema 532)"
+  },
+  {
+   "c": 2,
+   "e": "No Tema 472, o STF decidiu que é constitucional atribuir às guardas o poder de polícia de trânsito, inclusive para impor as sanções administrativas legalmente previstas.",
+   "h": "Lembre a tese do Tema 472 no ENTENDA da S3.",
+   "o": [
+    "inconstitucional, pois a fiscalização de trânsito é exclusiva da Polícia Militar.",
+    "inconstitucional, pois a guarda só pode proteger bens, serviços e instalações, sem aplicar sanção.",
+    "constitucional, pois a guarda pode exercer poder de polícia de trânsito, inclusive com sanções administrativas previstas em lei.",
+    "constitucional apenas em rodovias estaduais, mediante convênio.",
+    "constitucional apenas se houver ordem judicial para cada autuação."
+   ],
+   "q": "Um guarda municipal, com base em lei do Município, aplica multa a um motorista estacionado em local proibido. À luz da jurisprudência do STF, essa atuação é:",
+   "s": "NC04-S3",
+   "t": "Guarda municipal e trânsito"
+  },
+  {
+   "c": 1,
+   "e": "Os cinco elementos são competência, finalidade, forma, motivo e objeto. Presunção de legitimidade, autoexecutoriedade, tipicidade e imperatividade são atributos.",
+   "h": "NC04-S4, primeira tabela: não confunda do que o ato é feito com a força que ele tem.",
+   "o": [
+    "capacidade, consentimento, preço, prazo e forma.",
+    "competência, finalidade, forma, motivo e objeto.",
+    "competência, finalidade, forma, tipicidade e objeto.",
+    "presunção de legitimidade, autoexecutoriedade, tipicidade e imperatividade.",
+    "motivação, publicidade, eficiência, objeto e mérito."
+   ],
+   "q": "São elementos ou requisitos do ato administrativo:",
+   "s": "NC04-S4",
+   "t": "Elementos do ato"
+  },
+  {
+   "c": 3,
+   "e": "Ilegalidade leva ao dever de anular; conveniência ou oportunidade, à faculdade de revogar. Os direitos adquiridos são respeitados.",
+   "h": "Atenção aos verbos \"deve\" e \"pode\" na lei seca da S4.",
+   "o": [
+    "deve revogar seus atos eivados de vício de legalidade e pode anulá-los por conveniência ou oportunidade.",
+    "deve anular seus atos ilegais e pode revogá-los, ainda que atinja direitos adquiridos.",
+    "pode anular seus atos inconvenientes e deve revogar os ilegais, respeitados os direitos adquiridos.",
+    "deve anular seus atos eivados de vício de legalidade e pode revogá-los por conveniência ou oportunidade, respeitados os direitos adquiridos.",
+    "pode anular ou revogar seus atos somente depois de autorização judicial."
+   ],
+   "q": "De acordo com o art. 53 da Lei 9.784/1999, a Administração:",
+   "s": "NC04-S4",
+   "t": "Autotutela na Lei 9.784"
+  },
+  {
+   "c": 1,
+   "e": "Atos favoráveis ao destinatário só podem ser anulados em cinco anos, contados da prática do ato, salvo comprovada má-fé. O prazo é decadencial.",
+   "h": "Lembre o prazo do art. 54 e desde quando ele corre. S4.",
+   "o": [
+    "prescreve em três anos, contados do último pagamento.",
+    "decai em cinco anos, contados da data em que o ato foi praticado.",
+    "não se sujeita a prazo, porque ato ilegal pode ser anulado sempre.",
+    "decai em oito anos, contados da data em que o ato foi praticado.",
+    "decai em dez anos, contados da ciência da ilegalidade."
+   ],
+   "q": "Em 2020, a Administração federal concedeu ilegalmente uma licença a um particular que estava de boa-fé, sem nenhum pagamento envolvido. Pela regra do caput do art. 54 da Lei 9.784/1999, o direito de anular o ato:",
+   "s": "NC04-S4",
+   "t": "Prazo para anular"
+  },
+  {
+   "c": 4,
+   "e": "O controle judicial é de legalidade, por isso cabe anular. Revogar depende de conveniência e oportunidade, juízo que é só da Administração que praticou o ato.",
+   "h": "Compare quem faz a anulação e quem faz a revogação na tabela da S4.",
+   "o": [
+    "pode revogá-los, desde que indenize a Administração.",
+    "pode revogá-los por conveniência, mas não pode anulá-los.",
+    "pode anulá-los e revogá-los livremente.",
+    "não pode anulá-los nem quando forem ilegais.",
+    "pode anulá-los por ilegalidade, mas não pode revogá-los por conveniência."
+   ],
+   "q": "A respeito da extinção dos atos administrativos de outro Poder, o Judiciário, no exercício da função jurisdicional:",
+   "s": "NC04-S4",
+   "t": "Controle judicial do ato"
+  },
+  {
+   "c": 4,
+   "e": "A exoneração de comissionado não exige motivação, mas, se o motivo foi declarado, o ato fica vinculado a ele. Sendo falso, o ato é inválido.",
+   "h": "O motivo declarado prende a Administração? ENTENDA da S4.",
+   "o": [
+    "regra da motivação obrigatória para toda exoneração de comissionado.",
+    "teoria do órgão.",
+    "teoria do risco integral.",
+    "imperatividade dos atos negociais.",
+    "teoria dos motivos determinantes."
+   ],
+   "q": "Um prefeito exonera ocupante de cargo em comissão e declara por escrito que o motivo é a extinção da vaga por corte de gastos. No dia seguinte, nomeia outra pessoa para o mesmo cargo. O ato de exoneração é inválido com fundamento na:",
+   "s": "NC04-S4",
+   "t": "Motivo do ato"
+  },
+  {
+   "c": 1,
+   "e": "A presunção de legitimidade é relativa: quem contesta pode provar o contrário. Autoexecutoriedade e imperatividade não estão em todos os atos.",
+   "h": "Repare quais atributos do PATI estão em todos os atos. S4.",
+   "o": [
+    "A tipicidade permite à Administração praticar atos sem previsão legal.",
+    "A presunção de legitimidade é relativa e admite prova em contrário.",
+    "A imperatividade está presente em certidões, atestados e licenças.",
+    "A presunção de legitimidade é absoluta e não admite prova em contrário.",
+    "A autoexecutoriedade está presente em todos os atos administrativos."
+   ],
+   "q": "Sobre os atributos do ato administrativo, assinale a alternativa correta:",
+   "s": "NC04-S4",
+   "t": "Atributos do ato"
+  },
+  {
+   "c": 3,
+   "e": "Descumprimento das condições pelo beneficiário gera cassação. Caducidade decorre de lei nova; revogação, de conveniência e oportunidade.",
+   "h": "Quem deu causa ao fim do ato: o particular, uma lei nova ou a conveniência? Tabela da S4.",
+   "o": [
+    "revogação.",
+    "caducidade.",
+    "contraposição.",
+    "cassação.",
+    "convalidação."
+   ],
+   "q": "Um estabelecimento recebeu alvará para funcionar como lanchonete, mas o proprietário passou a operar no local uma casa de shows, descumprindo as condições do alvará. A Administração então desfez o ato. Ocorreu:",
+   "s": "NC04-S4",
+   "t": "Formas de extinção"
+  },
+  {
+   "c": 0,
+   "e": "A licença é vinculada: cumpridos os requisitos, a Administração deve concedê-la. Autorização e permissão de uso são discricionárias e precárias.",
+   "h": "Qual ato negocial é vinculado? Segunda tabela de espécies da S4.",
+   "o": [
+    "licença.",
+    "apostila.",
+    "autorização.",
+    "permissão de uso.",
+    "circular."
+   ],
+   "q": "Preenchidos todos os requisitos legais, o particular tem direito à expedição do ato, que é vinculado e, em regra, definitivo. A descrição corresponde à:",
+   "s": "NC04-S4",
+   "t": "Licença x autorização"
+  },
+  {
+   "c": 3,
+   "e": "O art. 2º inclui o vínculo transitório ou sem remuneração, por qualquer forma de investidura, e cita expressamente o agente político.",
+   "h": "Releia as palavras em destaque do art. 2º na S5.",
+   "o": [
+    "desde que aprovado em concurso público.",
+    "ainda que transitoriamente, mas sempre com remuneração.",
+    "desde que de forma permanente e remunerada.",
+    "ainda que transitoriamente ou sem remuneração.",
+    "sem remuneração, excluídos os agentes políticos."
+   ],
+   "q": "Para os efeitos da Lei 8.429/1992, é agente público quem exerce mandato, cargo, emprego ou função nas entidades que ela menciona:",
+   "s": "NC04-S5",
+   "t": "Conceito legal de agente público"
+  },
+  {
+   "c": 2,
+   "e": "Mesário e jurado são agentes honoríficos, espécie de particulares em colaboração. Exercem função pública sem cargo nem emprego.",
+   "h": "Quem é chamado a prestar serviço cívico, sem cargo? Tabela da S5.",
+   "o": [
+    "agente político em exercício de mandato.",
+    "empregado público por prazo determinado.",
+    "particular em colaboração com o poder público, na modalidade honorífica.",
+    "terceiro sem nenhuma função pública.",
+    "servidor público estatutário temporário."
+   ],
+   "q": "O cidadão convocado para atuar como mesário em uma eleição é classificado pela doutrina como:",
+   "s": "NC04-S5",
+   "t": "Espécies de agentes"
+  },
+  {
+   "c": 2,
+   "e": "As esferas são independentes. Só a absolvição que nega o fato ou a autoria repercute na esfera administrativa.",
+   "h": "NC04-S5: qual foi o fundamento da absolvição penal? Compare com a PEGADINHA.",
+   "o": [
+    "a demissão deve ser anulada, pois toda absolvição criminal vincula a Administração.",
+    "a demissão é nula, porque o processo disciplinar deveria aguardar o criminal.",
+    "a demissão pode ser mantida, pois a absolvição por falta de provas não vincula a esfera administrativa.",
+    "a demissão só vale se o servidor também for condenado em ação civil.",
+    "a demissão deve ser convertida em exoneração a pedido."
+   ],
+   "q": "Um servidor foi demitido em processo disciplinar por apropriar-se de equipamento público. Depois, foi absolvido no processo criminal por falta de provas. Nessa situação:",
+   "s": "NC04-S5",
+   "t": "Independência das esferas"
+  },
+  {
+   "c": 0,
+   "e": "O Estado responde de forma objetiva, mas o regresso contra o agente depende de dolo ou culpa, ou seja, é subjetivo.",
+   "h": "A cobrança contra o agente é objetiva ou subjetiva? Última parte do § 6º, na S6.",
+   "o": [
+    "nos casos de dolo ou culpa.",
+    "independentemente de dolo ou culpa.",
+    "nos casos de condenação criminal definitiva.",
+    "apenas nos casos de culpa grave.",
+    "apenas nos casos de dolo."
+   ],
+   "q": "Nos termos do art. 37, § 6º, da Constituição Federal, as pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável:",
+   "s": "NC04-S6",
+   "t": "Art. 37, § 6º"
+  },
+  {
+   "c": 1,
+   "e": "A ação é contra o Estado ou a prestadora de serviço público. O agente é parte ilegítima e responde só em regresso. A Guarda é órgão e não tem personalidade jurídica.",
+   "h": "A vítima pode escolher o réu? Veja a tabela de decisões do STF na S6.",
+   "o": [
+    "o guarda, sendo o Município responsável apenas se ele não puder pagar.",
+    "o Município, sendo o guarda parte ilegítima para essa ação.",
+    "o Município e o guarda, em conjunto e obrigatoriamente.",
+    "o guarda ou o Município, à escolha da vítima.",
+    "a Guarda Municipal, que tem personalidade jurídica própria."
+   ],
+   "q": "Uma viatura da Guarda Municipal, em serviço, colide com o carro de um morador. Segundo a tese do STF no Tema 940, a ação de indenização deve ser proposta contra:",
+   "s": "NC04-S6",
+   "t": "Quem a vítima processa (Tema 940)"
+  },
+  {
+   "c": 0,
+   "e": "Culpa exclusiva da vítima rompe o nexo e exclui a responsabilidade. Culpa concorrente apenas reduz a indenização.",
+   "h": "Diferencie culpa exclusiva de culpa concorrente no box roxo da S6.",
+   "o": [
+    "reduz o valor da indenização, sem afastar a responsabilidade do Estado.",
+    "afasta por completo a responsabilidade do Estado.",
+    "não produz nenhum efeito, pois a responsabilidade é integral.",
+    "transfere a responsabilidade para o agente público.",
+    "transforma a responsabilidade do Estado em subjetiva."
+   ],
+   "q": "No âmbito da teoria do risco administrativo, a culpa concorrente da vítima:",
+   "s": "NC04-S6",
+   "t": "Excludentes e atenuantes"
+  },
+  {
+   "c": 2,
+   "e": "I corresponde ao Tema 592. III está correta, porque o § 6º fala em terceiros, sem distinguir. II está errada: o dispositivo alcança as pessoas privadas prestadoras de serviços públicos, não as que exploram atividade econômica.",
+   "h": "Quem não presta serviço público está no § 6º? Confira a tabela de quem responde na S6.",
+   "o": [
+    "Apenas I.",
+    "I, II e III.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "Apenas II."
+   ],
+   "q": "Sobre a responsabilidade civil do Estado, analise:\nI. O Estado responde pela morte de detento quando descumpre seu dever específico de proteção.\nII. A empresa pública exploradora de atividade econômica responde pela regra do art. 37, § 6º, da Constituição.\nIII. A concessionária de transporte coletivo responde objetivamente também perante quem não é usuário do serviço.\nEstá correto o que se afirma em:",
+   "s": "NC04-S6",
+   "t": "Casos de responsabilidade do Estado"
+  },
+  {
+   "c": 3,
+   "e": "O art. 1º, § 1º, só considera improbidade as condutas dolosas. A forma culposa da lesão ao erário deixou de existir, e a voluntariedade não basta (§ 2º).",
+   "h": "Desde a reforma de 2021, uma palavra vale para os três tipos. Art. 1º, § 1º, na S7.",
+   "o": [
+    "exigem dolo, salvo na lesão ao erário, que admite culpa.",
+    "admitem culpa grave em qualquer modalidade.",
+    "exigem apenas a voluntariedade do agente.",
+    "exigem conduta dolosa em todas as modalidades.",
+    "dispensam dolo e culpa, pois a responsabilidade é objetiva."
+   ],
+   "q": "De acordo com o texto vigente da Lei 8.429/1992, os atos de improbidade administrativa previstos nos arts. 9º, 10 e 11:",
+   "s": "NC04-S7",
+   "t": "Elemento subjetivo"
+  },
+  {
+   "c": 0,
+   "e": "Usar em obra particular bem ou trabalho de servidores públicos está no art. 9º, IV: o próprio agente se beneficia. Permitir que terceiro use cairia no art. 10.",
+   "h": "Quem levou a vantagem: o próprio agente ou outra pessoa? Macete da S7.",
+   "o": [
+    "importa enriquecimento ilícito.",
+    "só existe se houver condenação penal prévia.",
+    "configura mera infração disciplinar, sem improbidade.",
+    "atenta apenas contra os princípios da Administração.",
+    "causa lesão ao erário, por permitir que terceiro enriqueça."
+   ],
+   "q": "Um secretário municipal utiliza, na construção da própria casa, máquinas e servidores da Prefeitura, com dolo. Pela Lei 8.429/1992, a conduta se enquadra como ato de improbidade que:",
+   "s": "NC04-S7",
+   "t": "Enriquecimento ilícito x lesão ao erário"
+  },
+  {
+   "c": 3,
+   "e": "Para o art. 11, a lei prevê multa de até 24 vezes a remuneração e proibição de contratar por até 4 anos. Não há perda da função nem suspensão dos direitos políticos.",
+   "h": "No art. 11 sobram só duas sanções. Tabela da S7.",
+   "o": [
+    "perda da função pública.",
+    "suspensão dos direitos políticos por até quatorze anos.",
+    "proibição de contratar com o poder público por até quatorze anos.",
+    "multa civil de até vinte e quatro vezes o valor da remuneração do agente.",
+    "suspensão dos direitos políticos por até doze anos."
+   ],
+   "q": "Um agente público é condenado exclusivamente por ato de improbidade que atenta contra os princípios da Administração (art. 11). Entre as sanções do art. 12, III, da Lei 8.429/1992, pode ser aplicada:",
+   "s": "NC04-S7",
+   "t": "Sanções do art. 12"
+  },
+  {
+   "c": 3,
+   "e": "O art. 23 fixa oito anos contados do fato. O STF derrubou a retomada pela metade, prevista no § 5º, e fixou teto de vinte anos.",
+   "h": "Veja o art. 23 e a primeira linha da tabela \"Texto da lei x decisão do STF\". S7.",
+   "o": [
+    "a ação prescreve em oito anos da ciência do fato pelo Ministério Público, sem interrupção.",
+    "a ação é imprescritível em relação a todas as sanções.",
+    "a ação prescreve em oito anos do fato, e o prazo interrompido recomeça sempre pela metade.",
+    "a ação prescreve em oito anos do fato, e o prazo interrompido recomeça por inteiro, observado o teto de vinte anos.",
+    "a ação prescreve em cinco anos do fim do mandato, e o prazo interrompido recomeça pela metade."
+   ],
+   "q": "Sobre a prescrição da ação de improbidade, segundo o entendimento do STF no julgamento das ADIs 7156 e 7236, concluído em 2026:",
+   "s": "NC04-S7",
+   "t": "Prescrição e STF 2026"
+  },
+  {
+   "c": 1,
+   "e": "O art. 3º aplica a lei a quem, mesmo não sendo agente público, induza ou concorra dolosamente para o ato.",
+   "h": "Leia o art. 3º na lei seca da S7.",
+   "o": [
+    "responde de forma objetiva, por ter contratado com o poder público.",
+    "pode responder, pois induziu ou concorreu dolosamente para o ato.",
+    "só responde se o servidor for absolvido.",
+    "responde apenas na esfera penal.",
+    "não pode responder, porque a lei alcança somente agentes públicos."
+   ],
+   "q": "Um empresário, sem vínculo com a Administração, combina dolosamente com um servidor a fraude a uma licitação. Nos termos da Lei 8.429/1992, o empresário:",
+   "s": "NC04-S7",
+   "t": "Particular e improbidade"
+  },
+  {
+   "c": 1,
+   "e": "I está no art. 14 e II no art. 20. III erra: pelo art. 8º, o herdeiro só repara o dano, até o limite da herança ou do patrimônio transferido.",
+   "h": "Confira os arts. 8º, 14 e 20 na S7.",
+   "o": [
+    "Apenas II e III.",
+    "Apenas I e II.",
+    "Apenas III.",
+    "Apenas I.",
+    "I, II e III."
+   ],
+   "q": "Analise as afirmativas sobre a Lei 8.429/1992:\nI. Qualquer pessoa pode representar à autoridade competente para que se investigue ato de improbidade.\nII. A perda da função pública só se efetiva com o trânsito em julgado da sentença condenatória.\nIII. O herdeiro do agente que causou dano ao erário responde com todo o seu patrimônio, inclusive pela multa.\nEstá correto o que se afirma em:",
+   "s": "NC04-S7",
+   "t": "Representação e afastamento"
+  },
+  {
+   "c": 4,
+   "e": "São indelegáveis a edição de atos normativos, a decisão de recursos administrativos e as matérias de competência exclusiva.",
+   "h": "NC04-S8: são três as proibições do art. 13. Releia a lei seca.",
+   "o": [
+    "a instrução de processos administrativos.",
+    "a assinatura de ofícios de rotina.",
+    "a emissão de certidões.",
+    "a prática de atos de gestão de pessoal.",
+    "a decisão de recursos administrativos."
+   ],
+   "q": "Nos termos do art. 13 da Lei 9.784/1999, NÃO pode ser objeto de delegação:",
+   "s": "NC04-S8",
+   "t": "Delegação de competência"
+  },
+  {
+   "c": 3,
+   "e": "O art. 15 só permite a avocação em caráter excepcional, temporário e por motivos relevantes devidamente justificados.",
+   "h": "Quatro exigências aparecem na lei seca do art. 15. S8.",
+   "o": [
+    "temporária e livre, sem necessidade de justificativa.",
+    "permitida também em relação a órgão de hierarquia superior.",
+    "vedada em qualquer hipótese.",
+    "temporária e excepcional, por motivos relevantes devidamente justificados.",
+    "permanente, dependendo apenas da vontade do superior."
+   ],
+   "q": "Conforme o art. 15 da Lei 9.784/1999, a avocação de competência atribuída a órgão hierarquicamente inferior é:",
+   "s": "NC04-S8",
+   "t": "Avocação"
+  },
+  {
+   "c": 0,
+   "e": "O art. 59 fixa dez dias para o recurso, e o art. 57 limita a tramitação a três instâncias, salvo disposição legal diversa.",
+   "h": "Consulte a tabela de prazos da S8, arts. 57 e 59.",
+   "o": [
+    "dez dias e três instâncias.",
+    "dez dias e quatro instâncias.",
+    "trinta dias e duas instâncias.",
+    "cinco dias e duas instâncias.",
+    "quinze dias e três instâncias."
+   ],
+   "q": "Salvo disposição legal específica, pela Lei 9.784/1999, o prazo para interpor recurso administrativo e o número máximo de instâncias administrativas são, respectivamente:",
+   "s": "NC04-S8",
+   "t": "Prazos do recurso"
+  },
+  {
+   "c": 0,
+   "e": "O art. 65 admite revisão a qualquer tempo, com fatos novos ou circunstâncias relevantes, e proíbe agravar a sanção. No recurso, ao contrário, a situação pode piorar.",
+   "h": "Macete do V de revisão, na S8, art. 65.",
+   "o": [
+    "pode ser pedida a qualquer tempo, e dela não pode resultar agravamento da sanção.",
+    "só pode ser pedida em até dez dias, como o recurso.",
+    "depende de depósito prévio e de advogado constituído.",
+    "pode ser pedida a qualquer tempo, e dela pode resultar agravamento da sanção.",
+    "só pode ser pedida em até cinco anos, e dela pode resultar agravamento da sanção."
+   ],
+   "q": "Um servidor punido em processo administrativo federal apresenta, anos depois, prova nova de sua inocência e pede a revisão do processo. Segundo a Lei 9.784/1999, a revisão:",
+   "s": "NC04-S8",
+   "t": "Recurso x revisão"
+  },
+  {
+   "c": 0,
+   "e": "Litigar judicial ou administrativamente com o interessado é impedimento (art. 18, III). O servidor deve comunicar, e a omissão é falta grave (art. 19).",
+   "h": "É critério objetivo ou subjetivo? Tabela dos arts. 18 a 20, na S8.",
+   "o": [
+    "impedimento, e a omissão em comunicá-lo constitui falta grave.",
+    "impedimento, mas a comunicação à autoridade é facultativa.",
+    "situação regular, pois só parentesco impede a atuação.",
+    "suspeição, que depende de arguição pelo interessado.",
+    "suspeição, fundada em amizade íntima."
+   ],
+   "q": "Em um processo administrativo federal, o servidor responsável pela instrução litiga judicialmente contra o interessado. Pela Lei 9.784/1999, a situação caracteriza:",
+   "s": "NC04-S8",
+   "t": "Impedimento x suspeição"
+  }
+ ],
+ "titulo": "NC04-Q | Direito Administrativo: organização, poderes, atos, agentes, responsabilidade, improbidade e processo"
+}

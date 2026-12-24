@@ -1,0 +1,567 @@
+{
+ "atualizado": "2026-12-24",
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 1,
+   "e": "Art. 1º da Lei 414/2017: a lei de criação (assinada como 318) passou a ser a 316/2015; a de reestruturação e PCCR (assinada como 316) passou a ser a 318/2015.",
+   "h": "MG03-S1: a Lei 414/2017 trocou os números. Qual ficou para a criação?",
+   "o": [
+    "Lei nº 318/2015, que também institui o PCCR da Guarda",
+    "Lei nº 316/2015, originalmente assinada com o número 318/2015",
+    "Lei nº 414/2017, que revogou as leis de 2015",
+    "Lei nº 704/2023, que reorganizou a Guarda Municipal"
+   ],
+   "q": "Considerando a retificação feita pela Lei Municipal nº 414/2017, a lei que dispõe sobre a criação da Guarda Municipal de Marituba é a:",
+   "s": "MG03-S1",
+   "t": "Numeração das leis"
+  },
+  {
+   "c": 2,
+   "e": "A Lei 414/2017 alterou a idade máxima de 35 para 50 anos (Lei 316, art. 6º, V; Lei 318, art. 18, VI, e art. 20, parágrafo único, e). A mínima continua 18 anos.",
+   "h": "MG03-S1: o que a Lei 414/2017 mudou nos arts. 6º, V (Lei 316) e 18, VI (Lei 318)?",
+   "o": [
+    "no mínimo 18 e no máximo 35 anos",
+    "no mínimo 18 anos, sem limite máximo",
+    "no mínimo 18 e no máximo 50 anos",
+    "no mínimo 21 e no máximo 50 anos"
+   ],
+   "q": "De acordo com a legislação municipal de Marituba atualmente em vigor, a idade exigida para investidura no cargo de guarda municipal é de:",
+   "s": "MG03-S1",
+   "t": "Idade para investidura"
+  },
+  {
+   "c": 0,
+   "e": "Art. 3º da Lei 316/2015: subordinada à Secretaria Municipal de Segurança Pública e Mobilidade Urbana. A Lei 13.022 (art. 6º, parágrafo único) fala em chefe do Poder Executivo municipal.",
+   "h": "MG03-S2, art. 3º da Lei 316. Compare com o que diz a Lei 13.022.",
+   "o": [
+    "à Secretaria Municipal de Segurança Pública e Mobilidade Urbana",
+    "diretamente à Câmara Municipal de Marituba",
+    "ao Comando-Geral da Polícia Militar do Pará",
+    "à Secretaria Municipal de Administração"
+   ],
+   "q": "Segundo a Lei Municipal nº 316/2015, a Guarda Municipal de Marituba é subordinada:",
+   "s": "MG03-S2",
+   "t": "Subordinação"
+  },
+  {
+   "c": 3,
+   "e": "Art. 9º da Lei 316: Lei 036/1998 (RJU), Lei 13.022/2014 (Estatuto Geral) e Lei 300/2014 (Reforma Administrativa Municipal).",
+   "h": "MG03-S2, último quadro de lei seca (art. 9º): são três leis.",
+   "o": [
+    "exclusivamente pela Lei nº 13.022/2014",
+    "pelo regulamento disciplinar da Polícia Militar do Pará",
+    "pela Consolidação das Leis do Trabalho e pela Lei nº 13.022/2014",
+    "pela Lei Municipal nº 036/1998, pela Lei nº 13.022/2014 e pela Lei nº 300/2014"
+   ],
+   "q": "Conforme a Lei Municipal nº 316/2015, na ausência de um estatuto próprio, as normas gerais de funcionalidade, competência e disciplina da Guarda Municipal serão regidas:",
+   "s": "MG03-S2",
+   "t": "Normas aplicáveis"
+  },
+  {
+   "c": 2,
+   "e": "Art. 10: único cargo efetivo é o de guarda municipal, com ensino médio; § 2º: até 20% das vagas para mulheres; § 3º: Banda de 30 a 60 guardas; Anexo I: 360 vagas.",
+   "h": "MG03-S3, tabela de quadros e vagas (art. 10 e Anexo I).",
+   "o": [
+    "Os concursos devem reservar no mínimo 30% das vagas para mulheres.",
+    "O quadro efetivo é composto por diversos cargos, entre eles o de agente de trânsito.",
+    "O Anexo I prevê 360 vagas de guarda municipal, e os concursos devem destinar até 20% das vagas para mulheres.",
+    "A Banda de Música da Guarda deve ter exatamente 30 guardas."
+   ],
+   "q": "Sobre o quadro de cargo efetivo previsto na Lei Municipal nº 318/2015, assinale a alternativa correta.",
+   "s": "MG03-S3",
+   "t": "Quadro de pessoal"
+  },
+  {
+   "c": 1,
+   "e": "Art. 22, parágrafo único, III: devolve a totalidade, com correção, quem pedir exoneração ou for demitido em período inferior a 12 meses após a posse. Oito meses está dentro desse prazo.",
+   "h": "MG03-S4, linha \"Devolução da Bolsa\": qual é o prazo após a posse?",
+   "o": [
+    "Pedro não precisa devolver nada, pois concluiu o curso e tomou posse",
+    "Pedro deverá ressarcir a totalidade da Bolsa Formação recebida, com correção monetária",
+    "Pedro deverá devolver apenas metade da Bolsa, por ter cumprido parte do período",
+    "a devolução só é exigida de quem desiste durante o curso de formação"
+   ],
+   "q": "Pedro foi aprovado no concurso de guarda municipal de Marituba, recebeu a Bolsa Formação durante o curso de formação, tomou posse e, oito meses depois, pediu exoneração. De acordo com a Lei Municipal nº 318/2015:",
+   "s": "MG03-S4",
+   "t": "Bolsa Formação"
+  },
+  {
+   "c": 2,
+   "e": "Art. 20, parágrafo único, h: 1,65 m (homem) e 1,60 m (mulher). Já o art. 18, IX (requisitos de investidura) e a Lei 316 (art. 6º, VIII) dizem 1,60 m e 1,55 m.",
+   "h": "MG03-S4, pegadinha \"a altura muda dentro da mesma lei\": art. 18 x art. 20.",
+   "o": [
+    "1,60 m para homens e 1,55 m para mulheres",
+    "1,65 m para ambos os sexos",
+    "1,65 m para homens e 1,60 m para mulheres",
+    "não exige altura mínima, apenas aptidão física"
+   ],
+   "q": "O parágrafo único do art. 20 da Lei Municipal nº 318/2015, ao listar os requisitos básicos para a realização do concurso de guarda municipal, exige altura mínima de:",
+   "s": "MG03-S4",
+   "t": "Requisitos do concurso"
+  },
+  {
+   "c": 0,
+   "e": "Art. 37 e §§: progressão é a mudança de nível na mesma classe, 3% por nível, teto de 30%. Interstício de 3 anos (art. 38). 10%/40%/5 anos é a promoção (arts. 43 e 44). É vedada no estágio (art. 35, II, a) e avança-se um nível por vez (art. 40).",
+   "h": "MG03-S5, tabela progressão x promoção: o que é horizontal e o que é vertical?",
+   "o": [
+    "é a passagem para o nível imediatamente seguinte, dentro da mesma classe, com acréscimo de 3% por nível, limitado a 30% do vencimento inicial da classe",
+    "é a passagem para a classe seguinte, com acréscimo de 10% por classe, limitado a 40%",
+    "exige interstício mínimo de cinco anos no nível em que o servidor estiver enquadrado",
+    "pode ser concedida durante o estágio probatório, desde que haja avaliação favorável"
+   ],
+   "q": "Nos termos da Lei Municipal nº 318/2015, a progressão funcional do guarda municipal:",
+   "s": "MG03-S5",
+   "t": "Progressão e promoção"
+  },
+  {
+   "c": 3,
+   "e": "Art. 67: risco à vida \"deverá ser atribuída\", até 100%; parágrafo único: não se aplica o adicional do art. 86 da Lei 036. A de serviço operacional especializado é de no mínimo 40% (art. 70) e o Inspetor Geral recebe subsídio em parcela única (art. 63).",
+   "h": "MG03-S6, tabela das gratificações e o parágrafo único do art. 67.",
+   "o": [
+    "a gratificação de risco à vida é facultativa e limitada a 40% do vencimento base",
+    "o guarda municipal recebe adicional de periculosidade de 30%, previsto no RJU",
+    "a gratificação de serviço operacional especializado é de, no máximo, 40% do vencimento base",
+    "a gratificação de risco à vida deverá ser atribuída, no percentual de até 100% do vencimento base, e não se aplica ao guarda o adicional de insalubridade e periculosidade do RJU"
+   ],
+   "q": "Sobre as vantagens do guarda municipal previstas na Lei Municipal nº 318/2015, é correto afirmar que:",
+   "s": "MG03-S6",
+   "t": "Gratificações"
+  },
+  {
+   "c": 2,
+   "e": "Art. 73: auxílio deslocamento de 100% sobre o vencimento inicial da carreira quando o deslocamento for igual ou superior a 15 dias e não ultrapassar 30 dias, nas ilhas do município ou fora da sede.",
+   "h": "MG03-S6, parágrafo sobre o auxílio-deslocamento (art. 73): qual é a faixa de dias?",
+   "o": [
+    "diárias, nos termos do RJU, limitadas a 22 dias",
+    "nenhum auxílio, pois o deslocamento é inferior a 30 dias",
+    "auxílio deslocamento de 100% sobre o valor do vencimento inicial da carreira",
+    "auxílio deslocamento de 50% sobre a última remuneração"
+   ],
+   "q": "Uma guarda municipal de Marituba foi designada para servir 20 dias seguidos em uma das ilhas pertencentes ao Município, fora dos postos de serviço ordinários. Pela Lei Municipal nº 318/2015, ela terá direito a:",
+   "s": "MG03-S6",
+   "t": "Auxílio deslocamento"
+  },
+  {
+   "c": 1,
+   "e": "A Lei 704/2023 incluiu a CNH de no mínimo Categoria B (Lei 316, art. 6º, IX; Lei 318, art. 18, X). A Lei 13.022 não exige CNH: a exigência vem da lei municipal.",
+   "h": "MG03-S1: o que entrou como inciso IX (Lei 316, art. 6º) e X (Lei 318, art. 18)?",
+   "o": [
+    "exame toxicológico de larga janela",
+    "habilitação nacional para condução de veículos de, no mínimo, Categoria B",
+    "curso superior completo",
+    "idade máxima de 40 anos"
+   ],
+   "q": "A Lei Municipal nº 704/2023 alterou as Leis nº 316/2015 e nº 318/2015 para incluir, entre os requisitos de investidura no cargo de guarda municipal:",
+   "s": "MG03-S1",
+   "t": "Alterações"
+  },
+  {
+   "c": 1,
+   "e": "O texto original dizia 35 anos; a Lei 414/2017 elevou para 50 anos. A mínima segue em 18 anos.",
+   "h": "MG03-S1: a Lei 414/2017 aumentou o limite. De quanto para quanto?",
+   "o": [
+    "40 anos",
+    "35 anos",
+    "45 anos",
+    "50 anos"
+   ],
+   "q": "Antes da alteração promovida pela Lei Municipal nº 414/2017, a idade máxima para investidura no cargo de guarda municipal de Marituba era de:",
+   "s": "MG03-S1",
+   "t": "Alterações"
+  },
+  {
+   "c": 1,
+   "e": "Art. 1º: sigla Gmari. A guarda é civil, uniformizada e armada conforme o Estatuto do Desarmamento (Lei 10.826/2003).",
+   "h": "MG03-S2, art. 1º.",
+   "o": [
+    "GMM",
+    "Gmari",
+    "GCMM",
+    "Guamar"
+   ],
+   "q": "Segundo o art. 1º da Lei Municipal nº 316/2015, a Guarda Municipal de Marituba se relacionará nos âmbitos administrativo e jurídico com a sigla:",
+   "s": "MG03-S2",
+   "t": "Criação"
+  },
+  {
+   "c": 2,
+   "e": "Art. 4º: inciso II do art. 7º da Lei 13.022 (Municípios com mais de 50 mil e menos de 500 mil habitantes: até 0,3% da população).",
+   "h": "MG03-S2, art. 4º: qual inciso do art. 7º do Estatuto Geral a lei municipal escolheu?",
+   "o": [
+    "inciso I do art. 7º da Lei nº 13.022/2014, até 0,4% da população",
+    "inciso III do art. 7º da Lei nº 13.022/2014, até 0,2% da população",
+    "inciso II do art. 7º da Lei nº 13.022/2014",
+    "art. 8º da Lei nº 13.022/2014, mediante consórcio"
+   ],
+   "q": "Pela Lei Municipal nº 316/2015, o efetivo da Guarda Municipal de Marituba será de acordo com o previsto no:",
+   "s": "MG03-S2",
+   "t": "Efetivo"
+  },
+  {
+   "c": 3,
+   "e": "Art. 5º, § 2º: Corregedoria por bacharel em direito. Gerência de Saúde por profissional de nível superior da saúde (§ 1º). Sem esses profissionais na guarda, qualquer efetivo com nível superior pode ocupar (§ 4º).",
+   "h": "MG03-S2, art. 5º, §§ 1º a 4º.",
+   "o": [
+    "profissional de ensino superior da área de saúde",
+    "psicólogo",
+    "qualquer guarda municipal com ensino médio",
+    "bacharel em direito"
+   ],
+   "q": "Na estrutura organizacional da Guarda Municipal de Marituba, o cargo de Gerência de Corregedoria será ocupado por:",
+   "s": "MG03-S2",
+   "t": "Estrutura"
+  },
+  {
+   "c": 3,
+   "e": "Lei 316, art. 7º, § 1º: prova escrita, avaliação médica, TAF e exame psicotécnico. O art. 20 da Lei 318 lista também o curso de formação.",
+   "h": "MG03-S2, art. 7º, § 1º. Depois compare com o art. 20 da Lei 318, que acrescenta uma etapa.",
+   "o": [
+    "prova escrita e prova de títulos",
+    "apenas prova escrita e curso de formação",
+    "prova oral, prova escrita e investigação social",
+    "prova escrita, avaliação médica, prova de aptidão física e exame psicotécnico"
+   ],
+   "q": "Segundo a Lei Municipal nº 316/2015, o concurso para guarda municipal deverá contar, no mínimo, com:",
+   "s": "MG03-S2",
+   "t": "Concurso"
+  },
+  {
+   "c": 1,
+   "e": "A lista é: Justiça Estadual, Justiça Militar Estadual, Justiça Militar Federal, Polícia Federal e Polícia Civil. Justiça Eleitoral não está.",
+   "h": "MG03-S2, art. 6º, VII da Lei 316: são cinco órgãos.",
+   "o": [
+    "Justiça Militar Estadual",
+    "Justiça Eleitoral",
+    "Polícia Federal",
+    "Polícia Civil"
+   ],
+   "q": "A idoneidade moral exigida para investidura no cargo de guarda municipal de Marituba deve ser comprovada por certidões de antecedentes. NÃO consta da lista legal a certidão expedida pela:",
+   "s": "MG03-S2",
+   "t": "Requisitos"
+  },
+  {
+   "c": 1,
+   "e": "Lei 316, art. 5º, § 5º: nos 4 primeiros anos da realização do primeiro concurso. A Lei 13.022 fala nos 4 primeiros anos de funcionamento da guarda.",
+   "h": "MG03-S2, art. 5º, § 5º: de quando conta o prazo? Compare com a Lei 13.022, art. 15, § 1º.",
+   "o": [
+    "nos 2 primeiros anos de funcionamento da guarda",
+    "nos 4 primeiros anos da realização do primeiro concurso",
+    "a qualquer tempo, por livre escolha do Prefeito",
+    "nos 4 primeiros anos de vigência da lei"
+   ],
+   "q": "De acordo com a Lei Municipal nº 316/2015, os cargos em comissão poderão ser ocupados por profissionais estranhos aos quadros da Guarda Municipal:",
+   "s": "MG03-S2",
+   "t": "Cargos em comissão"
+  },
+  {
+   "c": 0,
+   "e": "Art. 4º: efetivo, em comissão e funções gratificadas. A guarda é civil: não há oficiais e praças.",
+   "h": "MG03-S3, art. 4º da Lei 318: são três quadros.",
+   "o": [
+    "Quadro de Cargos de Provimento Efetivo, Quadro de Cargos de Provimento em Comissão e Quadro de Funções Gratificadas",
+    "Quadro Efetivo e Quadro Temporário",
+    "Quadro de Oficiais e Quadro de Praças",
+    "Quadro Permanente, Quadro Suplementar e Quadro de Reserva"
+   ],
+   "q": "O quadro geral de cargos públicos da Guarda Municipal de Marituba, com base no PCCR, é constituído por:",
+   "s": "MG03-S3",
+   "t": "Quadro de pessoal"
+  },
+  {
+   "c": 2,
+   "e": "Art. 15: vedado acumular mais de uma FG ou FG com cargo em comissão. Só efetivo exerce FG (art. 13), e a gratificação cessa no desligamento (art. 14).",
+   "h": "MG03-S3, arts. 13 a 15.",
+   "o": [
+    "podem ser exercidas por servidores temporários",
+    "é permitido acumular duas funções gratificadas",
+    "não é permitido o acúmulo de mais de uma função gratificada ou cumulativa com cargo de provimento em comissão",
+    "a gratificação continua devida por 6 meses após o desligamento"
+   ],
+   "q": "Sobre as funções gratificadas da Guarda Municipal de Marituba, a Lei nº 318/2015 estabelece que:",
+   "s": "MG03-S3",
+   "t": "Funções gratificadas"
+  },
+  {
+   "c": 3,
+   "e": "Art. 12, § 7º: equiparado aos Diretores das Secretarias Municipais, inclusive em vencimentos e demais vantagens, quando couber.",
+   "h": "MG03-S3, art. 12, § 7º.",
+   "o": [
+    "ao Secretário Municipal de Segurança Pública",
+    "ao Comandante-Geral da Polícia Militar",
+    "aos Gerentes da Guarda",
+    "aos Diretores das Secretarias Municipais"
+   ],
+   "q": "Para todos os efeitos, o cargo de Inspetor Geral da Guarda Municipal é equiparado, em seu nível hierárquico:",
+   "s": "MG03-S3",
+   "t": "Inspetor Geral"
+  },
+  {
+   "c": 0,
+   "e": "Art. 12, § 8º: efetivos a partir da Classe II, por livre nomeação. § 9º: passados 4 anos do primeiro concurso e sem efetivos na Classe II, o Prefeito pode nomear efetivos sem esse requisito.",
+   "h": "MG03-S3, art. 12, § 8º. O § 9º traz a exceção.",
+   "o": [
+    "a partir da Classe II, por livre nomeação do Chefe do Executivo Municipal",
+    "a partir da Classe V, por eleição interna",
+    "de qualquer classe, por concurso interno",
+    "a partir da Classe III, por antiguidade"
+   ],
+   "q": "As funções de Inspetor Geral, Subinspetor Geral, Chefe de Divisão e Chefe Operacional serão providas por servidores efetivos do cargo de guarda municipal:",
+   "s": "MG03-S3",
+   "t": "Cargos de chefia"
+  },
+  {
+   "c": 1,
+   "e": "Art. 20: exame médico (II), TAF (III) e avaliação psicológica (IV) são só eliminatórios. As etapas são prova escrita, exame médico, TAF, avaliação psicológica e curso de formação.",
+   "h": "MG03-S4, art. 20: veja quais incisos trazem \"somente eliminatório\".",
+   "o": [
+    "prova escrita e curso de formação",
+    "exame médico ocupacional, prova de aptidão física e avaliação psicológica",
+    "prova escrita, exame médico e prova de títulos",
+    "todas as etapas, inclusive a prova escrita"
+   ],
+   "q": "Segundo o art. 20 da Lei Municipal nº 318/2015, têm caráter somente eliminatório as seguintes etapas do concurso:",
+   "s": "MG03-S4",
+   "t": "Etapas do concurso"
+  },
+  {
+   "c": 1,
+   "e": "Art. 22: até 100% do padrão de vencimento base do cargo, durante o curso de formação.",
+   "h": "MG03-S4, art. 22, caput.",
+   "o": [
+    "até 50% do padrão de vencimento base do cargo",
+    "até 100% do padrão de vencimento base do cargo",
+    "100% da remuneração total do cargo, com gratificações",
+    "até 30% do vencimento base"
+   ],
+   "q": "Aos candidatos aprovados e convocados para o curso de formação de guarda municipal será concedida Bolsa Formação no valor de:",
+   "s": "MG03-S4",
+   "t": "Bolsa Formação"
+  },
+  {
+   "c": 3,
+   "e": "Lei 318, art. 24, § 2º: avaliação semestral. No RJU, o chefe imediato se pronuncia a cada 90 dias.",
+   "h": "MG03-S4, art. 24, § 2º. Compare com os 90 dias do RJU (art. 23, § 1º).",
+   "o": [
+    "mensal",
+    "trimestral",
+    "anual",
+    "semestral"
+   ],
+   "q": "No estágio probatório do guarda municipal de Marituba, a avaliação de desempenho será promovida pelo órgão setorial de recursos humanos com periodicidade:",
+   "s": "MG03-S4",
+   "t": "Estágio probatório"
+  },
+  {
+   "c": 1,
+   "e": "Art. 25, § 2º: 15 dias úteis de defesa e decisão por maioria absoluta. A decisão final é do Chefe do Executivo (§ 3º) e os atos saem até o penúltimo dia do estágio (§ 4º).",
+   "h": "MG03-S4, art. 25, § 2º.",
+   "o": [
+    "decide sozinha, sem ouvir o servidor",
+    "abre prazo de 15 dias úteis para defesa e decide pelo voto da maioria absoluta de seus membros",
+    "abre prazo de 10 dias corridos e decide por maioria simples",
+    "remete o caso à Câmara Municipal"
+   ],
+   "q": "Proposta a exoneração do servidor ao final do estágio probatório, a Comissão de Avaliação de Desempenho Funcional:",
+   "s": "MG03-S4",
+   "t": "Estágio probatório"
+  },
+  {
+   "c": 3,
+   "e": "Art. 26: exceção para curso de até 180 horas. Se o servidor não exercer o cargo de origem, a contagem do estágio fica paralisada (parágrafo único).",
+   "h": "MG03-S4, art. 26.",
+   "o": [
+    "120 horas",
+    "240 horas",
+    "360 horas",
+    "180 horas"
+   ],
+   "q": "Durante o estágio probatório, o guarda municipal não pode ser cedido, licenciado ou afastado do cargo de origem, exceto nas hipóteses do Estatuto ou para participar de curso específico de capacitação ou formação com carga horária máxima de:",
+   "s": "MG03-S4",
+   "t": "Estágio probatório"
+  },
+  {
+   "c": 0,
+   "e": "Art. 29: níveis horizontais de A a J (10) e classes verticais de I a V (5).",
+   "h": "MG03-S5, art. 29, §§ 1º e 2º: conte os níveis e as classes.",
+   "o": [
+    "10 níveis (A a J) e 5 classes (I a V)",
+    "5 níveis (A a E) e 10 classes (I a X)",
+    "8 níveis e 4 classes",
+    "10 níveis (1 a 10) e 3 classes"
+   ],
+   "q": "A carreira do guarda municipal de Marituba é organizada em:",
+   "s": "MG03-S5",
+   "t": "Carreira"
+  },
+  {
+   "c": 2,
+   "e": "Art. 32: processo seletivo anual até o fim de agosto; § 3º: efeitos financeiros em janeiro do ano seguinte.",
+   "h": "MG03-S5, art. 32: o processo vai até agosto. E os efeitos financeiros?",
+   "o": [
+    "imediatamente",
+    "no mês seguinte",
+    "em janeiro do ano seguinte",
+    "em agosto do mesmo ano"
+   ],
+   "q": "Uma vez definida, a progressão funcional ou a promoção somente vigorará a partir da expedição de Portaria, com produção de efeitos financeiros:",
+   "s": "MG03-S5",
+   "t": "Evolução funcional"
+  },
+  {
+   "c": 1,
+   "e": "Art. 35, I: faltas injustificadas acima de 3 dias por ano, punição disciplinar, reprovação na avaliação ou exoneração de cargo comissionado ou FG por motivo disciplinar.",
+   "h": "MG03-S5, art. 35, I.",
+   "o": [
+    "usufruído férias regulares",
+    "faltado mais de três dias a cada ano sem justificativa",
+    "participado de curso de capacitação",
+    "gozado licença à gestante"
+   ],
+   "q": "É vedada a progressão e a promoção do guarda municipal que, durante o interstício, tiver:",
+   "s": "MG03-S5",
+   "t": "Vedações"
+  },
+  {
+   "c": 2,
+   "e": "Art. 34: licença por acidente em horário de trabalho conta. As demais alternativas estão no art. 33, que manda não contar.",
+   "h": "MG03-S5: o art. 33 lista o que não conta; o art. 34 traz a exceção.",
+   "o": [
+    "em licença não remunerada",
+    "afastado por exercício de mandato eletivo",
+    "em licença ou afastamento por tratamento de saúde originário de acidente em horário de trabalho",
+    "afastado preventivamente pela Corregedoria"
+   ],
+   "q": "Para efeito de interstício mínimo para progressão e promoção, conta-se o tempo em que o servidor esteve:",
+   "s": "MG03-S5",
+   "t": "Interstício"
+  },
+  {
+   "c": 2,
+   "e": "Art. 49: Classes II e III com 120 h (10% e 20%), Classe IV com 180 h (30%) e Classe V com 240 h (40%), sempre sobre a Classe I.",
+   "h": "MG03-S5, art. 49: carga horária e percentual de cada classe.",
+   "o": [
+    "120 horas-aulas, com acréscimo de 30% sobre a Classe I",
+    "180 horas-aulas, com acréscimo de 40% sobre a Classe I",
+    "240 horas-aulas, com acréscimo de 40% sobre o vencimento base inicial da Classe I",
+    "240 horas-aulas, com acréscimo de 50% sobre a Classe I"
+   ],
+   "q": "Para promoção à Classe V, o guarda municipal deve apresentar certificação de curso de formação com carga horária mínima de:",
+   "s": "MG03-S5",
+   "t": "Promoção"
+  },
+  {
+   "c": 1,
+   "e": "Art. 42: pode usar o tempo do estágio probatório. Durante o estágio a progressão é vedada (art. 35, II, a), mas o tempo conta depois.",
+   "h": "MG03-S5, art. 42. Compare com a vedação do art. 35, II, a.",
+   "o": [
+    "somente após mais 3 anos de exercício",
+    "utilizando o período em que se encontrava no estágio probatório",
+    "somente após 5 anos de exercício",
+    "apenas se tiver pós-graduação"
+   ],
+   "q": "Concluído o estágio probatório e obtida a estabilidade, o guarda municipal poderá requerer sua primeira progressão funcional:",
+   "s": "MG03-S5",
+   "t": "Progressão"
+  },
+  {
+   "c": 1,
+   "e": "Art. 50: até 5 anos Classe I; mais de 5 a 10 Classe II; mais de 10 a 15 Classe III; mais de 15 a 20 Classe IV; mais de 20 Classe V.",
+   "h": "MG03-S6, art. 50: as faixas andam de 5 em 5 anos.",
+   "o": [
+    "Classe II",
+    "Classe III",
+    "Classe IV",
+    "Classe V"
+   ],
+   "q": "No enquadramento dos guardas municipais admitidos até a promulgação da Lei nº 318/2015, quem tinha mais de 10 e até 15 anos de efetivo exercício foi enquadrado na:",
+   "s": "MG03-S6",
+   "t": "Enquadramento"
+  },
+  {
+   "c": 3,
+   "e": "Art. 52: 5 membros, presidida pelo Diretor de RH, com 2 indicados pelas entidades representativas. A Comissão de Avaliação também tem 5 membros, 2 da categoria (art. 75).",
+   "h": "MG03-S6, art. 52.",
+   "o": [
+    "3 membros, presidida pelo Inspetor Geral",
+    "5 membros, todos indicados pelo sindicato",
+    "7 membros, presidida pelo Secretário de Administração",
+    "5 membros, presidida pelo Diretor de Recursos Humanos, sendo 2 indicados pelas entidades representativas da categoria"
+   ],
+   "q": "A Comissão de Enquadramento, designada pelo Inspetor Geral, é constituída por:",
+   "s": "MG03-S6",
+   "t": "Comissão de Enquadramento"
+  },
+  {
+   "c": 1,
+   "e": "Art. 72: 100% da última remuneração, rateado em partes iguais entre os dependentes. O auxílio deslocamento é de 100% sobre o vencimento inicial da carreira (art. 73).",
+   "h": "MG03-S6, art. 72. Não confunda com a base do auxílio deslocamento (art. 73).",
+   "o": [
+    "50% da última remuneração",
+    "100% sobre o valor da última remuneração",
+    "100% do vencimento inicial da carreira",
+    "200% do vencimento base"
+   ],
+   "q": "O beneficiário legal do guarda municipal terá direito a auxílio funeral, quando o óbito ocorrer no efetivo exercício das funções, na ordem de:",
+   "s": "MG03-S6",
+   "t": "Auxílio funeral"
+  },
+  {
+   "c": 2,
+   "e": "Art. 55: requerimento ao Secretário Municipal de Administração, que decide em 30 dias ouvida a Comissão de Enquadramento; do indeferimento cabe recurso ao Chefe do Executivo em 30 dias (§ 2º).",
+   "h": "MG03-S6, art. 55 e parágrafos.",
+   "o": [
+    "ao Inspetor Geral da Guarda",
+    "à Câmara Municipal",
+    "ao Secretário Municipal de Administração",
+    "à Comissão de Avaliação de Desempenho"
+   ],
+   "q": "O servidor que discordar do seu enquadramento poderá requerer revisão, no prazo de até 30 dias da publicação da lista nominal, dirigindo-se:",
+   "s": "MG03-S6",
+   "t": "Revisão do enquadramento"
+  },
+  {
+   "c": 1,
+   "e": "Art. 74, § 6º: 10 dias, ao Inspetor Geral. Do indeferimento, recurso à Secretaria de Administração em 30 dias (§ 8º). A nota vai de zero a cem (§ 4º).",
+   "h": "MG03-S7, art. 74, § 6º. O § 8º traz o recurso seguinte.",
+   "o": [
+    "5 dias, ao Secretário de Administração",
+    "10 dias, mediante petição dirigida ao Inspetor Geral",
+    "15 dias úteis, à Comissão de Enquadramento",
+    "30 dias, ao Prefeito"
+   ],
+   "q": "É assegurado ao guarda municipal pedir reconsideração do resultado homologado da Avaliação de Desempenho Funcional no prazo de:",
+   "s": "MG03-S7",
+   "t": "Avaliação de desempenho"
+  },
+  {
+   "c": 0,
+   "e": "Art. 80: 30% no primeiro, 30% no segundo e 40% no último exercício. Podem ser antecipados se houver orçamento (§ 4º).",
+   "h": "MG03-S7, art. 80.",
+   "o": [
+    "30%, 30% e 40%",
+    "33%, 33% e 34%",
+    "50%, 25% e 25%",
+    "40%, 30% e 30%"
+   ],
+   "q": "Os efeitos financeiros do enquadramento no PCCR da Guarda foram previstos de forma gradual, em três exercícios financeiros, nos percentuais de:",
+   "s": "MG03-S7",
+   "t": "Disposições finais"
+  },
+  {
+   "c": 2,
+   "e": "Art. 76: alternância a cada 2 anos de participação, vedada a recondução de mais de 2/3 dos membros.",
+   "h": "MG03-S7, art. 76.",
+   "o": [
+    "a cada ano, permitida a recondução de todos",
+    "a cada três anos, vedada qualquer recondução",
+    "a cada dois anos de participação, vedada a recondução de mais de dois terços de seus membros",
+    "a cada quatro anos, coincidindo com o mandato do Prefeito"
+   ],
+   "q": "Quanto à alternância dos membros da Comissão de Avaliação de Desempenho Funcional, a Lei nº 318/2015 determina que ocorrerá:",
+   "s": "MG03-S7",
+   "t": "Comissão de Avaliação"
+  }
+ ],
+ "titulo": "Guarda de Marituba: Leis 316 e 318/2015 (estilo CETAP)"
+}

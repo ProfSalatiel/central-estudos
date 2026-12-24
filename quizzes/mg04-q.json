@@ -1,0 +1,566 @@
+{
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 0,
+   "e": "Pela lei, contravenção tem prisão simples e/ou multa, e crime tem reclusão ou detenção. A tentativa de contravenção não é punível (art. 4º da Lei das Contravenções Penais).",
+   "h": "Compare a tabela crime x contravenção, na linha da tentativa.",
+   "o": [
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "Apenas I e III.",
+    "I, II e III."
+   ],
+   "q": "Sobre as espécies de infração penal no Brasil, analise os itens:\n\nI. A contravenção penal é punida com prisão simples, multa ou ambas.\nII. O crime é punido com reclusão ou detenção, com ou sem multa.\nIII. A tentativa de contravenção é punida com a pena reduzida de um a dois terços.\n\nEstão corretos:",
+   "s": "MG04-S1",
+   "t": "Crime e contravenção"
+  },
+  {
+   "c": 0,
+   "e": "Prever e acreditar de verdade que não vai acontecer é culpa consciente. No dolo eventual, o agente aceita o risco.",
+   "h": "Veja a tabela que compara o que o agente pensa sobre o resultado previsto.",
+   "o": [
+    "culpa consciente, porque previu, mas não aceitou o resultado.",
+    "dolo eventual, porque ele previu o que poderia ocorrer.",
+    "culpa inconsciente, porque ele não quis o resultado.",
+    "dolo direto, porque a velocidade foi escolha dele."
+   ],
+   "q": "Um motorista dirige em alta velocidade perto de uma escola. Ele percebe que pode atropelar alguém, mas confia na própria habilidade e acredita sinceramente que nada vai acontecer. Atropela e fere um pedestre. Quanto ao resultado, houve:",
+   "s": "MG04-S2",
+   "t": "Dolo e culpa"
+  },
+  {
+   "c": 2,
+   "e": "Emoção, paixão e embriaguez voluntária ou culposa não excluem a imputabilidade. Só isenta de pena a embriaguez completa por caso fortuito ou força maior, com incapacidade total.",
+   "h": "Releia o art. 28 e os seus parágrafos: a origem da embriaguez faz diferença.",
+   "o": [
+    "a emoção intensa provocada por ato injusto da vítima, logo antes do crime.",
+    "a paixão que retira do agente, por um momento, o controle dos seus atos.",
+    "a embriaguez completa, por força maior, que o torna inteiramente incapaz.",
+    "a embriaguez voluntária que deixa o agente completamente sem consciência."
+   ],
+   "q": "Nos termos do Código Penal, exclui a imputabilidade:",
+   "s": "MG04-S3",
+   "t": "Imputabilidade"
+  },
+  {
+   "c": 2,
+   "e": "O inciso V qualifica o homicídio cometido para assegurar a execução, a ocultação, a impunidade ou a vantagem de outro crime. Valor moral e violenta emoção são privilégio; imprudência é homicídio culposo.",
+   "h": "Separe o que é privilégio, o que é culposo e o que está nas qualificadoras do § 2º.",
+   "o": [
+    "sob o domínio de violenta emoção, logo após provocação injusta.",
+    "por relevante valor moral, para abreviar o sofrimento da vítima.",
+    "para assegurar a impunidade de outro crime.",
+    "por imprudência no manejo de arma de fogo."
+   ],
+   "q": "É homicídio qualificado, segundo o art. 121, § 2º, do Código Penal, aquele cometido:",
+   "s": "MG04-S5",
+   "t": "Homicídio qualificado"
+  },
+  {
+   "c": 0,
+   "e": "Os itens I, II e III repetem a lei. No furto, bastam duas ou mais pessoas, e não três.",
+   "h": "Confira o número de pessoas no § 4º do art. 155.",
+   "o": [
+    "I, II e III.",
+    "I, II e IV.",
+    "II, III e IV.",
+    "I, III e IV."
+   ],
+   "q": "São formas de furto qualificado previstas no § 4º do art. 155 do Código Penal:\n\nI. Com destruição ou rompimento de obstáculo à subtração da coisa.\nII. Com abuso de confiança, ou mediante fraude, escalada ou destreza.\nIII. Com emprego de chave falsa.\nIV. Mediante concurso de três ou mais pessoas.\n\nEstão corretos apenas:",
+   "s": "MG04-S6",
+   "t": "Furto qualificado"
+  },
+  {
+   "c": 2,
+   "e": "Exigir vantagem indevida em razão da função é concussão (art. 316). Na corrupção passiva, o funcionário solicita, recebe ou aceita promessa. Excesso de exação envolve tributo.",
+   "h": "Identifique o verbo da conduta e procure na tabela da S8 qual crime usa esse verbo.",
+   "o": [
+    "excesso de exação.",
+    "corrupção passiva.",
+    "concussão.",
+    "prevaricação."
+   ],
+   "q": "Durante uma fiscalização, um guarda municipal diz ao dono de um bar: \"Ou o senhor me paga quinhentos reais, ou eu fecho o seu estabelecimento\". O guarda praticou:",
+   "s": "MG04-S8",
+   "t": "Concussão"
+  },
+  {
+   "c": 3,
+   "e": "A lei diz que a presunção de vulnerabilidade é absoluta. O crime não exige violência e independe do consentimento e da experiência sexual da vítima.",
+   "h": "Leia os §§ 4º-A e 5º do art. 217-A.",
+   "o": [
+    "o consentimento da vítima menor de 14 anos afasta o crime.",
+    "a experiência sexual anterior da vítima relativiza a vulnerabilidade.",
+    "depende de violência ou grave ameaça para se configurar.",
+    "a presunção de vulnerabilidade da vítima é absoluta."
+   ],
+   "q": "Sobre o estupro de vulnerável (art. 217-A do Código Penal), é correto afirmar que:",
+   "s": "MG04-S7",
+   "t": "Estupro de vulnerável"
+  },
+  {
+   "c": 1,
+   "e": "O texto termina com \"na medida de sua culpabilidade\": o crime é o mesmo, mas a pena é individual. O ajuste prévio não é exigido.",
+   "h": "É o final do caput do artigo que abre a S4.",
+   "o": [
+    "conforme o proveito que obteve.",
+    "na medida de sua culpabilidade.",
+    "em igualdade com os demais agentes.",
+    "desde que tenha havido ajuste prévio."
+   ],
+   "q": "De acordo com o art. 29 do Código Penal, quem, de qualquer modo, concorre para o crime incide nas penas a este cominadas:",
+   "s": "MG04-S4",
+   "t": "Teoria monista"
+  },
+  {
+   "c": 3,
+   "e": "A lei fala em meios necessários usados com moderação, agressão injusta atual ou iminente e direito seu ou de outrem. Agressão passada é vingança.",
+   "h": "Compare palavra por palavra com o caput do art. 25: o meio, o tempo da agressão e de quem é o direito.",
+   "o": [
+    "Uso de qualquer meio disponível contra injusta agressão, atual ou iminente, a direito próprio ou de outrem.",
+    "Uso moderado dos meios necessários contra injusta agressão, passada ou atual, a direito próprio ou de outrem.",
+    "Uso moderado dos meios necessários contra perigo atual ou iminente, apenas em defesa de direito próprio.",
+    "Uso moderado dos meios necessários contra injusta agressão, atual ou iminente, a direito próprio ou de outrem."
+   ],
+   "q": "Assinale a alternativa que reproduz corretamente os requisitos da legítima defesa no art. 25 do Código Penal:",
+   "s": "MG04-S2",
+   "t": "Legítima defesa"
+  },
+  {
+   "c": 0,
+   "e": "Violência empregada logo depois da subtração, para garantir a coisa ou a impunidade, é roubo impróprio, com a mesma pena do roubo próprio.",
+   "h": "O momento em que a violência aparece decide a questão. Veja o § 1º do art. 157.",
+   "o": [
+    "roubo impróprio.",
+    "furto simples em concurso com lesão corporal.",
+    "furto qualificado pela destreza.",
+    "extorsão."
+   ],
+   "q": "Depois de pegar uma bolsa sem ser notado, o agente é visto pela vítima e, para conseguir fugir com o objeto, dá um soco nela. A conduta configura:",
+   "s": "MG04-S6",
+   "t": "Roubo impróprio"
+  },
+  {
+   "c": 0,
+   "e": "Imputar falsamente fato definido como crime é calúnia. Não houve registro nem investigação aberta, por isso não é denunciação caluniosa.",
+   "h": "Pergunte: foi dito um fato ou uma qualidade? O fato é crime? O Estado foi acionado?",
+   "o": [
+    "calúnia.",
+    "injúria.",
+    "denunciação caluniosa.",
+    "difamação."
+   ],
+   "q": "Em uma reunião, João afirma que Pedro, no sábado anterior, furtou uma motocicleta no centro da cidade. João sabe que a acusação é falsa. João cometeu:",
+   "s": "MG04-S5",
+   "t": "Crimes contra a honra"
+  },
+  {
+   "c": 0,
+   "e": "Desobediência é descumprir a ordem legal; desacato é ofender o funcionário na função ou por causa dela; resistência é se opor ao ato legal com violência ou ameaça.",
+   "h": "Só um dos três exige violência ou ameaça na lei (arts. 329 a 331).",
+   "o": [
+    "2, 3, 1.",
+    "2, 1, 3.",
+    "1, 3, 2.",
+    "3, 2, 1."
+   ],
+   "q": "Relacione o crime contra a administração pública à conduta:\n\n1. Resistência\n2. Desobediência\n3. Desacato\n\n( ) Descumprir a ordem legal de funcionário público, sem usar violência ou ameaça.\n( ) Humilhar funcionário público no exercício da função.\n( ) Opor-se à execução de ato legal, mediante violência ou ameaça a funcionário competente.\n\nA sequência correta é:",
+   "s": "MG04-S8",
+   "t": "Desobediência, resistência e desacato"
+  },
+  {
+   "c": 3,
+   "e": "Carla se enganou sobre um elemento do tipo (ser coisa alheia). O erro de tipo exclui o dolo e, como não existe furto culposo, não há crime.",
+   "h": "Ela se enganou sobre o fato ou sobre a regra? Veja a tabela da S3.",
+   "o": [
+    "erro de proibição, que isenta de pena.",
+    "furto simples, pois a coisa era alheia.",
+    "arrependimento posterior, se ela devolver a mochila.",
+    "erro de tipo, que exclui o dolo."
+   ],
+   "q": "Na saída de uma academia, Carla leva para casa uma mochila idêntica à sua, certa de que é a dela. Quanto ao crime de furto, ocorreu:",
+   "s": "MG04-S3",
+   "t": "Erro de tipo"
+  },
+  {
+   "c": 0,
+   "e": "Aceleração de parto está no § 1º (grave). Perda de membro, deformidade permanente e enfermidade incurável estão no § 2º, a chamada lesão gravíssima.",
+   "h": "Use os macetes PIDA e PEIDA.",
+   "o": [
+    "aceleração de parto.",
+    "enfermidade incurável.",
+    "perda de membro, sentido ou função.",
+    "deformidade permanente."
+   ],
+   "q": "Resulta em lesão corporal de natureza grave, prevista no § 1º do art. 129 do Código Penal:",
+   "s": "MG04-S5",
+   "t": "Lesão corporal"
+  },
+  {
+   "c": 1,
+   "e": "Arma de fogo aumenta a pena em 2/3 (§ 2º-A, I). Arma branca aumenta de 1/3 até metade. Arma de uso restrito ou proibido leva à pena em dobro.",
+   "h": "Confira os três degraus: § 2º, § 2º-A e § 2º-B do art. 157.",
+   "o": [
+    "arma de fogo de uso proibido.",
+    "arma de fogo de uso permitido.",
+    "arma branca.",
+    "simulacro de arma de fogo."
+   ],
+   "q": "No crime de roubo, a pena é aumentada de dois terços quando a violência ou ameaça é exercida com emprego de:",
+   "s": "MG04-S6",
+   "t": "Aumentos do roubo"
+  },
+  {
+   "c": 3,
+   "e": "Crime é fato típico, ilícito (antijurídico) e culpável. A punibilidade é a consequência: o direito do Estado de aplicar a pena.",
+   "h": "Lembre os três degraus. Um dos termos das alternativas é consequência do crime, e não parte dele.",
+   "o": [
+    "ilicitude, imputabilidade e punibilidade.",
+    "tipicidade, culpabilidade e punibilidade.",
+    "fato típico, antijuridicidade e punibilidade.",
+    "fato típico, ilicitude e culpabilidade."
+   ],
+   "q": "Pelo conceito analítico tripartido, são elementos do crime:",
+   "s": "MG04-S1",
+   "t": "Elementos do crime"
+  },
+  {
+   "c": 3,
+   "e": "O art. 312 fala em bem móvel público ou particular de que o funcionário tem a posse em razão do cargo. Ele quis ficar com o aparelho, então não é culposo.",
+   "h": "Releia o caput do art. 312: a origem do bem importa?",
+   "o": [
+    "peculato culposo, porque tinha a guarda do bem.",
+    "apropriação indébita, porque o bem é particular.",
+    "furto qualificado por abuso de confiança.",
+    "peculato, ainda que o bem seja particular."
+   ],
+   "q": "Um guarda municipal recebe, em razão do cargo, um aparelho de som particular apreendido e resolve levá-lo para casa como se fosse seu. Ele responde por:",
+   "s": "MG04-S8",
+   "t": "Peculato"
+  },
+  {
+   "c": 3,
+   "e": "O limite é o recebimento da denúncia ou da queixa, e só vale para crime sem violência ou grave ameaça à pessoa. Por isso não alcança o roubo.",
+   "h": "Duas palavras do art. 16 decidem: a que marca o limite de tempo e a que limita o tipo de crime.",
+   "o": [
+    "até o oferecimento da denúncia ou da queixa, em crime sem violência ou grave ameaça à pessoa.",
+    "até o recebimento da denúncia ou da queixa, em qualquer crime contra o patrimônio.",
+    "até a sentença condenatória, em crime sem violência ou grave ameaça à pessoa.",
+    "até o recebimento da denúncia ou da queixa, em crime sem violência ou grave ameaça à pessoa."
+   ],
+   "q": "O arrependimento posterior, previsto no art. 16 do Código Penal, reduz a pena de um a dois terços quando o agente, por ato voluntário, repara o dano ou restitui a coisa:",
+   "s": "MG04-S2",
+   "t": "Arrependimento posterior"
+  },
+  {
+   "c": 3,
+   "e": "É importunação sexual (art. 215-A). O assédio exige superioridade no trabalho; a violação mediante fraude exige engano; o ato obsceno não tem vítima determinada.",
+   "h": "Não houve engano, violência nem hierarquia. Qual artigo fala em \"sem a sua anuência\"?",
+   "o": [
+    "violação sexual mediante fraude.",
+    "assédio sexual.",
+    "ato obsceno.",
+    "importunação sexual."
+   ],
+   "q": "Dentro de um ônibus cheio, um homem adulto se esfrega em uma passageira adulta, sem a anuência dela e sem usar violência ou ameaça, para satisfazer a própria lascívia. O crime é de:",
+   "s": "MG04-S7",
+   "t": "Importunação sexual"
+  },
+  {
+   "c": 0,
+   "e": "Crime em andamento, ou na iminência, permite a entrada a qualquer hora do dia ou da noite. Já a prisão ou diligência com formalidades legais é durante o dia.",
+   "h": "Separe os dois incisos do § 3º: um fala só do dia e o outro fala do dia ou da noite.",
+   "o": [
+    "a qualquer hora, quando algum crime está sendo ali praticado.",
+    "durante a noite, com autorização do superior hierárquico.",
+    "a qualquer hora, com mandado, para efetuar prisão ou outra diligência.",
+    "somente durante o dia, mesmo que um crime esteja em andamento."
+   ],
+   "q": "Nos termos do art. 150, § 3º, do Código Penal, a entrada em casa alheia não constitui crime:",
+   "s": "MG04-S5",
+   "t": "Violação de domicílio"
+  },
+  {
+   "c": 1,
+   "e": "Tempo: atividade (art. 4º, momento da ação ou omissão). Lugar: ubiquidade (art. 6º, lugar da ação e também do resultado).",
+   "h": "Use o macete LUTA e repare na ordem pedida no enunciado.",
+   "o": [
+    "da ubiquidade e da atividade.",
+    "da atividade e da ubiquidade.",
+    "da atividade e do resultado.",
+    "do resultado e da atividade."
+   ],
+   "q": "Quanto ao tempo e ao lugar do crime, o Código Penal adota, respectivamente, as teorias:",
+   "s": "MG04-S1",
+   "t": "Tempo e lugar do crime"
+  },
+  {
+   "c": 0,
+   "e": "Constranger com violência ou grave ameaça para que a vítima faça algo, com fim de vantagem econômica, é extorsão (art. 158). No estelionato há engano, e não ameaça.",
+   "h": "Pergunte se o agente conseguiria a vantagem sozinho, sem a participação da vítima.",
+   "o": [
+    "extorsão, porque a vantagem depende da colaboração da vítima.",
+    "estelionato, porque a própria vítima fez a transferência.",
+    "furto mediante fraude, porque o meio usado foi eletrônico.",
+    "apropriação indébita, porque a vítima entregou o valor."
+   ],
+   "q": "Com uma faca, o agente obriga a vítima a informar a senha do celular e a fazer uma transferência por Pix, sem a qual não teria o dinheiro. Predomina, na conduta, o crime de:",
+   "s": "MG04-S6",
+   "t": "Extorsão"
+  },
+  {
+   "c": 3,
+   "e": "Deixar de praticar ato de ofício por sentimento pessoal é prevaricação (art. 319). Na corrupção passiva privilegiada, ele cede a pedido ou influência de outrem.",
+   "h": "De onde veio o motivo: de um pedido de outra pessoa ou de dentro do próprio servidor?",
+   "o": [
+    "condescendência criminosa.",
+    "corrupção passiva privilegiada.",
+    "advocacia administrativa.",
+    "prevaricação."
+   ],
+   "q": "Um servidor deixa de aplicar uma multa devida porque o infrator é seu amigo de infância. Ninguém pediu nada, e não houve vantagem. O servidor cometeu:",
+   "s": "MG04-S8",
+   "t": "Prevaricação"
+  },
+  {
+   "c": 1,
+   "e": "Em estrita obediência a ordem não manifestamente ilegal de superior hierárquico, só é punível o autor da ordem. Se a ordem fosse claramente ilegal, os dois responderiam.",
+   "h": "O final do art. 22 diz quem é punível.",
+   "o": [
+    "só é punível quem executou o ato.",
+    "só é punível o autor da ordem.",
+    "nenhum dos dois responde pelo fato.",
+    "ambos respondem, com pena reduzida para o subordinado."
+   ],
+   "q": "Um subordinado cumpre, dentro dos limites, ordem de superior hierárquico que não era manifestamente ilegal. Depois se descobre que o fato era crime. Pelo art. 22 do Código Penal:",
+   "s": "MG04-S3",
+   "t": "Coação e obediência hierárquica"
+  },
+  {
+   "c": 2,
+   "e": "Desde 2024 é crime autônomo. Não basta a vítima ser mulher: é preciso violência doméstica e familiar ou menosprezo ou discriminação à condição de mulher.",
+   "h": "Veja o § 1º do art. 121-A: ele diz quando existem as \"razões da condição do sexo feminino\".",
+   "o": [
+    "Apenas I.",
+    "Apenas II e III.",
+    "Apenas I e III.",
+    "I, II e III."
+   ],
+   "q": "Sobre o feminicídio no Código Penal, analise os itens:\n\nI. É crime autônomo, previsto no art. 121-A.\nII. Todo homicídio de mulher é feminicídio.\nIII. Há razões da condição do sexo feminino quando o crime envolve violência doméstica e familiar.\n\nEstão corretos:",
+   "s": "MG04-S5",
+   "t": "Feminicídio"
+  },
+  {
+   "c": 2,
+   "e": "A ineficácia do meio ou a impropriedade do objeto tem de ser absoluta. Se for relativa, há tentativa punível.",
+   "h": "Compare com o art. 17 a palavra que acompanha \"ineficácia\" e \"impropriedade\".",
+   "o": [
+    "ineficácia relativa do meio ou por relativa impropriedade do objeto, é difícil consumar-se o crime.",
+    "vontade própria, o agente desiste de prosseguir na execução.",
+    "ineficácia absoluta do meio ou por absoluta impropriedade do objeto, é impossível consumar-se o crime.",
+    "circunstâncias alheias à vontade do agente, o crime não se consuma."
+   ],
+   "q": "De acordo com o art. 17 do Código Penal, não se pune a tentativa quando, por:",
+   "s": "MG04-S2",
+   "t": "Crime impossível"
+  },
+  {
+   "c": 1,
+   "e": "A receptação é punível ainda que desconhecido ou isento de pena o autor do crime anterior (§ 4º). Existe forma culposa (§ 3º), e o caput inclui transportar, conduzir e ocultar.",
+   "h": "Leia o § 3º e o § 4º do art. 180.",
+   "o": [
+    "não existe forma culposa.",
+    "a punição independe de ser conhecido o autor do crime anterior.",
+    "só responde quem compra, e não quem transporta ou oculta.",
+    "é preciso identificar o autor do crime de que veio a coisa."
+   ],
+   "q": "No crime de receptação, conforme o art. 180 do Código Penal:",
+   "s": "MG04-S6",
+   "t": "Receptação"
+  },
+  {
+   "c": 0,
+   "e": "As condições pessoais se comunicam quando são elementares do crime. Ser funcionário público é elementar do peculato, e o particular sabia disso.",
+   "h": "As condições pessoais não se comunicam, \"salvo quando\"... Complete a frase do art. 30.",
+   "o": [
+    "peculato, pois a condição de funcionário é elementar do crime.",
+    "nenhum crime, pois a condição pessoal nunca se comunica.",
+    "favorecimento real, pois só ajudou a guardar o proveito.",
+    "apropriação indébita, pois não é funcionário público."
+   ],
+   "q": "Um particular, sabendo que o amigo é funcionário público, ajuda-o a desviar dinheiro que ele guarda em razão do cargo. Pela regra do art. 30 do Código Penal, o particular responde por:",
+   "s": "MG04-S4",
+   "t": "Circunstâncias pessoais"
+  },
+  {
+   "c": 2,
+   "e": "O aumento depende de o funcionário retardar ou omitir ato de ofício, ou praticá-lo infringindo dever funcional, em razão da vantagem ou promessa. A recusa não impede o crime, mas não gera aumento.",
+   "h": "Está no parágrafo único do art. 333.",
+   "o": [
+    "o funcionário recusa a vantagem e comunica o fato ao superior.",
+    "o particular, para convencer o funcionário, oferece a vantagem por escrito.",
+    "o funcionário, em razão da vantagem ou promessa, retarda ou omite ato de ofício.",
+    "a vantagem prometida tem valor superior a um salário mínimo."
+   ],
+   "q": "No crime de corrupção ativa (art. 333 do Código Penal), a pena é aumentada de um terço se:",
+   "s": "MG04-S8",
+   "t": "Corrupção ativa"
+  },
+  {
+   "c": 1,
+   "e": "Se resulta morte, a pena é triplicada. O aumento de metade é para a lesão corporal de natureza grave.",
+   "h": "O parágrafo único do art. 135 tem um aumento para lesão grave e outro para morte.",
+   "o": [
+    "aumentada de metade.",
+    "triplicada.",
+    "dobrada.",
+    "aumentada de um terço."
+   ],
+   "q": "Uma pessoa encontra um ciclista ferido e desamparado na estrada. Podia ajudar sem risco pessoal, mas foi embora sem avisar ninguém. O ciclista morre em razão da omissão. Pelo art. 135 do Código Penal, a pena da omissão de socorro é:",
+   "s": "MG04-S5",
+   "t": "Omissão de socorro"
+  },
+  {
+   "c": 1,
+   "e": "É o art. 218. No art. 218-A a vítima presencia o ato. No art. 217-A o ato é praticado com ela.",
+   "h": "Olhe a tabela dos crimes com menor de 14 anos: qual é o papel da vítima?",
+   "o": [
+    "favorecimento da exploração sexual de vulnerável.",
+    "corrupção de menores.",
+    "estupro de vulnerável.",
+    "satisfação de lascívia mediante presença de criança ou adolescente."
+   ],
+   "q": "\"Induzir alguém menor de 14 (catorze) anos a satisfazer a lascívia de outrem\" é a definição legal do crime de:",
+   "s": "MG04-S7",
+   "t": "Corrupção de menores"
+  },
+  {
+   "c": 1,
+   "e": "\"Não era inteiramente capaz\" é o semi-imputável do parágrafo único do art. 26: a pena pode ser reduzida de um a dois terços. A isenção é para o inteiramente incapaz.",
+   "h": "Compare \"inteiramente incapaz\" com \"não era inteiramente capaz\" no art. 26.",
+   "o": [
+    "é isento de pena e fica livre de qualquer medida.",
+    "pode ter a pena reduzida de um a dois terços.",
+    "é equiparado ao menor de 18 anos.",
+    "responde sem nenhuma redução de pena."
+   ],
+   "q": "O agente que, por perturbação de saúde mental, não era inteiramente capaz de entender o caráter ilícito do fato ao tempo da ação:",
+   "s": "MG04-S3",
+   "t": "Semi-imputável"
+  },
+  {
+   "c": 0,
+   "e": "O § 1º passou a prever aumento de metade (Lei 15.397/2026). Antes era de um terço, número que ainda aparece em material antigo.",
+   "h": "Essa fração mudou em 2026. Veja a tabela TEXTO NOVO x ANTIGO.",
+   "o": [
+    "aumenta-se de metade.",
+    "aumenta-se de um terço.",
+    "aumenta-se de dois terços.",
+    "aplica-se em dobro."
+   ],
+   "q": "Considerando o texto atual do art. 155 do Código Penal, a pena do furto praticado durante o repouso noturno:",
+   "s": "MG04-S6",
+   "t": "Furto: letra da lei"
+  },
+  {
+   "c": 1,
+   "e": "Auxiliar o autor a escapar da autoridade é favorecimento pessoal, e o § 2º isenta de pena ascendente, descendente, cônjuge ou irmão do criminoso.",
+   "h": "Ela ajudou a pessoa ou o proveito do crime? Veja também quem o § 2º do art. 348 beneficia.",
+   "o": [
+    "responde por favorecimento real.",
+    "fica isenta de pena, porque é irmã do criminoso.",
+    "é partícipe do roubo praticado pelo irmão.",
+    "responde por receptação."
+   ],
+   "q": "Marta esconde em casa, por alguns dias, o irmão que está sendo procurado pela polícia por roubo. Pelo Código Penal, Marta:",
+   "s": "MG04-S8",
+   "t": "Favorecimento pessoal e real"
+  },
+  {
+   "c": 2,
+   "e": "A lei diz que não pode alegar estado de necessidade quem tinha o dever legal de enfrentar o perigo. As outras alternativas estão de acordo com os arts. 23 e 24.",
+   "h": "MG04-S2: confira, no art. 24 e no seu § 1º, quem pode e quem não pode alegar o estado de necessidade.",
+   "o": [
+    "Pode ser alegado para salvar direito alheio.",
+    "O excesso, doloso ou culposo, é punível.",
+    "Pode ser alegado por quem tinha o dever legal de enfrentar o perigo.",
+    "O perigo não pode ter sido provocado pela vontade do agente."
+   ],
+   "q": "Sobre o estado de necessidade no Código Penal, assinale a alternativa INCORRETA:",
+   "s": "MG04-S2",
+   "t": "Estado de necessidade"
+  },
+  {
+   "c": 1,
+   "e": "A regra é a representação (§ 2º). A exceção é a ameaça contra a mulher por razões da condição do sexo feminino, em que a pena é aplicada em dobro (§ 1º).",
+   "h": "Leia os §§ 1º e 2º do art. 147 juntos.",
+   "o": [
+    "sempre depende de queixa da vítima.",
+    "depende de representação, exceto quando cometida contra a mulher por razões da condição do sexo feminino.",
+    "é incondicionada, exceto quando cometida contra a mulher por razões da condição do sexo feminino.",
+    "depende de representação, exceto quando cometida contra pessoa idosa ou contra funcionário público."
+   ],
+   "q": "Sobre a ação penal no crime de ameaça (art. 147 do Código Penal), é correto afirmar que:",
+   "s": "MG04-S5",
+   "t": "Ameaça"
+  },
+  {
+   "c": 3,
+   "e": "Quem quis participar de crime menos grave recebe a pena deste, aumentada até metade se o resultado mais grave era previsível.",
+   "h": "O § 2º do art. 29 tem duas partes. A segunda fala em resultado \"previsível\".",
+   "o": [
+    "por homicídio culposo.",
+    "pelo mesmo crime do comparsa, com pena igual.",
+    "apenas pelo furto, sem nenhum aumento.",
+    "pela pena do furto, aumentada até metade."
+   ],
+   "q": "Rui aceita ficar de vigia em um furto. Dentro da casa, sem que Rui quisesse, o comparsa mata o morador. O resultado mais grave era previsível para Rui. Pelo art. 29, § 2º, do Código Penal, Rui responde:",
+   "s": "MG04-S4",
+   "t": "Cooperação dolosamente distinta"
+  },
+  {
+   "c": 1,
+   "e": "Nos crimes dos Capítulos I e II do Título, a ação é pública incondicionada. Não depende da autorização da vítima.",
+   "h": "O art. 225 vale para os Capítulos I e II do Título, qualquer que seja a idade da vítima.",
+   "o": [
+    "pública condicionada à requisição do Ministro da Justiça.",
+    "pública incondicionada.",
+    "privada, por queixa da vítima.",
+    "pública condicionada à representação."
+   ],
+   "q": "Uma mulher adulta é vítima de estupro e não quer que o caso seja investigado. Conforme o art. 225 do Código Penal, a ação penal nesse crime é:",
+   "s": "MG04-S7",
+   "t": "Ação penal nos crimes sexuais"
+  },
+  {
+   "c": 0,
+   "e": "Se inevitável, o erro sobre a ilicitude isenta de pena; se evitável, poderá diminuí-la de um sexto a um terço. Excluir o dolo é efeito do erro de tipo.",
+   "h": "O art. 21 dá um efeito para o erro inevitável e outro para o evitável. Qual deles o enunciado pede?",
+   "o": [
+    "poderá diminuir a pena de um sexto a um terço.",
+    "não produz nenhum efeito, pois a lei é de conhecimento de todos.",
+    "exclui o dolo, mas permite a punição por culpa.",
+    "isenta o agente de pena."
+   ],
+   "q": "Pelo art. 21 do Código Penal, o erro evitável sobre a ilicitude do fato:",
+   "s": "MG04-S3",
+   "t": "Erro de proibição"
+  },
+  {
+   "c": 1,
+   "e": "I é a Súmula 610 do STF e III é a Súmula 96 do STJ. O item II contraria a Súmula 582 do STJ, que dispensa a posse mansa e pacífica.",
+   "h": "Veja as Súmulas 610 do STF e 96 e 582 do STJ, nas pegadinhas do roubo e na extorsão.",
+   "o": [
+    "Apenas I e II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "q": "Com base nas súmulas do STF e do STJ sobre crimes patrimoniais, analise os itens:\n\nI. Há latrocínio consumado quando a vítima morre, ainda que o agente não consiga subtrair os bens.\nII. O roubo só se consuma quando o agente tem a posse mansa e pacífica da coisa.\nIII. A extorsão se consuma independentemente da obtenção da vantagem indevida.\n\nEstão corretos:",
+   "s": "MG04-S6",
+   "t": "Súmulas sobre patrimônio"
+  }
+ ],
+ "titulo": "Direito Penal: parte geral e crimes do edital (estilo CETAP)"
+}

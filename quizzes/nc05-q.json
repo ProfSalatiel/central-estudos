@@ -1,0 +1,286 @@
+{
+ "criado": "2026-12-24",
+ "questoes": [
+  {
+   "c": 1,
+   "e": "Art. 2º: Legislativo, Executivo e Judiciário, independentes e harmônicos entre si. Ministério Público e Tribunal de Contas não são Poderes.",
+   "h": "NC05-S1, lei seca do art. 2º: conte os Poderes e confira os dois adjetivos.",
+   "o": [
+    "o Legislativo, o Executivo, o Judiciário e o Ministério Público, independentes entre si",
+    "o Legislativo, o Executivo e o Judiciário, independentes e harmônicos entre si",
+    "o Legislativo, o Executivo e o Judiciário, subordinados entre si e harmônicos",
+    "o Congresso Nacional, a Presidência da República e o Tribunal de Contas da União, harmônicos entre si"
+   ],
+   "q": "Segundo o art. 2º da Constituição Federal, são Poderes da União:",
+   "s": "NC05-S1",
+   "t": "Separação dos Poderes"
+  },
+  {
+   "c": 1,
+   "e": "I e III corretas: legislar não é a função principal do Executivo, e administrar não é a do Judiciário. II errada: julgar é função atípica do Legislativo, cuja função típica é legislar e fiscalizar.",
+   "h": "NC05-S1, tabela de função típica e atípica: pergunte qual é o trabalho principal de cada Poder.",
+   "o": [
+    "Apenas I",
+    "Apenas I e III",
+    "Apenas II e III",
+    "I, II e III"
+   ],
+   "q": "Analise os itens sobre as funções dos Poderes.\nI. Quando o Presidente da República edita medida provisória, o Executivo exerce função atípica.\nII. Quando o Senado Federal julga o Presidente da República por crime de responsabilidade, o Legislativo exerce função típica.\nIII. Quando um tribunal concede férias aos seus servidores, o Judiciário exerce função atípica.\nEstá correto o que se afirma em:",
+   "s": "NC05-S1",
+   "t": "Funções típicas e atípicas"
+  },
+  {
+   "c": 2,
+   "e": "O Município tem Câmara Municipal (Legislativo) e Prefeito (Executivo). Não existe Judiciário municipal: quem julga ali são os órgãos da Justiça estadual ou federal.",
+   "h": "NC05-S1, tabela dos Poderes em cada ente: veja a última linha.",
+   "o": [
+    "Legislativo, Executivo e Judiciário, por simetria com a União",
+    "Executivo e Judiciário, cabendo ao Estado legislar sobre assuntos locais",
+    "Legislativo e Executivo, sem Poder Judiciário próprio",
+    "apenas Executivo, sob fiscalização direta da Assembleia Legislativa"
+   ],
+   "q": "Sobre os Poderes na estrutura do Município, é correto afirmar que ele possui:",
+   "s": "NC05-S1",
+   "t": "Poderes nos entes da Federação"
+  },
+  {
+   "c": 1,
+   "e": "Art. 46: o Senado representa os Estados e o DF, pelo princípio majoritário, com três Senadores por unidade e mandato de oito anos. Proporcional e quatro anos são da Câmara (art. 45).",
+   "h": "NC05-S2, tabela Câmara x Senado: confira o sistema de eleição, a quantidade e o mandato.",
+   "o": [
+    "Representantes do povo, eleitos pelo sistema proporcional, com mandato de quatro anos",
+    "Três Senadores por Estado e pelo Distrito Federal, eleitos pelo princípio majoritário, com mandato de oito anos",
+    "Representantes dos Estados, em número proporcional à população, com mandato de oito anos",
+    "Três Senadores por Estado e pelo Distrito Federal, eleitos pelo sistema proporcional, com mandato de quatro anos"
+   ],
+   "q": "Assinale a alternativa que apresenta corretamente a composição do Senado Federal.",
+   "s": "NC05-S2",
+   "t": "Câmara x Senado"
+  },
+  {
+   "c": 3,
+   "e": "Art. 45, § 1º: mínimo de oito e máximo de setenta. Cada Território elegerá quatro Deputados (§ 2º).",
+   "h": "NC05-S2, tabela Câmara x Senado, linha da quantidade. Um dos números das alternativas é o dos Territórios.",
+   "o": [
+    "menos de três ou mais de oitenta Deputados",
+    "menos de quatro ou mais de setenta Deputados",
+    "menos de dez ou mais de sessenta Deputados",
+    "menos de oito ou mais de setenta Deputados"
+   ],
+   "q": "Nenhum Estado, nem o Distrito Federal, poderá ter na Câmara dos Deputados:",
+   "s": "NC05-S2",
+   "t": "Número de Deputados"
+  },
+  {
+   "c": 0,
+   "e": "Art. 49, V: sustar ato que exorbite do poder regulamentar. Julgar o Presidente é do Senado (art. 52, I), autorizar o processo é da Câmara (art. 51, I) e nomear Ministros do STF é do Presidente da República (art. 84, XIV).",
+   "h": "NC05-S2, tabela \"Quem faz o quê\": separe o que é do Congresso, da Câmara e do Senado.",
+   "o": [
+    "sustar os atos normativos do Poder Executivo que exorbitem do poder regulamentar",
+    "processar e julgar o Presidente da República nos crimes de responsabilidade",
+    "autorizar a instauração de processo contra os Ministros de Estado",
+    "nomear os Ministros do Supremo Tribunal Federal"
+   ],
+   "q": "É da competência exclusiva do Congresso Nacional, sem necessidade de sanção do Presidente da República:",
+   "s": "NC05-S2",
+   "t": "Competência exclusiva do Congresso"
+  },
+  {
+   "c": 2,
+   "e": "Arts. 51, I, 52, I, e 86: a Câmara autoriza por dois terços e o Senado julga, presidido pelo Presidente do STF. A condenação também exige dois terços e gera perda do cargo e inabilitação por oito anos.",
+   "h": "NC05-S2, box de macete: uma Casa abre a porta, a outra decide.",
+   "o": [
+    "o Senado autoriza a instauração do processo e o Supremo Tribunal Federal julga",
+    "a Câmara dos Deputados julga, por maioria absoluta, sob a presidência do seu Presidente",
+    "a Câmara dos Deputados autoriza a instauração, por dois terços, e o Senado Federal processa e julga",
+    "o Supremo Tribunal Federal autoriza a instauração e o Congresso Nacional julga em sessão conjunta"
+   ],
+   "q": "No processo por crime de responsabilidade contra o Presidente da República, a Constituição Federal determina que:",
+   "s": "NC05-S2",
+   "t": "Impeachment"
+  },
+  {
+   "c": 3,
+   "e": "Art. 53, § 2º: desde a expedição do diploma, só cabe prisão em flagrante de crime inafiançável, e os autos vão em 24 horas à Casa respectiva, que resolve sobre a prisão.",
+   "h": "NC05-S3, lei seca do art. 53, § 2º: a partir de que momento vale a proteção e qual é a exceção?",
+   "o": [
+    "pode ser preso como qualquer cidadão, porque as imunidades começam na posse",
+    "não pode ser preso em nenhuma hipótese até o fim do mandato",
+    "só poderá ser preso com autorização prévia do Presidente da República",
+    "não poderá ser preso, salvo em flagrante de crime inafiançável"
+   ],
+   "q": "Um Senador diplomado, que ainda não tomou posse, é apontado como autor de um crime comum. De acordo com o art. 53 da Constituição Federal, ele:",
+   "s": "NC05-S3",
+   "t": "Imunidade formal"
+  },
+  {
+   "c": 0,
+   "e": "I e II corretas (art. 58, § 3º). III errada: a CPI investiga e encaminha as conclusões, se for o caso, ao Ministério Público. Quem condena é o Judiciário.",
+   "h": "NC05-S3, lei seca do art. 58, § 3º: para quem a comissão manda as conclusões?",
+   "o": [
+    "Apenas I e II",
+    "Apenas II e III",
+    "Apenas I e III",
+    "I, II e III"
+   ],
+   "q": "Sobre as comissões parlamentares de inquérito, analise os itens.\nI. São criadas mediante requerimento de um terço dos membros da Casa.\nII. Destinam-se à apuração de fato determinado e por prazo certo.\nIII. Podem condenar os investigados e aplicar pena de prisão.\nEstá correto o que se afirma em:",
+   "s": "NC05-S3",
+   "t": "CPI"
+  },
+  {
+   "c": 2,
+   "e": "Art. 60, § 2º: discutida e votada em cada Casa, em dois turnos, com três quintos dos votos dos respectivos membros em ambos. Não há sanção: a promulgação é das Mesas da Câmara e do Senado (§ 3º).",
+   "h": "NC05-S4, tabela das espécies, primeira linha: confira a fração, os turnos e se há sanção.",
+   "o": [
+    "maioria absoluta dos votos, em turno único, em sessão conjunta do Congresso Nacional",
+    "dois terços dos votos dos membros de cada Casa, em turno único",
+    "três quintos dos votos dos membros de cada Casa, em dois turnos",
+    "três quintos dos votos dos presentes em cada Casa, com posterior sanção do Presidente da República"
+   ],
+   "q": "A proposta de emenda à Constituição será considerada aprovada se obtiver:",
+   "s": "NC05-S4",
+   "t": "Emenda à Constituição"
+  },
+  {
+   "c": 1,
+   "e": "O inciso II protege o voto direto, secreto, universal e periódico. A obrigatoriedade não está na lista. As demais são os incisos I, III e IV.",
+   "h": "NC05-S4, lei seca do art. 60, § 4º: confira os quatro incisos, palavra por palavra.",
+   "o": [
+    "a forma federativa de Estado",
+    "a obrigatoriedade do voto",
+    "a separação dos Poderes",
+    "os direitos e garantias individuais"
+   ],
+   "q": "NÃO está entre as matérias que a Constituição Federal protege contra proposta de emenda tendente a aboli-las (art. 60, § 4º):",
+   "s": "NC05-S4",
+   "t": "Cláusulas pétreas"
+  },
+  {
+   "c": 0,
+   "e": "Art. 62, caput. É vedada MP sobre direito penal (§ 1º, I, b); o prazo é de 60 dias, prorrogável uma vez por igual período (§§ 3º e 7º); a votação começa na Câmara dos Deputados (§ 8º).",
+   "h": "NC05-S4, art. 62 e o box roxo: confira o motivo, o prazo, a Casa em que começa a votação e os assuntos proibidos.",
+   "o": [
+    "São adotadas pelo Presidente da República, em caso de relevância e urgência, com força de lei.",
+    "Podem criar crimes, desde que convertidas em lei no prazo de sessenta dias.",
+    "Têm prazo de trinta dias, prorrogável por duas vezes.",
+    "Têm a votação iniciada no Senado Federal."
+   ],
+   "q": "A respeito das medidas provisórias, assinale a alternativa correta.",
+   "s": "NC05-S4",
+   "t": "Medida provisória"
+  },
+  {
+   "c": 3,
+   "e": "Art. 71, I (o TCU aprecia, mediante parecer prévio) e art. 49, IX (o Congresso julga). O TCU auxilia o Legislativo no controle externo e não integra o Judiciário.",
+   "h": "NC05-S4, pegadinha do Tribunal de Contas: apreciar e julgar são verbos diferentes.",
+   "o": [
+    "o Tribunal de Contas da União as julga em última instância, por ser órgão do Judiciário",
+    "o Supremo Tribunal Federal as aprecia e o Senado Federal as julga",
+    "a Câmara dos Deputados as julga, com o auxílio do Ministério Público",
+    "o Tribunal de Contas da União as aprecia, com parecer prévio, e o Congresso Nacional as julga"
+   ],
+   "q": "Quanto às contas prestadas anualmente pelo Presidente da República, a Constituição Federal estabelece que:",
+   "s": "NC05-S4",
+   "t": "Tribunal de Contas"
+  },
+  {
+   "c": 2,
+   "e": "Art. 80: Presidente da Câmara dos Deputados, do Senado Federal e do Supremo Tribunal Federal, sucessivamente.",
+   "h": "NC05-S5, lei seca do art. 80: confira a ordem dos três.",
+   "o": [
+    "do Senado Federal, da Câmara dos Deputados e do Supremo Tribunal Federal",
+    "do Supremo Tribunal Federal, do Senado Federal e da Câmara dos Deputados",
+    "da Câmara dos Deputados, do Senado Federal e do Supremo Tribunal Federal",
+    "da Câmara dos Deputados, do Supremo Tribunal Federal e do Senado Federal"
+   ],
+   "q": "Em caso de impedimento do Presidente e do Vice-Presidente da República, serão chamados ao exercício da Presidência, nesta ordem, os Presidentes:",
+   "s": "NC05-S5",
+   "t": "Substituição do Presidente"
+  },
+  {
+   "c": 0,
+   "e": "Art. 82, com a redação da EC 111/2021: quatro anos, com início em 5 de janeiro. O dia 1º de janeiro era a regra anterior.",
+   "h": "NC05-S5, lei seca do art. 82: confira a duração e o dia da posse.",
+   "o": [
+    "quatro anos, com início em 5 de janeiro do ano seguinte ao de sua eleição",
+    "quatro anos, com início em 1º de janeiro do ano seguinte ao de sua eleição",
+    "cinco anos, com início em 1º de janeiro do ano seguinte ao de sua eleição",
+    "quatro anos, com início em 1º de fevereiro, junto com a abertura do Congresso Nacional"
+   ],
+   "q": "Conforme a redação atual do art. 82 da Constituição Federal, o mandato do Presidente da República é de:",
+   "s": "NC05-S5",
+   "t": "Mandato presidencial"
+  },
+  {
+   "c": 1,
+   "e": "Art. 84, XII. Referendo e plebiscito são do Congresso (art. 49, XV); decreto não cria órgão (art. 84, VI, a); aprovar o nome do Procurador-Geral da República é do Senado (art. 52, III, e).",
+   "h": "NC05-S5, tabela das atribuições do art. 84. Compare com o que é do Congresso e do Senado na S2.",
+   "o": [
+    "autorizar referendo e convocar plebiscito",
+    "conceder indulto e comutar penas",
+    "criar órgãos públicos mediante decreto",
+    "aprovar, por voto secreto, a escolha do Procurador-Geral da República"
+   ],
+   "q": "Compete privativamente ao Presidente da República:",
+   "s": "NC05-S5",
+   "t": "Atribuições privativas"
+  },
+  {
+   "c": 3,
+   "e": "Art. 86, § 2º: decorridos 180 dias sem julgamento concluído, cessa o afastamento, sem prejuízo do regular prosseguimento do processo.",
+   "h": "NC05-S5, box vermelho do Presidente: quanto tempo dura, no máximo, o afastamento?",
+   "o": [
+    "noventa dias",
+    "cento e vinte dias",
+    "trezentos e sessenta dias",
+    "cento e oitenta dias"
+   ],
+   "q": "Recebida pelo Supremo Tribunal Federal a denúncia contra o Presidente da República por infração penal comum, ele ficará suspenso de suas funções. Se o julgamento não for concluído no prazo constitucional, o afastamento cessa e o processo prossegue. Esse prazo é de:",
+   "s": "NC05-S5",
+   "t": "Responsabilidade do Presidente"
+  },
+  {
+   "c": 2,
+   "e": "Art. 95, I a III. Estabilidade em três anos é do servidor efetivo (art. 41) e a inviolabilidade por opiniões, palavras e votos é do parlamentar (art. 53).",
+   "h": "NC05-S6, lei seca do art. 95: são três garantias. Não misture com as do servidor nem com as do parlamentar.",
+   "o": [
+    "estabilidade após três anos, inamovibilidade e isenção de tributos",
+    "vitaliciedade, irredutibilidade de subsídio e imunidade parlamentar",
+    "vitaliciedade, inamovibilidade e irredutibilidade de subsídio",
+    "vitaliciedade, inviolabilidade por opiniões e votos e inamovibilidade"
+   ],
+   "q": "São garantias dos juízes previstas no art. 95 da Constituição Federal:",
+   "s": "NC05-S6",
+   "t": "Garantias dos juízes"
+  },
+  {
+   "c": 1,
+   "e": "Art. 101 e parágrafo único: onze Ministros, nomeados pelo Presidente da República após aprovação da maioria absoluta do Senado. No mínimo trinta e três é o STJ (art. 104).",
+   "h": "NC05-S6, tabela dos tribunais e o macete do time de futebol: quem nomeia e quem aprova?",
+   "o": [
+    "quinze Ministros, eleitos pelo Congresso Nacional para mandato de oito anos",
+    "onze Ministros, nomeados pelo Presidente da República, depois de aprovada a escolha pela maioria absoluta do Senado Federal",
+    "no mínimo, trinta e três Ministros, nomeados pelo Presidente da República",
+    "onze Ministros, escolhidos pelos próprios membros do Tribunal, com aprovação da Câmara dos Deputados"
+   ],
+   "q": "O Supremo Tribunal Federal compõe-se de:",
+   "s": "NC05-S6",
+   "t": "STF: composição"
+  },
+  {
+   "c": 0,
+   "e": "Art. 103, V: o Governador de Estado ou do DF. Prefeito, Mesa de Câmara Municipal e cidadão não estão na lista.",
+   "h": "NC05-S6, tabela do art. 103: três autoridades, três mesas e três entidades.",
+   "o": [
+    "o Governador de Estado ou do Distrito Federal",
+    "o Prefeito de Município com mais de 200 mil eleitores",
+    "a Mesa da Câmara Municipal",
+    "qualquer cidadão no gozo dos direitos políticos"
+   ],
+   "q": "Pode propor ação direta de inconstitucionalidade perante o Supremo Tribunal Federal:",
+   "s": "NC05-S6",
+   "t": "Legitimados da ADI"
+  }
+ ],
+ "titulo": "Os três Poderes: Legislativo, Executivo e Judiciário (estilo CETAP)"
+}

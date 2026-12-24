@@ -1,0 +1,566 @@
+{
+ "criado": "2026-12-23",
+ "questoes": [
+  {
+   "c": 1,
+   "e": "Art. 2º: criança é a pessoa até doze anos de idade incompletos; adolescente, aquela entre doze e dezoito anos.",
+   "h": "Seção S1, art. 2º. Repare na palavra que vem depois do número.",
+   "o": [
+    "até dez anos de idade completos",
+    "até doze anos de idade incompletos",
+    "até doze anos de idade completos",
+    "até quatorze anos de idade incompletos"
+   ],
+   "q": "Para os efeitos do Estatuto da Criança e do Adolescente (Lei nº 8.069/1990), considera-se criança a pessoa:",
+   "s": "MG07-S1",
+   "t": "ECA - conceito de criança e adolescente"
+  },
+  {
+   "c": 3,
+   "e": "A alínea \"c\" fala em preferência na formulação e na execução das políticas sociais públicas, e não em políticas econômicas privadas. Os itens I e II repetem as alíneas \"a\" e \"b\".",
+   "h": "Seção S1, art. 4º, § 1º. Compare o tipo de política citado na alínea \"c\".",
+   "o": [
+    "Apenas II e III",
+    "I, II e III",
+    "Apenas I e III",
+    "Apenas I e II"
+   ],
+   "q": "Segundo o art. 4º, § 1º, do ECA, a garantia de prioridade compreende:\n\nI. a primazia de receber proteção e socorro em quaisquer circunstâncias.\nII. a precedência de atendimento nos serviços públicos ou de relevância pública.\nIII. a preferência na formulação e na execução das políticas econômicas privadas.\n\nEstá correto o que se afirma em:",
+   "s": "MG07-S1",
+   "t": "ECA - garantia de prioridade"
+  },
+  {
+   "c": 0,
+   "e": "O art. 13 torna obrigatória a comunicação ao Conselho Tutelar tanto na suspeita quanto na confirmação.",
+   "h": "Seção S1, art. 13. Veja se a lei exige confirmação e qual é o órgão de destino.",
+   "o": [
+    "deve ser obrigatoriamente comunicado ao Conselho Tutelar da respectiva localidade",
+    "deve ser obrigatoriamente comunicado à autoridade sanitária da respectiva localidade",
+    "deve ser comunicado ao Conselho Tutelar somente depois de confirmado por laudo pericial",
+    "pode ser comunicado ao Ministério Público, a critério do profissional que fez o atendimento à criança"
+   ],
+   "q": "Durante atendimento em um posto de saúde, surge a suspeita de que uma criança sofre maus-tratos. De acordo com o art. 13 do ECA, sem prejuízo de outras providências legais, o caso:",
+   "s": "MG07-S1",
+   "t": "ECA - comunicação de maus-tratos"
+  },
+  {
+   "c": 3,
+   "e": "O art. 23 afasta a pobreza como motivo. A condenação criminal só destitui nos crimes dolosos sujeitos a reclusão indicados no § 2º, e a perda depende de decisão judicial (art. 24).",
+   "h": "Seção S1, arts. 23 e 24. Pense em quem decide e se a pobreza conta.",
+   "o": [
+    "A condenação criminal do pai ou da mãe implica sempre a destituição do poder familiar",
+    "A falta ou a carência de recursos materiais autoriza a suspensão, mas nunca a perda, do poder familiar dos pais",
+    "A perda do poder familiar pode ser decretada pelo Conselho Tutelar, em decisão fundamentada",
+    "A falta ou a carência de recursos materiais não constitui motivo suficiente para a perda ou a suspensão do poder familiar"
+   ],
+   "q": "Sobre o poder familiar, nos termos do ECA, assinale a alternativa correta.",
+   "s": "MG07-S1",
+   "t": "ECA - convivência familiar"
+  },
+  {
+   "c": 3,
+   "e": "O caput do art. 83 fala em criança ou adolescente menor de 16 anos.",
+   "h": "Seção S2, art. 83. O limite de idade mudou em 2019.",
+   "o": [
+    "criança, apenas, com até doze anos incompletos",
+    "criança ou adolescente menor de dezoito anos",
+    "adolescente entre dezesseis e dezoito anos",
+    "criança ou adolescente menor de dezesseis anos"
+   ],
+   "q": "Conforme o art. 83 do ECA, a viagem para fora da comarca de residência, desacompanhado dos pais ou responsáveis, exige autorização judicial expressa no caso de:",
+   "s": "MG07-S2",
+   "t": "ECA - viagem no território nacional"
+  },
+  {
+   "c": 2,
+   "e": "Pelo art. 83, § 1º, b, 1, não se exige autorização quando a criança está acompanhada de ascendente ou colateral maior, até o terceiro grau, comprovado documentalmente o parentesco.",
+   "h": "Seção S2, art. 83, § 1º, alínea \"b\".",
+   "o": [
+    "é exigida, pois somente os pais ou o tutor podem acompanhar a criança sem prévia ordem do juiz",
+    "é exigida, pois a viagem é para outra unidade da Federação",
+    "não é exigida, pois a criança está acompanhada de ascendente maior, com parentesco comprovado",
+    "não é exigida, desde que o Conselho Tutelar autorize a viagem por escrito"
+   ],
+   "q": "Uma avó pretende viajar de ônibus com o neto de 10 anos de Marituba para Fortaleza (CE). Ela leva a certidão que comprova o parentesco. Segundo o ECA, a autorização judicial:",
+   "s": "MG07-S2",
+   "t": "ECA - viagem sem autorização judicial"
+  },
+  {
+   "c": 2,
+   "e": "Item I: art. 39, § 1º. Item III: art. 42, § 3º. O item II está errado porque o art. 39, § 2º, veda a adoção por procuração.",
+   "h": "Seção S2, art. 39, §§ 1º e 2º, e art. 42, § 3º.",
+   "o": [
+    "Apenas I e II",
+    "I, II e III",
+    "Apenas I e III",
+    "Apenas II e III"
+   ],
+   "q": "A respeito da adoção no ECA, analise as afirmativas:\n\nI. É medida excepcional e irrevogável.\nII. Pode ser feita por procuração, com firma reconhecida.\nIII. O adotante deve ser, pelo menos, dezesseis anos mais velho do que o adotando.\n\nEstá correto o que se afirma em:",
+   "s": "MG07-S2",
+   "t": "ECA - adoção"
+  },
+  {
+   "c": 1,
+   "e": "Bilhetes lotéricos e equivalentes estão no art. 81, VI. O inciso IV ressalva os fogos que, pelo reduzido potencial, não possam causar dano físico; os outros itens não são proibidos (a lei só restringe revistas e publicações impróprias).",
+   "h": "Seção S2, art. 81. A lei traz uma exceção para um dos itens.",
+   "o": [
+    "livros e revistas de qualquer gênero",
+    "bilhetes lotéricos e equivalentes",
+    "fogos de estampido de reduzido potencial, incapazes de causar dano físico",
+    "jogos eletrônicos de classificação livre"
+   ],
+   "q": "É proibida a venda à criança ou ao adolescente, nos termos do art. 81 do ECA, de:",
+   "s": "MG07-S2",
+   "t": "ECA - produtos proibidos"
+  },
+  {
+   "c": 0,
+   "e": "O art. 56, II, exige reiteração das faltas ou evasão e que a escola já tenha esgotado seus recursos.",
+   "h": "Seção S2, art. 56. Veja o que a escola precisa fazer antes de avisar.",
+   "o": [
+    "reiteração de faltas injustificadas e de evasão escolar, esgotados os recursos escolares",
+    "qualquer falta injustificada, ainda que isolada, no prazo de vinte e quatro horas",
+    "atraso no pagamento de mensalidade por mais de dois meses consecutivos",
+    "transferência do aluno para escola de outro município, ainda que a pedido da família"
+   ],
+   "q": "De acordo com o art. 56 do ECA, os dirigentes de estabelecimentos de ensino fundamental comunicarão ao Conselho Tutelar, entre outros, os casos de:",
+   "s": "MG07-S2",
+   "t": "ECA - escola e Conselho Tutelar"
+  },
+  {
+   "c": 3,
+   "e": "O art. 131 define o Conselho Tutelar como órgão permanente e autônomo, não jurisdicional, encarregado pela sociedade de zelar pelos direitos da criança e do adolescente.",
+   "h": "Seção S3, art. 131. São três características e a banca costuma trocar uma.",
+   "o": [
+    "permanente e autônomo, de natureza jurisdicional",
+    "permanente e subordinado ao Poder Judiciário",
+    "temporário e autônomo, não jurisdicional",
+    "permanente e autônomo, não jurisdicional"
+   ],
+   "q": "O Conselho Tutelar, conforme o art. 131 do ECA, é órgão:",
+   "s": "MG07-S3",
+   "t": "ECA - Conselho Tutelar: natureza"
+  },
+  {
+   "c": 3,
+   "e": "Art. 132, com a redação da Lei nº 13.824/2019: 5 membros, 4 anos e recondução por novos processos de escolha, sem o antigo limite de uma vez.",
+   "h": "Seção S3, art. 132. Cuidado com a regra antiga sobre recondução.",
+   "o": [
+    "sete membros, com mandato de quatro anos, permitida a recondução por novos processos de escolha",
+    "cinco membros, com mandato de três anos, vedada a recondução",
+    "cinco membros, com mandato de quatro anos, permitida uma única recondução",
+    "cinco membros, com mandato de quatro anos, permitida recondução por novos processos de escolha"
+   ],
+   "q": "Quanto à composição do Conselho Tutelar, o ECA estabelece:",
+   "s": "MG07-S3",
+   "t": "ECA - Conselho Tutelar: composição"
+  },
+  {
+   "c": 0,
+   "e": "O art. 133 exige idoneidade moral, idade superior a 21 anos e residir no município.",
+   "h": "Seção S3, art. 133. São três requisitos, um deles de idade.",
+   "o": [
+    "reconhecida idoneidade moral, idade superior a vinte e um anos e residência no município",
+    "diploma de curso superior, idade superior a vinte e um anos e residência no município",
+    "reconhecida idoneidade moral, idade superior a dezoito anos e residência no município",
+    "reconhecida idoneidade moral, idade superior a vinte e cinco anos e residência no município"
+   ],
+   "q": "São requisitos do ECA para a candidatura a membro do Conselho Tutelar:",
+   "s": "MG07-S3",
+   "t": "ECA - Conselho Tutelar: requisitos"
+  },
+  {
+   "c": 0,
+   "e": "Segundo o art. 137, só o juiz revê a decisão, a pedido de quem tenha legítimo interesse.",
+   "h": "Seção S3, art. 137. Pense em quem revê e a pedido de quem.",
+   "o": [
+    "somente pode ser revista pela autoridade judiciária, a pedido de quem tenha legítimo interesse",
+    "não pode ser revista por nenhuma autoridade, porque o órgão é autônomo",
+    "somente pode ser revista pelo Ministério Público, de ofício ou a pedido da família da criança",
+    "pode ser revista pelo prefeito, porque o órgão integra a administração municipal"
+   ],
+   "q": "Inconformado com uma decisão do Conselho Tutelar, um pai procura a prefeitura e pede que o prefeito a anule. À luz do art. 137 do ECA, a decisão:",
+   "s": "MG07-S3",
+   "t": "ECA - revisão das decisões"
+  },
+  {
+   "c": 2,
+   "e": "Item I: art. 98, III. Item II: art. 101, § 1º. O item III erra porque o Conselho aplica as medidas do art. 101, I a VII; a família substituta (inciso IX) depende de decisão judicial.",
+   "h": "Seção S3, arts. 98, 101 e 136, I. Veja até qual inciso do art. 101 vai a atribuição do Conselho.",
+   "o": [
+    "Apenas II",
+    "Apenas I e III",
+    "Apenas I e II",
+    "I, II e III"
+   ],
+   "q": "Sobre as medidas de proteção do ECA, julgue os itens:\n\nI. São aplicáveis também quando a ameaça ou a violação ocorre em razão da própria conduta da criança ou do adolescente.\nII. O acolhimento institucional é medida provisória e excepcional e não implica privação de liberdade.\nIII. A colocação em família substituta pode ser determinada diretamente pelo Conselho Tutelar.\n\nEstá correto o que se afirma em:",
+   "s": "MG07-S3",
+   "t": "ECA - medidas de proteção"
+  },
+  {
+   "c": 2,
+   "e": "O art. 103 alcança tanto o crime quanto a contravenção penal.",
+   "h": "Seção S4, art. 103.",
+   "o": [
+    "a conduta descrita como crime, excluídas as contravenções penais",
+    "a conduta descrita como crime, desde que punida com reclusão",
+    "a conduta descrita como crime ou contravenção penal",
+    "a conduta contrária às regras da escola ou da família"
+   ],
+   "q": "Considera-se ato infracional, segundo o ECA:",
+   "s": "MG07-S4",
+   "t": "ECA - ato infracional"
+  },
+  {
+   "c": 2,
+   "e": "Aos 11 anos a pessoa é criança. O art. 105 manda aplicar as medidas do art. 101, e não as socioeducativas do art. 112.",
+   "h": "Seção S4, art. 105. Primeiro classifique a pessoa pela idade.",
+   "o": [
+    "medida socioeducativa de liberdade assistida, com acompanhamento de orientador por no mínimo seis meses",
+    "medida socioeducativa de advertência, aplicada pelo delegado de polícia",
+    "medida de proteção prevista no art. 101, como o encaminhamento aos pais, com termo de responsabilidade",
+    "internação provisória, pelo prazo máximo de quarenta e cinco dias"
+   ],
+   "q": "Guardas municipais flagram uma criança de 11 anos furtando um celular em uma praça. Nos termos do ECA, ao ato praticado corresponderá:",
+   "s": "MG07-S4",
+   "t": "ECA - ato infracional praticado por criança"
+  },
+  {
+   "c": 2,
+   "e": "As duas hipóteses são o flagrante de ato infracional ou a ordem escrita e fundamentada do juiz competente.",
+   "h": "Seção S4, art. 106. São duas hipóteses; confira quem dá a ordem.",
+   "o": [
+    "por ordem escrita e fundamentada da autoridade judiciária competente, vedada a apreensão em flagrante",
+    "em flagrante de ato infracional ou por requisição fundamentada do Conselho Tutelar",
+    "em flagrante de ato infracional ou por ordem escrita e fundamentada da autoridade judiciária competente",
+    "em flagrante de ato infracional ou por ordem escrita e fundamentada da autoridade policial competente"
+   ],
+   "q": "De acordo com o art. 106 do ECA, nenhum adolescente será privado de sua liberdade senão:",
+   "s": "MG07-S4",
+   "t": "ECA - apreensão de adolescente"
+  },
+  {
+   "c": 3,
+   "e": "O art. 178 proíbe o transporte em compartimento fechado de veículo policial, em condições atentatórias à dignidade ou que impliquem risco à integridade física ou mental, sob pena de responsabilidade.",
+   "h": "Seção S4, art. 178. O artigo cita a dignidade e a integridade.",
+   "o": [
+    "pode ser transportado em compartimento fechado se o ato foi cometido com violência",
+    "só pode ser transportado em veículo do Conselho Tutelar, acompanhado de conselheiro",
+    "deve ser transportado em compartimento fechado de veículo policial, para garantir sua própria segurança e a da equipe",
+    "não pode ser transportado em compartimento fechado de veículo policial, em condições atentatórias à sua dignidade"
+   ],
+   "q": "Ao conduzir adolescente apreendido em flagrante, a guarnição da Guarda Municipal deve observar que ele:",
+   "s": "MG07-S4",
+   "t": "ECA - condução do adolescente"
+  },
+  {
+   "c": 3,
+   "e": "Liberdade assistida: mínimo de 6 meses (art. 118, § 2º). Prestação de serviços: não excede 6 meses (art. 117). Internação: máximo de 3 anos (art. 121, § 3º). Internação provisória: 45 dias (art. 108).",
+   "h": "Seção S4, arts. 108, 117, 118 e 121. Lembre do macete dos seis meses: teto, piso e revisão.",
+   "o": [
+    "A internação provisória, antes da sentença, tem prazo máximo de sessenta dias",
+    "A internação não pode exceder, em nenhuma hipótese, o período máximo de dois anos",
+    "A prestação de serviços à comunidade não pode ser inferior a seis meses",
+    "A liberdade assistida é fixada pelo prazo mínimo de seis meses"
+   ],
+   "q": "Relacione os prazos do ECA e assinale a alternativa correta.",
+   "s": "MG07-S4",
+   "t": "ECA - medidas socioeducativas: prazos"
+  },
+  {
+   "c": 0,
+   "e": "Os três itens reproduzem os incisos I, II e III do art. 122, que é um rol fechado.",
+   "h": "Seção S4, art. 122. Compare cada item com o texto dos incisos.",
+   "o": [
+    "I, II e III",
+    "Apenas I e III",
+    "Apenas I",
+    "Apenas I e II"
+   ],
+   "q": "A medida de internação só poderá ser aplicada, conforme o art. 122 do ECA, quando:\n\nI. tratar-se de ato infracional cometido mediante grave ameaça ou violência a pessoa.\nII. houver reiteração no cometimento de outras infrações graves.\nIII. houver descumprimento reiterado e injustificável da medida anteriormente imposta.\n\nEstá correto o que se afirma em:",
+   "s": "MG07-S4",
+   "t": "ECA - hipóteses de internação"
+  },
+  {
+   "c": 1,
+   "e": "Pelo art. 127, a remissão não significa confissão nem gera antecedentes e pode vir com medida, menos semiliberdade e internação. Antes do processo, quem concede é o Ministério Público (art. 126).",
+   "h": "Seção S4, arts. 126 e 127. Repare na parte final do art. 127.",
+   "o": [
+    "pode incluir a aplicação de qualquer medida prevista em lei, até mesmo a internação",
+    "pode incluir a aplicação de medida prevista em lei, exceto a semiliberdade e a internação",
+    "implica o reconhecimento da responsabilidade e prevalece para efeito de antecedentes",
+    "é concedida pelo Conselho Tutelar antes de iniciado o procedimento judicial"
+   ],
+   "q": "A remissão, no ECA:",
+   "s": "MG07-S4",
+   "t": "ECA - remissão"
+  },
+  {
+   "c": 0,
+   "e": "O art. 230 pune a conduta com detenção de seis meses a dois anos, e o § 2º, incluído pela Lei nº 15.163/2025, afasta a Lei nº 9.099/1995.",
+   "h": "Seção S5, art. 230. O § 2º foi incluído em 2025.",
+   "o": [
+    "configura crime, punido com detenção de seis meses a dois anos, ao qual não se aplica a Lei nº 9.099/1995",
+    "configura infração administrativa, punida com multa de três a vinte salários de referência",
+    "configura crime, punido com reclusão de um a quatro anos, sujeito à Lei nº 9.099/1995",
+    "é lícita, desde que o adolescente seja apresentado ao Conselho Tutelar em vinte e quatro horas"
+   ],
+   "q": "Um agente apreende um adolescente que caminhava pela rua, sem flagrante de ato infracional e sem ordem judicial escrita. Segundo o ECA, essa conduta:",
+   "s": "MG07-S5",
+   "t": "ECA - apreensão ilegal"
+  },
+  {
+   "c": 3,
+   "e": "Art. 243: detenção de 2 a 4 anos, e multa, se o fato não constitui crime mais grave. A interdição do estabelecimento é sanção administrativa do art. 258-C.",
+   "h": "Seção S5, art. 243. Confira se é detenção ou reclusão.",
+   "o": [
+    "reclusão de três a seis anos, e multa, se o fato não constitui crime mais grave",
+    "apenas multa e interdição do estabelecimento comercial",
+    "detenção de seis meses a dois anos, ou multa, ainda que o fato constitua crime mais grave",
+    "detenção de dois a quatro anos, e multa, se o fato não constitui crime mais grave"
+   ],
+   "q": "Vender, fornecer, servir, ministrar ou entregar bebida alcoólica a adolescente, ainda que gratuitamente, é crime do ECA punido com:",
+   "s": "MG07-S5",
+   "t": "ECA - bebida alcoólica"
+  },
+  {
+   "c": 2,
+   "e": "O art. 242 prevê reclusão, de 3 a 6 anos. A detenção de 2 a 4 anos e multa é a pena do art. 243 (bebida).",
+   "h": "Seção S5, tabela de penas, art. 242. Compare com o crime da bebida.",
+   "o": [
+    "detenção, de dois a quatro anos, e multa",
+    "reclusão, de um a quatro anos",
+    "reclusão, de três a seis anos",
+    "detenção, de seis meses a dois anos"
+   ],
+   "q": "O crime de vender, fornecer ainda que gratuitamente ou entregar, de qualquer forma, a criança ou adolescente arma, munição ou explosivo (art. 242 do ECA) tem pena de:",
+   "s": "MG07-S5",
+   "t": "ECA - arma de fogo"
+  },
+  {
+   "c": 1,
+   "e": "O art. 227 define a ação como pública incondicionada, e o art. 226, § 1º, afasta a Lei nº 9.099/1995 independentemente da pena prevista.",
+   "h": "Seção S5, arts. 226 e 227.",
+   "o": [
+    "pública condicionada à representação, salvo quando o autor for um dos pais ou o responsável legal pela vítima",
+    "pública incondicionada, e a eles não se aplica a Lei nº 9.099/1995, independentemente da pena prevista",
+    "pública incondicionada, aplicando-se a Lei nº 9.099/1995 quando a pena máxima não superar dois anos",
+    "penal privada, proposta pelo Conselho Tutelar em nome da criança ou do adolescente"
+   ],
+   "q": "Quanto aos crimes definidos no ECA, é correto afirmar que são de ação:",
+   "s": "MG07-S5",
+   "t": "ECA - regras gerais dos crimes"
+  },
+  {
+   "c": 1,
+   "e": "Antes o art. 241-D falava em \"criança\". A redação de 2026 passou a proteger o menor de 14 anos.",
+   "h": "Seção S5, box sobre a Lei nº 15.487/2026, art. 241-D.",
+   "o": [
+    "menor de dezesseis anos",
+    "menor de quatorze anos",
+    "menor de dezoito anos",
+    "menor de doze anos"
+   ],
+   "q": "Na redação dada pela Lei nº 15.487/2026, o art. 241-D do ECA pune quem aliciar, assediar, convidar, instigar ou constranger, por qualquer meio, com o fim de praticar ato libidinoso, pessoa:",
+   "s": "MG07-S5",
+   "t": "ECA - Lei nº 15.487/2026"
+  },
+  {
+   "c": 2,
+   "e": "O art. 1º usa \"igual ou superior a 60 (sessenta) anos\", sem diferença entre homem e mulher.",
+   "h": "Seção S6, art. 1º. Preste atenção na expressão que acompanha o número.",
+   "o": [
+    "superior a sessenta anos, apenas",
+    "igual ou superior a sessenta anos, se homem, e a cinquenta e cinco, se mulher",
+    "igual ou superior a sessenta anos",
+    "igual ou superior a sessenta e cinco anos"
+   ],
+   "q": "O Estatuto da Pessoa Idosa (Lei nº 10.741/2003) regula os direitos assegurados às pessoas com idade:",
+   "s": "MG07-S6",
+   "t": "Pessoa Idosa - conceito"
+  },
+  {
+   "c": 1,
+   "e": "O art. 39 garante a gratuidade aos maiores de 65 anos, e o § 1º exige só um documento pessoal que prove a idade. O limite de renda aparece no interestadual (art. 40).",
+   "h": "Seção S6, art. 39, § 1º. Verifique se a lei exige renda no transporte urbano.",
+   "o": [
+    "carteira específica emitida pela empresa de transporte",
+    "qualquer documento pessoal que faça prova de sua idade",
+    "comprovante de renda de até dois salários mínimos",
+    "documento de identidade e inscrição em programa social"
+   ],
+   "q": "Dona Benedita, de 66 anos, quer usar gratuitamente o ônibus urbano regular de Belém. Segundo o art. 39 do Estatuto da Pessoa Idosa, para isso basta apresentar:",
+   "s": "MG07-S6",
+   "t": "Pessoa Idosa - transporte urbano"
+  },
+  {
+   "c": 1,
+   "e": "Art. 40, I e II: 2 vagas gratuitas por veículo e desconto de 50%, no mínimo, para quem excede as vagas. Os 10% de assentos são do transporte urbano (art. 39, § 2º).",
+   "h": "Seção S6, art. 40. Dois números e uma palavra: mínimo ou máximo?",
+   "o": [
+    "reserva gratuita de 10% dos assentos de cada veículo, sem outro desconto",
+    "duas vagas gratuitas por veículo e desconto de 50%, no mínimo, para quem exceder essas vagas",
+    "duas vagas gratuitas por veículo e desconto de 50%, no máximo, para quem exceder essas vagas",
+    "quatro vagas gratuitas por veículo e desconto de 30%, no mínimo, para quem exceder essas vagas"
+   ],
+   "q": "No sistema de transporte coletivo interestadual, o Estatuto da Pessoa Idosa prevê, para quem tem renda igual ou inferior a dois salários mínimos:",
+   "s": "MG07-S6",
+   "t": "Pessoa Idosa - transporte interestadual"
+  },
+  {
+   "c": 0,
+   "e": "Item I: art. 41. Item II: art. 3º, § 2º. O item III erra o percentual: o art. 38, I, reserva pelo menos 3% das unidades.",
+   "h": "Seção S6, arts. 3º, § 2º, 38 e 41.",
+   "o": [
+    "Apenas I e II",
+    "Apenas II e III",
+    "Apenas III",
+    "I, II e III"
+   ],
+   "q": "Sobre os percentuais e as prioridades do Estatuto da Pessoa Idosa, julgue os itens:\n\nI. Serão reservados 5% das vagas nos estacionamentos públicos e privados.\nII. Entre as pessoas idosas, é assegurada prioridade especial aos maiores de oitenta anos.\nIII. Nos programas habitacionais públicos ou subsidiados com recursos públicos, serão reservadas pelo menos 10% das unidades para a pessoa idosa.\n\nEstá correto o que se afirma em:",
+   "s": "MG07-S6",
+   "t": "Pessoa Idosa - números do Estatuto"
+  },
+  {
+   "c": 1,
+   "e": "O art. 19 prevê notificação compulsória à autoridade sanitária e comunicação obrigatória a quaisquer dos órgãos listados: autoridade policial, Ministério Público e Conselhos Municipal, Estadual ou Nacional da Pessoa Idosa.",
+   "h": "Seção S7, art. 19. São duas providências, com destinos diferentes.",
+   "o": [
+    "autoridade policial, exclusivamente, no prazo máximo de quarenta e oito horas",
+    "autoridade sanitária e comunicar o caso a qualquer dos órgãos indicados na lei, como a autoridade policial",
+    "autoridade judiciária e comunicar o caso ao Conselho Tutelar da localidade",
+    "autoridade sanitária, ficando dispensada a comunicação do caso à autoridade policial ou a qualquer outro órgão"
+   ],
+   "q": "Uma unidade de saúde confirma violência contra pessoa idosa. Conforme o art. 19 do Estatuto da Pessoa Idosa, o serviço deve fazer a notificação compulsória à:",
+   "s": "MG07-S7",
+   "t": "Pessoa Idosa - comunicação de violência"
+  },
+  {
+   "c": 0,
+   "e": "O art. 104 pune a retenção do cartão com o objetivo de assegurar recebimento ou ressarcimento de dívida. A reclusão de 1 a 4 anos é do art. 102 (apropriação).",
+   "h": "Seção S7, art. 104. Compare com o crime de apropriação do art. 102.",
+   "o": [
+    "crime, punido com detenção de seis meses a dois anos e multa",
+    "crime, punido com reclusão de um a quatro anos e multa",
+    "infração administrativa, punida somente com multa e advertência",
+    "lícita, desde que haja autorização escrita da pessoa idosa"
+   ],
+   "q": "O dono de um comércio retém o cartão com que uma pessoa idosa recebe a aposentadoria, para garantir o pagamento de uma dívida. De acordo com o Estatuto da Pessoa Idosa, essa conduta é:",
+   "s": "MG07-S7",
+   "t": "Pessoa Idosa - retenção de cartão"
+  },
+  {
+   "c": 3,
+   "e": "O art. 95 prevê ação pública incondicionada e afasta as imunidades dos arts. 181 e 182 do Código Penal. Desde a Lei nº 15.163/2025, o art. 94 também afasta a Lei nº 9.099/1995.",
+   "h": "Seção S7, arts. 94 e 95. Uma dessas regras mudou em 2025.",
+   "o": [
+    "aplica-se a Lei nº 9.099/1995 quando a pena máxima não passar de quatro anos",
+    "o filho é isento de pena, por causa da relação de parentesco com a vítima",
+    "a ação penal depende de representação do pai, por se tratar de parente próximo",
+    "a ação penal é pública incondicionada e não se aplicam os arts. 181 e 182 do Código Penal"
+   ],
+   "q": "Um filho se apropria da aposentadoria do pai, de 72 anos, e gasta o dinheiro com despesas próprias. Considerando o crime do art. 102 e as regras do Estatuto da Pessoa Idosa, é correto afirmar que:",
+   "s": "MG07-S7",
+   "t": "Pessoa Idosa - regras dos crimes"
+  },
+  {
+   "c": 2,
+   "e": "O art. 2º junta o impedimento de longo prazo (físico, mental, intelectual ou sensorial) com a interação com uma ou mais barreiras.",
+   "h": "Seção S8, art. 2º. O conceito tem dois ingredientes: o prazo do impedimento e o que está em volta.",
+   "o": [
+    "de longo prazo de natureza exclusivamente física ou sensorial, em interação com barreiras",
+    "permanente de natureza física ou mental, comprovado por laudo médico oficial",
+    "de longo prazo de natureza física, mental, intelectual ou sensorial, em interação com uma ou mais barreiras",
+    "de curto ou longo prazo de natureza física, mental, intelectual ou sensorial, independentemente de barreiras"
+   ],
+   "q": "Segundo o art. 2º da Lei nº 13.146/2015, considera-se pessoa com deficiência aquela que tem impedimento:",
+   "s": "MG07-S8",
+   "t": "PcD - conceito"
+  },
+  {
+   "c": 2,
+   "e": "O art. 85 limita a curatela a patrimônio e negócios; o § 1º deixa de fora, entre outros, o matrimônio e o voto. O art. 6º diz que a deficiência não afeta a plena capacidade civil.",
+   "h": "Seção S8, arts. 6º e 85. Separe o que é dinheiro e contrato do que é vida pessoal.",
+   "o": [
+    "A deficiência afasta a capacidade civil para casar e constituir união estável",
+    "A curatela impede o exercício do voto enquanto durar a medida judicial",
+    "A curatela afeta tão somente os atos relacionados aos direitos de natureza patrimonial e negocial",
+    "A pessoa com deficiência sob curatela depende de autorização do curador para decidir sobre o matrimônio"
+   ],
+   "q": "Sobre a capacidade civil e a curatela no Estatuto da Pessoa com Deficiência, assinale a alternativa correta.",
+   "s": "MG07-S8",
+   "t": "PcD - capacidade civil e curatela"
+  },
+  {
+   "c": 0,
+   "e": "O cordão identifica deficiências ocultas, tem uso opcional (§ 1º) e não dispensa o documento, se for solicitado pelo atendente ou pela autoridade (§ 2º).",
+   "h": "Seção S8, art. 2º-A e seus parágrafos.",
+   "o": [
+    "o uso é opcional e não dispensa a apresentação de documento comprobatório da deficiência, caso solicitado",
+    "o símbolo identifica pessoas com mobilidade reduzida, como gestantes e lactantes",
+    "o uso é obrigatório para que a pessoa tenha direito ao atendimento prioritário",
+    "o uso é opcional e dispensa a apresentação de documento comprobatório da deficiência, ainda que solicitado"
+   ],
+   "q": "Em relação ao cordão de fita com desenhos de girassóis, previsto no art. 2º-A da Lei nº 13.146/2015, é correto afirmar que:",
+   "s": "MG07-S8",
+   "t": "PcD - cordão de girassóis"
+  },
+  {
+   "c": 3,
+   "e": "O art. 47, § 1º, fixa 2% do total, garantida no mínimo 1 vaga. Os 5% são da pessoa idosa (art. 41 da Lei nº 10.741/2003).",
+   "h": "Seção S8, art. 47, § 1º. Não confunda com o percentual da pessoa idosa.",
+   "o": [
+    "10% do total, sem número mínimo de vagas",
+    "3% do total, garantidas, no mínimo, duas vagas",
+    "5% do total, garantida, no mínimo, uma vaga",
+    "2% do total, garantida, no mínimo, uma vaga"
+   ],
+   "q": "Nas áreas de estacionamento abertas ao público, de uso público ou privado de uso coletivo, as vagas para veículos que transportem pessoa com deficiência com comprometimento de mobilidade devem equivaler a:",
+   "s": "MG07-S8",
+   "t": "PcD - vagas de estacionamento"
+  },
+  {
+   "c": 1,
+   "e": "O art. 26 aponta a autoridade policial e o Ministério Público, além dos Conselhos. A autoridade sanitária aparece no Estatuto da Pessoa Idosa (art. 19).",
+   "h": "Seção S9, art. 26. Compare com a regra da pessoa idosa.",
+   "o": [
+    "ao Poder Judiciário e ao Conselho Tutelar",
+    "à autoridade policial e ao Ministério Público",
+    "à Defensoria Pública e à autoridade sanitária",
+    "à autoridade sanitária e ao Conselho Tutelar"
+   ],
+   "q": "Os casos de suspeita ou de confirmação de violência praticada contra a pessoa com deficiência serão objeto de notificação compulsória pelos serviços de saúde públicos e privados, além dos Conselhos dos Direitos da Pessoa com Deficiência:",
+   "s": "MG07-S9",
+   "t": "PcD - notificação de violência"
+  },
+  {
+   "c": 1,
+   "e": "O caput prevê reclusão de 1 a 3 anos e multa. O § 2º eleva para 2 a 5 anos e multa quando o crime é cometido por meios de comunicação social ou publicação de qualquer natureza.",
+   "h": "Seção S9, art. 88 e § 2º. O meio usado muda a pena.",
+   "o": [
+    "reclusão de um a três anos e multa, sem alteração da pena por causa do meio de comunicação usado",
+    "reclusão de dois a cinco anos e multa, pelo uso de meio de comunicação social ou de publicação",
+    "reclusão de seis meses a um ano e multa, aumentada de um terço",
+    "detenção de seis meses a dois anos e multa, por se tratar de ato pela internet"
+   ],
+   "q": "Um homem publica em rede social mensagem que incita a discriminação de pessoas em razão da deficiência. De acordo com o art. 88 da Lei nº 13.146/2015, a pena será de:",
+   "s": "MG07-S9",
+   "t": "PcD - discriminação"
+  },
+  {
+   "c": 0,
+   "e": "Art. 98 da Lei nº 10.741/2003: detenção de 6 meses a 3 anos e multa. Art. 90 da Lei nº 13.146/2015, com a redação da Lei nº 15.163/2025: reclusão de 2 a 5 anos e multa.",
+   "h": "Seção S10, linha \"Abandono\" do quadro. Confira também a tabela do que mudou em 2025.",
+   "o": [
+    "detenção de seis meses a três anos e multa, contra pessoa idosa, e reclusão de dois a cinco anos e multa, contra pessoa com deficiência",
+    "detenção de seis meses a três anos e multa, tanto contra pessoa idosa quanto contra pessoa com deficiência",
+    "reclusão de dois a cinco anos e multa, contra pessoa idosa, e detenção de seis meses a três anos e multa, contra pessoa com deficiência",
+    "reclusão de dois a cinco anos e multa, tanto contra pessoa idosa quanto contra pessoa com deficiência"
+   ],
+   "q": "Compare o crime de abandonar a vítima em hospital ou casa de saúde nos Estatutos da Pessoa Idosa e da Pessoa com Deficiência, já com as mudanças de 2025. É correto afirmar que a pena básica é de:",
+   "s": "MG07-S10",
+   "t": "Comparativo - crime de abandono"
+  }
+ ],
+ "titulo": "ECA, Pessoa Idosa e PcD (estilo CETAP)"
+}
