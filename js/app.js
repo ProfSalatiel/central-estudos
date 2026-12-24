@@ -362,7 +362,7 @@ V.materiais = () => {
   <div class="card"><h2>Materiais</h2>${lista.map(m => {
     const qs = LISTA.filter(q => base(q.id) === String(m.codigo).toUpperCase());
     return `<div class="item"><div class="grow"><span class="code">${esc(m.codigo)}</span><strong>${esc(m.titulo)}</strong><div class="row" style="margin-top:6px">
-    ${links(m, /^ficha/, "Ficha")}${links(m, /^mapa/, "Mapa")}${links(m, /^leiseca/, "Lei seca")}
+    ${links(m, /^cronograma/, "Cronograma")}${links(m, /^ficha/, "Ficha")}${links(m, /^mapa/, "Mapa")}${links(m, /^leiseca/, "Lei seca")}
     ${qs.map((q, i) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${qs.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div></div></div>`;
   }).join("") || `<p class="muted">Nenhum material cadastrado.</p>`}</div><p class="muted">Fichas, mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
 };

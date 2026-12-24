@@ -62,6 +62,8 @@ Os links das fichas, mapas e lei seca só abrem para os amigos se estiverem comp
 
 Se um arquivo tiver erro de formato, o app avisa na tela Início qual arquivo não carregou.
 
+Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais.
+
 ## Testar no computador
 
 Abrir o `index.html` direto com dois cliques não funciona, porque o navegador bloqueia a leitura dos JSON. Rode, dentro da pasta:
