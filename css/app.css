@@ -105,3 +105,30 @@ details.item{display:block}
 details summary{cursor:pointer;list-style-position:outside}
 .corr p{margin:6px 0}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:0 14px 30px}
+
+/* cronograma */
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);resize:vertical}
+.dia{border:2px solid var(--navy)}
+:root[data-theme=dark] .dia{border-color:#4A6E9C}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dia{border-color:#4A6E9C}}
+.dtop{display:flex;align-items:center;gap:8px}.dtop h2{flex:1;font-size:21px;margin:0}
+.dtop .btn.seta{width:44px;padding:0;font-size:20px;line-height:1}
+.dsem{display:flex;gap:6px;margin:12px 0 14px}
+.dsem button{flex:1 1 0;max-width:72px;min-height:58px;padding:6px 0;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:13px;line-height:1.25}
+.dsem button b{display:block;font-weight:700;font-size:16px;line-height:1.2}
+.dsem button.hj{border-color:var(--blueb)}
+.dsem button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.dots{display:flex;justify-content:center;gap:4px;height:8px;margin-top:4px}
+.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.55}
+.dots i.on{background:#34A853;border-color:#34A853;opacity:1}
+.partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.parte{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.parte.feita{background:var(--ok);border-color:var(--okb)}
+.parte h3{font-size:15px;margin:0 0 4px}
+.parte p{margin:0;font-size:17px;overflow-wrap:break-word}
+.parte .links{margin:10px 0 12px}
+.parte .btn.feito{margin-top:auto;width:100%}
+.parte.feita .btn.feito{border-color:var(--okb)}
+.cdia{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
+.cdia .txt{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.cdia.hj{background:var(--blue);border-radius:10px;padding:10px 8px}

@@ -12,6 +12,7 @@ quizzes/index.json    lista dos quizzes
 quizzes/*.json        um arquivo por quiz
 materiais.json        fichas, mapas e lei seca de cada código
 prazos.json           prazos e datas de prova
+cronogramas/          modelos de cronograma que cada pessoa pode usar como ponto de partida
 manifest.webmanifest  permite "Adicionar à tela inicial" no celular
 img/                  ícones
 .nojekyll             faz o GitHub Pages servir os arquivos como estão
@@ -63,6 +64,27 @@ Os links das fichas, mapas e lei seca só abrem para os amigos se estiverem comp
 Se um arquivo tiver erro de formato, o app avisa na tela Início qual arquivo não carregou.
 
 Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais.
+
+## Cronograma
+
+Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no aparelho dela) e marca **Feito** em cada parte do dia na tela Início. Para começar mais rápido, ela pode carregar um modelo de `cronogramas/` e editar.
+
+Para oferecer um modelo novo, crie `cronogramas/nome.json`:
+
+```json
+{"titulo": "Nome do cronograma", "dias": [
+ {"data": "2027-01-04", "semana": 1, "tema": "Direito Penal", "tipo": "estudo",
+  "h1": "Ficha **MG04** e mapa MG04-M", "h2": "Quiz MG04-Q", "nota": "opcional"}
+]}
+```
+
+`tipo` pode ser estudo, simulado, folga ou prova. `h2` é opcional. `**texto**` vira negrito, e códigos como MG04, MG04-M e MG04-Q viram botões. Depois acrescente o modelo em `cronogramas/index.json`:
+
+```json
+{"id": "nome", "arquivo": "cronogramas/nome.json", "titulo": "Nome do cronograma"}
+```
+
+Mudar um modelo não altera o cronograma de quem já carregou ele antes.
 
 ## Testar no computador
 

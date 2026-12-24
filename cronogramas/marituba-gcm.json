@@ -1,0 +1,483 @@
+{
+ "titulo": "Guarda Municipal de Marituba: 8 semanas até a prova (14/02/2027)",
+ "dias": [
+  {
+   "data": "2026-12-24",
+   "semana": 1,
+   "periodo": "24 a 27/12",
+   "tema": "Lei 13.022 e RJU de Marituba",
+   "tipo": "estudo",
+   "h1": "**MG01** inteira (S1 a S6) e a lei seca **LS-13022**, só os grifos",
+   "h2": "Quiz **MG01-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2026-12-25",
+   "semana": 1,
+   "periodo": "24 a 27/12",
+   "tema": "Lei 13.022 e RJU de Marituba",
+   "tipo": "folga",
+   "h1": "Natal: folga"
+  },
+  {
+   "data": "2026-12-26",
+   "semana": 1,
+   "periodo": "24 a 27/12",
+   "tema": "Lei 13.022 e RJU de Marituba",
+   "tipo": "estudo",
+   "h1": "Terminar o quiz **MG01-Q**, se faltou, e reler as seções dos erros",
+   "h2": "Gran Questões: Lei 13.022/2014, banca CETAP (25 questões)"
+  },
+  {
+   "data": "2026-12-27",
+   "semana": 1,
+   "periodo": "24 a 27/12",
+   "tema": "Lei 13.022 e RJU de Marituba",
+   "tipo": "estudo",
+   "h1": "**MG02** S1 a S4",
+   "h2": "**LS-036**, arts. 1º a 88 (grifos amarelo, vermelho e roxo)"
+  },
+  {
+   "data": "2026-12-28",
+   "semana": 2,
+   "periodo": "28/12 a 03/01",
+   "tema": "RJU e as leis da Guarda de Marituba",
+   "tipo": "estudo",
+   "h1": "**MG02** S5 a S8",
+   "h2": "**LS-036**, arts. 89 a 269"
+  },
+  {
+   "data": "2026-12-29",
+   "semana": 2,
+   "periodo": "28/12 a 03/01",
+   "tema": "RJU e as leis da Guarda de Marituba",
+   "tipo": "estudo",
+   "h1": "Quiz **MG02-Q** inteiro (40 questões)",
+   "h2": "Reler as seções dos erros do **MG02-Q** e Gran: Lei 036/1998, CETAP (todas que houver)"
+  },
+  {
+   "data": "2026-12-30",
+   "semana": 2,
+   "periodo": "28/12 a 03/01",
+   "tema": "RJU e as leis da Guarda de Marituba",
+   "tipo": "estudo",
+   "h1": "**MG03** S1 a S4 (Lei 316 inteira e Lei 318, arts. 1º a 27) com a **LS-316**",
+   "h2": "**LS-318**, arts. 1º a 27, só os grifos"
+  },
+  {
+   "data": "2026-12-31",
+   "semana": 2,
+   "periodo": "28/12 a 03/01",
+   "tema": "RJU e as leis da Guarda de Marituba",
+   "tipo": "estudo",
+   "h1": "**MG03** S5 a S7 com a **LS-318** (grifos)",
+   "h2": "Quiz **MG03-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-01-01",
+   "semana": 2,
+   "periodo": "28/12 a 03/01",
+   "tema": "RJU e as leis da Guarda de Marituba",
+   "tipo": "folga",
+   "h1": "Ano-Novo: folga"
+  },
+  {
+   "data": "2027-01-02",
+   "semana": 2,
+   "periodo": "28/12 a 03/01",
+   "tema": "RJU e as leis da Guarda de Marituba",
+   "tipo": "estudo",
+   "h1": "**Revisão semanal 1**: mapas MG01-M, MG02-M e MG03-M, com o caderno de erros",
+   "h2": "**Quiz de erros** da semana na Central"
+  },
+  {
+   "data": "2027-01-03",
+   "semana": 2,
+   "periodo": "28/12 a 03/01",
+   "tema": "RJU e as leis da Guarda de Marituba",
+   "tipo": "estudo",
+   "h1": "**Quiz semanal**: Gran, 30 questões de legislação de Marituba e Lei 13.022 (CETAP), cronometrado em 45 min",
+   "h2": "Informática: **NC02-S1** Windows (primeira leitura)"
+  },
+  {
+   "data": "2027-01-04",
+   "semana": 3,
+   "periodo": "04 a 10/01",
+   "tema": "Constituição Federal (NC03 e NC05)",
+   "tipo": "estudo",
+   "h1": "**NC03**: direitos e deveres individuais e coletivos (art. 5º)",
+   "h2": "Gran: art. 5º, CETAP ou nível médio (20 questões)"
+  },
+  {
+   "data": "2027-01-05",
+   "semana": 3,
+   "periodo": "04 a 10/01",
+   "tema": "Constituição Federal (NC03 e NC05)",
+   "tipo": "estudo",
+   "h1": "**NC03**: direitos sociais (arts. 6º a 11), nacionalidade e direitos políticos (arts. 12 a 16)",
+   "h2": "**NC05**: os três Poderes, S1 a S4 (separação dos Poderes e Legislativo)"
+  },
+  {
+   "data": "2027-01-06",
+   "semana": 3,
+   "periodo": "04 a 10/01",
+   "tema": "Constituição Federal (NC03 e NC05)",
+   "tipo": "estudo",
+   "h1": "**NC03**: Municípios (arts. 29 a 31), Administração Pública e servidores (arts. 37 a 41)",
+   "h2": "**NC05**: S5 e S6 (Executivo e Judiciário) e quiz **NC05-Q** inteiro (20 questões)"
+  },
+  {
+   "data": "2027-01-07",
+   "semana": 3,
+   "periodo": "04 a 10/01",
+   "tema": "Constituição Federal (NC03 e NC05)",
+   "tipo": "estudo",
+   "h1": "**NC03**: segurança pública (art. 144), meio ambiente (art. 225), família, criança, adolescente, jovem e idoso (arts. 226 a 230)",
+   "h2": "Quiz **NC03-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-01-08",
+   "semana": 3,
+   "periodo": "04 a 10/01",
+   "tema": "Constituição Federal (NC03 e NC05)",
+   "tipo": "estudo",
+   "h1": "Informática: **NC02-S1** (fechar) e **NC02-S2** Word, com o complemento das versões 2007 e 2010",
+   "h2": "Gran: Windows e Word, CETAP (15 questões)"
+  },
+  {
+   "data": "2027-01-09",
+   "semana": 3,
+   "periodo": "04 a 10/01",
+   "tema": "Constituição Federal (NC03 e NC05)",
+   "tipo": "estudo",
+   "h1": "**Revisão semanal 2**: **NC03-M** e **NC05-M** (R1), mapas MG (R2), e a **LS-13022** só nos grifos",
+   "h2": "**Quiz de erros** da semana"
+  },
+  {
+   "data": "2027-01-10",
+   "semana": 3,
+   "periodo": "04 a 10/01",
+   "tema": "Constituição Federal (NC03 e NC05)",
+   "tipo": "estudo",
+   "h1": "**Quiz semanal**: Gran, 30 questões mistas de CF (10 delas dos arts. 37 a 41) e legislação de Marituba",
+   "h2": "Informática: Windows 7 e 8 e Office 2007 e 2010 (complemento da NC02)"
+  },
+  {
+   "data": "2027-01-11",
+   "semana": 4,
+   "periodo": "11 a 17/01",
+   "tema": "Direito Penal (MG04) e início do Processo Penal",
+   "tipo": "estudo",
+   "h1": "**MG04**: infração penal, teoria do crime, imputabilidade e concurso de pessoas",
+   "h2": "Gran: parte geral de Penal, nível médio (20 questões)"
+  },
+  {
+   "data": "2027-01-12",
+   "semana": 4,
+   "periodo": "11 a 17/01",
+   "tema": "Direito Penal (MG04) e início do Processo Penal",
+   "tipo": "estudo",
+   "h1": "**MG04**: crimes contra a pessoa e contra o patrimônio",
+   "h2": "Gran: crimes contra a pessoa e o patrimônio, nível médio (20 questões)"
+  },
+  {
+   "data": "2027-01-13",
+   "semana": 4,
+   "periodo": "11 a 17/01",
+   "tema": "Direito Penal (MG04) e início do Processo Penal",
+   "tipo": "estudo",
+   "h1": "**MG04**: crimes contra a dignidade sexual e contra a administração pública",
+   "h2": "Quiz **MG04-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-01-14",
+   "semana": 4,
+   "periodo": "11 a 17/01",
+   "tema": "Direito Penal (MG04) e início do Processo Penal",
+   "tipo": "estudo",
+   "h1": "**MG05**: inquérito policial, ação penal e competência",
+   "h2": "Gran: inquérito e ação penal (20 questões)"
+  },
+  {
+   "data": "2027-01-15",
+   "semana": 4,
+   "periodo": "11 a 17/01",
+   "tema": "Direito Penal (MG04) e início do Processo Penal",
+   "tipo": "estudo",
+   "h1": "Informática: **NC02-S3** Excel",
+   "h2": "Gran: Excel, CETAP (15 questões)"
+  },
+  {
+   "data": "2027-01-16",
+   "semana": 4,
+   "periodo": "11 a 17/01",
+   "tema": "Direito Penal (MG04) e início do Processo Penal",
+   "tipo": "estudo",
+   "h1": "**Revisão semanal 3**: **MG04-M**, **NC03-M** e **NC05-M** (R2) e a **LS-036** só nos grifos",
+   "h2": "**Quiz de erros** da semana"
+  },
+  {
+   "data": "2027-01-17",
+   "semana": 4,
+   "periodo": "11 a 17/01",
+   "tema": "Direito Penal (MG04) e início do Processo Penal",
+   "tipo": "estudo",
+   "h1": "**Quiz semanal**: Gran, 30 questões mistas de Penal e CF",
+   "h2": "LS-316 e LS-318, só os grifos"
+  },
+  {
+   "data": "2027-01-18",
+   "semana": 5,
+   "periodo": "18 a 24/01",
+   "tema": "Processo Penal e leis especiais (MG05 e MG06)",
+   "tipo": "estudo",
+   "h1": "**MG05**: provas (CPP, arts. 158 a 184)",
+   "h2": "Gran: provas e cadeia de custódia (20 questões)"
+  },
+  {
+   "data": "2027-01-19",
+   "semana": 5,
+   "periodo": "18 a 24/01",
+   "tema": "Processo Penal e leis especiais (MG05 e MG06)",
+   "tipo": "estudo",
+   "h1": "**MG05**: prisão em flagrante, preventiva e temporária (Lei 7.960/1989) e habeas corpus",
+   "h2": "Quiz **MG05-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-01-20",
+   "semana": 5,
+   "periodo": "18 a 24/01",
+   "tema": "Processo Penal e leis especiais (MG05 e MG06)",
+   "tipo": "estudo",
+   "h1": "**MG06**: organizações criminosas (Lei 12.850/2013) e lavagem de dinheiro (Lei 9.613/1998)",
+   "h2": "Gran: as duas leis (20 questões)"
+  },
+  {
+   "data": "2027-01-21",
+   "semana": 5,
+   "periodo": "18 a 24/01",
+   "tema": "Processo Penal e leis especiais (MG05 e MG06)",
+   "tipo": "estudo",
+   "h1": "**MG06**: tortura (Lei 9.455/1997), anticorrupção (Lei 12.846/2013) e abuso de autoridade (Lei 13.869/2019)",
+   "h2": "Quiz **MG06-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-01-22",
+   "semana": 5,
+   "periodo": "18 a 24/01",
+   "tema": "Processo Penal e leis especiais (MG05 e MG06)",
+   "tipo": "estudo",
+   "h1": "Informática: **NC02-S4** PowerPoint e **NC02-S5** internet e intranet",
+   "h2": "Gran: PowerPoint e internet, CETAP (15 questões)"
+  },
+  {
+   "data": "2027-01-23",
+   "semana": 5,
+   "periodo": "18 a 24/01",
+   "tema": "Processo Penal e leis especiais (MG05 e MG06)",
+   "tipo": "estudo",
+   "h1": "**Revisão semanal 4**: MG05-M, MG06-M, MG04-M (R2) e R3 de MG01-M e MG02-M",
+   "h2": "**Quiz de erros** da semana"
+  },
+  {
+   "data": "2027-01-24",
+   "semana": 5,
+   "periodo": "18 a 24/01",
+   "tema": "Processo Penal e leis especiais (MG05 e MG06)",
+   "tipo": "estudo",
+   "h1": "Refazer as questões erradas dos quizzes **MG05-Q** e **MG06-Q** e reler as seções dos erros",
+   "h2": "Gran: 20 questões mistas de Processo Penal e leis especiais"
+  },
+  {
+   "data": "2027-01-25",
+   "semana": 6,
+   "periodo": "25 a 31/01",
+   "tema": "Estatutos (MG07), Direito Administrativo (NC04) e Simulado 1",
+   "tipo": "estudo",
+   "h1": "**MG07**: ECA (Lei 8.069/1990)",
+   "h2": "Gran: ECA (20 questões)"
+  },
+  {
+   "data": "2027-01-26",
+   "semana": 6,
+   "periodo": "25 a 31/01",
+   "tema": "Estatutos (MG07), Direito Administrativo (NC04) e Simulado 1",
+   "tipo": "estudo",
+   "h1": "**MG07**: Estatuto da Pessoa Idosa (Lei 10.741/2003) e Estatuto da Pessoa com Deficiência (Lei 13.146/2015)",
+   "h2": "Quiz **MG07-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-01-27",
+   "semana": 6,
+   "periodo": "25 a 31/01",
+   "tema": "Estatutos (MG07), Direito Administrativo (NC04) e Simulado 1",
+   "tipo": "estudo",
+   "h1": "**NC04**: Estado e pessoas administrativas, administração direta e indireta, poderes (inclui poder de polícia) e atos administrativos",
+   "h2": "Gran: poderes administrativos e atos, CETAP (20 questões)"
+  },
+  {
+   "data": "2027-01-28",
+   "semana": 6,
+   "periodo": "25 a 31/01",
+   "tema": "Estatutos (MG07), Direito Administrativo (NC04) e Simulado 1",
+   "tipo": "estudo",
+   "h1": "**NC04**: agentes públicos, responsabilidade civil do Estado, improbidade (Lei 8.429/1992) e processo administrativo (Lei 9.784/1999)",
+   "h2": "Quiz **NC04-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-01-29",
+   "semana": 6,
+   "periodo": "25 a 31/01",
+   "tema": "Estatutos (MG07), Direito Administrativo (NC04) e Simulado 1",
+   "tipo": "estudo",
+   "h1": "Informática: **NC02-S6** segurança e mapa NC02-M",
+   "h2": "Quiz **NC02-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-01-30",
+   "semana": 6,
+   "periodo": "25 a 31/01",
+   "tema": "Estatutos (MG07), Direito Administrativo (NC04) e Simulado 1",
+   "tipo": "estudo",
+   "h1": "**Revisão semanal 5**: MG07-M, NC04-M, MG05-M e MG06-M (R2)",
+   "h2": "Refazer as questões erradas do **NC04-Q** e Gran: Direito Administrativo, CETAP (10 questões)"
+  },
+  {
+   "data": "2027-01-31",
+   "semana": 6,
+   "periodo": "25 a 31/01",
+   "tema": "Estatutos (MG07), Direito Administrativo (NC04) e Simulado 1",
+   "tipo": "simulado",
+   "h1": "**SIMULADO 1**: prova de Guarda Civil Municipal de Marituba 2025 (CETAP) inteira, 50 questões em 3h30, como no dia da prova",
+   "nota": "O simulado ocupa as duas horas e mais 1h30.",
+   "refs1": [
+    "PROVA25-Q"
+   ]
+  },
+  {
+   "data": "2027-02-01",
+   "semana": 7,
+   "periodo": "01 a 07/02",
+   "tema": "Matemática, Português e ajustes pelo simulado",
+   "tipo": "estudo",
+   "h1": "Correção do Simulado 1: cada erro na Central com o código da seção",
+   "h2": "**Quiz de erros** do simulado"
+  },
+  {
+   "data": "2027-02-02",
+   "semana": 7,
+   "periodo": "01 a 07/02",
+   "tema": "Matemática, Português e ajustes pelo simulado",
+   "tipo": "estudo",
+   "h1": "**NC08**: razão e proporção, regra de três, porcentagem e juros compostos",
+   "h2": "Gran: Matemática, CETAP (15 questões)"
+  },
+  {
+   "data": "2027-02-03",
+   "semana": 7,
+   "periodo": "01 a 07/02",
+   "tema": "Matemática, Português e ajustes pelo simulado",
+   "tipo": "estudo",
+   "h1": "**NC08**: estatística (média, moda, mediana e desvio), análise combinatória e probabilidade",
+   "h2": "Gran: Matemática e RLM, CETAP (15 questões)"
+  },
+  {
+   "data": "2027-02-04",
+   "semana": 7,
+   "periodo": "01 a 07/02",
+   "tema": "Matemática, Português e ajustes pelo simulado",
+   "tipo": "estudo",
+   "h1": "**NC08**: progressões (PA e PG) e conjuntos",
+   "h2": "Quiz **NC08-Q** inteiro (40 questões)"
+  },
+  {
+   "data": "2027-02-05",
+   "semana": 7,
+   "periodo": "01 a 07/02",
+   "tema": "Matemática, Português e ajustes pelo simulado",
+   "tipo": "estudo",
+   "h1": "Informática: **quiz de erros** de Informática e Gran, 20 questões mistas CETAP",
+   "h2": "**NC01** Português: crase, concordância, regência e pontuação (só as pegadinhas)"
+  },
+  {
+   "data": "2027-02-06",
+   "semana": 7,
+   "periodo": "01 a 07/02",
+   "tema": "Matemática, Português e ajustes pelo simulado",
+   "tipo": "estudo",
+   "h1": "**Revisão semanal 6**: NC08-M, NC01-M e R2 de MG07-M e NC04-M",
+   "h2": "Refazer as questões erradas do **NC08-Q** e Gran: Matemática e RLM, CETAP (10 questões)"
+  },
+  {
+   "data": "2027-02-07",
+   "semana": 7,
+   "periodo": "01 a 07/02",
+   "tema": "Matemática, Português e ajustes pelo simulado",
+   "tipo": "simulado",
+   "h1": "**SIMULADO 2**: prova de Guarda Municipal da CETAP de outro município (Gran Questões), 50 questões em 3h30",
+   "nota": "O simulado ocupa as duas horas e mais 1h30."
+  },
+  {
+   "data": "2027-02-08",
+   "semana": 8,
+   "periodo": "08 a 13/02",
+   "tema": "Revisão final, sem matéria nova",
+   "tipo": "estudo",
+   "h1": "Correção do Simulado 2 e quiz de erros do simulado",
+   "h2": "Mapas MG04-M e MG05-M"
+  },
+  {
+   "data": "2027-02-09",
+   "semana": 8,
+   "periodo": "08 a 13/02",
+   "tema": "Revisão final, sem matéria nova",
+   "tipo": "estudo",
+   "h1": "Mapas MG06-M e MG07-M",
+   "h2": "Mapas **NC03-M**, **NC05-M** e **NC04-M**"
+  },
+  {
+   "data": "2027-02-10",
+   "semana": 8,
+   "periodo": "08 a 13/02",
+   "tema": "Revisão final, sem matéria nova",
+   "tipo": "estudo",
+   "h1": "LS-13022 e LS-316, só os grifos",
+   "h2": "Refazer só as questões erradas dos quizzes MG01-Q e MG03-Q"
+  },
+  {
+   "data": "2027-02-11",
+   "semana": 8,
+   "periodo": "08 a 13/02",
+   "tema": "Revisão final, sem matéria nova",
+   "tipo": "estudo",
+   "h1": "LS-036 e LS-318, só os grifos",
+   "h2": "Refazer só as questões erradas do quiz MG02-Q"
+  },
+  {
+   "data": "2027-02-12",
+   "semana": 8,
+   "periodo": "08 a 13/02",
+   "tema": "Revisão final, sem matéria nova",
+   "tipo": "estudo",
+   "h1": "Informática: mapa NC02-M e quiz de erros de Informática",
+   "h2": "Mapas NC08-M e NC01-M e Quiz **NC01-Q**"
+  },
+  {
+   "data": "2027-02-13",
+   "semana": 8,
+   "periodo": "08 a 13/02",
+   "tema": "Revisão final, sem matéria nova",
+   "tipo": "estudo",
+   "h1": "Dia leve (1h): ler o caderno de erros inteiro, sem fazer questão nova",
+   "h2": "Separar documento com foto e o que o edital pede para levar, conferir local e horário da prova e dormir cedo"
+  },
+  {
+   "data": "2027-02-14",
+   "semana": 8,
+   "periodo": "08 a 13/02",
+   "tema": "Revisão final, sem matéria nova",
+   "tipo": "prova",
+   "h1": "**PROVA OBJETIVA**",
+   "nota": "50 questões em 3h30, banca CETAP. Boa prova!"
+  }
+ ]
+}

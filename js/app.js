@@ -6,7 +6,7 @@ const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "quizzes", "erros", "prazos", "taf", "materiais", "backup"];
+const TABS = ["inicio", "cronograma", "quizzes", "erros", "prazos", "taf", "materiais", "backup"];
 
 const app = document.getElementById("app");
 
@@ -28,7 +28,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 /* ---------- dados do aparelho ---------- */
 let semStorage = false;
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] } }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -37,7 +37,9 @@ function normaliza(d) {
     progresso: d.progresso && typeof d.progresso === "object" ? d.progresso : {},
     tentativas: Array.isArray(d.tentativas) ? d.tentativas : [],
     erros: Array.isArray(d.erros) ? d.erros : [],
-    taf: { metas: { ...METAS0, ...(d.taf?.metas || {}) }, registros: Array.isArray(d.taf?.registros) ? d.taf.registros : [] }
+    taf: { metas: { ...METAS0, ...(d.taf?.metas || {}) }, registros: Array.isArray(d.taf?.registros) ? d.taf.registros : [] },
+    crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
+      ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {} } : null
   };
 }
 function carregaLocal() {
@@ -56,7 +58,7 @@ function aviso(t) {
 }
 
 /* ---------- conteúdo compartilhado (arquivos do site) ---------- */
-let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [];
+let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [], CRONOS = [];
 async function jget(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.json(); }
 function validaQuiz(d) {
   if (!d || !Array.isArray(d.questoes)) return null;
@@ -68,6 +70,7 @@ async function carregaConteudo() {
   try { idx = await jget("quizzes/index.json"); } catch (e) { FALHAS.push("quizzes/index.json"); }
   [MAT, PRZ] = await Promise.all([jget("materiais.json").catch(() => (FALHAS.push("materiais.json"), [])), jget("prazos.json").catch(() => (FALHAS.push("prazos.json"), []))]);
   if (!Array.isArray(MAT)) MAT = []; if (!Array.isArray(PRZ)) PRZ = [];
+  CRONOS = await jget("cronogramas/index.json").catch(() => []); if (!Array.isArray(CRONOS)) CRONOS = [];
   await Promise.all((Array.isArray(idx) ? idx : []).map(async x => {
     if (!x || !x.id || !x.arquivo) return;
     const arq = /\//.test(x.arquivo) ? x.arquivo : "quizzes/" + x.arquivo;
@@ -278,7 +281,7 @@ const V = {};
 V.inicio = () => {
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
   const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 3);
-  app.innerHTML = `${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${estudoCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
@@ -368,12 +371,100 @@ V.materiais = () => {
 };
 V.backup = () => {
   app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
-  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com suas tentativas, caderno de erros, revisões, quizzes em andamento e treinos do TAF.</p>
+  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, tentativas, caderno de erros, revisões, quizzes em andamento e treinos do TAF.</p>
   <div class="row"><button class="btn main" data-act="baixar">Baixar backup</button></div></div>
   <div class="card"><h2>Restaurar backup</h2><p class="muted">Escolha um arquivo baixado antes. Ele substitui o progresso atual deste aparelho.</p>
   <label for="arq">Arquivo de backup</label><input id="arq" type="file" accept=".json,application/json"></div>
-  <div class="card"><h2>Neste aparelho</h2><p class="muted">${D.tentativas.length} tentativa(s), ${D.erros.length} registro(s) no caderno, ${Object.keys(D.progresso).length} quiz(zes) em andamento, ${D.taf.registros.length} treino(s).</p>
+  <div class="card"><h2>Neste aparelho</h2><p class="muted">${D.tentativas.length} tentativa(s), ${D.erros.length} registro(s) no caderno, ${Object.keys(D.progresso).length} quiz(zes) em andamento, ${D.taf.registros.length} treino(s), ${D.crono ? Object.keys(D.crono.dias).length : 0} dia(s) no cronograma.</p>
   <div class="row"><button class="btn sm perigo" data-act="zerar">Apagar meu progresso</button></div></div>`;
+};
+
+
+/* ---------- cronograma (do aparelho; pode começar de um modelo em cronogramas/) ---------- */
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], DIAS3 = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const TIPOS = [["estudo", "Estudo"], ["simulado", "Simulado"], ["folga", "Folga"], ["prova", "Prova"]];
+const LEIS = { "LS-13022": ["MG01", "leiseca"], "LS-036": ["MG02", "leiseca"], "LS-316": ["MG03", "leiseca2"], "LS-318": ["MG03", "leiseca"] };
+const rico = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const plano = x => String(x || "").replace(/\*\*/g, "");
+const partesDe = d => !d || d.tipo === "folga" || d.tipo === "prova" ? [] : ["h1", "h2"].filter(k => d[k]);
+const semKey = d => d.semana !== undefined && d.semana !== null && d.semana !== "" ? "s" + d.semana : "w" + addD(d.data, -parseD(d.data).getDay());
+const semNome = (d) => d.semana !== undefined && d.semana !== null && d.semana !== "" ? "Semana " + esc(d.semana) : "Semana de " + br(addD(d.data, -parseD(d.data).getDay())).slice(0, 5);
+let diaSel = null, editDia = null;
+function linksDe(txt, refs) {
+  const t = plano(txt), out = new Map();
+  const mat = (c, k, nome) => { const m = MAT.find(x => String(x.codigo).toUpperCase() === c); if (m && url(m[k])) out.set(nome, [m[k], nome, "", true]); };
+  const quiz = id => { const q = LISTA.find(x => x.id.toUpperCase() === id.toUpperCase()); if (q) out.set(q.id, ["#quiz-" + q.id.toLowerCase(), q.ordemFixa ? q.titulo.split(" - ")[0] : "Quiz " + q.id, "main ", false]); };
+  for (const [, c, suf] of t.toUpperCase().matchAll(/\b((?:NC|MG|FT)\d+)(?:-([A-Z]\d*))?/g)) {
+    if (!suf || suf[0] === "S") mat(c, "ficha", "Ficha " + c);
+    else if (suf[0] === "M") mat(c, "mapa" + suf.slice(1), "Mapa " + c + (suf.slice(1) ? " " + suf.slice(1) : ""));
+    else if (suf[0] === "Q") quiz(c + "-" + suf);
+  }
+  for (const [l] of t.toUpperCase().matchAll(/LS-\d+/g)) if (LEIS[l]) mat(...LEIS[l], "Lei seca " + l);
+  for (const id of refs || []) quiz(id);
+  if (/caderno de erros|quiz de erros|cada erro/i.test(t)) out.set("erros", ["#erros", "Caderno de erros", "", false]);
+  return [...out.values()].map(([h, n, c, ext]) => `<a class="btn ${c}sm" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(n)}</a>`).join("");
+}
+function escolhaCrono(titulo) {
+  return `<div class="card dia"><h2>${titulo}</h2><p>Monte seu cronograma dia a dia: o que estudar em cada parte do dia e um botão <b>Feito</b> para marcar. Fica salvo só no seu aparelho.</p>
+  ${CRONOS.length ? `<p class="muted" style="margin-bottom:0">Começar de um modelo pronto (depois você edita o que quiser):</p><div class="row">${CRONOS.map(c => `<button class="btn main" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}</div>` : ""}
+  <div class="row"><button class="btn" data-act="crono-zero">Montar do zero</button></div></div>`;
+}
+async function aplicaModelo(id) {
+  const c = CRONOS.find(x => x.id === id); if (!c) return;
+  if (D.crono && Object.keys(D.crono.dias).length && !confirm("Trocar o seu cronograma atual por este modelo? Os dias e o que você marcou como feito serão apagados.")) return;
+  try {
+    const m = await jget(/\//.test(c.arquivo) ? c.arquivo : "cronogramas/" + c.arquivo), dias = {};
+    for (const d of m.dias || []) if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.data)) dias[d.data] = { ...d };
+    D.crono = { modelo: id, dias, feitos: {} }; diaSel = null; salva(); render(); aviso("Cronograma carregado. Edite o que quiser na aba Cronograma.");
+  } catch (e) { aviso("Não consegui carregar o modelo. Tente de novo."); }
+}
+function vizinhos(dias, id) { let a = "", b = ""; for (const x of dias) { if (x < id) a = x; else if (x > id && !b) b = x; } return [a, b]; }
+function estudoCard() {
+  const C = D.crono; if (!C) return escolhaCrono("Cronograma de estudos");
+  const dias = Object.keys(C.dias).sort(), h = hoje();
+  if (!dias.length) return `<div class="card dia"><div class="dtop"><h2>Estudo de hoje</h2></div><p class="muted">Seu cronograma está vazio.</p><div class="row"><a class="btn main sm" href="#cronograma">Montar cronograma</a></div></div>`;
+  if (!diaSel && h > dias[dias.length - 1]) return `<div class="card"><h2>Cronograma</h2><p class="muted">Seu cronograma terminou em ${br(dias[dias.length - 1])}.</p><div class="row"><a class="btn sm" href="#cronograma">Editar cronograma</a></div></div>`;
+  let id = diaSel || h; if (id < dias[0]) id = dias[0];
+  const d = C.dias[id], f = C.feitos[id] || {}, ehHoje = id === h, nd = DIAS[parseD(id).getDay()];
+  const [ant, prox] = vizinhos(dias, id);
+  const ref = d || { data: id }, sem = dias.map(x => C.dias[x]).filter(x => semKey(x) === semKey(ref));
+  const ps = partesDe(d);
+  const parte = k => { const ok = !!f[k], n = ps.length === 1 ? (d.tipo === "simulado" ? "Simulado" : "Estudo") : k === "h1" ? "1ª parte" : "2ª parte";
+    return `<div class="parte ${ok ? "feita" : ""}"><h3>${n}</h3><p>${rico(d[k])}</p><div class="row links">${linksDe(d[k], d[k === "h1" ? "refs1" : "refs2"])}</div><button class="btn feito ${ok ? "" : "main"}" data-feito="${esc(id)}|${k}" aria-pressed="${ok}">${ok ? "✓ Feito (toque para desfazer)" : "Feito"}</button></div>`; };
+  return `<div class="card dia"><div class="dtop"><h2>${ehHoje ? "Estudo de hoje" : "Estudo de " + nd}</h2><button class="btn seta" data-dia="${esc(ant)}" aria-label="Dia anterior" ${ant ? "" : "disabled"}>‹</button><button class="btn seta" data-dia="${esc(prox)}" aria-label="Próximo dia" ${prox ? "" : "disabled"}>›</button></div>
+  <div class="muted">${nd[0].toUpperCase() + nd.slice(1)}, ${br(id).slice(0, 5)}${d && (d.semana || d.tema) ? " · " + semNome(d) + (d.tema ? ": " + esc(d.tema) : "") : ""}${ehHoje ? "" : ` · <button class="btn sm" data-dia="${h}">Voltar para hoje</button>`}</div>
+  <div class="dsem">${sem.map(x => { const p = partesDe(x), g = C.feitos[x.data] || {}; return `<button data-dia="${esc(x.data)}" class="${x.data === h ? "hj" : ""}" aria-pressed="${x.data === id}" aria-label="${DIAS[parseD(x.data).getDay()]}, ${br(x.data).slice(0, 5)}: ${p.length ? p.filter(k => g[k]).length + " de " + p.length + " feito" : x.tipo === "prova" ? "prova" : "folga"}">${DIAS3[parseD(x.data).getDay()]}<b>${br(x.data).slice(0, 2)}</b><span class="dots">${p.map(k => `<i class="${g[k] ? "on" : ""}"></i>`).join("")}</span></button>`; }).join("")}</div>
+  ${!d ? `<p>Nada previsto para este dia.</p>` : ps.length ? `<div class="partes">${ps.map(parte).join("")}</div>${d.nota ? `<p class="muted" style="margin-bottom:0">${rico(d.nota)}</p>` : ""}`
+    : `<div class="parte"><p>${rico(d.h1)}</p>${d.nota || d.tipo === "folga" ? `<p class="muted" style="font-size:14px;margin-top:4px">${rico(d.nota || "Nada para marcar neste dia.")}</p>` : ""}</div>`}
+  <div class="row"><button class="btn sm" data-cedit="${d ? esc(id) : "novo|" + esc(id)}">${d ? "Editar este dia" : "Adicionar este dia"}</button><a class="btn sm" href="#cronograma">Ver cronograma</a></div></div>`;
+}
+V.cronograma = () => {
+  const C = D.crono; if (!C) { app.innerHTML = escolhaCrono("Monte seu cronograma"); return; }
+  const dias = Object.keys(C.dias).sort(), h = hoje();
+  let partes = 0, feitas = 0;
+  for (const x of dias) { const p = partesDe(C.dias[x]); partes += p.length; feitas += p.filter(k => (C.feitos[x] || {})[k]).length; }
+  const grupos = []; for (const x of dias) { const d = C.dias[x], k = semKey(d); if (!grupos.length || grupos[grupos.length - 1].k !== k) grupos.push({ k, dias: [] }); grupos[grupos.length - 1].dias.push(d); }
+  const aberta = (grupos.find(g => g.dias.some(d => d.data >= h)) || grupos[grupos.length - 1] || {}).k;
+  const ed = editDia && editDia !== "novo" && !editDia.startsWith("novo|") ? C.dias[editDia] : null;
+  const ult = dias.length ? C.dias[dias[dias.length - 1]] : null;
+  const v = ed || { data: editDia && editDia.startsWith("novo|") ? editDia.slice(5) : ult ? addD(ult.data, 1) : h, tipo: "estudo", tema: ult?.tema || "", semana: ult?.semana ?? "" };
+  app.innerHTML = `<div class="card"><h2>Meu cronograma</h2><p class="muted">${dias.length} dia(s) · ${feitas} de ${partes} parte(s) feitas${dias.length ? " · de " + br(dias[0]) + " a " + br(dias[dias.length - 1]) : ""}</p>
+  ${grupos.map(g => { const p0 = g.dias[0], np = g.dias.reduce((a, d) => a + partesDe(d).length, 0), nf = g.dias.reduce((a, d) => a + partesDe(d).filter(k => (C.feitos[d.data] || {})[k]).length, 0);
+    return `<details class="item" ${g.k === aberta ? "open" : ""}><summary><strong>${semNome(p0)}</strong>${p0.tema ? ": " + esc(p0.tema) : ""} <span class="pill ${np && nf === np ? "ok" : "n"}">${nf}/${np}</span></summary>
+    ${g.dias.map(d => { const p = partesDe(d), fe = C.feitos[d.data] || {}; return `<div class="cdia ${d.data === h ? "hj" : ""}"><div class="grow"><b>${DIAS3[parseD(d.data).getDay()]} ${br(d.data).slice(0, 5)}</b> ${d.tipo && d.tipo !== "estudo" ? `<span class="pill ch">${esc(d.tipo)}</span>` : ""} ${p.length ? `<span class="pill ${p.every(k => fe[k]) ? "ok" : "n"}">${p.filter(k => fe[k]).length}/${p.length}</span>` : ""}
+      <div class="txt">${esc(plano(d.h1))}${d.h2 ? "<br>" + esc(plano(d.h2)) : ""}</div></div><button class="btn sm" data-cedit="${esc(d.data)}">Editar</button><button class="btn sm" data-cdel="${esc(d.data)}" aria-label="Apagar dia ${br(d.data)}">✕</button></div>`; }).join("")}</details>`; }).join("") || `<p class="muted">Nenhum dia ainda. Use o formulário abaixo.</p>`}</div>
+  <div class="card" id="fcard"><h2>${ed ? "Editar dia " + br(ed.data) : "Adicionar dia"}</h2><form id="fcrono">
+  <div class="f2"><div><label for="c_data">Data</label><input id="c_data" type="date" required value="${esc(v.data)}"></div>
+  <div><label for="c_tipo">Tipo</label><select id="c_tipo">${TIPOS.map(([k, n]) => `<option value="${k}" ${k === (v.tipo || "estudo") ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+  <div><label for="c_tema">Tema da semana</label><input id="c_tema" value="${esc(v.tema || "")}" placeholder="Ex.: Direito Penal"></div>
+  <div><label for="c_sem">Nº da semana (opcional)</label><input id="c_sem" type="number" inputmode="numeric" min="1" value="${esc(v.semana ?? "")}"></div></div>
+  <label for="c_h1">Parte 1</label><textarea id="c_h1" required placeholder="Ex.: Ler a ficha MG04 e o mapa MG04-M">${esc(v.h1 || "")}</textarea>
+  <label for="c_h2">Parte 2 (opcional)</label><textarea id="c_h2" placeholder="Ex.: Fazer o quiz MG04-Q">${esc(v.h2 || "")}</textarea>
+  <label for="c_nota">Observação (opcional)</label><input id="c_nota" value="${esc(v.nota || "")}">
+  <div class="row"><button class="btn main">${ed ? "Salvar alterações" : "Adicionar dia"}</button>${editDia ? `<button type="button" class="btn" data-act="crono-cancela">Cancelar</button>` : ""}</div></form>
+  <p class="muted">Escreva códigos como <b>MG01</b>, <b>NC02-M</b> ou <b>MG01-Q</b> e o app cria os botões da ficha, do mapa e do quiz. Dia sem Parte 2 tem um botão Feito só. Folga e prova não têm o que marcar.</p></div>
+  <div class="card"><h2>Recomeçar</h2>${CRONOS.length ? `<p class="muted">Trocar pelo modelo (apaga o seu cronograma atual):</p><div class="row">${CRONOS.map(c => `<button class="btn sm" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}</div>` : ""}
+  <div class="row"><button class="btn sm perigo" data-act="crono-apaga">Apagar meu cronograma</button></div></div>`;
 };
 
 /* ---------- navegação ---------- */
@@ -387,7 +478,9 @@ function render() {
 function rota() {
   const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if (play) encerra();
-  view = TABS.includes(h) ? h : h.startsWith("quiz-") ? h : "inicio";
+  const nv = TABS.includes(h) ? h : h.startsWith("quiz-") ? h : "inicio";
+  if (view === "cronograma" && nv !== "cronograma") editDia = null;
+  view = nv;
   render(); scrollTo({ top: 0 });
 }
 addEventListener("hashchange", rota);
@@ -404,6 +497,14 @@ app.addEventListener("click", e => {
   if (ds.apaga) { if (confirm("Apagar este registro do caderno?")) { D.erros = D.erros.filter(x => x.id !== ds.apaga); salva(); render(); } return; }
   if (ds.deltaf) { D.taf.registros = D.taf.registros.filter(x => x.id !== ds.deltaf); salva(); render(); return; }
   if (ds.act === "baixar") return baixar();
+  if (ds.dia !== undefined && !play) { if (!ds.dia) return; diaSel = ds.dia === hoje() ? null : ds.dia; return render(); }
+  if (ds.feito) { const [id, k] = ds.feito.split("|"); if (!D.crono) return; const f = D.crono.feitos[id] = D.crono.feitos[id] || {}; f[k] = !f[k]; if (!f.h1 && !f.h2) delete D.crono.feitos[id]; salva(); return render(); }
+  if (ds.modelo) return aplicaModelo(ds.modelo);
+  if (ds.act === "crono-zero") { D.crono = { modelo: "", dias: {}, feitos: {} }; salva(); editDia = null; if (view === "cronograma") render(); else location.hash = "#cronograma"; return; }
+  if (ds.cedit) { editDia = ds.cedit; if (view !== "cronograma") location.hash = "#cronograma"; else render(); setTimeout(() => document.getElementById("fcard")?.scrollIntoView({ block: "start" }), 30); return; }
+  if (ds.cdel) { if (confirm("Apagar o dia " + br(ds.cdel) + " do cronograma?")) { delete D.crono.dias[ds.cdel]; delete D.crono.feitos[ds.cdel]; if (editDia === ds.cdel) editDia = null; salva(); render(); } return; }
+  if (ds.act === "crono-cancela") { editDia = null; return render(); }
+  if (ds.act === "crono-apaga") { if (confirm("Apagar o seu cronograma inteiro e o que você marcou como feito?")) { D.crono = null; diaSel = null; editDia = null; salva(); render(); } return; }
   if (ds.act === "zerar") { if (confirm("Apagar todo o seu progresso deste aparelho? Baixe um backup antes, se quiser guardar.")) { D = vazio(); salva(); render(); } return; }
   if (!play) return;
   const i = play.i, it = play.items[i];
@@ -449,6 +550,18 @@ app.addEventListener("submit", e => {
     for (const [k] of TESTES) { const x = v("t_" + k); if (x !== "") { r[k] = Math.max(0, Math.round(+x)); tem = true; } }
     if (!tem) return aviso("Preencha pelo menos um teste.");
     D.taf.registros.push(r); salva(); render(); aviso("Treino salvo.");
+  }
+  if (e.target.id === "fcrono") {
+    const C = D.crono; if (!C) return;
+    const data = v("c_data"); if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return aviso("Escolha a data.");
+    const antigo = editDia && C.dias[editDia] ? editDia : null;
+    if (data !== antigo && C.dias[data] && !confirm("Já existe um dia " + br(data) + " no cronograma. Substituir?")) return;
+    const base_ = antigo ? C.dias[antigo] : {}, sem = v("c_sem");
+    const d = { ...base_, data, tipo: v("c_tipo"), tema: v("c_tema"), h1: v("c_h1"), h2: v("c_h2"), nota: v("c_nota") };
+    if (sem === "") delete d.semana; else d.semana = +sem;
+    for (const k of ["tema", "h2", "nota"]) if (!d[k]) delete d[k];
+    if (antigo && antigo !== data) { delete C.dias[antigo]; if (C.feitos[antigo]) { C.feitos[data] = C.feitos[antigo]; delete C.feitos[antigo]; } }
+    C.dias[data] = d; editDia = null; salva(); render(); aviso(antigo ? "Dia salvo." : "Dia " + br(data) + " adicionado.");
   }
   if (e.target.id === "fmetas") {
     for (const [k] of TESTES) { const x = +v("m_" + k); if (x > 0) D.taf.metas[k] = Math.round(x); }
