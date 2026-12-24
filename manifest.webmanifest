@@ -1,6 +1,6 @@
 {
  "name": "Central de Estudos",
- "short_name": "Estudos",
+ "short_name": "Central de Estudos",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

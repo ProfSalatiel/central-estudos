@@ -132,3 +132,10 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .cdia{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
 .cdia .txt{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .cdia.hj{background:var(--blue);border-radius:10px;padding:10px 8px}
+.chk{display:flex;gap:6px;flex-wrap:wrap}
+.chk button{min-height:40px;border-radius:10px;border:1.5px dashed #8E24AA;background:transparent;color:#8E24AA;font-weight:700;padding:4px 10px;font-size:14px}
+.chk button.done{background:#F3E8FD;border-style:solid}
+.chk button.late{border-color:var(--badb);color:var(--badb)}
+:root[data-theme=dark] .chk button{color:#D58BF0;border-color:#D58BF0}:root[data-theme=dark] .chk button.done{background:#2A1A3A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chk button{color:#D58BF0;border-color:#D58BF0}:root:not([data-theme=light]) .chk button.done{background:#2A1A3A}}
+:root[data-theme=dark] .chk button.late,.chk button.late{border-color:var(--badb);color:var(--badb)}

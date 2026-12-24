@@ -6,7 +6,7 @@ const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "cronograma", "quizzes", "erros", "prazos", "taf", "materiais", "backup"];
+const TABS = ["inicio", "cronograma", "revisoes", "quizzes", "erros", "prazos", "taf", "materiais", "backup"];
 
 const app = document.getElementById("app");
 
@@ -28,7 +28,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 /* ---------- dados do aparelho ---------- */
 let semStorage = false;
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [] }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -38,6 +38,7 @@ function normaliza(d) {
     tentativas: Array.isArray(d.tentativas) ? d.tentativas : [],
     erros: Array.isArray(d.erros) ? d.erros : [],
     taf: { metas: { ...METAS0, ...(d.taf?.metas || {}) }, registros: Array.isArray(d.taf?.registros) ? d.taf.registros : [] },
+    estudos: Array.isArray(d.estudos) ? d.estudos.filter(e => e && e.id && /^\d{4}-\d{2}-\d{2}$/.test(e.data || "")) : [],
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
       ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {} } : null
   };
@@ -213,6 +214,8 @@ function finaliza() {
       const ant = D.erros.find(x => x.quiz === it.qid && x.qn === it.j && x.rev && x.rev.etapa < 3);
       if (ant) Object.assign(ant, reg, { vezes: (ant.vezes || 1) + 1 }); else D.erros.push({ id: uid(), vezes: 1, ...reg });
     });
+    const cb = base(play.qid);
+    if (MAT.some(m => String(m.codigo).toUpperCase() === cb) && !D.estudos.some(e => e.id === cb)) D.estudos.push({ id: cb, titulo: nomeMat(cb), data: d, r1: false, r2: false, r3: false });
     delete D.progresso[play.qid];
     play.gravado = true; salva();
   }
@@ -281,7 +284,7 @@ const V = {};
 V.inicio = () => {
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
   const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 3);
-  app.innerHTML = `${estudoCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
@@ -371,11 +374,11 @@ V.materiais = () => {
 };
 V.backup = () => {
   app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
-  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, tentativas, caderno de erros, revisões, quizzes em andamento e treinos do TAF.</p>
+  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, revisões R1/R2/R3, tentativas, caderno de erros, revisões, quizzes em andamento e treinos do TAF.</p>
   <div class="row"><button class="btn main" data-act="baixar">Baixar backup</button></div></div>
   <div class="card"><h2>Restaurar backup</h2><p class="muted">Escolha um arquivo baixado antes. Ele substitui o progresso atual deste aparelho.</p>
   <label for="arq">Arquivo de backup</label><input id="arq" type="file" accept=".json,application/json"></div>
-  <div class="card"><h2>Neste aparelho</h2><p class="muted">${D.tentativas.length} tentativa(s), ${D.erros.length} registro(s) no caderno, ${Object.keys(D.progresso).length} quiz(zes) em andamento, ${D.taf.registros.length} treino(s), ${D.crono ? Object.keys(D.crono.dias).length : 0} dia(s) no cronograma.</p>
+  <div class="card"><h2>Neste aparelho</h2><p class="muted">${D.tentativas.length} tentativa(s), ${D.erros.length} registro(s) no caderno, ${Object.keys(D.progresso).length} quiz(zes) em andamento, ${D.taf.registros.length} treino(s), ${D.crono ? Object.keys(D.crono.dias).length : 0} dia(s) no cronograma, ${D.estudos.length} assunto(s) em revisão espaçada.</p>
   <div class="row"><button class="btn sm perigo" data-act="zerar">Apagar meu progresso</button></div></div>`;
 };
 
@@ -467,6 +470,32 @@ V.cronograma = () => {
   <div class="row"><button class="btn sm perigo" data-act="crono-apaga">Apagar meu cronograma</button></div></div>`;
 };
 
+
+/* ---------- revisão espaçada dos assuntos (R1 = 1 dia, R2 = 7, R3 = 30 depois do estudo) ---------- */
+const REV = [["r1", 1, "R1"], ["r2", 7, "R2"], ["r3", 30, "R3"]];
+function revPendentes() {
+  const out = [], h = hoje();
+  for (const e of D.estudos) for (const [k, n, l] of REV) if (!e[k]) { const due = addD(e.data, n); if (due <= h) out.push({ e, k, l, due }); }
+  return out.sort((a, b) => a.due < b.due ? -1 : 1);
+}
+function revisoesCard() {
+  const pend = revPendentes(); if (!pend.length && !D.estudos.length) return "";
+  return `<div class="card"><h2>Revisões de hoje</h2>${pend.length ? pend.map(p => `<div class="item"><div class="grow"><span class="code">${esc(p.e.id)}</span>${esc(p.e.titulo)}<div class="muted">${p.l} · prevista para ${br(p.due)}${p.due < hoje() ? ' · <span style="color:var(--badb)">atrasada</span>' : ""}</div></div><button class="btn sm" data-rev="${esc(p.e.id)}|${p.k}">Feita</button></div>`).join("")
+    : `<p class="muted">Nenhuma revisão para hoje.</p>`}<div class="row"><a class="btn sm" href="#revisoes">Ver todas</a></div></div>`;
+}
+V.revisoes = () => {
+  const lista = D.estudos.slice().sort((a, b) => a.data < b.data ? 1 : -1), h = hoje();
+  app.innerHTML = `<div class="card"><h2>Revisão espaçada</h2><p class="muted">R1 = 1 dia, R2 = 7 dias e R3 = 30 dias depois do estudo. Toque para marcar como feita (ou desmarcar). Quando você termina um quiz, o assunto entra aqui sozinho.</p>
+  ${lista.map(e => `<div class="item"><div class="grow"><span class="code">${esc(e.id)}</span><strong>${esc(e.titulo)}</strong><div class="muted">estudado em ${br(e.data)}</div>
+   <div class="chk" style="margin-top:6px">${REV.map(([k, n, l]) => { const due = addD(e.data, n); return `<button class="${e[k] ? "done" : due < h ? "late" : ""}" data-rev="${esc(e.id)}|${k}" aria-pressed="${!!e[k]}">${e[k] ? "✓ " : ""}${l} · ${br(due).slice(0, 5)}</button>`; }).join("")}</div></div>
+   <button class="btn sm" data-delrev="${esc(e.id)}" aria-label="Apagar ${esc(e.id)}">✕</button></div>`).join("") || `<p class="muted">Nenhum assunto ainda.</p>`}</div>
+  <div class="card"><h2>Registrar assunto estudado</h2><form id="frev"><div class="f2">
+   <div><label for="r_cod">Código</label><input id="r_cod" placeholder="Ex.: NC03" required></div>
+   <div><label for="r_data">Data do estudo</label><input id="r_data" type="date" value="${h}" required></div></div>
+   <label for="r_tit">Assunto</label><input id="r_tit" placeholder="Em branco: usa o título do material">
+   <div class="row"><button class="btn main">Salvar</button></div></form></div>`;
+};
+
 /* ---------- navegação ---------- */
 let view = "inicio";
 function render() {
@@ -500,6 +529,8 @@ app.addEventListener("click", e => {
   if (ds.dia !== undefined && !play) { if (!ds.dia) return; diaSel = ds.dia === hoje() ? null : ds.dia; return render(); }
   if (ds.feito) { const [id, k] = ds.feito.split("|"); if (!D.crono) return; const f = D.crono.feitos[id] = D.crono.feitos[id] || {}; f[k] = !f[k]; if (!f.h1 && !f.h2) delete D.crono.feitos[id]; salva(); return render(); }
   if (ds.modelo) return aplicaModelo(ds.modelo);
+  if (ds.rev) { const [id, k] = ds.rev.split("|"); const e0 = D.estudos.find(x => x.id === id); if (e0) { e0[k] = !e0[k]; salva(); render(); } return; }
+  if (ds.delrev) { if (confirm("Tirar " + ds.delrev + " da revisão espaçada?")) { D.estudos = D.estudos.filter(x => x.id !== ds.delrev); salva(); render(); } return; }
   if (ds.act === "crono-zero") { D.crono = { modelo: "", dias: {}, feitos: {} }; salva(); editDia = null; if (view === "cronograma") render(); else location.hash = "#cronograma"; return; }
   if (ds.cedit) { editDia = ds.cedit; if (view !== "cronograma") location.hash = "#cronograma"; else render(); setTimeout(() => document.getElementById("fcard")?.scrollIntoView({ block: "start" }), 30); return; }
   if (ds.cdel) { if (confirm("Apagar o dia " + br(ds.cdel) + " do cronograma?")) { delete D.crono.dias[ds.cdel]; delete D.crono.feitos[ds.cdel]; if (editDia === ds.cdel) editDia = null; salva(); render(); } return; }
@@ -550,6 +581,14 @@ app.addEventListener("submit", e => {
     for (const [k] of TESTES) { const x = v("t_" + k); if (x !== "") { r[k] = Math.max(0, Math.round(+x)); tem = true; } }
     if (!tem) return aviso("Preencha pelo menos um teste.");
     D.taf.registros.push(r); salva(); render(); aviso("Treino salvo.");
+  }
+  if (e.target.id === "frev") {
+    const id = v("r_cod").toUpperCase(), data = v("r_data"); if (!id || !data) return;
+    const ex = D.estudos.find(x => x.id === id);
+    if (ex && !confirm(id + " já está na revisão. Recomeçar R1, R2 e R3 a partir de " + br(data) + "?")) return;
+    D.estudos = D.estudos.filter(x => x.id !== id);
+    D.estudos.push({ id, titulo: v("r_tit") || nomeMat(id), data, r1: false, r2: false, r3: false });
+    salva(); render(); aviso(id + " salvo. R1 em " + br(addD(data, 1)) + ".");
   }
   if (e.target.id === "fcrono") {
     const C = D.crono; if (!C) return;
