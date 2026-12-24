@@ -358,7 +358,8 @@ V.taf = () => {
 V.materiais = () => {
   const lista = MAT.filter(m => m && m.codigo).slice().sort((a, b) => String(a.codigo) < String(b.codigo) ? -1 : 1);
   const links = (m, rx, nome) => Object.keys(m).filter(k => rx.test(k) && url(m[k])).sort().map((k, i, a) => `<a class="btn sm" href="${esc(m[k])}" target="_blank" rel="noopener">${nome}${a.length > 1 ? " " + (i + 1) : ""}</a>`).join("");
-  app.innerHTML = `<div class="card"><h2>Materiais</h2>${lista.map(m => {
+  app.innerHTML = `<div class="aviso"><strong>Atenção:</strong> o botão "Fazer o quiz" que aparece dentro das fichas e dos mapas abre o app pessoal do Salatiel Sousa e não funciona para você. Para treinar, use o botão <b>Quiz</b> ao lado de cada material, aqui no app.</div>
+  <div class="card"><h2>Materiais</h2>${lista.map(m => {
     const qs = LISTA.filter(q => base(q.id) === String(m.codigo).toUpperCase());
     return `<div class="item"><div class="grow"><span class="code">${esc(m.codigo)}</span><strong>${esc(m.titulo)}</strong><div class="row" style="margin-top:6px">
     ${links(m, /^ficha/, "Ficha")}${links(m, /^mapa/, "Mapa")}${links(m, /^leiseca/, "Lei seca")}
