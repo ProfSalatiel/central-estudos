@@ -1,4 +1,5 @@
 {
+ "titulo": "Processo Penal: inquérito, ação penal, provas, prisões e HC (estilo CETAP)",
  "criado": "2026-12-23",
  "questoes": [
   {
@@ -6,10 +7,10 @@
    "e": "Nos crimes de ação pública, o art. 5º prevê três caminhos: de ofício, por requisição do juiz ou do MP e por requerimento do ofendido ou de seu representante. Quem preside o inquérito é a autoridade policial.",
    "h": "Releia os incisos I e II do art. 5º, na seção S1, e confira quem pode provocar a abertura do inquérito.",
    "o": [
-    "somente mediante requisição da autoridade judiciária ou do Ministério Público, vedada a instauração de ofício.",
-    "somente a requerimento do ofendido, por escrito e assinado por advogado.",
-    "de ofício, mediante requisição da autoridade judiciária ou do Ministério Público, ou a requerimento do ofendido ou de quem tiver qualidade para representá-lo.",
-    "de ofício pelo juiz, que presidirá as investigações até o relatório final."
+    "somente mediante requisição da autoridade judiciária ou do Ministério Público, vedada a instauração de ofício pela autoridade policial.",
+    "somente a requerimento do ofendido ou de seu representante, feito por escrito, assinado por advogado e dirigido ao Ministério Público.",
+    "de ofício, por requisição da autoridade judiciária ou do Ministério Público, ou a requerimento do ofendido ou de seu representante.",
+    "de ofício pelo juiz, que presidirá as investigações até o relatório final e depois enviará os autos ao Ministério Público."
    ],
    "q": "De acordo com o art. 5º do Código de Processo Penal, nos crimes de ação pública o inquérito policial será iniciado",
    "s": "MG05-S1",
@@ -104,10 +105,10 @@
    "e": "Art. 24: ação pública começa por denúncia do MP e pode depender de representação ou requisição quando a lei exigir. Queixa é a peça da ação privada. Crime contra patrimônio ou interesse do Município é de ação pública (§ 2º).",
    "h": "O art. 24, na S2, diz quem oferece denúncia. O § 2º fala do patrimônio público.",
    "o": [
-    "A ação pública condicionada é promovida por queixa do ofendido, depois de autorizada pelo Ministério Público.",
-    "A ação penal privada é promovida por denúncia do ofendido, com autorização do juiz.",
-    "A ação pública é promovida por denúncia do Ministério Público e, quando a lei o exigir, dependerá de representação do ofendido ou de requisição do Ministro da Justiça.",
-    "A ação penal por crime praticado em detrimento do patrimônio do Município será privada, cabendo a queixa ao Prefeito."
+    "A ação pública condicionada é promovida por queixa do ofendido, depois de autorizada pelo Ministério Público ou pelo Ministro da Justiça, quando a lei o exigir.",
+    "A ação penal privada é promovida por denúncia do ofendido ou de seu representante legal, com autorização do juiz, depois de ouvido o Ministério Público.",
+    "A ação pública é promovida por denúncia do Ministério Público e, quando a lei o exigir, depende de representação do ofendido ou de requisição do Ministro da Justiça.",
+    "A ação penal por crime praticado em detrimento do patrimônio do Município será privada, cabendo a queixa ao Prefeito ou, na sua falta, ao Presidente da Câmara Municipal."
    ],
    "q": "Quanto à titularidade da ação penal, assinale a alternativa correta.",
    "s": "MG05-S2",
@@ -217,9 +218,9 @@
    "h": "Na S3, a tabela \"Quem vence\" segue a ordem dos incisos do art. 78.",
    "o": [
     "Entre jurisdições da mesma categoria, preponderará a do lugar da infração à qual for cominada a pena mais grave.",
-    "Entre jurisdições da mesma categoria, preponderará sempre a do domicílio do réu.",
-    "No concurso entre a jurisdição comum e a especial, prevalecerá a comum.",
-    "No concurso entre jurisdições de diversas categorias, predominará a de menor graduação."
+    "Entre jurisdições da mesma categoria, preponderará a do domicílio do réu, qualquer que seja a pena cominada às infrações.",
+    "No concurso entre a jurisdição comum e a especial, prevalecerá a comum, salvo se o crime da especial tiver pena mais grave.",
+    "No concurso entre jurisdições de diversas categorias, predominará a de menor graduação, por ser a mais próxima do fato."
    ],
    "q": "No concurso de jurisdições, conforme o art. 78 do CPP, assinale a alternativa correta.",
    "s": "MG05-S3",
@@ -300,10 +301,10 @@
    "e": "O art. 162 prevê no mínimo 6 horas depois do óbito, com exceção pela evidência dos sinais de morte, o que os peritos declaram no auto. O exame pode ocorrer em qualquer dia e hora (art. 161).",
    "h": "Está na tabela de perícias específicas da S4. Observe se é \"pelo menos\" ou \"até\".",
    "o": [
-    "pelo menos doze horas depois do óbito, sem exceção.",
-    "pelo menos seis horas depois do óbito, salvo se os peritos, pela evidência dos sinais de morte, julgarem que possa ser feita antes daquele prazo.",
-    "até seis horas depois do óbito, sob pena de nulidade.",
-    "somente durante o dia, em dias úteis, depois de autorização do juiz."
+    "pelo menos doze horas depois do óbito, salvo se o delegado, pela urgência da investigação, autorizar por escrito que seja feita antes.",
+    "pelo menos seis horas depois do óbito, salvo se os peritos, pela evidência dos sinais de morte, julgarem que possa ser feita antes.",
+    "até seis horas depois do óbito, sob pena de nulidade do laudo, salvo se o juiz, a pedido dos peritos, autorizar a prorrogação do prazo.",
+    "somente durante o dia, em dias úteis, depois de autorização do juiz, salvo se a família do morto dispensar essa formalidade."
    ],
    "q": "Conforme o art. 162 do CPP, a autópsia será feita",
    "s": "MG05-S4",
@@ -398,10 +399,10 @@
    "e": "A regra é não usar força. A exceção é a força indispensável em caso de resistência ou tentativa de fuga. A gravidade do crime ou a busca de confissão não autorizam.",
    "h": "O art. 284 traz uma proibição com duas exceções. Está na primeira tabela da S5.",
    "o": [
-    "será permitido sempre que o crime for inafiançável.",
+    "será permitido sempre que o crime for inafiançável ou praticado com violência ou grave ameaça.",
     "não será permitido, salvo a indispensável no caso de resistência ou de tentativa de fuga do preso.",
-    "será permitido para obter a confissão, desde que haja testemunhas.",
-    "não será permitido em nenhuma hipótese, nem no caso de resistência."
+    "será permitido para obter a confissão do preso, desde que haja testemunhas e registro em auto próprio.",
+    "não será permitido em nenhuma hipótese, nem mesmo no caso de resistência ou de tentativa de fuga."
    ],
    "q": "Durante uma abordagem com prisão em flagrante, a guarnição avalia usar força contra o preso. De acordo com o art. 284 do CPP, o emprego de força",
    "s": "MG05-S5",
@@ -412,9 +413,9 @@
    "e": "O art. 311 admite a preventiva em qualquer fase da investigação ou do processo, sempre por decisão judicial provocada. A Súmula 676 do STJ afirma que não é mais possível decretar ou converter de ofício.",
    "h": "Veja na S6 quem pede, quem decreta e em que fase.",
    "o": [
-    "pode ser decretada de ofício pelo juiz durante o inquérito policial, se o crime for hediondo.",
-    "pode ser decretada pelo delegado, com comunicação ao juiz em 24 horas.",
-    "só cabe durante o processo, sendo vedada na fase de investigação.",
+    "pode ser decretada de ofício pelo juiz durante o inquérito policial ou no curso da ação penal, desde que o crime seja hediondo ou equiparado.",
+    "pode ser decretada pelo delegado, em caso de urgência, com comunicação ao juiz e ao Ministério Público no prazo de 24 horas.",
+    "só cabe durante o processo, a requerimento do Ministério Público ou do querelante, sendo vedada na fase de investigação policial.",
     "é decretada pelo juiz, a requerimento do Ministério Público, do querelante ou do assistente, ou por representação da autoridade policial."
    ],
    "q": "A respeito da prisão preventiva, conforme o art. 311 do CPP e a Súmula 676 do STJ, é correto afirmar que ela",
@@ -437,13 +438,13 @@
   },
   {
    "c": 2,
-   "e": "O art. 318 fala em maior de 80 anos, pessoa menor de 6 anos ou com deficiência, mulher com filho de até 12 anos incompletos e homem único responsável por filho de até 12 anos incompletos.",
+   "e": "O art. 318 prevê: maior de 80 anos; extremamente debilitado por doença grave; imprescindível aos cuidados especiais de pessoa menor de 6 anos ou com deficiência; gestante; mulher com filho de até 12 anos incompletos; e homem, se for o único responsável pelos cuidados do filho de até 12 anos incompletos.",
    "h": "Compare as idades com a tabela de domiciliar da S6. Só uma está certa.",
    "o": [
-    "maior de 60 (sessenta) anos.",
-    "mulher com filho de até 18 (dezoito) anos de idade incompletos.",
+    "maior de 60 (sessenta) anos, desde que seja primário e tenha residência fixa.",
+    "mulher com filho de até 18 (dezoito) anos de idade incompletos, desde que ele dependa dela economicamente.",
     "homem, caso seja o único responsável pelos cuidados do filho de até 12 (doze) anos de idade incompletos.",
-    "imprescindível aos cuidados especiais de pessoa menor de 14 (catorze) anos de idade."
+    "imprescindível aos cuidados especiais de pessoa menor de 14 (catorze) anos de idade, ainda que sem deficiência."
    ],
    "q": "Preenchidos os demais requisitos, o juiz poderá substituir a prisão preventiva pela domiciliar, segundo o art. 318 do CPP, quando o agente for",
    "s": "MG05-S6",
@@ -454,10 +455,10 @@
    "e": "Art. 322: o delegado concede fiança até a pena máxima de 4 anos; nos demais casos decide o juiz, em 48 horas. Racismo e tortura são inafiançáveis (art. 323).",
    "h": "Na S6, confira os arts. 322 e 323 na tabela da fiança.",
    "o": [
-    "a autoridade policial poderá concedê-la em qualquer crime, exceto nos hediondos.",
-    "ela é cabível nos crimes de racismo e de tortura, se o réu for primário.",
-    "a autoridade policial somente poderá concedê-la nos casos de infração com pena privativa de liberdade máxima não superior a 4 (quatro) anos.",
-    "requerida ao juiz, ela será decidida em até 10 (dez) dias."
+    "a autoridade policial poderá concedê-la em qualquer crime, exceto nos hediondos e nos equiparados, qualquer que seja a pena máxima.",
+    "ela é cabível nos crimes de racismo e de tortura, se o réu for primário, tiver bons antecedentes e residência fixa no distrito da culpa.",
+    "a autoridade policial só poderá concedê-la se a pena privativa de liberdade máxima da infração não for superior a 4 (quatro) anos.",
+    "nos casos em que couber ao juiz, ela deverá ser requerida por advogado e será decidida em até 10 (dez) dias."
    ],
    "q": "Sobre a fiança, é correto afirmar, com base no CPP, que",
    "s": "MG05-S6",
@@ -468,9 +469,9 @@
    "e": "A regra é 5 + 5 dias, com prorrogação apenas em extrema e comprovada necessidade. O prazo de 30 + 30 dias vale para hediondos, tortura, tráfico e terrorismo (Lei 8.072/1990, art. 2º, § 4º).",
    "h": "Veja o box de prazos da S7. O prazo maior existe, mas só para um grupo de crimes.",
    "o": [
-    "5 (cinco) dias, improrrogável.",
-    "10 (dez) dias, prorrogável por igual período a critério do delegado.",
-    "30 (trinta) dias, prorrogável por igual período, qualquer que seja o crime.",
+    "5 (cinco) dias, improrrogável, ainda que haja extrema e comprovada necessidade.",
+    "10 (dez) dias, prorrogável por igual período a critério do delegado que preside o inquérito.",
+    "30 (trinta) dias, prorrogável por igual período, qualquer que seja o crime investigado.",
     "5 (cinco) dias, prorrogável por igual período em caso de extrema e comprovada necessidade."
    ],
    "q": "Conforme o art. 2º da Lei 7.960/1989, a prisão temporária terá, em regra, o prazo de",
@@ -497,9 +498,9 @@
    "h": "O § 7º do art. 2º da Lei 7.960 responde. Está na tabela de lei seca da S7.",
    "o": [
     "pôr imediatamente o preso em liberdade, independentemente de nova ordem da autoridade judicial.",
-    "manter o preso até receber o alvará de soltura expedido pelo juiz.",
-    "manter o preso por mais 24 horas, para consultar o Ministério Público.",
-    "converter a prisão em flagrante e lavrar novo auto."
+    "manter o preso recolhido até receber o alvará de soltura expedido pela autoridade judicial.",
+    "manter o preso por mais 24 horas, prazo em que consultará o Ministério Público sobre a prorrogação.",
+    "converter a prisão temporária em flagrante, lavrando novo auto e comunicando o fato ao juiz."
    ],
    "q": "Terminou o prazo fixado no mandado de prisão temporária, e não houve comunicação de prorrogação nem de decretação de preventiva. A autoridade responsável pela custódia deverá",
    "s": "MG05-S7",
@@ -524,10 +525,10 @@
    "e": "Art. 516: convencido pela resposta, o juiz rejeita a acusação. Com residência desconhecida, nomeia-se defensor para a resposta (art. 514, parágrafo único), e a denúncia vem instruída com documentos ou justificação (art. 513).",
    "h": "Compare com a ordem do rito no fim da S8, principalmente o art. 516.",
    "o": [
-    "O juiz é obrigado a receber a denúncia, ainda que convencido, pela resposta, da inexistência do crime.",
-    "O juiz rejeitará a denúncia, em despacho fundamentado, se convencido, pela resposta do acusado ou do seu defensor, da inexistência do crime ou da improcedência da ação.",
-    "Se não for conhecida a residência do acusado, o processo será arquivado até a sua localização.",
-    "A denúncia não pode ser acompanhada de documentos, que só serão juntados depois da citação."
+    "O juiz é obrigado a receber a denúncia, ainda que convencido, pela resposta do acusado, da inexistência do crime, e só poderá absolvê-lo na sentença.",
+    "O juiz rejeitará a denúncia, em despacho fundamentado, se convencido, pela resposta do acusado, da inexistência do crime ou da improcedência da ação.",
+    "Se não for conhecida a residência do acusado, o processo será arquivado até a sua localização, sem nomeação de defensor para apresentar a resposta.",
+    "A denúncia não pode ser acompanhada de documentos ou justificação, que só serão juntados depois da citação e da resposta do acusado."
    ],
    "q": "Um servidor municipal foi denunciado por crime funcional. Considerando os arts. 513 a 518 do CPP, assinale a alternativa correta.",
    "s": "MG05-S8",
@@ -561,6 +562,5 @@
    "s": "MG05-S9",
    "t": "Habeas corpus: cabimento e espécies"
   }
- ],
- "titulo": "Processo Penal: inquérito, ação penal, provas, prisões e HC (estilo CETAP)"
+ ]
 }

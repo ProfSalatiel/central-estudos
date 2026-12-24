@@ -1,17 +1,18 @@
 {
- "atualizado": "2026-12-23",
+ "titulo": "Informática (estilo CETAP/AOCP)",
  "criado": "2026-12-21",
+ "atualizado": "2026-12-23",
  "questoes": [
   {
    "c": 1,
    "e": "Entre unidades diferentes, arrastar copia. Na mesma unidade, move. Ctrl força cópia, Shift força mover e Alt cria atalho.",
    "h": "Veja na NC02-S1 a tabela \"Arrastar: copia ou move?\". O que muda quando as unidades são diferentes?",
    "o": [
-    "mover o arquivo, apagando-o da unidade C:",
+    "mover o arquivo para o pendrive, apagando o original de C:",
     "copiar o arquivo para o pendrive, mantendo o original em C:",
-    "criar um atalho do arquivo no pendrive",
-    "enviar o arquivo para a Lixeira de C:",
-    "compactar o arquivo antes de gravá-lo no pendrive"
+    "criar um atalho do arquivo no pendrive, mantendo o original em C:",
+    "enviar o arquivo para a Lixeira de C:, sem gravá-lo no pendrive",
+    "compactar o arquivo em formato .zip antes de gravá-lo no pendrive"
    ],
    "q": "No Explorador de Arquivos do Windows, um usuário arrasta, com o mouse e sem pressionar nenhuma tecla, um arquivo da unidade C: para um pendrive (unidade E:). O resultado padrão dessa ação é:",
    "s": "NC02-S1",
@@ -22,11 +23,11 @@
    "e": "Shift + Delete exclui direto, sem Lixeira (o Windows pede confirmação). Delete sozinho manda para a Lixeira.",
    "h": "Releia a pegadinha da Lixeira na NC02-S1.",
    "o": [
-    "envia o arquivo para a Lixeira",
-    "renomeia o arquivo",
+    "envia o arquivo para a Lixeira, sem pedir confirmação",
+    "abre a caixa de texto para renomear o arquivo selecionado",
     "exclui o arquivo permanentemente, sem passar pela Lixeira",
-    "oculta o arquivo da pasta",
-    "move o arquivo para a área de trabalho"
+    "oculta o arquivo da pasta, sem excluí-lo do disco local",
+    "move o arquivo para a área de trabalho, sem criar cópia"
    ],
    "q": "Ao selecionar um arquivo no disco local e pressionar Shift + Delete, o Windows:",
    "s": "NC02-S1",
@@ -127,11 +128,11 @@
    "e": "Intranet é rede privada com as mesmas tecnologias da internet (TCP/IP, HTTP, navegador). Pode ter acesso à internet. Extranet é a parte aberta a parceiros autorizados.",
    "h": "NC02-S5: o que define a intranet é a tecnologia ou o tipo de acesso?",
    "o": [
-    "É uma rede pública, acessível a qualquer pessoa conectada à internet.",
-    "Não pode, em nenhuma hipótese, ter conexão com a internet.",
-    "Utiliza protocolos exclusivos, diferentes dos usados na internet.",
+    "É uma rede pública, acessível a qualquer pessoa conectada à internet, sem necessidade de senha.",
+    "É uma rede privada que não pode, em nenhuma hipótese, ter conexão com a internet.",
+    "É uma rede privada que utiliza protocolos exclusivos, diferentes dos usados na internet.",
     "É uma rede privada de uma organização que utiliza as mesmas tecnologias da internet.",
-    "É sinônimo de extranet."
+    "É sinônimo de extranet, já que as duas são abertas a clientes e fornecedores externos."
    ],
    "q": "Sobre intranet, assinale a alternativa correta.",
    "s": "NC02-S5",
@@ -260,12 +261,12 @@
   {
    "c": 4,
    "e": "F7 inicia a verificação de ortografia e gramática (guia Revisão). Imprimir é Ctrl + P.",
-   "h": "NC02-S2, guia Revisão: qual tecla de função abre o Editor?",
+   "h": "NC02-S2: procure a tecla F7 na tabela \"Atalhos do Word em português\".",
    "o": [
-    "a impressão do documento",
-    "o modo de leitura",
-    "a inserção de nota de rodapé",
-    "o salvamento automático",
+    "a impressão rápida do documento aberto",
+    "o modo de leitura em tela inteira",
+    "a inserção de nota de rodapé na página atual",
+    "o salvamento automático do documento",
     "a verificação de ortografia e gramática"
    ],
    "q": "No Word, a tecla F7 aciona:",
@@ -457,11 +458,11 @@
    "e": "HTTPS é HTTP com criptografia (TLS), em geral na porta 443. Não garante que o site seja confiável nem livre de golpe.",
    "h": "NC02-S5: o que o S acrescenta ao HTTP?",
    "o": [
-    "o site é oficial do governo",
+    "o site é oficial do governo e foi verificado por órgão público",
     "a comunicação entre o navegador e o servidor é criptografada",
-    "o site está livre de qualquer vírus",
-    "a página não armazena cookies",
-    "a conexão não passa pela internet"
+    "o site está livre de qualquer vírus e de páginas falsas",
+    "a página não armazena cookies nem o histórico de navegação",
+    "a conexão é feita por rede privada, sem passar pela internet"
    ],
    "q": "Ao acessar um site cujo endereço começa com https://, o usuário sabe que:",
    "s": "NC02-S5",
@@ -577,11 +578,11 @@
    "e": "Firewall filtra o tráfego de entrada e saída conforme regras. Não é antivírus: não remove malware já instalado.",
    "h": "NC02-S6: o firewall trabalha nos arquivos ou nas conexões?",
    "o": [
-    "remover vírus já instalados no computador",
-    "fazer cópias de segurança automáticas",
+    "remover vírus já instalados no computador, colocando os arquivos em quarentena",
+    "fazer cópias de segurança automáticas dos arquivos em nuvem ou em disco externo",
     "controlar o tráfego de rede, permitindo ou bloqueando conexões conforme regras",
-    "criptografar os arquivos do disco",
-    "acelerar a conexão com a internet"
+    "criptografar os arquivos do disco, permitindo o acesso somente com senha",
+    "acelerar a conexão com a internet, guardando cópias das páginas mais visitadas"
    ],
    "q": "O firewall tem como principal função:",
    "s": "NC02-S6",
@@ -602,6 +603,5 @@
    "s": "NC02-S6",
    "t": "Segurança"
   }
- ],
- "titulo": "Informática (estilo CETAP/AOCP)"
+ ]
 }

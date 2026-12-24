@@ -1,0 +1,647 @@
+[
+ {
+  "id": "anpd",
+  "banca": "Cebraspe",
+  "curto": "ANPD",
+  "data": "2027-04-18",
+  "falta": [
+   {
+    "obs": "NC01, cai também na Receita",
+    "onde": "geral",
+    "t": "Português: coesão, tipos de texto, tempos verbais e reescrita"
+   },
+   {
+    "obs": "NC04, cai também na Receita",
+    "onde": "geral",
+    "t": "Lei 8.112, Lei de Acesso à Informação e controle da administração"
+   },
+   {
+    "obs": "ficha nova, cai também na Receita",
+    "onde": "geral",
+    "t": "LGPD (Lei 13.709/2018)"
+   },
+   {
+    "onde": "so",
+    "t": "Ética pública e conflito de interesses"
+   },
+   {
+    "obs": "Leis 13.848/2019 e 9.986/2000, LINDB e Liberdade Econômica",
+    "onde": "so",
+    "t": "Regulação e agências reguladoras"
+   },
+   {
+    "onde": "so",
+    "t": "ECA Digital, Marco Civil da Internet e normas da ANPD"
+   },
+   {
+    "cod": "NC09",
+    "obs": "ficha nova NC09, cai também na Receita",
+    "onde": "geral",
+    "t": "Cargo 3: Administração e gestão pública"
+   },
+   {
+    "obs": "NC03 e ficha nova, caem também na Receita",
+    "onde": "geral",
+    "t": "Cargo 3: organização do Estado e licitações"
+   },
+   {
+    "onde": "so",
+    "t": "Cargo 3: gestão de riscos, metodologia de pesquisa e políticas públicas digitais"
+   },
+   {
+    "cod": "NC11",
+    "obs": "ficha nova NC11, cai também na Receita",
+    "onde": "geral",
+    "t": "Cargo 1: Fluência em Dados e IA"
+   },
+   {
+    "obs": "NC08, cai também na Receita",
+    "onde": "geral",
+    "t": "Cargo 1: estatística avançada"
+   },
+   {
+    "onde": "so",
+    "t": "Cargo 1: programação, ciência de dados e aprendizado de máquina a fundo"
+   },
+   {
+    "onde": "so",
+    "t": "Cargo 1: Economia e Regulação"
+   }
+  ],
+  "fonte": "Edital nº 1 ANPD, de 18/12/2026, itens 2, 4 e 17 e Anexo I, lidos em 24/12/2026",
+  "materias": [
+   {
+    "id": "NC01"
+   },
+   {
+    "id": "NC04",
+    "menos": [
+     "S6"
+    ],
+    "obs": "Responsabilidade civil (S6) não aparece neste edital."
+   },
+   {
+    "id": "NC03",
+    "obs": "Só no cargo 3: Administração Pública e servidores (S6 e S7).",
+    "secoes": [
+     "S6",
+     "S7"
+    ]
+   },
+   {
+    "id": "NC08",
+    "obs": "Só no cargo 1: S5, S6 e S8, como base da Estatística.",
+    "secoes": [
+     "S5",
+     "S6",
+     "S8"
+    ]
+   }
+  ],
+  "nome": "ANPD (Especialista em Regulação)",
+  "nota": "Inscrição de 28/12/2026 a 25/01/2027, prova prevista para 18/04/2027 nas capitais e trabalho em Brasília. Há o cargo 1 (Dados e Regulação) e o cargo 3 (Qualquer Formação); confira no edital os requisitos de formação.",
+  "prefixos": [],
+  "simulado": {
+   "avisos": [
+    "**Formato diferente.** A prova do Cebraspe é de certo ou errado, e cada erro desconta 1 ponto. Aqui as questões são de múltipla escolha, sem desconto."
+   ],
+   "blocos": [
+    {
+     "de": [
+      {
+       "f": [
+        "NC01"
+       ],
+       "n": 10
+      }
+     ],
+     "n": 10,
+     "nome": "Língua Portuguesa",
+     "pts": 1
+    },
+    {
+     "de": [],
+     "n": 10,
+     "nome": "Ética Pública",
+     "pts": 1
+    },
+    {
+     "de": [],
+     "n": 10,
+     "nome": "Regulação e Agências",
+     "pts": 1
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "NC04"
+       ],
+       "n": 10
+      }
+     ],
+     "n": 10,
+     "nome": "Direito Administrativo",
+     "pts": 1
+    },
+    {
+     "de": [],
+     "n": 10,
+     "nome": "Proteção de Dados e Ambiente Digital",
+     "pts": 1
+    },
+    {
+     "de": [],
+     "n": 70,
+     "nome": "Específicas do cargo",
+     "pts": 1
+    }
+   ],
+   "como": [
+    "O edital só diz que são 50 itens básicos e 70 específicos, **sem dividir por matéria**. Dividi os 50 em partes iguais entre as 5 matérias básicas, e isso é uma estimativa.",
+    "Os 70 específicos ficam de fora porque dependem do cargo escolhido (1 ou 3).",
+    "O alvo de 2,5 min por questão vem das 5h para 120 itens. Na prova, esse tempo também cobre a redação e a questão discursiva."
+   ],
+   "fonte": "Edital nº 1 da ANPD, itens 7.1, 7.2, 8 e 17",
+   "minq": 2.5,
+   "questoes": 120,
+   "tempo": "5h, com a discursiva",
+   "total": 120
+  },
+  "status": "em avaliação"
+ },
+ {
+  "id": "comuns",
+  "curto": "Comuns",
+  "nome": "Matérias comuns",
+  "prefixos": [
+   "NC"
+  ],
+  "tipo": "comum"
+ },
+ {
+  "id": "iss-belem",
+  "concursos": [
+   "iss-belem"
+  ],
+  "curto": "ISS Belém",
+  "falta": [],
+  "materias": [],
+  "nome": "ISS Belém (Auditor Fiscal)",
+  "nota": "O edital ainda não saiu, então não há matérias ligadas aqui. O grupo será montado quando o edital for publicado.",
+  "prefixos": []
+ },
+ {
+  "id": "marituba",
+  "concursos": [
+   "marituba-gcm",
+   "marituba-taf"
+  ],
+  "curto": "Marituba",
+  "extras": [
+   {
+    "t": "MG00: cronograma até a prova",
+    "url": "https://docs.google.com/document/d/1RY-mrDHE2F8bCeT8dtHfRC5Sq1gAIvA_Z5f_FBxKFns/edit"
+   },
+   {
+    "obs": "No cronograma modelo, ela fica guardada para o Simulado 1, em 31/01.",
+    "quiz": "PROVA25-Q",
+    "t": "Prova de Marituba 2025 (CETAP)"
+   }
+  ],
+  "falta": [],
+  "fonte": "Edital 005/2026, Anexo 01, lido em 24/12/2026",
+  "materias": [
+   {
+    "id": "NC01"
+   },
+   {
+    "id": "NC08"
+   },
+   {
+    "id": "NC02",
+    "obs": "A S7 traz o Windows 7 e 8 e o Office 2007 e 2010, que este edital cita."
+   },
+   {
+    "id": "NC03"
+   },
+   {
+    "id": "NC05"
+   },
+   {
+    "id": "NC04"
+   }
+  ],
+  "nome": "Guarda Municipal de Marituba",
+  "prefixos": [
+   "MG"
+  ],
+  "simulado": {
+   "alternativas": 4,
+   "blocos": [
+    {
+     "de": [
+      {
+       "f": [
+        "NC01"
+       ],
+       "n": 5
+      }
+     ],
+     "n": 5,
+     "nome": "Língua Portuguesa",
+     "pts": 0.2
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "NC08"
+       ],
+       "n": 5
+      }
+     ],
+     "n": 5,
+     "nome": "Matemática e Raciocínio Lógico",
+     "pts": 0.2
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "NC02"
+       ],
+       "n": 5
+      }
+     ],
+     "n": 5,
+     "nome": "Informática",
+     "pts": 0.2
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "MG02"
+       ],
+       "n": 7
+      },
+      {
+       "f": [
+        "MG03"
+       ],
+       "n": 5
+      },
+      {
+       "f": [
+        "MG01"
+       ],
+       "n": 3
+      }
+     ],
+     "n": 15,
+     "nome": "Legislação",
+     "pts": 0.2
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "MG04"
+       ],
+       "n": 4
+      },
+      {
+       "f": [
+        "MG05"
+       ],
+       "n": 4
+      },
+      {
+       "f": [
+        "MG06"
+       ],
+       "n": 4
+      },
+      {
+       "f": [
+        "MG07"
+       ],
+       "n": 3
+      },
+      {
+       "f": [
+        "NC04"
+       ],
+       "n": 3
+      },
+      {
+       "f": [
+        "NC03",
+        "NC05"
+       ],
+       "n": 2
+      }
+     ],
+     "n": 20,
+     "nome": "Conhecimentos Específicos",
+     "pts": 0.2
+    }
+   ],
+   "como": [
+    "O edital diz quantas questões caem em Legislação e em Específicos, mas **não divide por lei**. Segui a divisão da prova de 2025, do mesmo concurso: RJU 7, leis da Guarda 5 e Lei 13.022 3; Penal 4, Processo Penal 4, leis especiais 4, estatutos 3, Administrativo 3 e Constituição 2.",
+    "Questões com 5 alternativas aparecem com 4, como na prova. Ficam fora 4 questões da NC03 sobre mudanças posteriores ao edital, que não caem.",
+    "**A prova de 2025 não entra no sorteio.** No cronograma modelo, ela fica guardada para o Simulado 1, em 31/01. Este sorteio é um treino a mais."
+   ],
+   "fonte": "Edital 005/2026, itens 11.2.4, 11.5, 11.6 e 11.41, e Anexo 01",
+   "minimo": 6,
+   "minq": 4.2,
+   "pular": [
+    "NC03-Q:11",
+    "NC03-Q:32",
+    "NC03-Q:35",
+    "NC03-Q:36"
+   ],
+   "questoes": 50,
+   "tempo": "3h30",
+   "total": 10
+  }
+ },
+ {
+  "id": "receita",
+  "concursos": [
+   "receita-federal"
+  ],
+  "curto": "Receita",
+  "falta": [
+   {
+    "obs": "NC01, cai também na ANPD",
+    "onde": "geral",
+    "t": "Português: coesão, tipos de texto, tempos verbais e reescrita"
+   },
+   {
+    "obs": "NC03, cai também na ANPD",
+    "onde": "geral",
+    "t": "Constitucional: organização do Estado e União"
+   },
+   {
+    "obs": "NC04, cai também na ANPD",
+    "onde": "geral",
+    "t": "Lei 8.112, Lei de Acesso à Informação e controle da administração"
+   },
+   {
+    "obs": "ficha nova, cai também na ANPD",
+    "onde": "geral",
+    "t": "LGPD (Lei 13.709/2018)"
+   },
+   {
+    "obs": "ficha nova, cai também na ANPD",
+    "onde": "geral",
+    "t": "Licitações e contratos (Lei 14.133/2021)"
+   },
+   {
+    "obs": "NC08, cai também na ANPD",
+    "onde": "geral",
+    "t": "Estatística: Bayes, distribuições, inferência e regressão"
+   },
+   {
+    "cod": "NC09",
+    "obs": "ficha nova NC09, cai também na ANPD",
+    "onde": "geral",
+    "t": "Administração Geral e Pública e Finanças Públicas"
+   },
+   {
+    "cod": "NC11",
+    "obs": "ficha nova NC11, cai também na ANPD",
+    "onde": "geral",
+    "t": "Fluência em Dados e IA"
+   },
+   {
+    "cod": "FT01",
+    "obs": "ficha FT01, pensada também para o ISS",
+    "onde": "so",
+    "t": "Direito Tributário, parte 1"
+   },
+   {
+    "cod": "FT02",
+    "obs": "ficha FT02, pensada também para o ISS",
+    "onde": "so",
+    "t": "Direito Tributário, parte 2"
+   },
+   {
+    "cod": "FT03",
+    "obs": "ficha FT03, pensada também para o ISS",
+    "onde": "so",
+    "t": "Contabilidade Geral"
+   },
+   {
+    "onde": "so",
+    "t": "Direito Previdenciário"
+   },
+   {
+    "obs": "interpretação de textos",
+    "onde": "so",
+    "t": "Língua Inglesa"
+   },
+   {
+    "obs": "teoria da Constituição, controle de constitucionalidade, tributação e orçamento, ordem econômica",
+    "onde": "so",
+    "t": "Complemento de Constitucional"
+   },
+   {
+    "obs": "serviços e bens públicos, intervenção na propriedade, consórcios e terceiro setor",
+    "onde": "so",
+    "t": "Complemento de Administrativo"
+   },
+   {
+    "obs": "lógica proposicional e geometria",
+    "onde": "so",
+    "t": "Complemento de Raciocínio Lógico"
+   },
+   {
+    "obs": "formação de palavras e variação linguística",
+    "onde": "so",
+    "t": "Complemento de Português"
+   },
+   {
+    "obs": "44 das 80 questões específicas. Ainda sem ficha",
+    "t": "Legislação Tributária e Legislação Aduaneira"
+   }
+  ],
+  "fonte": "Edital nº 1/2026 da Receita, de 18/12/2026: tabela de provas (p. 22) e conteúdo básico do Analista (p. 47 a 49). O conteúdo do Módulo II ainda é o da versão provisória de nov/2026. Lidos em 24/12/2026",
+  "materias": [
+   {
+    "id": "NC01"
+   },
+   {
+    "id": "NC08",
+    "menos": [
+     "S9"
+    ],
+    "obs": "PA e PG (S9) não aparecem neste edital."
+   },
+   {
+    "id": "NC03"
+   },
+   {
+    "id": "NC05"
+   },
+   {
+    "id": "NC04"
+   },
+   {
+    "id": "NC02",
+    "obs": "Só a S6 (segurança) ajuda aqui, dentro de Fluência em Dados.",
+    "secoes": [
+     "S6"
+    ]
+   }
+  ],
+  "nome": "Receita Federal (Analista-Tributário)",
+  "prefixos": [
+   "FT"
+  ],
+  "simulado": {
+   "alternativas": 5,
+   "blocos": [
+    {
+     "de": [
+      {
+       "f": [
+        "NC01"
+       ],
+       "n": 10
+      }
+     ],
+     "n": 10,
+     "nome": "Língua Portuguesa",
+     "pts": 1
+    },
+    {
+     "de": [],
+     "n": 8,
+     "nome": "Língua Inglesa",
+     "pts": 1
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "NC08"
+       ],
+       "n": 8
+      }
+     ],
+     "n": 8,
+     "nome": "Raciocínio Lógico e Estatística",
+     "pts": 1
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "NC03",
+        "NC05"
+       ],
+       "n": 8
+      }
+     ],
+     "n": 8,
+     "nome": "Direito Constitucional",
+     "pts": 1
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "NC04"
+       ],
+       "n": 8
+      }
+     ],
+     "n": 8,
+     "nome": "Direito Administrativo",
+     "pts": 1
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "NC09"
+       ],
+       "n": 8
+      }
+     ],
+     "n": 8,
+     "nome": "Administração e Finanças Públicas",
+     "pts": 1
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "NC11"
+       ],
+       "n": 10
+      }
+     ],
+     "n": 10,
+     "nome": "Fluência em Dados",
+     "pts": 1
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "FT03"
+       ],
+       "n": 16
+      }
+     ],
+     "n": 16,
+     "nome": "Contabilidade Geral",
+     "pts": 2
+    },
+    {
+     "de": [
+      {
+       "f": [
+        "FT01",
+        "FT02"
+       ],
+       "n": 20
+      }
+     ],
+     "n": 20,
+     "nome": "Direito Tributário e Previdenciário",
+     "pts": 2
+    },
+    {
+     "de": [],
+     "n": 22,
+     "nome": "Legislação Tributária",
+     "pts": 2
+    },
+    {
+     "de": [],
+     "n": 22,
+     "nome": "Legislação Aduaneira",
+     "pts": 2
+    }
+   ],
+   "como": [
+    "A divisão por matéria é a do edital: 60 questões básicas de manhã, com peso 1, e 80 específicas à tarde, com peso 2. A prova discursiva não entra aqui.",
+    "O alvo de 3 min por questão é uma estimativa, pelo turno da tarde: 80 questões das 15h às 19h.",
+    "Quando uma ficha nova ganhar quiz, a matéria dela entra no sorteio."
+   ],
+   "fonte": "Edital nº 1/2026 da Receita, itens 9.1 e 9.6, e conteúdo básico do Analista-Tributário",
+   "minq": 3,
+   "pular": [
+    "NC03-Q:33"
+   ],
+   "questoes": 140,
+   "tempo": "8h em dois turnos",
+   "total": 220
+  }
+ }
+]

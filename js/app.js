@@ -59,7 +59,7 @@ function aviso(t) {
 }
 
 /* ---------- conteúdo compartilhado (arquivos do site) ---------- */
-let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [], CRONOS = [];
+let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [], CRONOS = [], GRUPOS = [], CONC = [];
 async function jget(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.json(); }
 function validaQuiz(d) {
   if (!d || !Array.isArray(d.questoes)) return null;
@@ -72,6 +72,9 @@ async function carregaConteudo() {
   [MAT, PRZ] = await Promise.all([jget("materiais.json").catch(() => (FALHAS.push("materiais.json"), [])), jget("prazos.json").catch(() => (FALHAS.push("prazos.json"), []))]);
   if (!Array.isArray(MAT)) MAT = []; if (!Array.isArray(PRZ)) PRZ = [];
   CRONOS = await jget("cronogramas/index.json").catch(() => []); if (!Array.isArray(CRONOS)) CRONOS = [];
+  [GRUPOS, CONC] = await Promise.all([jget("grupos.json").catch(() => []), jget("concursos.json").catch(() => [])]);
+  GRUPOS = Array.isArray(GRUPOS) ? GRUPOS.filter(g => g && typeof g.id === "string" && g.nome) : [];
+  CONC = Array.isArray(CONC) ? CONC.filter(c => c && typeof c.id === "string" && c.nome) : [];
   await Promise.all((Array.isArray(idx) ? idx : []).map(async x => {
     if (!x || !x.id || !x.arquivo) return;
     const arq = /\//.test(x.arquivo) ? x.arquivo : "quizzes/" + x.arquivo;
@@ -120,6 +123,7 @@ function sessaoAvulsa(titulo, modo, items, qid) {
 }
 function salvaProgresso() {
   if (!play || !play.salvar || play.fim) return;
+  if (play.sim) { D.progresso[play.qid] = { sim: true, grupo: play.sim.gid, itens: play.items.map(chaveIt), blocos: play.items.map(x => x.b), perm: play.perm, i: play.i, ans: play.ans, chute: play.chute, risc: play.risc, elapsed: Math.round(tempo()), quando: new Date().toISOString() }; return salva(); }
   D.progresso[play.qid] = { modo: play.modo, ord: play.ord, perm: play.perm, i: play.i, ans: play.ans, chute: play.chute, risc: play.risc, elapsed: Math.round(tempo()), quando: new Date().toISOString() };
   salva();
 }
@@ -149,9 +153,9 @@ function telaQuestao() {
   if (it.flash) return telaFlash(it, i);
   const a = play.ans[i], corrigida = corrigeNaHora() && a !== null, risc = play.risc[i] || [];
   const alvo = its.length * play.minq * 60;
-  const rot = play.modo === "revisao" ? "Revisão rápida" : play.modo === "refazer" ? "Refazendo" : play.modo === "prova" ? "Modo prova" : "Modo estudo";
+  const rot = play.sim ? "Simulado" : play.modo === "revisao" ? "Revisão rápida" : play.modo === "refazer" ? "Refazendo" : play.modo === "prova" ? "Modo prova" : "Modo estudo";
   const respondidas = play.ans.filter(x => x !== null).length;
-  let h = `<div class="card"><div class="qhead"><span><span class="code">${esc(it.s || it.qid)}</span>${esc(it.t || "")}</span>
+  let h = `<div class="card"><div class="qhead"><span>${play.sim ? `<b>${esc(play.sim.blocos[it.b]?.nome || "")}</b>` : `<span class="code">${esc(it.s || it.qid)}</span>${esc(it.t || "")}`}</span>
     <span>${rot} · ${i + 1} de ${its.length}${prova() ? ` · <span class="timer ${tempo() > alvo ? "over" : ""}" id="timer">${mm(tempo())} de ${mm(alvo)}</span>` : ""}</span></div>
     <div class="q">${i + 1}. ${esc(it.q)}</div><div class="opts">`;
   play.perm[i].forEach((k, pos) => {
@@ -202,7 +206,8 @@ function finaliza() {
     const d = hoje(), secoes = {};
     its.forEach((it, k) => { const s = it.s || it.qid; (secoes[s] = secoes[s] || { a: 0, t: 0 }).t++; if (play.ok[k]) secoes[s].a++; });
     const nch = its.filter((_, k) => play.chute[k]).length, nchOk = its.filter((_, k) => play.chute[k] && play.ok[k]).length;
-    D.tentativas.push({ id: uid(), quiz: play.qid, titulo: play.titulo, modo: play.modo, data: d, quando: new Date().toISOString(), tempo: Math.round(play.elapsed), acertos: play.ok.filter(Boolean).length, total: its.length, chutes: nch, acertosNoChute: nchOk, emBranco: play.ans.filter(a => a === null).length, secoes });
+    D.tentativas.push({ id: uid(), quiz: play.qid, titulo: play.titulo, modo: play.modo, data: d, quando: new Date().toISOString(), tempo: Math.round(play.elapsed), acertos: play.ok.filter(Boolean).length, total: its.length, chutes: nch, acertosNoChute: nchOk, emBranco: play.ans.filter(a => a === null).length, secoes,
+      ...(play.sim ? { simulado: true, grupo: play.sim.gid, parcial: !!play.sim.parcial, itens: its.map(chaveIt), blocos: simPlacar(play.ok).map(({ nome, a, t }) => ({ nome, a, t })), nota: play.sim.parcial ? null : simNota(play.ok).nota } : {}) });
     its.forEach((it, k) => {
       const a = play.ans[k];
       let tipo = null;
@@ -215,7 +220,7 @@ function finaliza() {
       if (ant) Object.assign(ant, reg, { vezes: (ant.vezes || 1) + 1 }); else D.erros.push({ id: uid(), vezes: 1, ...reg });
     });
     const cb = base(play.qid);
-    if (MAT.some(m => String(m.codigo).toUpperCase() === cb) && !D.estudos.some(e => e.id === cb)) D.estudos.push({ id: cb, titulo: nomeMat(cb), data: d, r1: false, r2: false, r3: false });
+    if (!play.sim && MAT.some(m => String(m.codigo).toUpperCase() === cb) && !D.estudos.some(e => e.id === cb)) D.estudos.push({ id: cb, titulo: nomeMat(cb), data: d, r1: false, r2: false, r3: false });
     delete D.progresso[play.qid];
     play.gravado = true; salva();
   }
@@ -235,14 +240,15 @@ function telaResultado() {
    <div class="stat"><b>${nchOk}</b><span>acertos no chute (de ${nch} chute${nch === 1 ? "" : "s"})</span></div>
    <div class="stat"><b>${tot - n - branco}${branco ? " + " + branco : ""}</b><span>erros${branco ? " + em branco" : ""}</span></div></div>
   ${prova() ? `<p>${t > alvo ? `<span style="color:var(--badb);font-weight:700">Acima do tempo-alvo</span> (${mm(alvo)}, ${virg(play.minq)} min por questão).` : `Dentro do tempo-alvo (${mm(alvo)}).`}</p>` : ""}
+  ${play.sim ? simResultado(ok) : ""}
   ${play.salvar ? `<p class="muted">${refazer.length || branco ? "Erros, chutes e questões em branco foram para o caderno de erros e entram na revisão de 1, 7 e 30 dias." : "Nenhum erro: nada foi para o caderno."}</p>` : ""}
   ${play.modo === "revisao" ? `<p class="muted">O que você acertou avança para a próxima revisão. O que errou volta para amanhã.</p>` : ""}
   <div class="row">${refazer.length && play.modo !== "revisao" ? `<button class="btn main" data-act="refazer">Refazer erradas e chutadas (${refazer.length})</button>` : ""}
-   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a></div></div>`;
+   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}${play.sim ? `<a class="btn" href="#materiais-${esc(play.sim.gid)}" data-act="sairlink">Voltar ao concurso</a>` : `<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a>`}</div></div>`;
   if (play.modo !== "revisao") {
     h += `<div class="card"><h2>Correção completa</h2>${its.map((it, k) => {
       const a = play.ans[k];
-      return `<details class="item corr"><summary><span class="pill ${ok[k] ? "ok" : "bad"}">${ok[k] ? "certo" : a === null ? "em branco" : "errado"}</span>${play.chute[k] ? ' <span class="pill ch">chute</span>' : ""} <b>${k + 1}.</b> ${esc(it.q.length > 100 ? it.q.slice(0, 100) + "…" : it.q)}</summary>
+      return `<details class="item corr"><summary><span class="pill ${ok[k] ? "ok" : "bad"}">${ok[k] ? "certo" : a === null ? "em branco" : "errado"}</span>${play.chute[k] ? ' <span class="pill ch">chute</span>' : ""} <b>${k + 1}.</b> ${play.sim ? `<span class="code">${esc(it.s || it.qid)}</span>` : ""}${esc(it.q.length > 100 ? it.q.slice(0, 100) + "…" : it.q)}</summary>
       <p style="white-space:pre-line">${esc(it.q)}</p><p class="muted">Marquei: ${esc(txtAlt(k, a))}<br>Certo: ${esc(txtAlt(k, it.c))}</p>${it.e ? `<p>${esc(it.e)}</p>` : ""}</details>`;
     }).join("")}</div>`;
   }
@@ -284,7 +290,11 @@ const V = {};
 V.inicio = () => {
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
   const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 3);
-  app.innerHTML = `${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  const px = CONC.filter(c => c.data && diasAte(c.data) >= 0).sort((a, b) => a.data < b.data ? -1 : 1)[0];
+  const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
+  for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
+  const mats = Object.entries(porMat).filter(([, v]) => v.t);
+  app.innerHTML = `${px ? `<div class="conta"><b>${diasAte(px.data)}</b><span>dias para <strong>${esc(px.nome)}</strong> · ${br(px.data)}${px.banca && px.banca !== "a definir" ? " · " + esc(px.banca) : ""}</span></div>` : ""}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
@@ -295,6 +305,7 @@ V.inicio = () => {
   ${pz.length ? `<div class="card"><h2>Próximos prazos</h2>${pz.map(linhaPrazo).join("")}<div class="row"><a class="btn sm" href="#prazos">Ver todos</a></div></div>` : ""}
   <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. Em vermelho, abaixo de 60%.</p>${barras(rx.slice(0, 12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}
    ${rx.length > 12 ? `<details><summary class="muted">Ver todas as ${rx.length} seções</summary>${barras(rx.slice(12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}</details>` : ""}` : `<p class="muted">Faça um quiz para ver o acerto por seção.</p>`}</div>
+  ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { rot: nomeMat(k), p, val: p + "%", cls: p < 60 ? "bad" : "" }; }))}</div>` : ""}
   ${!D.tentativas.length ? `<div class="card"><h2>Como começar</h2><p>Escolha um quiz em <a href="#quizzes">Quizzes</a>. Tudo o que você fizer fica salvo só neste aparelho. Ninguém mais vê.</p></div>` : ""}`;
 };
 function ultimaTent(id) { return D.tentativas.filter(t => t.quiz === id).sort((a, b) => a.quando < b.quando ? 1 : -1)[0]; }
@@ -361,16 +372,173 @@ V.taf = () => {
   <div class="card"><h2>Minhas metas</h2><form id="fmetas"><div class="f2">${TESTES.map(([k, n, u]) => `<div><label for="m_${k}">${n} (${u})</label><input id="m_${k}" type="number" inputmode="numeric" min="1" step="1" value="${esc(M[k])}" required></div>`).join("")}</div>
   <div class="row"><button class="btn sm">Salvar metas</button></div></form><p class="muted">Confira as metas do seu edital (variam por sexo e idade).</p></div>`;
 };
-V.materiais = () => {
-  const lista = MAT.filter(m => m && m.codigo).slice().sort((a, b) => String(a.codigo) < String(b.codigo) ? -1 : 1);
-  const links = (m, rx, nome) => Object.keys(m).filter(k => rx.test(k) && url(m[k])).sort().map((k, i, a) => `<a class="btn sm" href="${esc(m[k])}" target="_blank" rel="noopener">${nome}${a.length > 1 ? " " + (i + 1) : ""}</a>`).join("");
-  app.innerHTML = `<div class="aviso"><strong>Atenção:</strong> o botão "Fazer o quiz" que aparece dentro das fichas e dos mapas abre o app pessoal do Salatiel Sousa e não funciona para você. Para treinar, use o botão <b>Quiz</b> ao lado de cada material, aqui no app.</div>
-  <div class="card"><h2>Materiais</h2>${lista.map(m => {
-    const qs = LISTA.filter(q => base(q.id) === String(m.codigo).toUpperCase());
-    return `<div class="item"><div class="grow"><span class="code">${esc(m.codigo)}</span><strong>${esc(m.titulo)}</strong><div class="row" style="margin-top:6px">
-    ${links(m, /^cronograma/, "Cronograma")}${links(m, /^ficha/, "Ficha")}${links(m, /^mapa/, "Mapa")}${links(m, /^leiseca/, "Lei seca")}
-    ${qs.map((q, i) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${qs.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div></div></div>`;
-  }).join("") || `<p class="muted">Nenhum material cadastrado.</p>`}</div><p class="muted">Fichas, mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
+/* ---------- materiais por concurso (grupos.json) ----------
+   Cada grupo junta as fichas de um concurso: prefixos (ex.: ["MG"]) e/ou materias [{id, obs, secoes, menos}].
+   falta: itens do edital ainda sem ficha. extras: prova anterior e cronograma. simulado: blocos da prova para o sorteio. */
+const lista = x => Array.isArray(x) ? x : [];
+const mid = m => String(m.codigo || "").toUpperCase();
+const matPor = id => MAT.find(m => m && mid(m) === id);
+const temPref = (g, id) => lista(g.prefixos).some(p => p && id.startsWith(p));
+function fichasDe(g) {
+  const out = new Map();
+  for (const m of lista(g.materias)) if (m && matPor(m.id)) out.set(m.id, m.obs || "");
+  for (const f of lista(g.falta)) if (f && f.cod && matPor(f.cod) && !out.has(f.cod)) out.set(f.cod, "");
+  for (const m of MAT.filter(x => x && x.codigo).sort((x, y) => mid(x) < mid(y) ? -1 : 1)) if (temPref(g, mid(m)) && !out.has(mid(m))) out.set(mid(m), "");
+  return [...out].map(([id, obs]) => ({ m: matPor(id), obs }));
+}
+const faltaDe = g => lista(g.falta).filter(f => f && !(f.cod && matPor(f.cod)));
+const provaDe = g => { for (const id of lista(g.concursos)) { const c = CONC.find(x => x.id === id); if (c) return c; } return g; };
+function gruposTodos() {
+  const usados = new Set(GRUPOS.flatMap(g => lista(g.concursos)));
+  const soltos = CONC.filter(c => !usados.has(c.id) && !/taf/i.test(c.nome || "")).map(c => ({ id: c.id.toLowerCase(), nome: c.nome, concursos: [c.id], solto: true }));
+  const k = g => { const d = provaDe(g).data; return g.tipo === "comum" ? "0" : !d ? "2" : diasAte(d) >= 0 ? "1" + d : "3" + d; };
+  return [...GRUPOS, ...soltos].sort((a, b) => k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0);
+}
+function linhaProva(g) {
+  const c = provaDe(g), n = c.data ? diasAte(c.data) : null;
+  return [c.data ? (n >= 0 ? "prova em " + br(c.data) : "prova foi em " + br(c.data)) : "sem data de prova", c.banca && c.banca !== "a definir" ? c.banca : "", c.status || ""].filter(Boolean).join(" · ");
+}
+/* progresso: ficha estudada = terminou o quiz dela, registrou em Revisões ou marcou Feito em todas as partes do cronograma que mandam ler a ficha */
+function filtroSec(g) {
+  const ids = new Set(fichasDe(g).map(f => mid(f.m))), reg = new Map(lista(g.materias).filter(Boolean).map(m => [m.id, m]));
+  return s => { const c = base(s); if (!ids.has(c)) return false; const m = reg.get(c), so = lista(m && m.secoes), fora = lista(m && m.menos), x = String(s).split("-")[1] || "";
+    return !so.length && !fora.length ? true : !x ? false : so.length ? so.includes(x) : !fora.includes(x); };
+}
+function leituras() {
+  const out = {}; if (!D.crono) return out;
+  for (const d of Object.values(D.crono.dias)) { const f = D.crono.feitos[d.data] || {};
+    for (const k of partesDe(d)) for (const c of new Set([...plano(d[k]).toUpperCase().matchAll(/\b((?:NC|MG|FT)\d+)\b(?!-[A-RT-Z])/g)].map(x => x[1]))) { const o = out[c] = out[c] || { t: 0, f: 0 }; o.t++; if (f[k]) o.f++; } }
+  return out;
+}
+const respondidas = p => lista(p && p.ans).filter(a => a !== null && a !== undefined).length;
+function situacao(id, ler) {
+  const l = ler[id];
+  if (D.estudos.some(e => e.id === id) || (l && l.t && l.f === l.t)) return "ok";
+  return (l && l.f) || Object.entries(D.progresso).some(([q, p]) => base(q) === id && respondidas(p)) ? "and" : "";
+}
+function progressoDe(g) {
+  const ler = leituras(), ids = fichasDe(g).map(f => mid(f.m)), st = Object.fromEntries(ids.map(i => [i, situacao(i, ler)])), cai = filtroSec(g); let a = 0, t = 0;
+  for (const x of D.tentativas) { if (x.secoes) { for (const [s, v] of Object.entries(x.secoes)) if (cai(s)) { a += v.a || 0; t += v.t || 0; } } else if (cai(base(x.quiz))) { a += x.acertos || 0; t += x.total || 0; } }
+  return { st, n: ids.length, ok: ids.filter(i => st[i] === "ok").length, and: ids.filter(i => st[i] === "and"), a, t, p: t ? Math.round(a / t * 100) : null };
+}
+const juntaE = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1];
+const barraP = (p, rot, verde) => `<span class="pt ${verde ? "g" : ""}" role="progressbar" aria-label="${esc(rot)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><u style="width:${p}%"></u></span>`;
+function progressoHTML(g) {
+  const r = progressoDe(g), nf = faltaDe(g).length; if (!r.n) return "";
+  return `<div class="pg"><div class="pl"><span>Fichas estudadas</span><b>${r.ok} de ${r.n}</b></div>${barraP(Math.round(r.ok / r.n * 100), "Fichas estudadas", r.ok === r.n)}<div class="muted">${[r.and.length ? "Em andamento: " + esc(juntaE(r.and)) : "", nf ? `Conta só as fichas prontas. ${nf === 1 ? "Falta 1 item" : "Faltam " + nf + " itens"} do edital sem ficha` : ""].filter(Boolean).join(". ")}${r.and.length || nf ? "." : ""}</div></div>
+  <div class="pg"><div class="pl"><span>Acerto nas questões</span><b>${r.p === null ? "sem dados" : r.p + "%"}</b></div>${barraP(r.p || 0, "Acerto nas questões", r.p >= 80)}<div class="muted">${r.t ? `${r.a} certas em ${r.t} respondidas. Meta: 80%.` : "Aparece quando você terminar um quiz deste concurso."}</div></div>
+  <details style="margin-top:10px"><summary class="muted">O que conta aqui</summary><p class="muted">A ficha conta como estudada quando você termina o quiz dela, registra o assunto em Revisões ou marca como Feito todas as partes do seu cronograma que mandam ler a ficha. O acerto soma todas as vezes que você fez as questões, só nas seções que caem neste concurso.</p></details>`;
+}
+/* simulado por concurso: sorteia questões dos quizzes na divisão da prova */
+const simDe = g => g && g.simulado && lista(g.simulado.blocos).length ? g.simulado : null;
+const simId = g => "SIM-" + g.id.toUpperCase();
+const chaveIt = it => it.qid + ":" + it.j;
+const num = x => String(Math.round(x * 100) / 100).replace(".", ",");
+const horas = m => { m = Math.round(m); const h = Math.floor(m / 60), x = m % 60; return h ? h + "h" + (x ? pad(x) : "") : x + " min"; };
+function planoSim(g) {
+  const sim = simDe(g), cai = filtroSec(g), pular = new Set(lista(sim.pular));
+  const blocos = lista(sim.blocos).map(b => {
+    const de = lista(b.de).map(p => { const pool = [];
+      for (const q of LISTA) if (!q.ordemFixa && lista(p.f).includes(base(q.id))) q.questoes.forEach((it, j) => { const k = q.id + ":" + j; if (!pular.has(k) && cai(it.s || base(q.id))) pool.push({ ...it, qid: q.id, j, _k: k }); });
+      return { pool, n: Math.min(p.n ?? b.n, pool.length) }; });
+    return { nome: b.nome, n: b.n, pts: b.pts || 0, de, tem: Math.min(b.n, de.reduce((a, p) => a + p.n, 0)) }; });
+  const n = blocos.reduce((a, b) => a + b.tem, 0), tot = sim.questoes || blocos.reduce((a, b) => a + b.n, 0);
+  const curtas = sim.alternativas ? [...new Set(blocos.flatMap(b => b.de.flatMap(p => p.pool.filter(x => x.o.length < sim.alternativas).map(x => base(x.qid)))))] : [];
+  return { sim, blocos, n, tot, parcial: n < tot, curtas, minq: +sim.minq || MINQ };
+}
+/* proporcional ao tamanho de cada seção; dentro da seção, primeiro o que caiu menos nos seus simulados anteriores */
+function sorteia(pool, n, usos) {
+  const sec = {}; for (const x of pool) (sec[x.s || x.qid] = sec[x.s || x.qid] || []).push(x);
+  const nomes = Object.keys(sec), ord = embaralha(nomes.length).map(i => nomes[i]);
+  for (const s of nomes) sec[s] = embaralha(sec[s].length).map(i => sec[s][i]).sort((a, b) => (usos[a._k] || 0) - (usos[b._k] || 0));
+  const vagas = ord.flatMap(s => sec[s].map(() => s)), passo = vagas.length / n, ini = Math.random() * passo;
+  return Array.from({ length: n }, (_, i) => sec[vagas[Math.min(vagas.length - 1, Math.floor(ini + i * passo))]].shift()).filter(Boolean);
+}
+function permSim(it, alvo) {
+  const p = embaralha(it.o.length); if (!alvo || it.o.length <= alvo) return p;
+  const err = p.filter(k => k !== it.c), maior = err.reduce((a, b) => it.o[b].length > it.o[a].length ? b : a), sai = err.filter(k => k !== maior).slice(0, it.o.length - alvo);
+  return p.filter(k => !sai.includes(k));
+}
+function novoSim(g, p) {
+  const pl = planoSim(g); let items, perm;
+  if (p) {
+    items = lista(p.itens).map((k, i) => { const [id, j] = String(k).split(":"), it = QUIZ[id] && QUIZ[id].questoes[+j]; return it ? { ...it, qid: id, j: +j, b: lista(p.blocos)[i] ?? 0 } : null; });
+    perm = lista(p.perm).map(x => lista(x).slice());
+    if (!items.length || perm.length !== items.length || items.some((it, i) => !it || !perm[i].includes(it.c) || perm[i].some(k => it.o[k] === undefined))) return null;
+  } else {
+    const usos = {}; for (const t of D.tentativas) if (t.simulado) for (const k of lista(t.itens)) usos[k] = (usos[k] || 0) + 1;
+    items = pl.blocos.flatMap((b, ib) => { const l = b.de.flatMap(x => x.n ? sorteia(x.pool, x.n, usos) : []).slice(0, b.tem); return embaralha(l.length).map(i => ({ ...l[i], b: ib })); });
+    if (!items.length) return null;
+    perm = items.map(it => permSim(it, pl.sim.alternativas));
+  }
+  const n = items.length;
+  return {
+    qid: simId(g), titulo: "Simulado sorteado: " + (g.curto || g.nome), modo: "prova", minq: pl.minq, salvar: true,
+    sim: { gid: g.id, blocos: pl.blocos.map(({ nome, n, pts, tem }) => ({ nome, n, pts, tem })), tot: pl.tot, parcial: n < pl.tot, total: pl.sim.total, minimo: pl.sim.minimo },
+    items, perm, i: p ? Math.min(p.i || 0, n - 1) : 0,
+    ans: Array.from({ length: n }, (_, k) => { const a = p && lista(p.ans)[k]; return Number.isInteger(a) && perm[k].includes(a) ? a : null; }),
+    chute: Array.from({ length: n }, (_, k) => !!(p && lista(p.chute)[k])),
+    risc: Array.from({ length: n }, (_, k) => p && Array.isArray(lista(p.risc)[k]) ? p.risc[k].slice() : []),
+    elapsed: p ? +p.elapsed || 0 : 0, t0: Date.now(), hint: false, fim: false, confirmar: false
+  };
+}
+function abrirSim(gid, novo) {
+  const g = gruposTodos().find(x => x.id === gid); if (!g || !simDe(g)) return;
+  const p = D.progresso[simId(g)];
+  if (novo && p && respondidas(p) && !confirm("Você tem um simulado em andamento. Descartar e sortear outro?")) return;
+  const x = novoSim(g, novo ? null : p);
+  if (!x) { const m = document.getElementById("simMsg"); if (m) m.textContent = novo ? "Ainda não há questões para sortear." : "As questões mudaram desde o sorteio. Toque em Sortear outro."; return; }
+  abre(x); salvaProgresso();
+}
+const simPlacar = ok => play.sim.blocos.map((b, i) => { const ks = play.items.map((_, k) => k).filter(k => play.items[k].b === i); return { ...b, a: ks.filter(k => ok[k]).length, t: ks.length }; });
+const simNota = ok => { const l = simPlacar(ok); return { nota: Math.round(l.reduce((s, b) => s + b.a * b.pts, 0) * 100) / 100, total: play.sim.total || l.reduce((s, b) => s + b.t * b.pts, 0) }; };
+function simResultado(ok) {
+  const l = simPlacar(ok), m = play.sim, x = simNota(ok);
+  return `${m.parcial ? `<div class="box av"><strong>Simulado parcial:</strong> ${play.items.length} das ${m.tot} questões da prova. O placar não vale como nota do concurso.</div>` : `<p>Nota pelo edital: <b>${num(x.nota)} de ${num(x.total)}</b>${m.minimo ? ` · mínimo: ${num(m.minimo)}${x.nota >= m.minimo ? "" : ' · <span style="color:var(--badb)">abaixo do mínimo</span>'}` : ""}</p>`}
+  <div class="sb">${l.map(b => `<span class="${b.t ? "" : "fora"}">${esc(b.nome)}</span><b class="${b.t ? "" : "fora"}">${b.t ? b.a + " de " + b.t : "ficou de fora"}</b>`).join("")}</div>`;
+}
+function simCard(g) {
+  if (!simDe(g)) return "";
+  const pl = planoSim(g), s = pl.sim, p = D.progresso[simId(g)], fora = pl.blocos.filter(b => b.tem < b.n);
+  const ult = D.tentativas.filter(t => t.quiz === simId(g)).sort((a, b) => (a.quando || "") < (b.quando || "") ? 1 : -1);
+  if (!pl.n) return "";
+  const av = [pl.parcial ? `<strong>Simulado parcial.</strong> Ficam de fora, por falta de questões: ${esc(juntaE(fora.map(b => b.nome + " (" + (b.n - b.tem) + ")")))}.` : "", ...lista(s.avisos).map(rico), pl.curtas.length ? `<strong>Formato diferente.</strong> A prova tem ${s.alternativas} alternativas, e as questões da ${esc(juntaE(pl.curtas))} têm uma a menos.` : ""].filter(Boolean);
+  return `<div class="card" id="simulado"><h2>Simulado deste concurso</h2><p style="margin:0">${pl.parcial ? `<strong>${pl.n} questões</strong>, das ${pl.tot} da prova, em ${horas(pl.n * pl.minq)}.` : `<strong>${pl.n} questões em ${horas(pl.n * pl.minq)}</strong>, como na prova.`} Sorteio novo a cada vez, sem correção até o fim.</p>
+  ${av.map(x => `<div class="box av">${x}</div>`).join("")}
+  <div class="row">${p ? `<button class="btn main" data-sim="${esc(g.id)}|cont">Continuar (${respondidas(p)}/${lista(p.itens).length})</button><button class="btn" data-sim="${esc(g.id)}|novo">Sortear outro</button>` : `<button class="btn main" data-sim="${esc(g.id)}|novo">${ult.length ? "Sortear outro simulado" : "Sortear simulado"}</button>`}</div>
+  <p class="muted" id="simMsg" role="status" style="margin:4px 0 0"></p>
+  ${ult.length ? `<p class="muted" style="margin:4px 0 0">Último: ${ult[0].acertos} de ${ult[0].total} em ${br(ult[0].data)}${ult[0].nota != null ? " · nota " + num(ult[0].nota) : ""}${ult.length > 1 ? " · " + ult.length + " simulados feitos" : ""}</p>` : ""}
+  <details style="margin-top:8px"><summary class="muted">Como o sorteio é montado</summary><div class="sb">${pl.blocos.map(b => `<span class="${b.tem ? "" : "fora"}">${esc(b.nome)}</span><b class="${b.tem ? "" : "fora"}">${b.tem === b.n ? b.n : b.tem + " de " + b.n}</b>`).join("")}</div>${lista(s.como).map(x => `<p class="muted">${rico(x)}</p>`).join("")}<p class="muted">O resultado entra nas suas métricas e os erros vão para o caderno. O simulado não marca ficha como estudada.</p>${s.fonte ? `<p class="muted">Fonte: ${esc(s.fonte)}</p>` : ""}</details></div>`;
+}
+function matItem(m, obs, st) {
+  const ks = re => Object.keys(m).filter(k => re.test(k) && url(m[k])).sort();
+  const bt = (re, n) => ks(re).map((k, i, a) => `<a class="btn sm" href="${esc(m[k])}" target="_blank" rel="noopener">${n}${a.length > 1 ? " " + (i + 1) : ""}</a>`).join("");
+  const qs = LISTA.filter(q => base(q.id) === mid(m));
+  return `<div class="item"><div class="grow"><span class="code">${esc(m.codigo)}</span><strong>${esc(m.titulo)}</strong>${st ? ` <span class="pill ${st === "ok" ? "ok" : "ch"}">${st === "ok" ? "✓ estudada" : "em andamento"}</span>` : ""}${obs ? `<div class="muted">${esc(obs)}</div>` : ""}
+  <div class="row" style="margin-top:6px">${bt(/^cronograma/, "Cronograma")}${bt(/^ficha/, "Ficha")}${bt(/^mapa/, "Mapa")}${bt(/^leiseca/, "Lei seca")}${qs.map((q, i) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${qs.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div></div></div>`;
+}
+const AVISO_MAT = `<div class="aviso"><strong>Atenção:</strong> o botão "Fazer o quiz" que aparece dentro das fichas e dos mapas abre o app pessoal do Salatiel Sousa e não funciona para você. Para treinar, use o botão <b>Quiz</b> ao lado de cada material, aqui no app.</div>`;
+const ROD_MAT = `<p class="muted">Fichas, mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
+function grupoView(g, todos) {
+  const fs = fichasDe(g), comum = todos.find(x => x.tipo === "comum"), ehC = m => comum && temPref(comum, mid(m)), souC = g.tipo === "comum", falta = faltaDe(g), st = souC ? {} : progressoDe(g).st;
+  const caiEm = m => todos.filter(x => x.tipo !== "comum" && fichasDe(x).some(f => f.m === m)).map(x => x.curto || x.nome).join(", ");
+  const bloco = (t, l) => l.length ? `<div class="card"><h2>${t}</h2>${l.map(f => matItem(f.m, souC ? (caiEm(f.m) ? "Cai em: " + caiEm(f.m) : "") : f.obs, st[mid(f.m)])).join("")}</div>` : "";
+  const ex = lista(g.extras).map(x => { const q = x.quiz && QUIZ[x.quiz], h = q ? "#quiz-" + q.id.toLowerCase() : url(x.url); return h ? `<div class="item"><div class="grow"><strong>${esc(x.t)}</strong>${x.obs ? `<div class="muted">${esc(x.obs)}</div>` : ""}<div class="row" style="margin-top:6px"><a class="btn ${q ? "main " : ""}sm" href="${esc(h)}"${q ? "" : ' target="_blank" rel="noopener"'}>${q ? "Abrir prova" : "Abrir"}</a></div></div></div>` : ""; }).join("");
+  const onde = { geral: "Vai para a ficha geral", so: "Ficha só deste concurso" };
+  return `<div class="card"><a class="btn sm" href="#materiais">‹ Todos os concursos</a><h2 style="font-size:22px;margin:14px 0 4px">${esc(g.nome)}</h2><div class="muted">${souC ? "Uma ficha por matéria. O progresso e os erros são os mesmos quando você entra por um concurso." : esc(linhaProva(g))}</div>${g.nota ? `<p style="margin:10px 0 0">${rico(g.nota)}</p>` : ""}${souC ? "" : progressoHTML(g)}</div>${souC ? "" : simCard(g)}
+  ${souC ? bloco("Fichas gerais", fs) : bloco("Matérias comuns que caem aqui", fs.filter(f => ehC(f.m))) + bloco("Só deste concurso", fs.filter(f => !ehC(f.m)))}
+  ${ex ? `<div class="card"><h2>Prova anterior e cronograma</h2>${ex}</div>` : ""}
+  ${souC ? "" : falta.length ? `<div class="card"><h2>O que ainda falta</h2><ul class="falta">${falta.map(f => `<li><strong>${esc(f.t)}</strong><div class="muted">${[onde[f.onde] || "", f.obs ? esc(f.obs) : ""].filter(Boolean).join(" · ")}</div></li>`).join("")}</ul></div>` : fs.length ? `<div class="card"><h2>O que ainda falta</h2><p style="margin:0">Nada: toda matéria deste edital já tem ficha.</p></div>` : g.solto ? `<div class="card"><p style="margin:0">Ainda sem matérias ligadas.</p></div>` : ""}`;
+}
+V.materiais = (gid) => {
+  const ord = MAT.filter(m => m && m.codigo).sort((a, b) => mid(a) < mid(b) ? -1 : 1);
+  if (!GRUPOS.length) { app.innerHTML = AVISO_MAT + `<div class="card"><h2>Materiais</h2>${ord.map(m => matItem(m, "")).join("") || `<p class="muted">Nenhum material cadastrado.</p>`}</div>` + ROD_MAT; return; }
+  const todos = gruposTodos(), g = gid && todos.find(x => x.id === gid);
+  if (g) { app.innerHTML = AVISO_MAT + grupoView(g, todos) + ROD_MAT; return; }
+  const ligados = new Set(todos.flatMap(x => fichasDe(x).map(f => f.m))), resto = ord.filter(m => !ligados.has(m));
+  app.innerHTML = AVISO_MAT + `<div class="card"><h2>Escolha um concurso</h2><div class="grupos">${todos.map(x => { const n = fichasDe(x).length, f = faltaDe(x).length, c = provaDe(x), r = x.tipo !== "comum" && n ? progressoDe(x) : null;
+    return `<a class="gbtn ${x.tipo === "comum" ? "comum" : ""}" href="#materiais-${esc(x.id)}"><span><b>${esc(x.nome)}</b><small>${x.tipo === "comum" ? n + " fichas que valem para mais de um concurso" : esc([c.data ? br(c.data) : "", c.status || ""].filter(Boolean).join(" · ")) + (n || f ? `<br>${n} ficha${n === 1 ? "" : "s"}${f ? " · falta" + (f === 1 ? "" : "m") + " " + f + (f === 1 ? " item" : " itens") : " · completo"}` : "") + (r ? `<br>${r.ok} de ${r.n} estudada${r.n === 1 ? "" : "s"}${r.p === null ? "" : " · " + r.p + "% de acerto"}` : "")}</small>${r ? barraP(Math.round(r.ok / r.n * 100), "Fichas estudadas", r.ok === r.n) : ""}</span><i aria-hidden="true">›</i></a>`; }).join("")}</div></div>
+  ${resto.length ? `<div class="card"><h2>Guia e outros</h2>${resto.map(m => matItem(m, "")).join("")}</div>` : ""}${ROD_MAT}`;
 };
 V.backup = () => {
   app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
@@ -499,15 +667,17 @@ V.revisoes = () => {
 /* ---------- navegação ---------- */
 let view = "inicio";
 function render() {
-  document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + (view === "quiz" ? "quizzes" : view) ? "page" : "false"));
+  const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("materiais-") ? "materiais" : view;
+  document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
   if (play) return play.fim ? telaResultado() : telaQuestao();
   if (view.startsWith("quiz-")) { const q = quizPorHash(view.slice(5)); if (q) return V.quiz(q); view = "quizzes"; }
+  if (view.startsWith("materiais-")) return V.materiais(view.slice(10));
   (V[view] || V.inicio)();
 }
 function rota() {
   const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if (play) encerra();
-  const nv = TABS.includes(h) ? h : h.startsWith("quiz-") ? h : "inicio";
+  const nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") ? h : "inicio";
   if (view === "cronograma" && nv !== "cronograma") editDia = null;
   view = nv;
   render(); scrollTo({ top: 0 });
@@ -521,6 +691,7 @@ app.addEventListener("click", e => {
   const b = e.target.closest("button,a"); if (!b) return;
   const ds = b.dataset;
   if (ds.play) { const [id, modo] = ds.play.split("|"); const q = QUIZ[id]; if (!q) return; if (D.progresso[id] && !confirm("Você tem este quiz em andamento. Começar de novo e descartar o andamento?")) return; delete D.progresso[id]; abre(novaSessao(q, modo)); salvaProgresso(); return; }
+  if (ds.sim) { const [gid, m] = ds.sim.split("|"); return abrirSim(gid, m === "novo"); }
   if (ds.cont) { const q = QUIZ[ds.cont]; if (q) abre(novaSessao(q, "estudo", D.progresso[ds.cont])); return; }
   if (ds.act === "revisar") { const its = D.erros.filter(vencido).sort((a, b) => proxRev(a) < proxRev(b) ? -1 : 1).slice(0, 40).map(itemDoErro); if (its.length) abre(sessaoAvulsa("Revisão rápida", "revisao", its)); return; }
   if (ds.apaga) { if (confirm("Apagar este registro do caderno?")) { D.erros = D.erros.filter(x => x.id !== ds.apaga); salva(); render(); } return; }

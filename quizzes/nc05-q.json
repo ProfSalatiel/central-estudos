@@ -1,4 +1,5 @@
 {
+ "titulo": "Os três Poderes: Legislativo, Executivo e Judiciário (estilo CETAP)",
  "criado": "2026-12-24",
  "questoes": [
   {
@@ -161,9 +162,9 @@
    "h": "NC05-S4, art. 62 e o box roxo: confira o motivo, o prazo, a Casa em que começa a votação e os assuntos proibidos.",
    "o": [
     "São adotadas pelo Presidente da República, em caso de relevância e urgência, com força de lei.",
-    "Podem criar crimes, desde que convertidas em lei no prazo de sessenta dias.",
-    "Têm prazo de trinta dias, prorrogável por duas vezes.",
-    "Têm a votação iniciada no Senado Federal."
+    "Podem criar crimes e cominar penas, desde que convertidas em lei no prazo de sessenta dias.",
+    "Têm prazo de trinta dias, prorrogável por duas vezes, contado da publicação no Diário Oficial.",
+    "Têm a votação iniciada no Senado Federal e concluída na Câmara dos Deputados, em turno único."
    ],
    "q": "A respeito das medidas provisórias, assinale a alternativa correta.",
    "s": "NC05-S4",
@@ -258,10 +259,10 @@
    "e": "Art. 101 e parágrafo único: onze Ministros, nomeados pelo Presidente da República após aprovação da maioria absoluta do Senado. No mínimo trinta e três é o STJ (art. 104).",
    "h": "NC05-S6, tabela dos tribunais e o macete do time de futebol: quem nomeia e quem aprova?",
    "o": [
-    "quinze Ministros, eleitos pelo Congresso Nacional para mandato de oito anos",
+    "quinze Ministros, eleitos pelo Congresso Nacional para mandato de oito anos, entre cidadãos de notável saber jurídico",
     "onze Ministros, nomeados pelo Presidente da República, depois de aprovada a escolha pela maioria absoluta do Senado Federal",
-    "no mínimo, trinta e três Ministros, nomeados pelo Presidente da República",
-    "onze Ministros, escolhidos pelos próprios membros do Tribunal, com aprovação da Câmara dos Deputados"
+    "no mínimo, trinta e três Ministros, nomeados pelo Presidente da República, depois de aprovada a escolha pelo Senado Federal",
+    "onze Ministros, escolhidos pelos próprios membros do Tribunal, com aprovação da maioria absoluta da Câmara dos Deputados"
    ],
    "q": "O Supremo Tribunal Federal compõe-se de:",
    "s": "NC05-S6",
@@ -281,6 +282,5 @@
    "s": "NC05-S6",
    "t": "Legitimados da ADI"
   }
- ],
- "titulo": "Os três Poderes: Legislativo, Executivo e Judiciário (estilo CETAP)"
+ ]
 }

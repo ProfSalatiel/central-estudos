@@ -99,3 +99,10 @@ e abra `http://localhost:8000`.
 ## Privacidade
 
 Nada é enviado para servidor nenhum. Tentativas, caderno de erros, revisões e treinos ficam no navegador de cada pessoa. Limpar os dados do navegador apaga tudo, por isso existe a aba Backup.
+
+## Materiais por concurso e simulado
+
+- `concursos.json`: lista de provas (`id`, `nome`, `banca`, `data`, `status`). A mais próxima aparece na contagem do Início.
+- `grupos.json`: um grupo por concurso. Campos: `nome`, `curto`, `concursos` (ids de `concursos.json`), `prefixos` (ex.: `["MG"]`), `materias` (`[{id, obs, secoes, menos}]`), `falta`, `extras` (prova anterior e cronograma, com `quiz` ou `url`), `nota` e `simulado`.
+- `simulado`: `questoes`, `tempo`, `minq`, `alternativas`, `total`, `minimo`, `blocos` (`[{nome, n, pts, de:[{f:["MG04"], n}]}]`), `pular` (`["NC03-Q:11"]`), `avisos`, `como`, `fonte`. Bloco sem questões fica de fora e o simulado aparece como parcial.
+- O progresso por concurso e os simulados feitos ficam só no aparelho de cada pessoa.

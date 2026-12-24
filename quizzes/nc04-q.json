@@ -1,4 +1,5 @@
 {
+ "titulo": "NC04-Q | Direito Administrativo: organização, poderes, atos, agentes, responsabilidade, improbidade e processo",
  "criado": "2026-12-23",
  "questoes": [
   {
@@ -186,11 +187,11 @@
    "e": "O STF exige lei, entidade da Administração indireta, capital majoritariamente público, prestação exclusiva de serviço público próprio do Estado e ausência de concorrência.",
    "h": "São requisitos somados, não um só. ENTENDA da S3.",
    "o": [
-    "explorar atividade econômica em concorrência com o mercado e tiver ações em bolsa.",
-    "integrar a Administração indireta, ter capital social majoritariamente público e prestar exclusivamente serviço público próprio do Estado, em regime não concorrencial.",
-    "for concessionária privada vencedora de licitação, com contrato superior a cinco anos.",
-    "integrar a Administração indireta, qualquer que seja a composição do seu capital social.",
-    "for organização da sociedade civil sem fins lucrativos com termo de fomento."
+    "explorar atividade econômica em concorrência com o mercado, com ações em bolsa e capital social majoritariamente privado.",
+    "integrar a Administração indireta, tiver capital majoritariamente público e prestar só serviço público próprio do Estado, sem concorrência.",
+    "for concessionária privada vencedora de licitação, com contrato superior a cinco anos e fiscalização permanente do poder concedente.",
+    "integrar a Administração indireta, qualquer que seja a composição do seu capital social, ainda que atue em regime de concorrência com o mercado.",
+    "for organização da sociedade civil sem fins lucrativos, com termo de fomento em vigor e contas aprovadas pelo Tribunal de Contas."
    ],
    "q": "Conforme a tese do STF no Tema 532, a delegação do poder de polícia a pessoa jurídica de direito privado é constitucional quando feita por meio de lei e a entidade:",
    "s": "NC04-S3",
@@ -201,11 +202,11 @@
    "e": "No Tema 472, o STF decidiu que é constitucional atribuir às guardas o poder de polícia de trânsito, inclusive para impor as sanções administrativas legalmente previstas.",
    "h": "Lembre a tese do Tema 472 no ENTENDA da S3.",
    "o": [
-    "inconstitucional, pois a fiscalização de trânsito é exclusiva da Polícia Militar.",
-    "inconstitucional, pois a guarda só pode proteger bens, serviços e instalações, sem aplicar sanção.",
+    "inconstitucional, pois a fiscalização de trânsito nas vias urbanas é exclusiva da Polícia Militar e do Detran.",
+    "inconstitucional, pois a guarda só pode proteger bens, serviços e instalações do Município, sem aplicar nenhuma sanção a particulares.",
     "constitucional, pois a guarda pode exercer poder de polícia de trânsito, inclusive com sanções administrativas previstas em lei.",
-    "constitucional apenas em rodovias estaduais, mediante convênio.",
-    "constitucional apenas se houver ordem judicial para cada autuação."
+    "constitucional, desde que a infração ocorra em rodovia estadual e haja convênio com o órgão de trânsito do Estado.",
+    "constitucional, desde que haja ordem judicial para cada autuação ou a presença de um policial militar no local."
    ],
    "q": "Um guarda municipal, com base em lei do Município, aplica multa a um motorista estacionado em local proibido. À luz da jurisprudência do STF, essa atuação é:",
    "s": "NC04-S3",
@@ -231,11 +232,11 @@
    "e": "Ilegalidade leva ao dever de anular; conveniência ou oportunidade, à faculdade de revogar. Os direitos adquiridos são respeitados.",
    "h": "Atenção aos verbos \"deve\" e \"pode\" na lei seca da S4.",
    "o": [
-    "deve revogar seus atos eivados de vício de legalidade e pode anulá-los por conveniência ou oportunidade.",
-    "deve anular seus atos ilegais e pode revogá-los, ainda que atinja direitos adquiridos.",
-    "pode anular seus atos inconvenientes e deve revogar os ilegais, respeitados os direitos adquiridos.",
+    "deve revogar seus atos eivados de vício de legalidade e pode anulá-los por conveniência ou oportunidade, respeitados os direitos adquiridos.",
+    "deve anular seus atos eivados de vício de legalidade e pode revogá-los por conveniência ou oportunidade, ainda que atinja direitos adquiridos.",
+    "pode anular seus atos inconvenientes ou inoportunos e deve revogar os ilegais, respeitados, nos dois casos, os direitos adquiridos.",
     "deve anular seus atos eivados de vício de legalidade e pode revogá-los por conveniência ou oportunidade, respeitados os direitos adquiridos.",
-    "pode anular ou revogar seus atos somente depois de autorização judicial."
+    "pode anular ou revogar seus atos, por ilegalidade ou por conveniência, somente depois de autorização do Poder Judiciário."
    ],
    "q": "De acordo com o art. 53 da Lei 9.784/1999, a Administração:",
    "s": "NC04-S4",
@@ -261,10 +262,10 @@
    "e": "O controle judicial é de legalidade, por isso cabe anular. Revogar depende de conveniência e oportunidade, juízo que é só da Administração que praticou o ato.",
    "h": "Compare quem faz a anulação e quem faz a revogação na tabela da S4.",
    "o": [
-    "pode revogá-los, desde que indenize a Administração.",
-    "pode revogá-los por conveniência, mas não pode anulá-los.",
-    "pode anulá-los e revogá-los livremente.",
-    "não pode anulá-los nem quando forem ilegais.",
+    "pode revogá-los por conveniência, desde que indenize a Administração.",
+    "pode revogá-los por conveniência, mas não pode anulá-los por ilegalidade.",
+    "pode anulá-los por ilegalidade e também revogá-los por conveniência.",
+    "não pode anulá-los nem revogá-los, ainda que sejam manifestamente ilegais.",
     "pode anulá-los por ilegalidade, mas não pode revogá-los por conveniência."
    ],
    "q": "A respeito da extinção dos atos administrativos de outro Poder, o Judiciário, no exercício da função jurisdicional:",
@@ -351,11 +352,11 @@
    "e": "Mesário e jurado são agentes honoríficos, espécie de particulares em colaboração. Exercem função pública sem cargo nem emprego.",
    "h": "Quem é chamado a prestar serviço cívico, sem cargo? Tabela da S5.",
    "o": [
-    "agente político em exercício de mandato.",
-    "empregado público por prazo determinado.",
+    "agente político, investido em mandato temporário pela Justiça Eleitoral.",
+    "empregado público, contratado por prazo determinado pela Justiça Eleitoral.",
     "particular em colaboração com o poder público, na modalidade honorífica.",
-    "terceiro sem nenhuma função pública.",
-    "servidor público estatutário temporário."
+    "terceiro voluntário, que não exerce nenhuma função pública na eleição.",
+    "servidor público estatutário, nomeado em caráter temporário pelo juiz."
    ],
    "q": "O cidadão convocado para atuar como mesário em uma eleição é classificado pela doutrina como:",
    "s": "NC04-S5",
@@ -363,14 +364,14 @@
   },
   {
    "c": 2,
-   "e": "As esferas são independentes. Só a absolvição que nega o fato ou a autoria repercute na esfera administrativa.",
+   "e": "As esferas são independentes. Repercute na esfera administrativa a absolvição que nega o fato ou a autoria, ou que reconhece excludente de ilicitude, como a legítima defesa. A falta de provas não.",
    "h": "NC04-S5: qual foi o fundamento da absolvição penal? Compare com a PEGADINHA.",
    "o": [
-    "a demissão deve ser anulada, pois toda absolvição criminal vincula a Administração.",
-    "a demissão é nula, porque o processo disciplinar deveria aguardar o criminal.",
+    "a demissão deve ser anulada, pois toda absolvição criminal, qualquer que seja o motivo, vincula a Administração.",
+    "a demissão é nula, porque o processo disciplinar deveria aguardar o trânsito em julgado do processo criminal.",
     "a demissão pode ser mantida, pois a absolvição por falta de provas não vincula a esfera administrativa.",
-    "a demissão só vale se o servidor também for condenado em ação civil.",
-    "a demissão deve ser convertida em exoneração a pedido."
+    "a demissão só vale se o servidor também for condenado em ação civil de reparação do dano ao erário.",
+    "a demissão deve ser convertida em exoneração a pedido, pois não houve condenação na esfera penal."
    ],
    "q": "Um servidor foi demitido em processo disciplinar por apropriar-se de equipamento público. Depois, foi absolvido no processo criminal por falta de provas. Nessa situação:",
    "s": "NC04-S5",
@@ -486,11 +487,11 @@
    "e": "O art. 23 fixa oito anos contados do fato. O STF derrubou a retomada pela metade, prevista no § 5º, e fixou teto de vinte anos.",
    "h": "Veja o art. 23 e a primeira linha da tabela \"Texto da lei x decisão do STF\". S7.",
    "o": [
-    "a ação prescreve em oito anos da ciência do fato pelo Ministério Público, sem interrupção.",
-    "a ação é imprescritível em relação a todas as sanções.",
-    "a ação prescreve em oito anos do fato, e o prazo interrompido recomeça sempre pela metade.",
+    "a ação prescreve em oito anos da ciência do fato pelo Ministério Público, e o prazo não se interrompe em nenhum caso.",
+    "a ação é imprescritível em relação a todas as sanções, desde que o ato tenha causado dano ao erário.",
+    "a ação prescreve em oito anos do fato, e o prazo interrompido recomeça pela metade, observado o teto de vinte anos.",
     "a ação prescreve em oito anos do fato, e o prazo interrompido recomeça por inteiro, observado o teto de vinte anos.",
-    "a ação prescreve em cinco anos do fim do mandato, e o prazo interrompido recomeça pela metade."
+    "a ação prescreve em cinco anos do fim do mandato, e o prazo interrompido recomeça pela metade, sem nenhum teto."
    ],
    "q": "Sobre a prescrição da ação de improbidade, segundo o entendimento do STF no julgamento das ADIs 7156 e 7236, concluído em 2026:",
    "s": "NC04-S7",
@@ -546,11 +547,11 @@
    "e": "O art. 15 só permite a avocação em caráter excepcional, temporário e por motivos relevantes devidamente justificados.",
    "h": "Quatro exigências aparecem na lei seca do art. 15. S8.",
    "o": [
-    "temporária e livre, sem necessidade de justificativa.",
-    "permitida também em relação a órgão de hierarquia superior.",
-    "vedada em qualquer hipótese.",
+    "temporária e livre, a critério do superior, sem necessidade de justificativa.",
+    "permitida também em relação a órgão de hierarquia superior, se justificada.",
+    "vedada em qualquer hipótese, mesmo por motivos relevantes e justificados.",
     "temporária e excepcional, por motivos relevantes devidamente justificados.",
-    "permanente, dependendo apenas da vontade do superior."
+    "permanente, dependendo apenas da vontade do superior, sem prazo definido."
    ],
    "q": "Conforme o art. 15 da Lei 9.784/1999, a avocação de competência atribuída a órgão hierarquicamente inferior é:",
    "s": "NC04-S8",
@@ -601,6 +602,5 @@
    "s": "NC04-S8",
    "t": "Impedimento x suspeição"
   }
- ],
- "titulo": "NC04-Q | Direito Administrativo: organização, poderes, atos, agentes, responsabilidade, improbidade e processo"
+ ]
 }

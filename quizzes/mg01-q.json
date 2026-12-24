@@ -1,6 +1,7 @@
 {
- "atualizado": "2026-12-24",
+ "titulo": "Estatuto Geral das Guardas Municipais - Lei 13.022/2014 (estilo CETAP)",
  "criado": "2026-12-21",
+ "atualizado": "2026-12-24",
  "questoes": [
   {
    "c": 3,
@@ -49,10 +50,10 @@
    "e": "A guarda encaminha o autor ao delegado de polícia e preserva o local do crime. Investigar e lavrar o auto é atribuição da polícia judiciária.",
    "h": "MG01-S2, grupo \"Emergência e flagrante\". A guarda investiga?",
    "o": [
-    "instaurar o inquérito policial e ouvir as testemunhas",
+    "instaurar o inquérito policial, ouvir as testemunhas e remeter os autos ao delegado de polícia, sempre que necessário",
     "encaminhar ao delegado de polícia o autor da infração, preservando o local do crime, quando possível e sempre que necessário",
-    "lavrar o auto de prisão em flagrante e comunicar o juiz em 24 horas",
-    "liberar o autor mediante termo circunstanciado lavrado pelo próprio guarda"
+    "lavrar o auto de prisão em flagrante, preservando o local do crime, e comunicar a prisão ao juiz competente no prazo de 24 horas",
+    "liberar o autor da infração mediante termo circunstanciado lavrado pelo próprio guarda, quando o crime for de menor potencial ofensivo"
    ],
    "q": "Diante de flagrante delito, compete à guarda municipal, nos termos do art. 5º, XIV, da Lei nº 13.022/2014:",
    "s": "MG01-S2",
@@ -92,9 +93,9 @@
    "h": "MG01-S4: compare a lista do art. 10 com o que o edital de Marituba exige a mais. De onde vêm os requisitos extras?",
    "o": [
     "nível médio completo de escolaridade",
-    "idade mínima de 18 anos",
+    "idade mínima de 18 (dezoito) anos",
     "aptidão física, mental e psicológica",
-    "Carteira Nacional de Habilitação na categoria B"
+    "carteira de habilitação na categoria B"
    ],
    "q": "Entre os requisitos básicos para investidura em cargo público na guarda municipal, previstos no art. 10 da Lei nº 13.022/2014, NÃO se inclui:",
    "s": "MG01-S4",
@@ -130,13 +131,13 @@
   },
   {
    "c": 2,
-   "e": "Art. 17: linha 153. O uniforme é preferencialmente azul-marinho; a cela isolada vale antes da condenação definitiva; guarda civil metropolitana é denominação consagrada permitida; a lei vigorou na data da publicação.",
+   "e": "Art. 17: linha 153. O uniforme é preferencialmente azul-marinho (art. 21); a cela separada vale antes da condenação definitiva (art. 18); a lei vigorou na data da publicação (art. 23), e o prazo de adaptação das guardas era de 2 anos (art. 22).",
    "h": "MG01-S6, tabela dos arts. 17 a 23 e o art. 18. Procure as palavras trocadas.",
    "o": [
-    "As guardas municipais utilizarão uniforme obrigatoriamente na cor azul-marinho.",
-    "Ao guarda municipal condenado definitivamente é assegurada prisão em sala de Estado-Maior.",
-    "A Anatel destinará linha telefônica de número 153 e faixa exclusiva de frequência de rádio aos Municípios que possuam guarda municipal.",
-    "A lei entrou em vigor 90 dias após a data de sua publicação."
+    "As guardas municipais utilizarão uniforme e equipamentos padronizados, obrigatoriamente na cor azul-marinho.",
+    "Ao guarda municipal, mesmo depois da condenação definitiva, é assegurado o recolhimento em cela separada dos demais presos.",
+    "A Anatel destinará a linha telefônica 153 e faixa exclusiva de rádio aos Municípios que possuam guarda municipal.",
+    "A lei entrou em vigor 90 dias após a sua publicação, prazo dado aos Municípios para a adaptação de suas guardas."
    ],
    "q": "De acordo com a Lei nº 13.022/2014, assinale a alternativa correta.",
    "s": "MG01-S6",
@@ -189,9 +190,9 @@
    "e": "Art. 3º, IV: compromisso com a evolução social da comunidade. A lei não traz princípios militares nem repressivos.",
    "h": "MG01-S1, art. 3º: são cinco incisos; nenhum tem origem militar.",
    "o": [
-    "hierarquia e disciplina militares",
-    "repressão qualificada da criminalidade",
-    "policiamento ostensivo estadual",
+    "hierarquia e disciplina próprias das instituições militares",
+    "repressão qualificada da criminalidade organizada",
+    "policiamento ostensivo em apoio à polícia estadual",
     "compromisso com a evolução social da comunidade"
    ],
    "q": "Constitui princípio mínimo de atuação das guardas municipais, nos termos do art. 3º da Lei nº 13.022/2014:",
@@ -203,10 +204,10 @@
    "e": "Art. 5º, VI: vias e logradouros municipais, nos termos do CTB (Lei 9.503/97), ou de forma concorrente, mediante convênio com órgão de trânsito estadual ou municipal.",
    "h": "MG01-S2, art. 5º, VI: onde a guarda atua no trânsito e qual instrumento permite a atuação concorrente?",
    "o": [
-    "em todas as rodovias estaduais e federais que cortam o Município",
+    "nas rodovias estaduais e federais que cortam o Município, nos termos do CTB, ou de forma concorrente, mediante convênio com o Detran",
     "nas vias e logradouros municipais, nos termos do CTB, ou de forma concorrente, mediante convênio com órgão de trânsito estadual ou municipal",
-    "somente mediante autorização prévia da Polícia Rodoviária Federal",
-    "em qualquer via do Estado, independentemente de convênio"
+    "nas vias e logradouros municipais, somente mediante autorização prévia da Polícia Rodoviária Federal ou do órgão de trânsito estadual",
+    "em qualquer via do Estado, nos termos do CTB, de forma concorrente com a Polícia Militar, independentemente de convênio com órgão de trânsito"
    ],
    "q": "Quanto ao trânsito, compete às guardas municipais exercer as competências que lhes forem conferidas:",
    "s": "MG01-S2",
@@ -217,10 +218,10 @@
    "e": "Art. 5º, XVIII: unidades de ensino municipal, para colaborar com a implantação da cultura de paz na comunidade local.",
    "h": "MG01-S2, art. 5º, XVIII: de qual rede de ensino e com que objetivo?",
    "o": [
-    "estaduais e federais",
+    "estaduais e federais, de forma a colaborar com a redução da evasão escolar no Município",
     "municipais, de forma a colaborar com a implantação da cultura de paz na comunidade local",
-    "de qualquer esfera, com poder de revista pessoal dos alunos",
-    "municipais, com policiamento ostensivo dentro das salas de aula"
+    "de qualquer esfera, com poder de revista pessoal dos alunos na entrada e na saída das aulas",
+    "municipais, com policiamento ostensivo permanente dentro das salas de aula e dos pátios"
    ],
    "q": "Na segurança escolar, compete à guarda municipal atuar mediante ações preventivas, zelando pelo entorno e participando de ações educativas com o corpo discente e docente das unidades de ensino:",
    "s": "MG01-S2",
@@ -232,11 +233,11 @@
    "h": "MG01-S2, art. 5º, XVII. A guarda faz polícia judiciária?",
    "o": [
     "na segurança de grandes eventos e na proteção de autoridades e dignitários",
-    "no cumprimento de mandados de prisão expedidos pelo juiz",
-    "na investigação de crimes contra a administração pública",
-    "na custódia de presos condenados"
+    "no cumprimento de mandados de prisão e de busca expedidos pelo juiz da comarca",
+    "na investigação de crimes contra a administração pública e contra o patrimônio",
+    "na custódia e na escolta de presos condenados recolhidos em presídios"
    ],
-   "q": "Entre as competências específicas da guarda municipal está auxiliar:",
+   "q": "Entre as competências específicas previstas no art. 5º da Lei nº 13.022/2014, está auxiliar:",
    "s": "MG01-S2",
    "t": "Competências específicas"
   },
@@ -329,10 +330,10 @@
    "e": "Parágrafo único do art. 7º: preserva-se o efetivo existente, que será ajustado à variação populacional nos termos de lei municipal.",
    "h": "MG01-S3, parágrafo único do art. 7º: a lei protege o efetivo que já existe?",
    "o": [
-    "o efetivo seja reduzido imediatamente ao novo limite",
-    "os guardas excedentes sejam exonerados",
-    "é garantida a preservação do efetivo existente, que deverá ser ajustado à variação populacional nos termos de lei municipal",
-    "o excedente seja transferido para a Polícia Militar"
+    "o efetivo seja reduzido de imediato ao novo limite, com a dispensa dos guardas mais novos no cargo",
+    "os guardas excedentes sejam exonerados, com indenização, no prazo de um ano da publicação do censo",
+    "seja preservado o efetivo existente, a ser ajustado à variação populacional nos termos de lei municipal",
+    "o efetivo excedente seja transferido para a Polícia Militar do Estado, mediante convênio de cooperação"
    ],
    "q": "Se houver redução da população do Município apontada em censo ou estimativa oficial do IBGE, a Lei nº 13.022/2014 determina que:",
    "s": "MG01-S3",
@@ -344,9 +345,9 @@
    "h": "MG01-S3, art. 9º.",
    "o": [
     "carreira única e plano de cargos e salários, conforme disposto em lei municipal",
-    "carreiras múltiplas, definidas por decreto do prefeito",
-    "quadro temporário contratado por prazo determinado",
-    "cargos em comissão de livre nomeação"
+    "carreiras múltiplas, com plano de cargos próprio, conforme decreto do prefeito",
+    "quadro temporário, contratado por prazo determinado, conforme processo seletivo",
+    "cargos em comissão, de livre nomeação e exoneração, conforme portaria do comando da guarda"
    ],
    "q": "Conforme o art. 9º da Lei nº 13.022/2014, a guarda municipal é formada por servidores públicos integrantes de:",
    "s": "MG01-S3",
@@ -371,10 +372,10 @@
    "e": "Art. 10, VII: investigação social e certidões do Judiciário estadual, federal e distrital.",
    "h": "MG01-S4, art. 10, VII: dois meios de comprovação.",
    "o": [
-    "declaração assinada pelo próprio candidato",
+    "declaração assinada pelo próprio candidato, com firma reconhecida, e duas cartas de recomendação",
     "investigação social e certidões expedidas perante o Poder Judiciário estadual, federal e distrital",
-    "atestado emitido pelo prefeito",
-    "certidão da Câmara Municipal"
+    "atestado de bons antecedentes emitido pelo prefeito e certidão negativa de débitos municipais",
+    "entrevista com a banca do concurso e certidões expedidas pela Câmara Municipal e pelo cartório eleitoral"
    ],
    "q": "Entre os requisitos do art. 10, a idoneidade moral deve ser comprovada por:",
    "s": "MG01-S4",
@@ -385,9 +386,9 @@
    "e": "Art. 11, parágrafo único: matriz curricular nacional da Senasp, do Ministério da Justiça.",
    "h": "MG01-S4, parágrafo único do art. 11.",
    "o": [
-    "pelo Ministério da Defesa",
-    "pelo Conselho Nacional de Justiça",
-    "pelas Polícias Militares dos Estados",
+    "pela Escola Superior de Guerra, instituição vinculada ao Ministério da Defesa",
+    "pelo Conselho Nacional de Justiça, em conjunto com os Tribunais de Justiça dos Estados",
+    "pelo Conselho Nacional de Comandantes-Gerais das Polícias Militares dos Estados",
     "pela Secretaria Nacional de Segurança Pública (Senasp) do Ministério da Justiça"
    ],
    "q": "Para a capacitação específica exigida dos guardas municipais, poderá ser adaptada a matriz curricular nacional para formação em segurança pública elaborada:",
@@ -413,10 +414,10 @@
    "e": "§ 2º: no conselho gestor é assegurada a participação dos Municípios conveniados. § 3º: não pode ser o mesmo órgão de formação das forças militares.",
    "h": "MG01-S4, art. 12, §§ 2º e 3º.",
    "o": [
-    "Pode ser o mesmo destinado à formação das forças militares.",
+    "Pode ser o mesmo destinado a formação, treinamento ou aperfeiçoamento de forças militares.",
     "Em seu conselho gestor deve ser assegurada a participação dos Municípios conveniados.",
-    "É subordinado à corregedoria da guarda.",
-    "Substitui obrigatoriamente o órgão municipal já existente."
+    "É subordinado à corregedoria da guarda municipal do Município conveniado mais populoso.",
+    "Substitui obrigatoriamente o órgão de formação já existente nos Municípios conveniados."
    ],
    "q": "O Estado poderá, mediante convênio com os Municípios interessados, manter órgão de formação e aperfeiçoamento centralizado. Sobre esse órgão, é correto afirmar:",
    "s": "MG01-S4",
@@ -497,10 +498,10 @@
    "e": "Art. 16, parágrafo único: restrição médica, decisão judicial ou justificativa do dirigente. O caput autoriza o porte conforme previsto em lei.",
    "h": "MG01-S6, art. 16: são três hipóteses de suspensão.",
    "o": [
-    "férias regulamentares",
-    "pedido de qualquer cidadão à ouvidoria",
+    "férias regulamentares, licença para tratar de interesses particulares ou cessão a outro órgão",
+    "pedido de qualquer cidadão à ouvidoria, abertura de sindicância ou recomendação da Câmara Municipal",
     "restrição médica, decisão judicial ou justificativa da adoção da medida pelo respectivo dirigente",
-    "término do estágio probatório"
+    "término do estágio probatório, mudança de função ou remoção do guarda para outra unidade"
    ],
    "q": "Segundo o parágrafo único do art. 16, suspende-se o direito ao porte de arma de fogo do guarda municipal em razão de:",
    "s": "MG01-S6",
@@ -539,10 +540,10 @@
    "e": "Art. 20: Conselho Nacional de Segurança Pública, Conselho Nacional das Guardas Municipais e, no interesse dos Municípios, Conselho Nacional de Secretários e Gestores Municipais de Segurança Pública.",
    "h": "MG01-S6, art. 20: quais conselhos são ligados à segurança pública e às guardas?",
    "o": [
-    "Conselho Nacional de Justiça",
+    "Conselho Nacional de Justiça e no Conselho Nacional de Política Criminal e Penitenciária",
     "Conselho Nacional de Segurança Pública e no Conselho Nacional das Guardas Municipais",
-    "Conselho de Defesa Nacional",
-    "Conselho Nacional do Ministério Público"
+    "Conselho de Defesa Nacional e no Conselho da República, com direito a voz e a voto",
+    "Conselho Nacional do Ministério Público e no Conselho Nacional de Trânsito (Contran)"
    ],
    "q": "A Lei nº 13.022/2014 reconhece a representatividade das guardas municipais no:",
    "s": "MG01-S6",
@@ -562,6 +563,5 @@
    "s": "MG01-S6",
    "t": "Disposições finais"
   }
- ],
- "titulo": "Estatuto Geral das Guardas Municipais - Lei 13.022/2014 (estilo CETAP)"
+ ]
 }

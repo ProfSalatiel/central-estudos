@@ -1,0 +1,29 @@
+[
+ {
+  "id": "iss-belem",
+  "nome": "ISS Belém (Auditor Fiscal)",
+  "banca": "a definir",
+  "data": "",
+  "status": "sem edital"
+ },
+ {
+  "id": "marituba-gcm",
+  "nome": "Guarda Municipal de Marituba",
+  "banca": "CETAP",
+  "data": "2027-02-14"
+ },
+ {
+  "id": "marituba-taf",
+  "nome": "Marituba: TAF",
+  "banca": "CETAP",
+  "data": "2027-03-20",
+  "status": "20 e 21/03"
+ },
+ {
+  "id": "receita-federal",
+  "nome": "Receita Federal (Analista-Tributário)",
+  "banca": "FGV",
+  "data": "2027-03-21",
+  "status": "inscrições até 04/02"
+ }
+]

@@ -1,4 +1,5 @@
 {
+ "titulo": "Matemática e Raciocínio Lógico (estilo CETAP e FGV)",
  "criado": "2026-12-23",
  "questoes": [
   {
@@ -601,6 +602,5 @@
    "s": "NC08-S10",
    "t": "Operações com conjuntos"
   }
- ],
- "titulo": "Matemática e Raciocínio Lógico (estilo CETAP e FGV)"
+ ]
 }

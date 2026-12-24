@@ -1,4 +1,5 @@
 {
+ "titulo": "Constituição Federal: direitos fundamentais, Municípios, Administração Pública e segurança pública (estilo CETAP e FGV)",
  "criado": "2026-12-23",
  "questoes": [
   {
@@ -21,11 +22,11 @@
    "e": "Flagrante, desastre e socorro: a qualquer hora. Ordem judicial: só durante o dia.",
    "h": "NC03-S1, art. 5º, XI: qual das hipóteses tem restrição de horário?",
    "o": [
-    "somente em caso de desastre, mediante ordem do Prefeito",
-    "a qualquer hora, por determinação judicial",
-    "apenas com autorização escrita do delegado de polícia",
+    "em caso de desastre, mediante ordem do Prefeito, e para prestar socorro apenas durante o dia",
+    "por determinação judicial, a qualquer hora, e em caso de flagrante delito apenas durante o dia",
+    "com autorização escrita do delegado de polícia, a qualquer hora, desde que haja suspeita de crime",
     "em caso de flagrante delito, a qualquer hora, e por determinação judicial apenas durante o dia",
-    "somente durante o dia, em qualquer hipótese"
+    "em qualquer das hipóteses constitucionais, inclusive flagrante e desastre, somente durante o dia"
    ],
    "q": "Uma equipe da guarda municipal precisa entrar em uma casa sem o consentimento do morador. De acordo com o art. 5º, XI, da CF, isso é possível:",
    "s": "NC03-S1",
@@ -36,10 +37,10 @@
    "e": "\"independentemente de autorização ... sendo apenas exigido prévio aviso à autoridade competente\".",
    "h": "NC03-S1, art. 5º, XVI: aviso ou autorização?",
    "o": [
-    "dependem de autorização judicial",
-    "dependem de autorização prévia da Prefeitura",
-    "só podem reunir-se em locais fechados",
-    "podem reunir-se armados, desde que de forma pacífica",
+    "dependem de autorização judicial, a ser pedida com antecedência, sempre que a reunião for em local aberto ao público",
+    "dependem de autorização prévia da Prefeitura, que pode negá-la se houver outro evento marcado para o mesmo local",
+    "só podem reunir-se em locais fechados, já que o uso de praças e ruas é reservado aos eventos oficiais do Município",
+    "podem reunir-se armados, desde que de forma pacífica e com prévio aviso à autoridade competente da área de segurança pública",
     "precisam apenas dar prévio aviso à autoridade competente, sem frustrar reunião anteriormente convocada para o mesmo local"
    ],
    "q": "Moradores querem fazer uma manifestação pacífica na praça central de Marituba. Conforme a Constituição, eles:",
@@ -66,11 +67,11 @@
    "e": "Racismo (XLII) e ação de grupos armados (XLIV) são imprescritíveis. Tortura, tráfico, terrorismo e hediondos (XLIII) são inafiançáveis e insuscetíveis de graça ou anistia, mas prescrevem.",
    "h": "NC03-S1: lembre o macete RAÇÃO.",
    "o": [
-    "a tortura e o terrorismo",
+    "a tortura, o terrorismo e a ação de grupos armados, civis ou militares, contra a ordem constitucional",
     "a prática do racismo e a ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado Democrático",
-    "todos os crimes hediondos",
-    "o tráfico ilícito de entorpecentes e os crimes hediondos",
-    "a tortura e a ação de grupos armados"
+    "todos os crimes hediondos e os equiparados, como a tortura, o tráfico ilícito de entorpecentes e o terrorismo",
+    "a prática do racismo e o tráfico ilícito de entorpecentes e drogas afins, quando praticado por organização criminosa armada",
+    "a tortura e a prática do racismo, quando resultarem em morte ou em lesão corporal grave da vítima"
    ],
    "q": "De acordo com o art. 5º da Constituição, constituem crimes inafiançáveis e imprescritíveis:",
    "s": "NC03-S1",
@@ -81,11 +82,11 @@
    "e": "Texto literal: \"comunicados imediatamente ao juiz competente e à família do preso ou à pessoa por ele indicada\".",
    "h": "NC03-S1, art. 5º, LXII: prazo e dois destinatários.",
    "o": [
-    "imediatamente ao delegado de polícia e ao advogado do preso",
-    "imediatamente ao Ministério Público e à família do preso",
+    "imediatamente ao delegado de polícia e ao advogado do preso ou à pessoa por ele indicada",
+    "imediatamente ao Ministério Público e à família do preso ou ao seu advogado",
     "imediatamente ao juiz competente e à família do preso ou à pessoa por ele indicada",
-    "em até 48 horas ao juiz competente",
-    "em até 24 horas ao Ministério Público e à Defensoria Pública"
+    "em até 48 horas ao juiz competente e à família do preso ou à pessoa por ele indicada",
+    "em até 24 horas ao Ministério Público, à Defensoria Pública e à família do preso"
    ],
    "q": "Conforme o art. 5º, LXII, a prisão de qualquer pessoa e o local onde se encontre serão comunicados:",
    "s": "NC03-S1",
@@ -96,11 +97,11 @@
    "e": "Nato nunca é extraditado; naturalizado, nas duas hipóteses do LI. Estrangeiro não é extraditado por crime político ou de opinião (LII).",
    "h": "NC03-S1, art. 5º, LI e LII.",
    "o": [
-    "o estrangeiro pode ser extraditado por crime político",
-    "o brasileiro nato pode ser extraditado em caso de tráfico ilícito de entorpecentes",
-    "o naturalizado nunca pode ser extraditado",
-    "a extradição de estrangeiro por crime de opinião é permitida mediante decisão do STF",
-    "nenhum brasileiro será extraditado, salvo o naturalizado, em caso de crime comum praticado antes da naturalização ou de comprovado envolvimento em tráfico ilícito de entorpecentes"
+    "o estrangeiro pode ser extraditado por crime político, desde que haja tratado com o país que pede a extradição e decisão favorável do STF",
+    "o brasileiro nato pode ser extraditado, na forma da lei, em caso de crime comum ou de comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins",
+    "o brasileiro naturalizado nunca pode ser extraditado, ainda que tenha praticado crime comum antes da naturalização",
+    "o estrangeiro pode ser extraditado por crime de opinião, mas não por crime político, mediante decisão do Supremo Tribunal Federal",
+    "nenhum brasileiro será extraditado, salvo o naturalizado, por crime comum anterior à naturalização ou comprovado envolvimento em tráfico de drogas"
    ],
    "q": "Sobre a extradição, a Constituição estabelece que:",
    "s": "NC03-S1",
@@ -246,11 +247,11 @@
    "e": "Facultativos: analfabetos, maiores de 70 e maiores de 16 e menores de 18. Estrangeiros e conscritos não podem alistar-se.",
    "h": "NC03-S4, art. 14, § 1º, II.",
    "o": [
-    "os estrangeiros residentes há mais de quinze anos",
+    "os estrangeiros residentes há mais de quinze anos, os analfabetos e os maiores de setenta anos",
     "os analfabetos, os maiores de setenta anos e os maiores de dezesseis e menores de dezoito anos",
-    "os analfabetos e os maiores de sessenta e cinco anos",
-    "os maiores de sessenta anos e os conscritos",
-    "os maiores de dezoito anos que residam no exterior"
+    "os analfabetos, os maiores de sessenta e cinco anos e os maiores de dezesseis e menores de dezoito anos",
+    "os conscritos, os maiores de sessenta anos e os maiores de dezesseis e menores de dezoito anos",
+    "os analfabetos, os maiores de setenta anos e os maiores de dezesseis e menores de vinte e um anos"
    ],
    "q": "O alistamento eleitoral e o voto são facultativos para:",
    "s": "NC03-S4",
@@ -306,11 +307,11 @@
    "e": "Art. 29, XIII: 5% do eleitorado. Prefeito: julgado pelo TJ; posse em 1º de janeiro; segundo turno com mais de 200 mil eleitores; inviolabilidade do Vereador na circunscrição do Município.",
    "h": "NC03-S5: tabela de números dos Municípios.",
    "o": [
-    "a posse do Prefeito ocorre no dia 1º de fevereiro do ano seguinte ao da eleição",
-    "os Vereadores têm inviolabilidade por suas opiniões, palavras e votos em todo o território nacional",
-    "a iniciativa popular de projetos de lei de interesse específico do Município exige manifestação de, pelo menos, cinco por cento do eleitorado",
-    "o Prefeito será julgado perante o Superior Tribunal de Justiça",
-    "o segundo turno para Prefeito ocorre nos Municípios com mais de duzentos mil habitantes"
+    "a posse do Prefeito e do Vice-Prefeito ocorre no dia 1º de fevereiro do ano subsequente ao da eleição",
+    "os Vereadores têm inviolabilidade por suas opiniões, palavras e votos, no exercício do mandato, em todo o território nacional",
+    "a iniciativa popular de leis de interesse específico do Município exige manifestação de, pelo menos, cinco por cento do eleitorado",
+    "o Prefeito será julgado perante o Superior Tribunal de Justiça nos crimes comuns e perante o Tribunal de Justiça nos de responsabilidade",
+    "o segundo turno para Prefeito ocorre nos Municípios com mais de duzentos mil habitantes, se ninguém obtiver a maioria absoluta"
    ],
    "q": "De acordo com o art. 29 da Constituição, é correto afirmar que:",
    "s": "NC03-S5",
@@ -319,13 +320,13 @@
   {
    "c": 3,
    "e": "§ 2º: dois terços. Controle externo: Câmara, com auxílio dos Tribunais de Contas; interno: Executivo. Contas: 60 dias. É vedada a criação de órgãos de contas municipais (§ 4º).",
-   "h": "NC03-S5, art. 31, §§ 2º a 4º.",
+   "h": "NC03-S5, art. 31, caput e §§ 1º a 4º.",
    "o": [
-    "é permitida a criação de Tribunais de Contas Municipais por lei municipal",
-    "é exercida exclusivamente pelo Tribunal de Contas do Estado",
-    "as contas dos Municípios ficarão à disposição de qualquer contribuinte durante trinta dias, anualmente",
+    "é permitida a criação de Tribunais de Contas Municipais por lei municipal, aprovada por dois terços dos membros da Câmara",
+    "o controle externo é exercido exclusivamente pelo Tribunal de Contas do Estado, sem participação da Câmara Municipal",
+    "as contas dos Municípios ficarão, durante trinta dias, anualmente, à disposição de qualquer contribuinte, para exame e apreciação",
     "o parecer prévio sobre as contas do Prefeito só deixará de prevalecer por decisão de dois terços dos membros da Câmara Municipal",
-    "o controle interno é exercido pela Câmara Municipal"
+    "o controle interno é exercido pela Câmara Municipal, e o externo, pelos sistemas próprios do Poder Executivo Municipal"
    ],
    "q": "Sobre a fiscalização do Município (art. 31 da CF), é correto afirmar:",
    "s": "NC03-S5",
@@ -366,11 +367,11 @@
    "e": "Função de confiança: só servidor efetivo. Cargo em comissão: por servidores de carreira nos casos, condições e percentuais mínimos da lei. Ambos: direção, chefia e assessoramento.",
    "h": "NC03-S6: tabela do art. 37, inciso V.",
    "o": [
-    "as funções de confiança são exercidas exclusivamente por servidores ocupantes de cargo efetivo e, como os cargos em comissão, destinam-se apenas às atribuições de direção, chefia e assessoramento",
-    "as funções de confiança podem ser exercidas por qualquer pessoa, servidora ou não",
-    "os cargos em comissão destinam-se a quaisquer atribuições, inclusive técnicas",
-    "os cargos em comissão são preenchidos exclusivamente por servidores de carreira",
-    "as funções de confiança dependem de aprovação em concurso específico"
+    "as funções de confiança são exercidas só por servidores efetivos e, como os cargos em comissão, destinam-se apenas a direção, chefia e assessoramento",
+    "as funções de confiança podem ser exercidas por qualquer pessoa, servidora ou não, e destinam-se às atribuições de direção, chefia e assessoramento",
+    "os cargos em comissão destinam-se a quaisquer atribuições, inclusive técnicas e operacionais, desde que previstas na lei que os criou",
+    "os cargos em comissão são preenchidos exclusivamente por servidores de carreira, e as funções de confiança, por pessoas de livre escolha da autoridade",
+    "as funções de confiança dependem de aprovação em concurso específico, aberto aos servidores que já ocupem cargo efetivo no órgão"
    ],
    "q": "Conforme o art. 37, V, da CF:",
    "s": "NC03-S6",
@@ -441,13 +442,13 @@
    "e": "Três hipóteses: sentença transitada em julgado; processo administrativo com ampla defesa; avaliação periódica de desempenho, na forma de lei complementar, com ampla defesa.",
    "h": "NC03-S7, art. 41, § 1º.",
    "o": [
-    "mediante sindicância sumária, sem contraditório",
-    "mediante avaliação periódica de desempenho, na forma de lei ordinária, sem direito de defesa",
-    "por decisão do chefe do Poder Executivo, a qualquer tempo",
-    "em virtude de sentença judicial transitada em julgado, mediante processo administrativo com ampla defesa ou mediante avaliação periódica de desempenho, na forma de lei complementar",
-    "apenas por sentença judicial transitada em julgado"
+    "por sindicância sumária, por avaliação periódica de desempenho ou por decisão do chefe do Poder Executivo, dispensado o contraditório",
+    "por avaliação periódica de desempenho, na forma de lei ordinária, ou por processo administrativo sumário, sem direito de defesa",
+    "por decisão motivada do chefe do Poder Executivo, a qualquer tempo, desde que ouvido antes o órgão de controle interno",
+    "por sentença judicial transitada em julgado, por processo administrativo ou por avaliação periódica de desempenho, assegurada a ampla defesa",
+    "por sentença judicial transitada em julgado, sendo vedada a perda do cargo por processo administrativo ou por avaliação periódica de desempenho"
    ],
-   "q": "O servidor público estável só perderá o cargo:",
+   "q": "De acordo com o art. 41, § 1º, da Constituição, o servidor público estável só perderá o cargo:",
    "s": "NC03-S7",
    "t": "Perda do cargo do servidor estável"
   },
@@ -456,10 +457,10 @@
    "e": "\"ficará em disponibilidade, com remuneração proporcional ao tempo de serviço, até seu adequado aproveitamento em outro cargo\".",
    "h": "NC03-S7, art. 41, § 3º.",
    "o": [
-    "ficará em disponibilidade, com remuneração integral, até ser aproveitado",
-    "será exonerado, com indenização",
-    "será reintegrado ao cargo de origem",
-    "será aposentado compulsoriamente",
+    "ficará em disponibilidade, com remuneração integral, até seu adequado aproveitamento em outro cargo de vencimento igual ou superior",
+    "será exonerado, com indenização proporcional ao tempo de serviço, e terá preferência na nomeação em concursos futuros",
+    "será reintegrado ao cargo de origem, com ressarcimento de todas as vantagens, ou, se ocupado, reconduzido a outro cargo",
+    "será aposentado compulsoriamente, com proventos proporcionais ao tempo de contribuição, qualquer que seja a sua idade",
     "ficará em disponibilidade, com remuneração proporcional ao tempo de serviço, até seu adequado aproveitamento em outro cargo"
    ],
    "q": "Extinto o cargo ou declarada a sua desnecessidade, o servidor estável:",
@@ -471,11 +472,11 @@
    "e": "Art. 38, III. Sem compatibilidade, aplica-se a regra do Prefeito: afasta-se e pode optar pela remuneração.",
    "h": "NC03-S7: tabela do art. 38.",
    "o": [
-    "terá o tempo de mandato contado apenas para aposentadoria",
-    "será obrigatoriamente afastado do cargo",
+    "terá o tempo de mandato contado apenas para aposentadoria, vedada a promoção na carreira",
+    "será obrigatoriamente afastado do cargo, com direito apenas à remuneração do cargo eletivo",
     "perceberá as vantagens de seu cargo, sem prejuízo da remuneração do cargo eletivo",
-    "perderá o cargo efetivo",
-    "deverá optar entre a remuneração do cargo e a do mandato"
+    "perderá o cargo efetivo a partir da posse, ressalvada a contagem do tempo de serviço",
+    "deverá optar entre a remuneração do cargo efetivo e a do mandato, sem receber as duas"
    ],
    "q": "Servidor público municipal eleito Vereador, havendo compatibilidade de horários:",
    "s": "NC03-S7",
@@ -486,11 +487,11 @@
    "e": "Redação da EC 142/2026: \"é exercida em regime de cooperação federativa ... por meio da atuação integrada e descentralizada dos seguintes órgãos\". Conteúdo da EC 142, de 3/12/2026, posterior ao edital de Marituba (item 11.8.1): serve para outros concursos.",
    "h": "NC03-S8: compare o caput novo com o antigo.",
    "o": [
-    "pelos Municípios, por meio das guardas municipais, de forma subsidiária",
-    "em regime de cooperação federativa, para a preservação da ordem pública, da incolumidade das pessoas e do patrimônio, por meio da atuação integrada e descentralizada dos órgãos que enumera",
-    "exclusivamente pela União, por meio da polícia federal",
-    "pelas Forças Armadas e pelas polícias militares, de forma centralizada",
-    "pelos Estados, com exclusividade, por meio das polícias civis e militares"
+    "pelos Municípios, de forma subsidiária à atuação da União e dos Estados, por meio das guardas municipais",
+    "em regime de cooperação federativa, por meio da atuação integrada e descentralizada dos órgãos que enumera",
+    "exclusivamente pela União, de forma centralizada, por meio da polícia federal e dos demais órgãos que enumera",
+    "pelas Forças Armadas, em regime de comando único, por meio das polícias militares e dos corpos de bombeiros",
+    "pelos Estados, com exclusividade, por meio da atuação separada das polícias civis, militares e penais"
    ],
    "q": "Com a redação dada pela EC 142/2026, o caput do art. 144 da Constituição dispõe que a segurança pública, dever do Estado, direito e responsabilidade de todos, é exercida:",
    "s": "NC03-S8",
@@ -517,10 +518,10 @@
    "h": "NC03-S8: \"poderão\" ou \"deverão\"? Qual a finalidade?",
    "o": [
     "os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei",
-    "os Municípios deverão constituir guardas municipais destinadas ao policiamento ostensivo",
-    "os Municípios poderão constituir guardas municipais de natureza militar",
-    "as guardas municipais são forças auxiliares e reserva do Exército",
-    "os Estados poderão constituir guardas municipais nos Municípios com mais de 50 mil habitantes"
+    "os Municípios deverão constituir guardas municipais destinadas ao policiamento ostensivo e à preservação da ordem pública, conforme dispuser a lei",
+    "os Municípios poderão constituir guardas municipais de natureza militar, subordinadas ao Governador do Estado, para proteger seus bens",
+    "as guardas municipais são forças auxiliares e reserva do Exército, destinadas à proteção dos bens, serviços e instalações da União",
+    "os Estados poderão constituir guardas municipais nos Municípios com mais de 50 mil habitantes, para a proteção de bens e serviços estaduais"
    ],
    "q": "De acordo com o art. 144, § 8º, da Constituição:",
    "s": "NC03-S8",
@@ -574,13 +575,13 @@
   {
    "c": 3,
    "e": "Art. 225, § 4º: Floresta Amazônica brasileira, Mata Atlântica, Serra do Mar, Pantanal Mato-Grossense e Zona Costeira.",
-   "h": "NC03-S9: são cinco, e dois biomas famosos ficaram de fora.",
+   "h": "NC03-S9, art. 225, § 4º: dois biomas famosos ficaram de fora. Confira também o nome da serra.",
    "o": [
-    "a Floresta Amazônica, a Zona Costeira e o Cerrado",
-    "a Floresta Amazônica brasileira, o Cerrado, a Caatinga, o Pantanal e os Pampas",
-    "a Mata Atlântica, o Cerrado, a Zona Costeira e a Serra da Mantiqueira",
+    "a Floresta Amazônica brasileira, a Mata Atlântica, a Serra do Mar, o Cerrado e a Zona Costeira",
+    "a Floresta Amazônica brasileira, o Cerrado, a Caatinga, o Pantanal Mato-Grossense e os Pampas",
+    "a Mata Atlântica, o Cerrado, a Serra da Mantiqueira, o Pantanal Mato-Grossense e a Zona Costeira",
     "a Floresta Amazônica brasileira, a Mata Atlântica, a Serra do Mar, o Pantanal Mato-Grossense e a Zona Costeira",
-    "apenas a Floresta Amazônica e a Mata Atlântica"
+    "a Floresta Amazônica brasileira, a Mata Atlântica, a Serra da Mantiqueira, o Pantanal Mato-Grossense e a Zona Costeira"
    ],
    "q": "Segundo o art. 225, § 4º, da CF, são patrimônio nacional:",
    "s": "NC03-S9",
@@ -601,6 +602,5 @@
    "s": "NC03-S9",
    "t": "Criança, adolescente e idoso"
   }
- ],
- "titulo": "Constituição Federal: direitos fundamentais, Municípios, Administração Pública e segurança pública (estilo CETAP e FGV)"
+ ]
 }

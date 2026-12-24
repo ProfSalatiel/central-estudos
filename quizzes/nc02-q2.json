@@ -1,4 +1,5 @@
 {
+ "titulo": "Informática: versões antigas do edital (Windows 7 e 8, Office 2007 e 2010)",
  "criado": "2026-12-23",
  "questoes": [
   {
@@ -36,9 +37,9 @@
    "e": "No Word 2007 e 2010: Layout da Página > Plano de Fundo da Página. A guia Design só existe a partir do Word 2013.",
    "h": "NC02-S7: quando a guia Design apareceu no Word?",
    "o": [
-    "Revisão, grupo Proteger",
+    "Exibição, grupo Modos de Exibição de Documento",
     "Layout da Página, grupo Plano de Fundo da Página",
-    "Inserir, grupo Texto",
+    "Inserir, grupo Cabeçalho e Rodapé",
     "Página Inicial, grupo Estilos",
     "Design, grupo Plano de Fundo da Página"
    ],
@@ -66,11 +67,11 @@
    "e": "A Faixa de Opções estreou no 2007; no 2010 chegou a todos os programas e passou a ser personalizável. O Backstage substituiu apenas o Botão Office.",
    "h": "NC02-S7: linha \"Faixa de Opções\" da tabela de versões.",
    "o": [
-    "só existe no Office 2016 e posteriores",
-    "surgiu no Office 2007 em programas como Word, Excel e PowerPoint e, no Office 2010, passou a ser personalizável",
-    "surgiu no Office 2010, substituindo os menus do Office 2007",
-    "foi removida no Office 2010 e substituída pelo Backstage",
-    "nunca pode ser personalizada pelo usuário"
+    "surgiu no Office 2016 e, nas versões posteriores, passou a substituir os menus",
+    "surgiu no Office 2007 e, no Office 2010, passou a ser personalizável pelo usuário",
+    "surgiu no Office 2010, substituindo os menus e as barras de ferramentas do Office 2007",
+    "surgiu no Office 2007 e foi removida no Office 2010, substituída pelo Backstage",
+    "surgiu no Office 2007 e nunca pôde ser personalizada pelo usuário, nem nas versões seguintes"
    ],
    "q": "Sobre a Faixa de Opções do Microsoft Office, é correto afirmar:",
    "s": "NC02-S7",
@@ -126,11 +127,11 @@
    "e": "No 2007 original, exigia o suplemento \"Salvar como PDF ou XPS\" (o Service Pack 2 depois incluiu o recurso). No 2010 passou a ser nativo. Além disso, o 2007 não tinha guia Arquivo.",
    "h": "NC02-S7: linha \"Salvar como PDF\" da tabela.",
    "o": [
-    "a função é nativa e fica na guia Arquivo",
-    "não havia nenhuma forma de gerar PDF",
-    "bastava pressionar Ctrl + P e escolher Salvar como Web",
-    "a exportação para PDF ou XPS dependia de um suplemento da Microsoft baixado à parte",
-    "o PDF só podia ser gerado pela guia Revisão"
+    "a função era nativa desde o lançamento e ficava na guia Arquivo, no comando Salvar e Enviar",
+    "não havia nenhuma forma de gerar PDF, nem com suplementos baixados da internet",
+    "bastava pressionar Ctrl + P e escolher a opção Salvar como Web na lista de impressoras do Windows",
+    "na versão original, a exportação para PDF ou XPS dependia de um suplemento baixado à parte",
+    "o PDF só podia ser gerado pela guia Revisão, depois de proteger o documento com senha"
    ],
    "q": "Em relação a salvar documentos em PDF, é correto afirmar que, no Word 2007:",
    "s": "NC02-S7",
@@ -228,14 +229,14 @@
   },
   {
    "c": 1,
-   "e": "Win + C abre a barra de Charms no Windows 8. No Windows 10/11 o atalho mudou de função.",
+   "e": "Win + C abre a barra de Charms no Windows 8, com cinco botões: Pesquisar, Compartilhar, Iniciar, Dispositivos e Configurações. No Windows 10/11 o atalho mudou de função.",
    "h": "NC02-S7: tabela de atalhos do Windows 7 x Windows 8.",
    "o": [
-    "o Gerenciador de Tarefas",
-    "a barra de Charms, com os botões Pesquisar, Compartilhar, Iniciar, Dispositivos e Configurações",
-    "a Central de Ações",
-    "o histórico da área de transferência",
-    "o Explorador de Arquivos"
+    "o Gerenciador de Tarefas, com os processos e o desempenho do computador",
+    "a barra de Charms, com botões como Pesquisar, Compartilhar e Configurações",
+    "a Central de Ações, com os avisos de segurança e de manutenção do sistema",
+    "o histórico da área de transferência, com os últimos itens copiados",
+    "o Explorador de Arquivos, com as Bibliotecas e as unidades de disco do computador"
    ],
    "q": "No Windows 8, o atalho tecla Windows + C abre:",
    "s": "NC02-S7",
@@ -247,10 +248,10 @@
    "h": "NC02-S7: atalhos do Windows 8.",
    "o": [
     "captura a tela inteira e salva automaticamente a imagem em Imagens\\Capturas de Tela",
-    "bloqueia o computador",
-    "grava um vídeo da tela",
-    "copia a janela ativa para a área de transferência, sem salvar arquivo",
-    "abre a Ferramenta de Captura"
+    "bloqueia o computador e exibe a tela de bloqueio, sem encerrar os programas abertos",
+    "grava um vídeo da tela inteira e salva automaticamente o arquivo na pasta Vídeos",
+    "copia só a janela ativa para a área de transferência, sem salvar arquivo",
+    "abre a Ferramenta de Captura para o usuário escolher a área da tela a ser copiada"
    ],
    "q": "No Windows 8, o atalho tecla Windows + Print Screen:",
    "s": "NC02-S7",
@@ -259,13 +260,13 @@
   {
    "c": 1,
    "e": "No Windows 8 o Windows Explorer virou Explorador de Arquivos, com Faixa de Opções. O menu Iniciar com pesquisa (desde o Vista), as Bibliotecas e o Aero Snap, Shake e Peek (do 7) já existiam antes do 8; a barra de Charms é do 8.",
-   "h": "NC02-S7: tabela Windows 7 x Windows 8, linha \"Gerenciador de arquivos\".",
+   "h": "NC02-S7, parte Windows 7 e Windows 8, tabela de recursos. Para cada recurso, veja em qual versão ele apareceu primeiro.",
    "o": [
-    "o menu Iniciar com caixa de pesquisa foi criado no Windows 8",
+    "o menu Iniciar com caixa de pesquisa foi criado no Windows 8 e não existia no Windows 7",
     "o Windows Explorer passou a se chamar Explorador de Arquivos e ganhou Faixa de Opções",
-    "as Bibliotecas foram criadas no Windows 8",
-    "a barra de Charms já existia no Windows 7",
-    "o Aero Shake foi criado no Windows 8"
+    "as Bibliotecas foram criadas no Windows 8 para reunir pastas de locais diferentes",
+    "a barra de Charms já existia no Windows 7 e foi apenas redesenhada no Windows 8",
+    "o Aero Shake foi criado no Windows 8 para minimizar as demais janelas abertas"
    ],
    "q": "A respeito das mudanças introduzidas no Windows 8 em relação ao Windows 7, é correto afirmar:",
    "s": "NC02-S7",
@@ -273,14 +274,14 @@
   },
   {
    "c": 1,
-   "e": "O 8.1 trouxe de volta o botão Iniciar e a opção de inicializar na área de trabalho.",
+   "e": "O 8.1 trouxe de volta o botão Iniciar, que leva à Tela Inicial, e criou a opção de iniciar direto na área de trabalho. O menu Iniciar do Windows 7 não voltou, e a Tela Inicial continuou.",
    "h": "NC02-S7: linha \"Iniciar\" da tabela do Windows.",
    "o": [
-    "o Explorador de Arquivos voltou a se chamar Windows Explorer",
-    "voltou o botão Iniciar na barra de tarefas e a opção de iniciar direto na área de trabalho",
-    "a barra de Charms passou a ser aberta por Win + X",
-    "os blocos dinâmicos foram transformados em gadgets",
-    "a Tela Inicial foi removida definitivamente"
+    "o Explorador de Arquivos voltou a se chamar Windows Explorer e perdeu a Faixa de Opções no topo",
+    "voltou o botão Iniciar na barra de tarefas e surgiu a opção de iniciar direto na área de trabalho",
+    "a barra de Charms passou a ser aberta por Win + X, no lugar do atalho Win + C",
+    "os blocos dinâmicos foram transformados em gadgets, soltos na área de trabalho do Windows",
+    "a Tela Inicial foi removida definitivamente, e voltou o menu Iniciar do Windows 7"
    ],
    "q": "O Windows 8 substituiu o menu Iniciar pela Tela Inicial com blocos dinâmicos. Na versão 8.1:",
    "s": "NC02-S7",
@@ -301,6 +302,5 @@
    "s": "NC02-S7",
    "t": "Atalhos e versões"
   }
- ],
- "titulo": "Informática: versões antigas do edital (Windows 7 e 8, Office 2007 e 2010)"
+ ]
 }

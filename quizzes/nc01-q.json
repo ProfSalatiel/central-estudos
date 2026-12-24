@@ -1,4 +1,5 @@
 {
+ "titulo": "Língua Portuguesa: as pegadinhas da banca (estilo CETAP e FGV)",
  "criado": "2026-12-23",
  "questoes": [
   {
@@ -36,11 +37,11 @@
    "e": "\"O que exige\" retoma a ideia de que a criminalidade não respeita divisas nem limites, e daí vem a cooperação. As outras contradizem o texto (a autonomia não é comprometida), extrapolam ou atribuem à agência uma opinião que ela não deu.",
    "h": "NC01-S1: a que ideia se refere \"o que exige\"? Cuidado com quem vai além do texto.",
    "o": [
-    "a atuação coordenada retira a autonomia de estados e municípios",
-    "os municípios devem deixar a segurança pública a cargo da União",
-    "a necessidade de cooperação decorre de o crime organizado ultrapassar as divisas e os limites dos entes",
-    "a criminalidade organizada só atua em áreas de divisa entre estados",
-    "a Agência Senado considera inviável a integração entre os entes"
+    "a atuação coordenada das forças de segurança retira a autonomia de estados e municípios",
+    "os municípios devem deixar a segurança pública a cargo da União e dos estados",
+    "a cooperação é necessária porque o crime organizado ultrapassa divisas e limites dos entes",
+    "a criminalidade organizada só atua em áreas de divisa entre estados e entre municípios",
+    "a Agência Senado considera inviável a integração entre a União, os estados e os municípios"
    ],
    "q": "Leia o trecho da Agência Senado (03/12/2026): \"O presidente do Congresso ressaltou que a atuação coordenada das forças de segurança não compromete a autonomia dos entes federativos. Segundo ele, a criminalidade organizada não respeita divisas estaduais nem limites municipais, o que exige compartilhamento de informações, inteligência e cooperação entre União, estados, Distrito Federal e municípios.\" É correto concluir do trecho que:",
    "s": "NC01-S1",
@@ -52,10 +53,10 @@
    "h": "NC01-S1: o que o superlativo relativo deixa marcado sobre os outros elementos?",
    "o": [
     "existem outras formas de combater o crime, consideradas menos eficientes",
-    "nenhuma outra forma de combater o crime funciona",
-    "o combate ao crime nunca havia sido feito antes",
-    "seguir o dinheiro é a forma mais barata de combater o crime",
-    "o crime já foi vencido com o corte do dinheiro"
+    "nenhuma outra forma de combater o crime funciona, além do corte do dinheiro",
+    "o combate ao crime nunca havia sido feito antes por meio do corte do dinheiro",
+    "seguir o dinheiro é a forma mais barata de combater o crime no país",
+    "o crime já foi vencido em outros lugares com o corte do fluxo do dinheiro"
    ],
    "q": "Na fala \"A forma mais eficiente de combater o crime é cortar o fluxo do dinheiro, é seguir o dinheiro e isolá-lo.\" (Geraldo Alckmin, Agência Senado, 03/12/2026), a expressão \"mais eficiente\" permite pressupor que:",
    "s": "NC01-S1",
@@ -156,10 +157,10 @@
    "e": "No trecho e na resposta, \"mal\" é advérbio com o sentido de quase não, apenas. Nas outras é conjunção temporal (assim que), substantivo (duas vezes) e advérbio de modo.",
    "h": "NC01-S4: troque por \"quase não\" e veja onde continua fazendo sentido.",
    "o": [
-    "Mal o sol nasceu, a canoa partiu.",
+    "Mal o sol nasceu, a canoa partiu para a outra margem.",
     "De tão cansado, o pescador mal conseguia falar.",
-    "O mal daquela vila era a falta de água.",
-    "O conserto da ponte ficou mal feito.",
+    "O mal daquela vila era a falta de água encanada.",
+    "O carpinteiro consertou mal a ponte velha da vila.",
     "Ninguém deve desejar o mal aos outros."
    ],
    "q": "Em \"o cacau mal chegava para a roupa e para o tabaco\" (Inglês de Sousa, \"O Voluntário\"), a palavra \"mal\" tem o mesmo valor que em:",
@@ -246,11 +247,11 @@
    "e": "Acompanhar alguém a algum lugar (preposição) + a vila (artigo). Troque por masculino: \"acompanhar ao povoado\". Palavra feminina sozinha não basta, e nome de lugar nem sempre aceita artigo.",
    "h": "NC01-S6: a justificativa correta cita as duas peças.",
    "o": [
-    "\"vila\" é palavra feminina, e toda palavra feminina exige crase",
-    "\"à vila\" é uma locução adverbial de modo, como \"às pressas\"",
+    "\"vila\" é palavra feminina, e toda palavra feminina exige crase depois de um verbo",
+    "\"à vila\" é uma locução adverbial de modo, como \"às pressas\" e \"às escondidas\"",
     "o verbo \"oferecer\" exige a preposição \"a\" antes do infinitivo",
-    "\"vila\" é nome próprio de lugar, e nomes de lugar exigem crase",
-    "o verbo pede a preposição \"a\" para indicar o lugar, e \"vila\" aceita o artigo \"a\""
+    "\"vila\" é nome próprio de lugar, e nomes de lugar exigem crase em qualquer frase",
+    "o verbo \"acompanhar\" pede \"a\" para indicar o lugar, e \"vila\" aceita o artigo \"a\""
    ],
    "q": "Em \"se oferecia o rapaz para os acompanhar à vila\" (Inglês de Sousa, \"O Voluntário\"), o acento grave é obrigatório porque:",
    "s": "NC01-S6",
@@ -321,10 +322,10 @@
    "e": "Existir concorda com o sujeito, e o auxiliar acompanha (devem existir soluções). Haver = existir é impessoal, com o auxiliar no singular (deve haver). Correções: havia; deve haver; faz; existem.",
    "h": "NC01-S7: qual dos três verbos tem sujeito? E o auxiliar, segue quem?",
    "o": [
-    "Haviam muitos viajantes no porto.",
-    "Devem haver vagas para o próximo ano.",
-    "Já fazem dois anos que o posto abriu.",
-    "Existe motivos para a mudança.",
+    "Haviam muitos viajantes no porto, e deve haver mais amanhã.",
+    "Devem haver vagas para o próximo ano, e existem candidatos para elas.",
+    "Já fazem dois anos que o posto abriu, e há poucos servidores nele.",
+    "Existe motivos para a mudança, e deve haver outros ainda.",
     "Devem existir outras soluções, e deve haver recursos para elas."
    ],
    "q": "Quanto à concordância verbal, está correta a frase:",
@@ -336,11 +337,11 @@
    "e": "Com preposição (precisar de, tratar de), sujeito indeterminado e verbo no singular. Sem preposição (contratar, vender, alugar), a voz é passiva e o verbo concorda: contratam-se, vendem-se, alugam-se.",
    "h": "NC01-S7: depois do verbo + SE vem preposição? A resposta muda o tipo de SE.",
    "o": [
-    "Tratam-se de casos isolados.",
-    "Vende-se redes de tucum.",
+    "Tratam-se de casos isolados, e já se tomaram providências.",
+    "Vende-se redes de tucum e consertam-se canoas.",
     "Precisa-se de guardas e contratam-se instrutores.",
-    "Precisam-se de voluntários na vila.",
-    "Aluga-se canoas para passeio."
+    "Precisam-se de voluntários na vila e aceita-se ajuda.",
+    "Aluga-se canoas para passeio e vendem-se remos."
    ],
    "q": "Assinale a frase correta quanto à concordância verbal:",
    "s": "NC01-S7",
@@ -366,11 +367,11 @@
    "e": "\"Meio\" (= um pouco) é advérbio e não varia; \"azul-marinho\" também não. Correções: seguem anexas; é proibida a entrada; menos pessoas; meio cansadas.",
    "h": "NC01-S7: cor composta, \"meio\" como advérbio e expressão com determinante.",
    "o": [
-    "Seguem anexo as fotos da operação.",
-    "É proibido a entrada de pessoas estranhas.",
-    "Hoje havia menas pessoas na praça.",
+    "Seguem anexo as fotos da operação realizada no porto.",
+    "É proibido a entrada de pessoas estranhas ao serviço.",
+    "Hoje havia menas pessoas na praça do que na semana passada.",
     "As guardas, meio cansadas, vestiam calças azul-marinho.",
-    "As guardas estavam meia cansadas."
+    "As guardas estavam meia cansadas depois da longa ronda."
    ],
    "q": "Está de acordo com a norma-padrão a frase:",
    "s": "NC01-S7",
@@ -411,11 +412,11 @@
    "e": "Preferir algo A algo: \"Prefiro a ronda a pé ao trabalho na sala\". Assistir (ver) pede A; implicar (acarretar) é direto; obedecer pede A; pagar, com pessoa, pede A.",
    "h": "NC01-S8: um dos verbos da tabela não aceita comparação.",
    "o": [
-    "Os guardas assistiram à palestra.",
-    "A mudança implicará novos custos.",
+    "Os guardas assistiram à palestra sobre trânsito.",
+    "A mudança implicará novos custos para o Município.",
     "Prefiro a ronda a pé do que o trabalho na sala.",
-    "Todos devem obedecer ao regulamento.",
-    "Ela pagou ao barqueiro na chegada."
+    "Todos devem obedecer ao regulamento da guarda.",
+    "Ela pagou ao barqueiro na chegada ao porto."
    ],
    "q": "De acordo com a norma-padrão, assinale a frase INCORRETA quanto à regência verbal:",
    "s": "NC01-S8",
@@ -601,6 +602,5 @@
    "s": "NC01-S11",
    "t": "Figura em versos"
   }
- ],
- "titulo": "Língua Portuguesa: as pegadinhas da banca (estilo CETAP e FGV)"
+ ]
 }

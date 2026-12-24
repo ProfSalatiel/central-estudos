@@ -1,6 +1,7 @@
 {
- "atualizado": "2026-12-24",
+ "titulo": "Estatuto Geral das Guardas Municipais - Lei 13.022/2014 - 10 questões (estilo CETAP)",
  "criado": "2026-12-23",
+ "atualizado": "2026-12-24",
  "questoes": [
   {
    "c": 0,
@@ -8,9 +9,9 @@
    "h": "MG01-S2, art. 5º: veja os incisos do grupo Cooperação (IV, V, VIII e X). Qual deles trata de conflitos?",
    "o": [
     "colaborar com a pacificação de conflitos que seus integrantes presenciarem, atentando para o respeito aos direitos fundamentais das pessoas",
-    "mediar e julgar, em caráter definitivo, os conflitos de vizinhança ocorridos em logradouros públicos",
-    "instaurar procedimento investigatório para apurar a responsabilidade dos envolvidos",
-    "conduzir os envolvidos ao delegado de polícia em qualquer hipótese, ainda que não haja infração penal"
+    "mediar e julgar, em caráter definitivo, os conflitos de vizinhança que seus integrantes presenciarem em logradouros públicos e praças municipais",
+    "instaurar procedimento investigatório para apurar a responsabilidade dos envolvidos no conflito",
+    "conduzir os envolvidos ao delegado de polícia em qualquer hipótese, ainda que não haja infração penal nem pedido de uma das partes"
    ],
    "q": "Durante o patrulhamento, uma equipe da guarda municipal presencia uma discussão entre vizinhos em uma praça. Entre as competências específicas do art. 5º da Lei nº 13.022/2014, a que se aplica diretamente a essa situação é:",
    "s": "MG01-S2",
@@ -64,9 +65,9 @@
    "h": "MG01-S5, art. 13, § 2º: quem decide, com qual quórum e com base em quê?",
    "o": [
     "pela maioria absoluta da Câmara Municipal, fundada em razão relevante e específica prevista em lei municipal",
-    "pelo chefe do Poder Executivo municipal, a qualquer tempo, por conveniência administrativa",
-    "pela maioria simples da Câmara Municipal, independentemente de motivação",
-    "por dois terços da Câmara Municipal, mediante proposta do Ministério Público"
+    "pelo chefe do Poder Executivo municipal, a qualquer tempo, por razões de conveniência administrativa",
+    "pela maioria simples da Câmara Municipal, presente a maioria de seus membros, independentemente de motivação",
+    "por dois terços da Câmara Municipal, mediante proposta do Ministério Público fundada em razão relevante"
    ],
    "q": "Segundo o § 2º do art. 13 da Lei nº 13.022/2014, a perda do mandato dos corregedores e ouvidores será decidida:",
    "s": "MG01-S5",
@@ -142,6 +143,5 @@
    "s": "MG01-S6",
    "t": "Denominações"
   }
- ],
- "titulo": "Estatuto Geral das Guardas Municipais - Lei 13.022/2014 - 10 questões (estilo CETAP)"
+ ]
 }

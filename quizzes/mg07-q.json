@@ -1,4 +1,5 @@
 {
+ "titulo": "ECA, Pessoa Idosa e PcD (estilo CETAP)",
  "criado": "2026-12-23",
  "questoes": [
   {
@@ -561,6 +562,5 @@
    "s": "MG07-S10",
    "t": "Comparativo - crime de abandono"
   }
- ],
- "titulo": "ECA, Pessoa Idosa e PcD (estilo CETAP)"
+ ]
 }
