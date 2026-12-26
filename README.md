@@ -77,7 +77,9 @@ Se um arquivo tiver erro de formato, o app avisa na tela Início qual arquivo n�
 
 Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais, com o botão dourado **Ler a ficha** em cima e, embaixo, Mapa e Quiz primeiro. No `titulo`, o que vem antes de `: ` é o nome da ficha e o resto vira uma linha menor.
 
-Quando `ficha` é um arquivo do site (`fichas/mg01.json`), ela abre dentro do app, em `.../#ficha-mg01` (continua de onde a pessoa parou) ou `.../#ficha-mg01-s3` (direto na seção 3). O arquivo é baixado só ao abrir. O formato está no comentário "ficha para ler dentro do app" do `js/app.js`. As etiquetas "Você errou aqui", o botão "Ler na ficha" e o lugar da leitura (`leituras`) usam só o progresso daquele aparelho e entram no backup. Ficha nova ou corrigida: trocar o arquivo em `fichas/`. Nada que seja só de uma pessoa entra na ficha.
+Quando `ficha` é um arquivo do site (`fichas/mg01.json`), ela abre dentro do app, em `.../#ficha-mg01` (continua de onde a pessoa parou) ou `.../#ficha-mg01-s3` (direto na seção 3). O arquivo é baixado só ao abrir. O formato está no comentário "ficha para ler dentro do app" do `js/app.js`.
+
+Na ficha, segurar o dedo num trecho deixa grifar e anotar. Os grifos ficam só no aparelho da pessoa (`grifos`, junto do progresso) e entram no backup. Se o texto da ficha mudar, o trecho é procurado de novo; sem achar, continua na lista "Meus grifos". As etiquetas "Você errou aqui", o botão "Ler na ficha" e o lugar da leitura (`leituras`) usam só o progresso daquele aparelho e entram no backup. Ficha nova ou corrigida: trocar o arquivo em `fichas/`. Nada que seja só de uma pessoa entra na ficha.
 
 ## Visual
 

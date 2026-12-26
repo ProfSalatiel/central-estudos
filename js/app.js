@@ -35,7 +35,7 @@ let semStorage = false;
 const limpaObj = x => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 50).trim() : "";
 const EXOBJ = ["Passar na PM", "Meu primeiro concurso", "Estar em dia quando sair o edital"];
 const MARCOS = { 25: "Já saiu da margem. O rio é seu.", 50: "Metade do rio ficou para trás.", 75: "Já dá para ver a outra margem." };
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {} }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [] }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -48,6 +48,7 @@ function normaliza(d) {
     estudos: Array.isArray(d.estudos) ? d.estudos.filter(e => e && e.id && /^\d{4}-\d{2}-\d{2}$/.test(e.data || "")) : [],
     flash: d.flash && typeof d.flash === "object" && !Array.isArray(d.flash) ? d.flash : {},
     leituras: d.leituras && typeof d.leituras === "object" && !Array.isArray(d.leituras) ? d.leituras : {},
+    grifos: Array.isArray(d.grifos) ? d.grifos.filter(g => g && typeof g.id === "string" && /^[\w-]+$/.test(g.id) && typeof g.c === "string" && Array.isArray(g.p) && g.p.length && g.p.every(x => x && typeof x.t === "string" && x.t && Number.isInteger(x.b) && Number.isInteger(x.o) && x.o >= 0)).map(g => ({ ...g, n: typeof g.n === "string" ? g.n : "" })) : [],
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
       ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {}, ...(d.crono.auto && typeof d.crono.auto === "object" ? { auto: d.crono.auto } : {}), ...(limpaObj(d.crono.objetivo) ? { objetivo: limpaObj(d.crono.objetivo) } : {}), ...(Array.isArray(d.crono.marcos) ? { marcos: d.crono.marcos.filter(n => MARCOS[n]) } : {}) } : null
   };
@@ -61,10 +62,12 @@ function salva() {
   try { localStorage.setItem(KEY, JSON.stringify(D)); return true; }
   catch (e) { semStorage = true; aviso("Não foi possível salvar neste aparelho. Baixe um backup em Backup."); return false; }
 }
-function aviso(t) {
+function aviso(t, volta) {
   let el = document.getElementById("toast");
   if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "aviso"; el.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9;max-width:600px;margin:0 auto"; document.body.appendChild(el); }
-  el.textContent = t; clearTimeout(aviso.t); aviso.t = setTimeout(() => el.remove(), 5000);
+  el.textContent = t;
+  if (volta) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Desfazer"; b.onclick = () => { el.remove(); volta(); }; el.appendChild(b); }
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => el.remove(), 5000);
 }
 
 /* ---------- conteúdo compartilhado (arquivos do site) ---------- */
@@ -1438,13 +1441,13 @@ function fichaHTML(d){
     :b.t==="h2"||b.t==="h3"?`<h3 class="lfh">${esc(b.x)}</h3>`:b.t==="rod"?`<p class="frd">${ftxt(b.x)}</p>`
     :b.t==="leg"?`<div class="fleg"><span>LEGENDA:</span>${[...String(d.legenda||"").matchAll(/[🟦🟨■🟥🟩🟪]\s*([^🟦🟨■🟥🟩🟪]+)/gu)].map(([,x])=>`<span class="lfk k-${CAB[x.trim()]||"qst"}">${fico(CAB[x.trim()])}${esc(x.trim())}</span>`).join("")}</div>`:"";
   let corpo="",ps="";for(const b of d.blocos){if(b.t==="p"){ps+=fpar(b.x);continue}if(ps){corpo+=`<div class="ftx">${ps}</div>`;ps=""}corpo+=bl(b);
-    if(b.t==="leg")corpo+=`<details class="ftx fnes" data-fora><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.500 1.500L8.500 6l-5 4.500"/></svg><b>Nesta ficha</b><span id="fpartes">${d.secoes.length} partes</span></summary>${li(d.secoes)}</details>`}
+    if(b.t==="leg")corpo+=`<details class="ftx fnes" data-fora><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.500 1.500L8.500 6l-5 4.500"/></svg><b>Nesta ficha</b><span id="fpartes">${d.secoes.length} partes</span></summary>${li(d.secoes)}</details><p class="gdica" id="gdica" data-fora hidden>${gic("lapis")}Segure o dedo num trecho do texto para grifar ou anotar.</p>`}
   if(ps)corpo+=`<div class="ftx">${ps}</div>`;
   const cod=d.codigo,topo=String(d.topo||"").replace(new RegExp("\\s*\\|\\s*"+cod+"$"),""),tit=String(d.titulo||"").replace(new RegExp("^"+cod+"\\s*\\|?\\s*"),""),qz=LISTA.filter(q=>base(q.id)===cod).map(q=>q.id)[0];
-  return`<div class="fbar" data-fora><button id="fvolta" aria-label="Voltar">‹ Voltar</button><div class="fr1"><span id="fonde"></span><div class="fr2" id="frio"><i></i>${fcanoa()}</div></div><button id="fsecs" aria-expanded="false" aria-controls="flista">Seções</button><div id="flista" hidden><ul class="lfi"><li><button data-fsec="topo"><b>↑</b><span>Começo da ficha</span></button></li></ul><hr style="border:0;border-top:1px solid var(--line);margin:0">${li(d.secoes)}${zapFicha(d, `class="zapm"`)}</div><div class="fcont" id="fcont" hidden><span></span><button data-fsec="topo">Ir para o começo</button></div></div>
+  return`<div class="fbar" data-fora><button id="fvolta" aria-label="Voltar">‹ Voltar</button><div class="fr1"><span id="fonde"></span><div class="fr2" id="frio"><i></i>${fcanoa()}</div></div><button id="fsecs" aria-expanded="false" aria-controls="flista">Seções</button><div id="flista" hidden><ul class="lfi"><li><button data-fsec="topo"><b>↑</b><span>Começo da ficha</span></button></li><li><button data-gl hidden><b>${gic("lapis")}</b><span>Meus grifos (<i></i>)</span></button></li></ul><hr style="border:0;border-top:1px solid var(--line);margin:0">${li(d.secoes)}${zapFicha(d, `class="zapm"`)}</div><div class="fcont" id="fcont" hidden><span></span><button data-fsec="topo">Ir para o começo</button></div></div>
   <article class="lfx" data-ficha="${esc(cod)}"><div class="fcapa"><div class="sol"></div><div class="mata"></div><div class="agua"></div><div class="tp"><span class="tag">${esc(cod)}</span><span>${esc(topo)}</span></div><h2>${esc(tit)}</h2>${(d.meta||[]).map(x=>`<p>${esc(x)}</p>`).join("")}${fcanoa()}</div>
   ${corpo}</article>
-  <div class="card" style="margin-top:18px" data-fora><h2>Terminou a leitura?</h2><div class="row rb" style="margin-top:0">${qz?`<a class="btn main" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz ${esc(qz)}</a>`:""}${url(m.mapa)?`<a class="btn" href="${esc(m.mapa)}" target="_blank" rel="noopener">Abrir mapa</a>`:""}</div>${d.drive?`<p class="muted" style="margin:10px 0 0">Ficha atualizada em ${br(d.drive)}.</p>`:""}${ZAP?`<p class="zap">${zapFicha(d)}</p>`:""}</div>`;
+  <div class="card" style="margin-top:18px" data-fora><h2>Terminou a leitura?</h2><div class="row rb" style="margin-top:0">${qz?`<a class="btn main" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz ${esc(qz)}</a>`:""}${url(m.mapa)?`<a class="btn" href="${esc(m.mapa)}" target="_blank" rel="noopener">Abrir mapa</a>`:""}<button class="btn" data-gl hidden>Meus grifos (<i></i>)</button></div>${d.drive?`<p class="muted" style="margin:10px 0 0">Ficha atualizada em ${br(d.drive)}.</p>`:""}${ZAP?`<p class="zap">${zapFicha(d)}</p>`:""}</div>`;
 }
 function fichaMenu(ab) { const b = app.querySelector(".fbar"); if (!b) return; b.toggleAttribute("data-ab", ab); document.getElementById("flista").hidden = !ab; document.getElementById("fsecs").setAttribute("aria-expanded", ab); }
 /* botão que leva de uma questão errada à seção da ficha: só quando a questão diz a seção e a ficha abre aqui */
@@ -1527,6 +1530,77 @@ function fichaVai(i) {
   const h = [...app.querySelectorAll("[data-fs]")].find(x => x.dataset.fs === i); if (h) { h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
   fichaRola(); return !!h;
 }
+/* ---------- grifar e anotar na ficha ----------
+   Segurar o dedo num trecho abre a barrinha (Grifar, Anotar). Cada grifo é um item de D.grifos, neste aparelho e dentro do backup: {id: <CÓDIGO>-<letras>, c: ficha, p: [{s: seção, b: quantos blocos depois do título dela, o: posição no texto do bloco, t: trecho}], n: anotação, em}. Trecho que passa de um bloco para outro vira mais de um p.
+   Nada vai para o arquivo da ficha: o grifo é pintado por cima, na tela, com <mark class="gr">. Se a ficha mudar, o trecho é procurado pelo texto; sem achar, ele continua na lista "Meus grifos". */
+const GMAX=1500,GIC={lapis:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>',nota:'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4"/>'},gic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${GIC[k]}</svg>`;
+const gEl=document.getElementById("grifa"),folha=document.getElementById("folha");let gSel=null,gT=null;
+const gDe=c=>D.grifos.filter(g=>g.c===c&&lista(g.p).length).sort((a,b)=>(a.em||"")<(b.em||"")?-1:1),gTxt=g=>lista(g.p).map(x=>x.t).join(" [...] ");
+const gFora=b=>b.matches(".fcapa,.fleg,[data-fora]");
+/* blocos com a seção e a posição, na mesma conta de leituras */
+function gBlocos(){let s="",n=0;return fichaBlocos().map(e=>{if(e.dataset.fs){s=e.dataset.fs;n=0}else n++;return{e,s,b:n}}).filter(x=>!gFora(x.e))}
+const gNos=e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),l=[];for(let n;n=w.nextNode();)l.push(n);return l};
+function gPos(e,no,off){const r=document.createRange();r.selectNodeContents(e);r.setEnd(no,off);return r.toString().length}
+/* transforma a seleção em trechos por bloco, sem espaço sobrando nas pontas */
+function gLe(r){
+  const p=[];for(const x of gBlocos()){
+    if(!r.intersectsNode(x.e))continue;const tx=x.e.textContent;let a=x.e.contains(r.startContainer)?gPos(x.e,r.startContainer,r.startOffset):0,z=x.e.contains(r.endContainer)?gPos(x.e,r.endContainer,r.endOffset):tx.length;
+    while(a<z&&/\s/.test(tx[a]))a++;while(z>a&&/\s/.test(tx[z-1]))z--;if(z-a>1)p.push({s:x.s,b:x.b,o:a,t:tx.slice(a,z)})}
+  return p;
+}
+function gAcha(bl,x){
+  const ok=y=>y&&y.e.textContent.substr(x.o,x.t.length)===x.t,y=bl.find(y=>y.s===x.s&&y.b===x.b);if(ok(y))return{e:y.e,o:x.o};
+  for(const l of[bl.filter(y=>y.s===x.s),bl]){let m=null;for(const y of l)for(let i=-1;(i=y.e.textContent.indexOf(x.t,i+1))>=0;){const d=Math.abs(y.b-x.b)*1e4+Math.abs(i-x.o);if(!m||d<m.d)m={e:y.e,o:i,d}}if(m)return m}
+  return null;
+}
+function gPinta(){
+  const a=app.querySelector("[data-ficha]");if(!a||!lendo())return;const c=a.dataset.ficha,l=gDe(c),sig=JSON.stringify(l.map(g=>[g.id,g.p,!!g.n]));
+  if(a.dataset.g!==sig){
+    if(getSelection()?.rangeCount&&!getSelection().isCollapsed&&a.contains(getSelection().anchorNode)&&!gEl.hidden)return void setTimeout(gPinta,900); /* não mexe no texto enquanto ele escolhe o trecho */
+    a.dataset.g=sig;for(const m of a.querySelectorAll("mark.gr")){const p=m.parentNode;m.replaceWith(...m.childNodes);p.normalize()}
+    const bl=gBlocos();for(const g of l){let i=0;for(const x of g.p){const y=gAcha(bl,x);if(!y)continue;let n=0,z=y.o+x.t.length,ult=null;for(const t of gNos(y.e)){const f=n+t.length,s0=Math.max(y.o,n),s1=Math.min(z,f);if(s1>s0&&(s1-s0>1||t.data.slice(s0-n,s1-n).trim())){let m=t;if(s0>n)m=m.splitText(s0-n);if(s1<f)m.splitText(s1-s0);const k=document.createElement("mark");k.className="gr"+(g.n?" nt":"");k.dataset.gr=g.id;if(!i++){k.tabIndex=0;k.setAttribute("role","button");k.setAttribute("aria-label",(g.n?"Trecho com anotação: ":"Trecho grifado: ")+m.data)}m.replaceWith(k);k.append(m);ult=k}n=f}if(ult&&g.n&&x===g.p.at(-1))ult.classList.add("fimn")}}
+  }
+  const n=l.length;for(const b of app.querySelectorAll("[data-gl]")){b.hidden=!n;b.querySelector("i").textContent=n}
+  const d=document.getElementById("gdica");if(d)d.hidden=D.grifos.length>0;
+}
+function gBarra(ab){if(gEl.hidden===!ab)return;gEl.hidden=!ab;gEl.innerHTML=ab?`<div role="group" aria-label="Trecho escolhido"><button data-g="grifar">${gic("lapis")}Grifar</button><button data-g="anotar">${gic("nota")}Anotar</button></div>`:""}
+document.addEventListener("selectionchange",()=>{
+  clearTimeout(gT);if(!lendo())return void(gEl.hidden||gBarra(false));
+  gT=setTimeout(()=>{const s=getSelection(),a=app.querySelector("[data-ficha]");let p=[];if(a&&s?.rangeCount&&!s.isCollapsed&&s.toString().trim().length>1){const r=s.getRangeAt(0);if(r.intersectsNode(a))p=gLe(r)}if(p.length){gSel=p;gBarra(true)}else gBarra(false)},320);
+});
+gEl.addEventListener("pointerdown",e=>e.preventDefault());gEl.addEventListener("mousedown",e=>e.preventDefault());
+gEl.addEventListener("click",e=>{const o=e.target.closest("[data-g]")?.dataset.g,p=gSel;if(!o||!p)return;gBarra(false);clearTimeout(gT);getSelection()?.removeAllRanges();gSalva(p,o==="anotar")});
+/* junta com grifos que encostam no mesmo bloco, para não pintar um por cima do outro */
+function gSalva(p,anota){
+  const c=fichaSel;
+  if(p.reduce((n,x)=>n+x.t.length,0)>GMAX)return aviso("Trecho grande demais. Escolha um pedaço menor.");
+  const tira=[];let n="";if(p.length===1){const x=p[0],e=gBlocos().find(y=>y.s===x.s&&y.b===x.b)?.e.textContent||"";for(let mudou=true;mudou;){mudou=false;for(const g of gDe(c)){const y=g.p[0];if(tira.includes(g)||g.p.length>1||y.s!==x.s||y.b!==x.b||e.substr(y.o,y.t.length)!==y.t||y.o>x.o+x.t.length||y.o+y.t.length<x.o)continue;const a=Math.min(x.o,y.o),z=Math.max(x.o+x.t.length,y.o+y.t.length);x.o=a;x.t=e.slice(a,z);if(g.n)n=n?n+"\n"+g.n:g.n;tira.push(g);mudou=true}}}
+  const id=c+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),doc={c,p,n,em:new Date().toISOString()};
+  const ok=gTroca(D.grifos.filter(g=>!tira.includes(g)).concat({id,...doc}));if(anota)gAbre(id,true);else if(ok)aviso("Trecho grifado.",()=>gApaga(id,tira));
+}
+function gApaga(id,volta=[]){return gTroca(D.grifos.filter(g=>g.id!==id).concat(volta.filter(v=>!D.grifos.some(g=>g.id===v.id))))}
+/* sem espaço no aparelho, salva() avisa e o grifo fica só até fechar a página */
+function gTroca(l){D.grifos=l;const ok=salva();gPinta();return ok}
+function gAbre(id,foco){
+  const g=D.grifos.find(x=>x.id===id);if(!g)return;const t=gTxt(g);
+  folha.innerHTML=`<div class="fi gfi"><h2 id="ftit" tabindex="-1">${g.n?"Sua anotação":foco?"Anotar":"Trecho grifado"}</h2><blockquote>${esc(t.length>320?t.slice(0,320)+"…":t)}</blockquote><label for="gnota">Anotação</label><textarea id="gnota" rows="4" maxlength="1000" placeholder="Escreva com suas palavras">${esc(g.n||"")}</textarea><div class="row"><button class="btn main" data-gs="${esc(id)}">Salvar</button><button class="btn" data-gx="${esc(id)}">Tirar grifo</button><button class="btn" id="ffecha">Fechar</button></div></div>`;
+  if(!folha.open)folha.showModal();(foco?document.getElementById("gnota"):document.getElementById("ftit")).focus();
+}
+function gLista(){
+  const l=gDe(fichaSel),d=fichaD[fichaSel],ord=new Map((d?.secoes||[]).map((x,i)=>[x[0],[i,x[1]?x[1].split("-")[1]:""]])),k=g=>(ord.get(g.p[0].s)?.[0]??-1)*1e9+g.p[0].b*1e5+g.p[0].o;l.sort((a,b)=>k(a)-k(b));
+  folha.innerHTML=`<div class="fi gfi"><h2 id="ftit" tabindex="-1">Meus grifos <span class="nc">${esc(fichaSel)}, ${l.length} trecho${l.length===1?"":"s"}</span></h2>${l.length?`<ul>${l.map(g=>`<li><button data-gv="${esc(g.id)}"><small>${esc(ord.get(g.p[0].s)?.[1]||"Início")}</small><span>${esc(gTxt(g).slice(0,260))}</span>${g.n?`<em>${gic("nota")}${esc(g.n)}</em>`:""}</button></li>`).join("")}</ul>`:`<p class="muted">Nenhum trecho grifado nesta ficha.</p>`}<div class="row"><button class="btn" id="ffecha">Fechar</button></div></div>`;
+  if(!folha.open)folha.showModal();document.getElementById("ftit").focus({preventScroll:true});
+}
+folha.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return void(ev.target===folha&&!document.getElementById("gnota")&&folha.close());
+  if(b.id==="ffecha")folha.close();
+  else if(b.dataset.gs){const g=D.grifos.find(x=>x.id===b.dataset.gs),n=document.getElementById("gnota").value.trim();if(!g)return folha.close();const ok=gTroca(D.grifos.map(x=>x===g?{...g,n}:x));folha.close();if(ok)aviso(n?"Anotação salva.":"Trecho grifado.")}
+  else if(b.dataset.gx){const g=D.grifos.find(x=>x.id===b.dataset.gx);folha.close();if(g&&gApaga(g.id))aviso("Grifo retirado.",()=>gTroca(D.grifos.filter(x=>x.id!==g.id).concat(g)))}
+  else if(b.dataset.gv){const id=b.dataset.gv,m=app.querySelector(`mark[data-gr="${id}"]`);if(!m)return gAbre(id);folha.close();m.scrollIntoView({block:"center"});m.focus({preventScroll:true});m.classList.add("pisca");setTimeout(()=>m.classList.remove("pisca"),1600)}
+});
+folha.addEventListener("close",()=>{folha.innerHTML=""});
+app.addEventListener("click",e=>{const m=e.target.closest("mark.gr");if(m&&!e.target.closest("a,button")&&getSelection()?.isCollapsed!==false)gAbre(m.dataset.gr);else if(e.target.closest("[data-gl]")){fichaMenu(false);gLista()}});
+app.addEventListener("keydown",e=>{const m=e.target.closest?.("mark.gr");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gAbre(m.dataset.gr)}});
 V.ficha = () => {
   const c = fichaSel, d = fichaD[c];
   if (!d) {
@@ -1538,7 +1612,7 @@ V.ficha = () => {
   document.getElementById("fvolta").textContent = parado ? "‹ Quiz" : "‹ Voltar";
   const i = fichaAlvo; fichaAlvo = "";
   if (i === "topo") { scrollTo({ top: 0 }); fichaRetoma(c); } else if (i && !fichaVai(i)) scrollTo({ top: 0 });
-  fichaRola();
+  gPinta(); fichaRola();
 };
 
 /* ---------- navegação ---------- */
@@ -1555,6 +1629,7 @@ document.addEventListener("pointerdown", e => { if (maisAberto() && !nmais.conta
 document.addEventListener("keydown", e => { if (e.key === "Escape" && maisAberto()) menuMais(false, true); });
 nmais.addEventListener("focusout", e => { if (e.relatedTarget && !nmais.contains(e.relatedTarget)) menuMais(false); });
 function render() {
+  if (!gEl.hidden && !lendo()) gBarra(false);
   document.body.classList.toggle("lendo", lendo()); document.body.classList.toggle("jogando", !!play);
   const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("ficha-") ? "materiais" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
