@@ -84,7 +84,7 @@ function texto(u, data) {
     const mp = f.mapasOk.filter(vale).map(m => m.cod); return { h: `**${f.n}:** ${mp.length ? (mp.length > 1 ? "mapas " : "mapa ") + junta(mp) + " e " : ""}releitura das seções em que você mais errou (veja o Raio-x por seção, no Início)` }; }
   if (u.k === "mapas") { const l = u.fs.flatMap(x => x.mapasOk.filter(vale).map(m => m.cod)); return { h: `**Revisão geral:** ${l.length > 1 ? "mapas" : "mapa"} ${junta(l)}` }; }
   if (u.k === "sim") return { h: `**${u.t}:** ${u.x}`, refs: [u.ref] };
-  if (u.k === "rev") { const l = [...new Set(u.rs.map(r => r.n))].map(n => n + " (" + junta([...new Set(u.rs.filter(r => r.n === n).map(r => r.r))].sort()) + ")"); return { h: `**Revisão:** ${junta(l)}. Faça as questões em Revisões e releia o que errar`, refs: ["rev"] }; }
+  if (u.k === "rev") { const l = [...new Set(u.rs.map(r => r.n))]; return { h: `**Revisão:** ${junta(l)}. Faça as questões em Revisões e releia o que errar`, refs: ["rev"] }; }
   if (u.k === "corr") return { h: "**Correção do simulado:** reler nas fichas as seções das questões que você errou. Elas já estão no caderno de erros" };
   return { h: "**Última revisão:** caderno de erros e os mapas que você acha mais difíceis. Nada de matéria nova" };
 }
@@ -211,7 +211,7 @@ function monta(cfg, comRev, R) {
     x["h" + n] = t.h; if (t.refs) x["refs" + n] = t.refs; if (o.u.itens) x["i" + n] = o.u.itens; if (o.u.h > 1) x["t" + n] = o.u.h;
   }
   const ds = Object.keys(res).sort();
-  for (const d of ds) { const v = []; while (revs.length && revs[0].d <= d) v.push(revs.shift()); if (v.length) { nRev += v.length; res[d].nota = (l => `**${l.length > 1 ? "Revisões previstas" : "Revisão prevista"}:** ${l.join(", ")}. ${l.length > 1 ? "Elas aparecem" : "Ela aparece"} em Revisões depois que você termina o quiz`)([...new Set(v.map(r => r.n + " (" + r.r + ")"))]); } }
+  for (const d of ds) { const v = []; while (revs.length && revs[0].d <= d) v.push(revs.shift()); if (v.length) { nRev += v.length; res[d].nota = (l => `**${l.length > 1 ? "Revisões previstas" : "Revisão prevista"}:** ${l.join(", ")}. ${l.length > 1 ? "Elas aparecem" : "Ela aparece"} em Revisões depois que você termina o quiz`)([...new Set(v.map(r => r.n))]); } }
   const sem = {}; for (const o of out) { const s = soma(o.d, -dow(o.d)), l = sem[s] = sem[s] || []; const n = o.u.f ? o.u.f.n : o.u.k === "fora" ? "por fora" : o.u.k === "sim" ? "simulado" : "revisão"; if (!l.includes(n)) l.push(n); }
   for (const d of ds) { const l = sem[soma(d, -dow(d))], m = l.filter(x => !["por fora", "revisão", "simulado"].includes(x)), y = m.length ? m : l; res[d].tema = y.length > 3 ? y.slice(0, 3).join(", ") + " e mais " + (y.length - 3) : y.join(", ").replace(/^./, c => c.toUpperCase()); }
   if (fim) res[fim] = { data: fim, tipo: "prova", tema: prova.meta ? "Data da sua meta" : "Dia da prova", h1: `**${prova.meta ? "Meta" : "Prova"}:** ${prova.nome}`, ...(prova.curto ? { curto: prova.curto } : {}), ...(prova.meta ? { meta: true } : {}) };

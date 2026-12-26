@@ -246,7 +246,7 @@ function telaResultado() {
   const branco = its.filter((it, k) => !it.flash && play.ans[k] === null).length;
   const refazer = its.map((_, k) => k).filter(k => !its[k].flash && (!ok[k] || play.chute[k]));
   const t = play.elapsed, alvo = tot * play.minq * 60;
-  let h = `<div class="card"><div class="qhead"><span>${cod(play.qid)}${esc(play.titulo)}</span><span>Resultado${prova() ? " · modo prova" : ""}</span></div>
+  let h = `<div class="card"><div class="qhead"><span>${play.qid === "REV-DIA" ? "" : cod(play.qid)}${esc(play.titulo)}</span><span>Resultado${prova() ? " · modo prova" : ""}</span></div>
   <div class="row" style="align-items:baseline;gap:14px"><div class="big">${n}/${tot}</div><div class="muted">${tot ? Math.round(n / tot * 100) : 0}% de acerto</div></div>
   <div class="grid" style="margin:14px 0 0">
    <div class="stat"><b>${mm(t)}</b><span>tempo${play.modo !== "revisao" ? " · " + virg((t / 60 / tot).toFixed(1)) + " min/questão" : ""}</span></div>
@@ -255,7 +255,7 @@ function telaResultado() {
    <div class="stat"><b>${tot - n - branco}${branco ? " + " + branco : ""}</b><span>erros${branco ? " + em branco" : ""}</span></div></div>
   ${prova() ? `<p>${t > alvo ? `<span style="color:var(--badb);font-weight:700">Acima do tempo-alvo</span> (${mm(alvo)}, ${virg(play.minq)} min por questão).` : `Dentro do tempo-alvo (${mm(alvo)}).`}</p>` : ""}
   ${play.sim ? simResultado(ok) : ""}
-  ${play.salvar ? `<p class="muted">${refazer.length || branco ? "Erros, chutes e questões em branco foram para o caderno de erros e entram na revisão de 1, 7 e 30 dias." : "Nenhum erro: nada foi para o caderno."}</p>` : ""}
+  ${play.salvar ? `<p class="muted">${refazer.length || branco ? "Erros, chutes e questões em branco foram para o caderno de erros e voltam 1, 7 e 30 dias depois, nunca depois da sua prova." : "Nenhum erro: nada foi para o caderno."}</p>` : ""}
   ${play.rv ? revFim() : play.modo === "revisao" ? `<p class="muted">${play.rot ? "O que estava no dia e você acertou avança para a próxima revisão. Antes do dia, acertar não muda a data." : "O que você acertou avança para a próxima revisão."} O que errou volta para amanhã.</p>` : ""}
   <div class="row">${refazer.length && play.modo !== "revisao" ? `<button class="btn main" data-act="refazer">Refazer erradas e chutadas (${refazer.length})</button>` : ""}
    ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}${play.sim ? `<a class="btn" href="#materiais-${esc(play.sim.gid)}" data-act="sairlink">Voltar ao concurso</a>` : play.yFicha !== undefined ? `<button class="btn main" data-act="sair">Voltar à ficha</button>` : play.volta ? `<a class="btn main" href="${esc(play.volta[0])}" data-act="sairlink">${esc(play.volta[1])}</a>` : `<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a>`}</div></div>`;
@@ -272,8 +272,9 @@ function telaResultado() {
 /* ---------- revisão rápida dos erros (1, 7 e 30 dias) ---------- */
 const revDe = e => e.rev && e.rev.base ? e.rev : { base: e.data || hoje(), etapa: 0 };
 const ativo = e => revDe(e).etapa < 3;
-const proxRev = e => addD(revDe(e).base, INT[revDe(e).etapa]);
-const vencido = e => ativo(e) && proxRev(e) <= hoje();
+const ajustaErro = e => { const r = revDe(e), n = INT[Math.min(r.etapa, 2)]; return ajusta(base(e.codigo), r.base, addD(r.base, n), n); };
+const proxRev = e => ajustaErro(e).d; // null: não volta mais antes da prova, ou ela já passou
+const vencido = e => { const d = ativo(e) && proxRev(e); return !!d && d <= hoje(); };
 function marcaRev(id, acertou) {
   const e = D.erros.find(x => x.id === id); if (!e) return;
   const r = revDe(e); e.feito_em = new Date().toISOString();
@@ -466,10 +467,10 @@ V.inicio = () => {
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
-   <div class="stat"><b>${D.tentativas.length}</b><span>quizzes feitos</span></div>
+   <div class="stat"><b>${new Set(D.tentativas.map(t => t.lote || t.id)).size}</b><span>quizzes feitos</span></div>
    <div class="stat"><b>${venc.length}</b><span>erros para revisar hoje</span></div>
    <div class="stat"><b>${D.tentativas.reduce((a, t) => a + (t.acertosNoChute || 0), 0)}</b><span>acertos no chute</span></div></div>
-  <div class="card"><h2>Revisão rápida dos erros</h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
+  <div class="card"><h2>Revisão rápida dos erros</h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
   ${pz.length || eu ? `<div class="card"><h2>${eu ? "Seus próximos prazos" : "Próximos prazos"}</h2>${pz.length ? "" : `<p class="muted">Nenhum prazo no seu cronograma por enquanto.</p>`}${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</div>` : ""}
   ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { cod: k, nome: nomeMat(k) === k ? k : nomeMat(k) + " · " + k, p, val: p + "%" }; }))}</div>` : ""}
   <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. O número fica vermelho abaixo de 60%. As que têm só 1 ou 2 respostas ficam no fim.</p>${barras(rx.slice(0, 12).map(x => ({ cod: x.s, sec: secNome(x.s), p: x.p, val: x.p + "%" })))}
@@ -534,7 +535,7 @@ V.erros = () => {
   <div><label for="tipo">Mostrar</label><select id="tipo">${ops.map(([v, t]) => `<option value="${v}" ${v === filtroTipo ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
   <p class="muted">${lista.length} registro(s) · ${D.erros.filter(ativo).length} em revisão</p><div id="lista">
   ${lista.slice(0, 200).map(e => `<details class="item"><summary>${cod(e.codigo)}<strong>${esc(e.assunto || e.quiz)}</strong> <span class="pill ${e.tipo === "acerto no chute" ? "ch" : e.tipo === "em branco" ? "n" : "bad"}">${esc(e.tipo)}</span>${e.vezes > 1 ? ` <span class="pill n">${e.vezes}x</span>` : ""}
-   <div class="muted">${br(e.data)} · ${ativo(e) ? "próxima revisão: " + br(proxRev(e)) : "revisão concluída"}</div></summary>
+   <div class="muted">${br(e.data)} · ${!ativo(e) ? "revisão concluída" : proxRev(e) ? "próxima revisão: " + br(proxRev(e)) : ajustaErro(e).passou ? "a prova desta matéria já passou" : "não volta mais antes da prova"}</div></summary>
    <p style="white-space:pre-line">${esc(e.enunciado)}</p><p class="muted">Marquei: ${esc(e.marquei)}<br>Certo: ${esc(e.certo)}</p>${e.explicacao ? `<p>${esc(e.explicacao)}</p>` : ""}
    <div class="row">${lerSec(e.codigo)}<button class="btn sm perigo" data-apaga="${esc(e.id)}">Apagar registro</button></div></details>`).join("") || `<p class="muted">Nenhum registro.</p>`}
   ${lista.length > 200 ? `<p class="muted">Mostrando 200 de ${lista.length}. Use a busca.</p>` : ""}</div></div>`;
@@ -746,7 +747,7 @@ V.materiais = (gid) => {
 };
 V.backup = () => {
   app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
-  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, revisões R1/R2/R3, onde você parou nas fichas, tentativas, caderno de erros, flashcards, quizzes em andamento e treinos do TAF.</p>
+  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, revisões, onde você parou nas fichas, tentativas, caderno de erros, flashcards, quizzes em andamento e treinos do TAF.</p>
   <div class="row"><button class="btn main" data-act="baixar">Baixar backup</button></div></div>
   <div class="card"><h2>Restaurar backup</h2><p class="muted">Escolha um arquivo baixado antes. Ele substitui o progresso atual deste aparelho.</p>
   <label for="arq">Arquivo de backup</label><input id="arq" type="file" accept=".json,application/json"></div>
@@ -956,7 +957,7 @@ const semData = () => escolhidos().some(g => !provaG(g)); // só aí a pessoa po
 function calcula(ops) {
   const gs = escolhidos(), dias = {}, segs = [], lidos = new Set(), vistas = new Set(), pula = new Set(); if (!gs.length) return { erro: "nada" };
   if (D.crono) for (const [k, f] of Object.entries(D.crono.feitos)) if (algumFeito(f)) pula.add(k);
-  let ini = G.ini, revs = D.estudos.filter(e => gs.some(g => fichasDe(g).some(f => mid(f.m) === e.id))).flatMap(e => REV.filter(([k]) => !e[k]).map(([k, n, r]) => ({ n: nomeF(e.id), r, d: addD(e.data, n) }))).filter(r => r.d >= G.ini);
+  let ini = G.ini, revs = D.estudos.filter(e => gs.some(g => fichasDe(g).some(f => mid(f.m) === e.id))).flatMap(e => feitasDe(e).length ? [{ n: nomeF(e.id), r: "", d: proxDe(e).d }] : REV.filter(([k]) => !e[k]).map(([k, n, r]) => ({ n: nomeF(e.id), r, d: addD(e.data, n) }))).filter(r => r.d >= G.ini);
   const dFim = ops && "fim" in ops ? ops.fim : G.fim, corta = !semData() && dFim; // só concurso com prova: a data de fim é o último dia de matéria nova
   for (const g of gs) {
     const pv = provaG(g) || (dFim ? { data: dFim, nome: g.nome, meta: true } : null), sims = [], fs = fichasG(g, lidos);
@@ -1127,14 +1128,95 @@ function telaResumo() {
 }
 
 
-/* ---------- revisão espaçada dos assuntos (R1 = 1 dia, R2 = 7, R3 = 30 depois do estudo) ---------- */
-const REV = [["r1", 1, "R1"], ["r2", 7, "R2"], ["r3", 30, "R3"]];
-const juntaRev = v => juntaE(v.map(x => x[2]));
+/* ---------- revisão espaçada dos assuntos ----------
+   D.estudos: {id, titulo, data (dia do estudo), r1, r2, r3 (marcas antigas, das datas fixas de 1, 7 e 30 dias; continuam sendo gravadas)} e:
+     feitas: uma linha por revisão feita, a última por último: {d (dia), em (ISO), p (% de acerto sem contar chute; null se marcou à mão), q (questões), n (nível depois dela), dias (espera até a próxima), r (marcas antigas que ela ligou), via: "quiz", "dia" ou "mao"}.
+     corte: quantas linhas de feitas são de antes de registrar o estudo de novo.
+   Próxima data = dia da última revisão + dias. Sem nenhuma em feitas, valem as datas antigas: a primeira marca que falta (data + 1, 7 ou 30).
+   Depois de cada revisão (proxNivel), com ESPERA = dias por nível:
+     90% ou mais (com 5 questões ou mais): sobe um nível e espera uma vez e meia; 80% ou mais, ou marcada à mão: sobe um nível; de 60% a 79%: fica no nível e espera metade do próximo; menos de 60%: recomeça, volta amanhã.
+   Prova (ajusta): só as provas do cronograma da pessoa (grupos marcados, modelo carregado ou dia de prova na data de um concurso; TAF e meta própria ficam de fora). Sem cronograma, ou matéria que não cai nas provas dela: segue só pelo acerto.
+     Nada no dia da prova nem depois dela, a não ser que a matéria caia em outra prova dela mais à frente. Quem ainda não reviu na semana final ganha uma data nela, espalhada entre 7 e 2 dias antes.
+     Os erros do caderno (proxRev) usam a mesma regra.
+   Hoje (planoRev): as vencidas, da mais fraca para a mais firme. Até RDIA por dia; se juntar mais, a cada dia entra um terço delas (metade ou todas, se a prova estiver a 2 ou 1 dia), sem passar de RMAX. Na semana final só entram as matérias daquela prova. */
+const REV = [["r1", 1, "R1"], ["r2", 7, "R2"], ["r3", 30, "R3"]], ESPERA = [1, 7, 23, 45, 90], RDIA = 3, RMAX = 5, FINAL = 7;
 const vencidasDe = e => REV.filter(([k, n]) => !e[k] && addD(e.data, n) <= hoje());
-function revPendentes() { return D.estudos.map(e => ({ e, v: vencidasDe(e) })).filter(x => x.v.length).map(x => ({ ...x, due: addD(x.e.data, x.v[0][1]) })).sort((a, b) => a.due < b.due ? -1 : 1); }
-/* quiz de revisão, com até NREV questões da matéria: 1) erros e chutes do caderno, os de hoje primeiro;
-   2) sorteio nos quizzes que a pessoa já terminou; 3) sorteio nos outros. Terminar marca todas as revisões vencidas da matéria; sair no meio não marca. */
-const NREV = 10;
+const difD = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+const feitasDe = e => lista(e.feitas).slice(e.corte || 0);
+function estado(e) {
+  const u = feitasDe(e).slice(-1)[0]; if (u) return { ult: u.d, n: u.n || 0, dias: u.dias || 1, p: u.p ?? null };
+  const k = REV.findIndex(([x]) => !e[x]); if (k < 0) return { ult: addD(e.data, 30), n: 3, dias: ESPERA[3], p: null };
+  const a = k ? REV[k - 1][1] : 0; return { ult: addD(e.data, a), n: k, dias: REV[k][1] - a, p: null };
+}
+/* matéria -> provas da pessoa em que ela cai; guardado até o cronograma mudar */
+let pvCh = "", pvMapa = {};
+function provasMapa() {
+  const C = D.crono, a = C && C.auto || {}, pd = C ? Object.values(C.dias).filter(d => d && d.data && d.tipo === "prova" && !d.meta).map(d => d.data).sort() : [];
+  const ch = JSON.stringify([C && C.modelo, a.grupos, a.grupo, pd, GRUPOS.length, MAT.length, CONC.length]); if (ch === pvCh) return pvMapa;
+  pvCh = ch; pvMapa = {}; if (!C) return pvMapa;
+  const ids = new Set([...lista(a.grupos), a.grupo]);
+  for (const g of GRUPOS) {
+    const p = provaG(g); if (!p || /desist/i.test(provaDe(g).status || "") || !(ids.has(g.id) || C.modelo && lista(g.concursos).includes(C.modelo) || pd.includes(p.data))) continue;
+    const fs = fichasDe(g); fs.forEach((f, i) => (pvMapa[mid(f.m)] = pvMapa[mid(f.m)] || []).push({ d: p.data, nome: g.curto || g.nome, i, n: fs.length }));
+  }
+  for (const l of Object.values(pvMapa)) l.sort((x, y) => x.d < y.d ? -1 : 1);
+  return pvMapa;
+}
+const provasDe = c => provasMapa()[c] || [];
+/* devolve {d: data ou null, prova: a que manda na data, fim: cai na semana final dela, passou: não há mais prova pela frente} */
+function ajusta(c, ult, cru, dias) {
+  const l = provasDe(c); if (!l.length) return { d: cru };
+  const f = l.filter(x => x.d > hoje()); if (!f.length) return { d: null, passou: true };
+  for (const x of f) {
+    const ini = addD(x.d, -FINAL), falta = ult < ini;
+    if (cru < x.d && !(falta && dias >= 7 && cru < ini && cru > addD(ini, -4))) return { d: cru, prova: x, fim: cru >= ini };
+    if (falta) return { d: addD(ini, Math.floor(x.i * (FINAL - 1) / x.n)), prova: x, fim: true };
+  }
+  return { d: null, prova: f[f.length - 1] };
+}
+const matRev = e => base(e.id);
+const proxDe = e => { const s = estado(e); return ajusta(matRev(e), s.ult, addD(s.ult, s.dias), s.dias); };
+function proxNivel(e, p, q) {
+  const s = estado(e), n = Math.min(s.n + 1, ESPERA.length - 1);
+  if (proxDe(e).d > hoje() && p === null) return { n: s.n, dias: s.dias }; // marcada à mão antes do dia: só conta a partir de hoje
+  return p !== null && p < 60 ? { n: 0, dias: 1 } : p !== null && p < 80 ? { n: s.n, dias: Math.max(2, Math.round(ESPERA[n] / 2)) } : { n, dias: p >= 90 && q >= 5 ? Math.round(ESPERA[n] * 1.5) : ESPERA[n] };
+}
+function poeFeita(e, p, q, via) {
+  const r = vencidasDe(e).map(x => x[0]), u = { d: hoje(), em: new Date().toISOString(), p, q, ...proxNivel(e, p, q), r, via };
+  r.forEach(k => { e[k] = true; }); e.feitas = [...lista(e.feitas), u]; return u;
+}
+function tiraFeita(e) { const u = lista(e.feitas).slice(-1)[0]; if (!u) return; lista(u.r).forEach(k => { e[k] = false; }); e.feitas = e.feitas.slice(0, -1); }
+/* Memória (estimativa, não é medida): começa entre 50% e 100% conforme o acerto da última revisão e cai um quinto a cada espera que passa. */
+function acertoMat(c) {
+  const t = D.tentativas.filter(t => t.total && (base(t.quiz) === c || t.materia === c)).sort((a, b) => (a.quando || a.data) < (b.quando || b.data) ? 1 : -1)[0];
+  return t ? Math.round(((t.acertos || 0) - (t.acertosNoChute || 0)) / t.total * 100) : 80;
+}
+function memoria(e) {
+  const s = estado(e), a = 50 + (s.p ?? acertoMat(matRev(e))) / 2, v = Math.max(5, Math.round(a * Math.pow(.8, Math.max(0, difD(s.ult, hoje())) / Math.max(1, s.dias))));
+  return { v, ...(v >= 80 ? { k: "fi", t: "Firme" } : v >= 50 ? { k: "es", t: "Esfriando" } : { k: "fr", t: "Fria" }) };
+}
+const memBarra = e => { const m = memoria(e); return `<span class="mem ${m.k}">${barraP(m.v, "Memória estimada: " + m.t)}<b>${m.t}</b></span>`; };
+const vence = e => { const d = proxDe(e).d; return !!d && d <= hoje(); };
+const revHoje = e => (feitasDe(e).slice(-1)[0] || {}).d === hoje();
+/* na semana final de uma prova, a matéria que não cai nela espera: devolve o nome dessa prova */
+function depoisDa(e) {
+  const h = hoje(), l = provasDe(matRev(e)), fx = Object.values(provasMapa()).flat().filter(x => x.d > h && addD(x.d, -FINAL) <= h).sort((a, b) => a.d < b.d ? -1 : 1)[0];
+  return fx && !l.some(x => x.d === fx.d) ? fx.nome : "";
+}
+function planoRev() {
+  const h = hoje(), feitas = D.estudos.filter(revHoje).length, pd = !!D.crono && Object.values(D.crono.dias).some(d => d && d.data === h && d.tipo === "prova" && !d.meta);
+  const l = D.estudos.filter(e => vence(e) && !depoisDa(e)).map(e => ({ e, x: proxDe(e), m: memoria(e).v })).sort((a, b) => a.m - b.m || (a.x.d < b.x.d ? -1 : 1));
+  if (pd || !l.length) return { hoje: [], resto: [], prova: pd, feitas };
+  const max = Math.max(1, Math.min(3, ...l.filter(x => x.x.prova).map(x => difD(h, x.x.prova.d)))), cabe = n => Math.min(RMAX, Math.max(RDIA, Math.ceil(n / max)));
+  const k = Math.max(0, cabe(l.length + feitas) - feitas), resto = l.slice(k);
+  /* em que dia fica cada uma das que sobraram, pela mesma conta */
+  for (let i = 0, d = 1; i < resto.length; d++) for (let n = cabe(resto.length - i); n > 0 && i < resto.length; n--) { const x = resto[i++], a = addD(h, d); x.dia = x.x.prova && a >= x.x.prova.d ? null : a; }
+  return { hoje: l.slice(0, k), resto, feitas };
+}
+/* Quiz de revisão: o de uma matéria tem até NREV questões; a Revisão do dia mistura as matérias de hoje, com rdTam() questões e pelo menos 3 por matéria.
+   Questões de cada matéria: 1) erros e chutes do caderno, os de hoje primeiro (na Revisão do dia, no máximo metade, para o resultado falar da matéria toda);
+   2) sorteio nos quizzes que a pessoa já terminou; 3) sorteio nos outros. Terminar marca a revisão de cada matéria que venceu; a que não venceu é treino e não muda de data. Sair no meio não marca. */
+const NREV = 10, RTAM = [10, 15], KEY_TAM = "central-estudos:revisao";
 const mapasDe = c => { const m = matPor(c); return m ? Object.keys(m).filter(k => /^mapa/.test(k) && url(m[k])).sort().map(k => m[k]) : []; };
 const errosDe = c => filaE(D.erros.filter(e => ativo(e) && base(e.codigo) === c)).map(itemDoErro).filter(x => !x.flash);
 function sorteaveis(c) {
@@ -1143,21 +1225,35 @@ function sorteaveis(c) {
   for (const q of LISTA) if (!q.ordemFixa) q.questoes.forEach((it, j) => { const k = q.id + ":" + j; if (base(it.s || q.id) === c && !ab.has(k) && cai(it)) out[fim.has(q.id) ? 0 : 1].push({ ...it, qid: q.id, j, _k: k }); });
   return out;
 }
-const quantasRev = c => Math.min(NREV, errosDe(c).length + sorteaveis(c).flat().length);
-function itensRev(c) {
-  const its = errosDe(c).slice(0, NREV), usos = {};
+const quantasRev = (c, tam = NREV) => Math.min(tam, errosDe(c).length + sorteaveis(c).flat().length);
+function itensRev(c, tam = NREV, mxErro = tam) {
+  const er = errosDe(c), its = er.slice(0, mxErro), usos = {};
   for (const x of D.tentativas) if (x.revisao) for (const k of lista(x.itens)) usos[k] = (usos[k] || 0) + 1;
-  for (const p of sorteaveis(c)) { const n = Math.min(NREV - its.length, p.length); if (n > 0) { const s = sorteia(p, n, usos); its.push(...embaralha(s.length).map(i => s[i])); } }
-  return its;
+  for (const p of sorteaveis(c)) { const n = Math.min(tam - its.length, p.length); if (n > 0) { const s = sorteia(p, n, usos); its.push(...embaralha(s.length).map(i => s[i])); } }
+  if (its.length < tam) its.push(...er.slice(mxErro, mxErro + tam - its.length));
+  return its.map(x => ({ ...x, _m: c }));
 }
-function botoesRev(e, feitas) {
+function botoesRev(e, venceu) {
   const c = base(e.id), mp = mapasDe(c), n = quantasRev(c);
-  return `<div class="row rb">${mp.map((u, i, a) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${a.length > 1 ? "Mapa " + (i + 1) : "Abrir mapa"}</a>`).join("")}${conjuntosRev(c).length ? `<button class="btn sm" data-fcrev="${esc(e.id)}">Flashcards</button>` : ""}${n ? `<button class="btn main sm" data-qrev="${esc(e.id)}">Quiz de revisão${n < NREV ? " (" + n + ")" : ""}</button>` : ""}${feitas ? `<button class="btn sm" data-feitas="${esc(e.id)}|${feitas}">Feita</button>` : ""}</div>`;
+  return `<div class="row rb">${mp.map((u, i, a) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${a.length > 1 ? "Mapa " + (i + 1) : "Abrir mapa"}</a>`).join("")}${conjuntosRev(c).length ? `<button class="btn sm" data-fcrev="${esc(e.id)}">Flashcards</button>` : ""}${n ? `<button class="btn ${venceu ? "main " : ""}sm" data-qrev="${esc(e.id)}">${venceu ? "Quiz de revisão" : "Quiz extra"}${n < NREV ? " (" + n + ")" : ""}</button>` : ""}${venceu ? `<button class="btn sm" data-feita="${esc(e.id)}">Já revi</button>` : ""}</div>`;
 }
 const voltaDaqui = () => view === "revisoes" ? ["#revisoes", "Voltar às revisões"] : ["#inicio", "Voltar ao início"];
 function comecaRev(id) {
   const e = D.estudos.find(x => x.id === id); if (!e) return; const c = base(e.id), its = itensRev(c); if (!its.length) return;
-  abre({ ...sessaoAvulsa("Revisão: " + e.titulo, "revisao", its, "REV-" + c), rot: "Quiz de revisão", rv: { id, mat: c, reg: [], novos: 0, v: [] }, volta: voltaDaqui() });
+  abre({ ...sessaoAvulsa("Revisão: " + e.titulo, "revisao", its, "REV-" + c), rot: "Quiz de revisão", rv: { ms: [{ id, mat: c }], reg: [], novos: 0 }, volta: voltaDaqui() });
+}
+/* Revisão do dia: tamanhos possíveis e quantas questões cabem a cada matéria */
+const rdTams = k => [...new Set(RTAM.map(t => Math.max(t, 3 * k)))];
+const rdTam = k => { const l = rdTams(k); let g = 0; try { g = +localStorage.getItem(KEY_TAM); } catch (e) { } return g === RTAM[1] ? l[l.length - 1] : l[0]; };
+function rdDivide(l) {
+  const v = l.map(x => ({ ...x, c: matRev(x.e), n: 0 })).map(x => ({ ...x, max: quantasRev(x.c, RTAM[1]) })).filter(x => x.max);
+  for (let s = v.length ? rdTam(v.length) : 0, a = true; s > 0 && a;) { a = false; for (const x of v) if (s > 0 && x.n < x.max) { x.n++; s--; a = true; } }
+  return v;
+}
+function comecaRevDia() {
+  const v = rdDivide(planoRev().hoje); if (!v.length) return;
+  const its = v.flatMap(x => itensRev(x.c, x.n, v.length > 1 ? Math.ceil(x.n / 2) : x.n));
+  abre({ ...sessaoAvulsa("Revisão do dia", "revisao", embaralha(its.length).map(i => its[i]), v.length > 1 ? "REV-DIA" : "REV-" + v[0].c), rot: "Revisão do dia", rv: { ms: v.map(x => ({ id: x.e.id, mat: x.c })), reg: [], novos: 0 }, volta: voltaDaqui() });
 }
 /* só as questões das seções que caem no concurso do cronograma (quando o quiz inteiro cobra muita coisa de fora). Terminar põe a matéria na revisão espaçada. */
 function comecaSec(c, secs) {
@@ -1165,8 +1261,8 @@ function comecaSec(c, secs) {
   for (const x of D.tentativas) if (x.revisao) for (const k of lista(x.itens)) usos[k] = (usos[k] || 0) + 1;
   for (const q of LISTA) if (!q.ordemFixa) q.questoes.forEach((it, j) => { if (so.includes(it.s)) pool.push({ ...it, qid: q.id, j, _k: q.id + ":" + j }); });
   if (!pool.length) return aviso("Ainda não há questões destas seções.");
-  const n = Math.min(20, pool.length), s = sorteia(pool, n, usos), its = embaralha(s.length).map(i => s[i]).map(x => { const e = D.erros.find(y => ativo(y) && y.quiz === x.qid && y.qn === x.j); return e ? { ...x, erroId: e.id } : x; });
-  abre({ ...sessaoAvulsa("Questões: " + nomeMat(c), "revisao", its, "REV-" + c), rot: "Seções que caem", rv: { id: c, mat: c, reg: [], novos: 0, v: [], rec: true }, volta: view === "cronograma" ? ["#cronograma", "Voltar ao cronograma"] : ["#inicio", "Voltar ao início"] });
+  const n = Math.min(20, pool.length), s = sorteia(pool, n, usos), its = embaralha(s.length).map(i => s[i]).map(x => { const e = D.erros.find(y => ativo(y) && y.quiz === x.qid && y.qn === x.j); return { ...x, _m: c, ...(e ? { erroId: e.id } : {}) }; });
+  abre({ ...sessaoAvulsa("Questões: " + nomeMat(c), "revisao", its, "REV-" + c), rot: "Seções que caem", rv: { ms: [{ id: c, mat: c }], reg: [], novos: 0, rec: true }, volta: view === "cronograma" ? ["#cronograma", "Voltar ao cronograma"] : ["#inicio", "Voltar ao início"] });
 }
 /* ao sair de cada questão: erro do caderno segue as datas dele, e acerto no chute volta amanhã; questão sorteada errada ou chutada entra no caderno */
 function fechaRev(i) {
@@ -1180,16 +1276,25 @@ function fechaRev(i) {
   rv.novos++; salva();
 }
 function salvaRev() {
-  if (play.gravado) return; const its = play.items, rv = play.rv, e = D.estudos.find(x => x.id === rv.id), secoes = {};
-  its.forEach((it, k) => { fechaRev(k); const s = it.s || it.qid; (secoes[s] = secoes[s] || { a: 0, t: 0 }).t++; if (play.ok[k]) secoes[s].a++; });
-  if (rv.rec && !e) { D.estudos.push({ id: rv.mat, titulo: nomeMat(rv.mat), data: hoje(), r1: false, r2: false, r3: false }); rv.nova = true; }
-  rv.v = e ? vencidasDe(e) : []; rv.v.forEach(([k]) => { e[k] = true; });
-  D.tentativas.push({ id: uid(), quiz: play.qid, titulo: play.titulo, modo: "revisao", revisao: true, ...(rv.rec ? { recorte: true } : {}), materia: rv.mat, revs: rv.v.map(x => x[0]), itens: its.map(chaveIt), data: hoje(), quando: new Date().toISOString(), tempo: Math.round(play.elapsed), acertos: play.ok.filter(Boolean).length, total: its.length, chutes: its.filter((_, k) => play.chute[k]).length, acertosNoChute: its.filter((_, k) => play.chute[k] && play.ok[k]).length, secoes });
+  if (play.gravado) return; const its = play.items, rv = play.rv, lote = new Date().toISOString(), varias = rv.ms.length > 1;
+  its.forEach((_, k) => fechaRev(k));
+  for (const m of rv.ms) {
+    const ks = its.map((_, k) => k).filter(k => its[k]._m === m.mat), secoes = {}, certa = k => play.ok[k] && !play.chute[k]; let e = D.estudos.find(x => x.id === m.id);
+    for (const k of ks) { const s = its[k].s || its[k].qid; (secoes[s] = secoes[s] || { a: 0, t: 0 }).t++; if (play.ok[k]) secoes[s].a++; }
+    m.t = ks.length; m.a = ks.filter(certa).length; m.ch = ks.filter(k => play.ok[k] && play.chute[k]).length; m.p = m.t ? Math.round(m.a / m.t * 100) : null;
+    if (e && vence(e)) { m.u = poeFeita(e, m.p, m.t, varias ? "dia" : "quiz"); m.prox = proxDe(e); }
+    else if (e) m.fica = proxDe(e);
+    else if (rv.rec) { D.estudos.push({ id: m.mat, titulo: nomeMat(m.mat), data: hoje(), r1: false, r2: false, r3: false }); m.nova = true; }
+    D.tentativas.push({ id: uid(), quiz: varias ? "REV-" + m.mat : play.qid, titulo: varias ? "Revisão: " + nomeMat(m.mat) : play.titulo, modo: "revisao", revisao: true, ...(rv.rec ? { recorte: true } : {}), materia: m.mat, revs: m.u ? m.u.r : [], lote, itens: ks.map(k => chaveIt(its[k])), data: hoje(), quando: lote, tempo: Math.round(play.elapsed * ks.length / its.length), acertos: ks.filter(k => play.ok[k]).length, total: ks.length, chutes: ks.filter(k => play.chute[k]).length, acertosNoChute: m.ch, secoes });
+  }
   play.gravado = true; salva();
 }
+const br5 = d => br(d).slice(0, 5);
+const quandoVolta = x => x.d ? (x.d <= hoje() ? "é para hoje" : x.d === addD(hoje(), 1) ? "volta amanhã" : "volta em " + br5(x.d)) + (x.fim ? `, na reta final para ${x.prova.nome}` : "") : x.passou ? "a prova já passou, não volta mais" : `não volta mais antes da prova (${x.prova.nome})`;
+const porqueVolta = m => m.p === null ? "" : m.p >= 90 && m.t >= 5 ? "Foi muito bem, então demora mais." : m.p >= 80 ? "Foi bem, segue o ritmo normal." : m.p >= 60 ? "Quase lá, então volta um pouco antes." : "Ainda está fraca, então volta logo.";
 function revFim() {
-  const { v, novos, nova } = play.rv;
-  return (nova ? `<div class="box good"><strong>A matéria entrou na revisão espaçada.</strong> A primeira revisão é ${br(addD(hoje(), 1)).slice(0, 5)}.</div>` : v.length ? `<div class="box good"><strong>${juntaRev(v)} marcada${v.length > 1 ? "s" : ""} como feita${v.length > 1 ? "s" : ""}.</strong></div>` : `<p>Foi um treino extra. Nenhuma revisão desta matéria estava vencida.</p>`) + (novos ? `<p class="muted">${novos === 1 ? "1 questão foi" : novos + " questões foram"} para o caderno de erros.</p>` : "");
+  const { ms, novos } = play.rv;
+  return ms.map(m => m.nova ? `<div class="box good"><strong>A matéria entrou na revisão espaçada.</strong> A primeira revisão é ${br5(addD(hoje(), 1))}.</div>` : `<div class="box ${m.u ? "good" : "hint"} rfim">${cod(m.mat)}<strong>${m.a} de ${m.t}</strong>${m.ch ? ` <span class="muted">sem contar ${plural(m.ch, "chute", "chutes")}</span>` : ""}<br>${m.u ? `Revisão feita: ${esc(quandoVolta(m.prox))}.${m.prox.fim || !m.prox.d ? "" : " " + porqueVolta(m)}` : m.fica ? `Treino extra, antes do dia. A data não muda: ${esc(quandoVolta(m.fica))}.` : "Treino extra."}</div>`).join("") + (novos ? `<p class="muted">${novos === 1 ? "1 questão foi" : novos + " questões foram"} para o caderno de erros.</p>` : "");
 }
 
 /* ---------- flashcards (flashcards.json; as respostas ficam em D.flash, no aparelho) ----------
@@ -1237,17 +1342,32 @@ function fcClique(b) {
   if (ds.act === "fcsair") { const y = play.y; play = null; render(); scrollTo({ top: y }); }
 }
 
-function revisoesCard() {
-  const pend = revPendentes(); if (!pend.length && !D.estudos.length) return "";
-  return `<div class="card"><h2>Revisões de hoje</h2>${pend.length ? pend.map(p => { const m = p.v.length > 1; return `<div class="item"><div class="grow">${cod(p.e.id)}${esc(p.e.titulo)}<div class="muted">${juntaRev(p.v)} · ${m ? "a primeira era para" : "prevista para"} ${br(p.due)}${!m && p.due < hoje() ? ' · <span style="color:var(--badb)">atrasada</span>' : ""}</div>${botoesRev(p.e, p.v.map(x => x[0]).join(","))}</div></div>`; }).join("")
-    : `<p class="muted">Nenhuma revisão para hoje.</p>`}<div class="row"><a class="btn sm" href="#revisoes">Ver todas</a></div></div>`;
+/* cartão Revisões de hoje, no Início e em Revisões (só: sem as linhas, que já estão em Memória por matéria) */
+function revLinha(x) {
+  const e = x.e, at = difD(x.x.d, hoje()), c = matRev(e);
+  return `<details class="rl" ${aberto("rh-" + e.id)}><summary>${icone(c)}<span class="grow"><strong>${esc(nomeF(c))}</strong><span class="muted">${esc(c)} · ${x.dia ? x.dia === addD(hoje(), 1) ? "fica para amanhã" : "fica para " + br5(x.dia) : x.dia === null ? "não coube antes da prova" : at > 0 ? "era para " + br5(x.x.d) : "é para hoje"}</span>${memBarra(e)}</span></summary>${botoesRev(e, true)}</details>`;
+}
+function revisoesCard(so) {
+  if (!D.estudos.length) return "";
+  const p = planoRev(), v = rdDivide(p.hoje), n = v.reduce((a, x) => a + x.n, 0), ops = rdTams(v.length), t = rdTam(v.length), nm = p.hoje.length, tot = nm + p.resto.length + p.feitas;
+  const px = D.estudos.map(e => proxDe(e).d).filter(d => d > hoje()).sort()[0], ult = p.resto.map(x => x.dia).filter(Boolean).pop() || hoje(), fora = p.resto.some(x => !x.dia);
+  return `<div class="card rvd"><h2>Revisões de hoje</h2>${p.prova ? `<p>Hoje é dia de prova, então não tem revisão. Boa prova!</p>`
+    : nm ? `${p.resto.length ? `<p>${fora ? `Juntaram ${tot} matérias e a prova está perto, então aqui estão as mais fracas. Das outras, passe pelo mapa, se der tempo.` : `Juntaram ${tot} matérias, então elas foram divididas em ${difD(hoje(), ult) + 1} dias, da mais fraca para a mais firme.`} Hoje ${nm === 1 ? "é só esta" : "são " + nm}${p.feitas ? `, e você já fez ${p.feitas}` : ""}.</p>` : ""}${n ? `<button class="btn main duo" data-rdia="1">${p.feitas ? "Continuar a revisão do dia" : "Começar a revisão do dia"} <small>${plural(n, "questão", "questões")}${v.length > 1 ? " misturadas" : ""}, uns ${n} minutos</small></button>${ops.length > 1 && v.some(x => x.max > x.n || t === ops[1]) ? `<div class="op" role="group" aria-label="Tamanho da revisão">${ops.map((o, i) => `<button type="button" data-rtam="${RTAM[i]}" aria-pressed="${o === t}">${o} min</button>`).join("")}</div>` : ""}` : ""}${so ? `<p class="muted" style="margin:10px 0 0">Hoje: ${esc(juntaE(p.hoje.map(x => nomeF(matRev(x.e)))))}.</p>` : p.hoje.map(revLinha).join("") + `<p class="muted" style="margin:0">A barra estima quanto a matéria ainda está na memória.</p>`}`
+      : p.resto.length ? `<p><strong>Por hoje está feito.</strong> ${fora ? "" : p.resto.length === 1 ? "Falta 1 matéria, que ficou para os próximos dias." : `Faltam ${p.resto.length} matérias, que ficaram para os próximos dias.`}</p>`
+        : `<p class="${p.feitas ? "" : "muted"}">${p.feitas ? "<strong>Revisão de hoje feita.</strong>" : "Nenhuma revisão para hoje."} ${px ? "A próxima é " + (px === addD(hoje(), 1) ? "amanhã" : "em " + br(px)) + "." : ""}</p>`}${p.resto.length && !so ? `<details class="dob" ${aberto("rresto")}><summary class="muted">${nm ? "Ver as outras" : "Quer adiantar?"} (${p.resto.length})</summary>${p.resto.map(revLinha).join("")}</details>` : ""}${so ? "" : `<div class="row"><a class="btn sm" href="#revisoes">Ver todas</a></div>`}</div>`;
+}
+/* aba Revisões: uma linha por matéria, da mais fraca para a mais firme */
+function memLinha(e, dia) {
+  const c = matRev(e), x = proxDe(e), f = feitasDe(e), ant = REV.filter(([k]) => e[k] && !f.some(y => lista(y.r).includes(k))), v = vence(e);
+  const li = ["Estudo em " + br(e.data), ...ant.map(([, n]) => `Revisão de ${plural(n, "dia", "dias")} feita`), ...f.map(y => `Revisão em ${br(y.d)}: ${y.p == null ? "marcada à mão" : y.p + "% de acerto"}`)];
+  return `<details class="rl" ${aberto("rm-" + e.id)}><summary>${icone(c)}<span class="grow"><strong>${esc(nomeF(c))}</strong><span class="muted">${esc(c)} · ${v && depoisDa(e) ? "fica para depois da prova de " + esc(depoisDa(e)) : dia ? dia === addD(hoje(), 1) ? "fica para amanhã" : "fica para " + br5(dia) : esc(quandoVolta(x))}</span>${x.passou ? "" : memBarra(e)}</span></summary>
+  <p class="muted rt">${esc(e.titulo)}</p><ul class="muted">${li.map(t => `<li>${t}</li>`).join("")}</ul>${botoesRev(e, v)}<div class="row rb">${v || revHoje(e) || x.passou ? "" : `<button class="btn sm" data-feita="${esc(e.id)}">Já revi por fora</button>`}${f.length ? `<button class="btn sm" data-desrev="${esc(e.id)}">Desfazer a última revisão</button>` : ""}<button class="btn sm" data-delrev="${esc(e.id)}">Tirar das revisões</button></div></details>`;
 }
 V.revisoes = () => {
-  const lista = D.estudos.slice().sort((a, b) => a.data < b.data ? 1 : -1), h = hoje();
-  app.innerHTML = `<div class="card"><h2>Revisão espaçada</h2><p class="muted">R1 = 1 dia, R2 = 7 dias e R3 = 30 dias depois do estudo. Toque para marcar como feita (ou desmarcar). Quando você termina um quiz, o assunto entra aqui sozinho.</p><p class="muted">No dia, siga a ordem dos botões: mapa, flashcards e quiz de até ${NREV} questões, que começa pelas que você errou ou chutou. Terminar o quiz marca as revisões vencidas.</p>
-  ${lista.map(e => `<div class="item"><div class="grow">${cod(e.id)}<strong>${esc(e.titulo)}</strong><div class="muted">estudado em ${br(e.data)}</div>
-   <div class="chk" style="margin-top:6px">${REV.map(([k, n, l]) => { const due = addD(e.data, n); return `<button class="${e[k] ? "done" : due < h ? "late" : ""}" data-rev="${esc(e.id)}|${k}" aria-pressed="${!!e[k]}">${e[k] ? "✓ " : ""}${l} · ${br(due).slice(0, 5)}</button>`; }).join("")}</div>${botoesRev(e)}</div>
-   <button class="btn sm" data-delrev="${esc(e.id)}" aria-label="Apagar ${esc(e.id)}">✕</button></div>`).join("") || `<p class="muted">Nenhum assunto ainda.</p>`}</div>
+  const p = planoRev(), hj = new Set(p.hoje.map(x => x.e.id)), dias = Object.fromEntries(p.resto.map(x => [x.e.id, x.dia])), h = hoje();
+  const l = D.estudos.map(e => ({ e, p: proxDe(e).passou ? 2 : hj.has(e.id) ? 0 : 1, m: memoria(e).v })).sort((a, b) => a.p - b.p || a.m - b.m).map(x => x.e);
+  app.innerHTML = `${revisoesCard(true)}<div class="card"><h2>${l.length ? "Memória por matéria" : "Revisão espaçada"}</h2>${l.length ? `<p class="muted" style="margin:0 0 6px">É uma estimativa, pelo seu acerto e pelos dias desde a última revisão. Toque na matéria para abrir mapa, flashcards e quiz.</p>${l.map(e => memLinha(e, dias[e.id])).join("")}` : `<p class="muted">Nenhum assunto ainda. Quando você termina um quiz, a matéria entra aqui sozinha e volta no dia seguinte.</p>`}
+  <details class="dob" ${aberto("rcomo")}><summary class="muted">Como a data é escolhida</summary><p class="muted">A primeira revisão é no dia seguinte ao estudo. Depois, o quiz de revisão decide, sem contar acerto no chute:</p><ul class="muted"><li><b>90% ou mais:</b> demora mais para voltar (11 dias, depois 35).</li><li><b>De 80% a 89%:</b> ritmo normal (7 dias, depois 23).</li><li><b>De 60% a 79%:</b> volta um pouco antes.</li><li><b>Menos de 60%:</b> volta no dia seguinte.</li></ul><p class="muted">Se a matéria cai em uma prova do seu cronograma, nenhuma revisão passa da prova, e ela volta uma última vez na semana antes. Se também cair em outra prova sua, continua até lá.</p></details></div>
   <div class="card"><h2>Registrar assunto estudado</h2><form id="frev"><div class="f2">
    <div><label for="r_cod">Código</label><input id="r_cod" placeholder="Ex.: NC03" required></div>
    <div><label for="r_data">Data do estudo</label><input id="r_data" type="date" value="${h}" required></div></div>
@@ -1474,7 +1594,12 @@ app.addEventListener("click", e => {
   if (ds.qrev) return comecaRev(ds.qrev);
   if (ds.qsec) { const [c, x] = ds.qsec.split("|"); return comecaSec(c, x.split(",")); }
   if (ds.mt) return cliqueMontar(ds.mt);
-  if (ds.feitas) { const [id, ks] = ds.feitas.split("|"), e0 = D.estudos.find(x => x.id === id); if (e0) { ks.split(",").forEach(k => { e0[k] = true; }); salva(); render(); } return; }
+  if (ds.rdia) return comecaRevDia();
+  if (ds.rtam) { try { localStorage.setItem(KEY_TAM, ds.rtam); } catch (e) { } const y = scrollY; render(); scrollTo({ top: y }); app.querySelector(`[data-rtam="${ds.rtam}"]`)?.focus({ preventScroll: true }); return; }
+  if (ds.feita || ds.desrev) {
+    const e0 = D.estudos.find(x => x.id === (ds.feita || ds.desrev)); if (!e0) return; if (ds.desrev) tiraFeita(e0); else poeFeita(e0, null, 0, "mao"); const d = proxDe(e0).d, y = scrollY;
+    salva(); render(); scrollTo({ top: y }); return aviso(ds.desrev ? "Última revisão desfeita." : "Revisão marcada." + (d ? " A próxima é em " + br5(d) + "." : "") + (view === "revisoes" ? "" : " Para desfazer, abra Revisões."));
+  }
   if (ds.fz) { const [k, v] = ds.fz.split("|"); fz[k] = k === "n" ? +v : v; const y = scrollY; V.erros(); return scrollTo({ top: y }); }
   if (ds.act === "fazererros") { const its = errosEscolhidos().slice(0, fz.n).map(itemDoErro); if (its.length) abre({ ...sessaoAvulsa("Meus erros", "revisao", its), qid: "ERROS", rot: "Meus erros", volta: ["#erros", "Voltar aos erros"] }); return; }
   if (ds.play) { const [id, modo] = ds.play.split("|"); const q = QUIZ[id]; if (!q) return; if (D.progresso[id] && !confirm("Você tem este quiz em andamento. Começar de novo e descartar o andamento?")) return; delete D.progresso[id]; abre(novaSessao(q, modo)); salvaProgresso(); return; }
@@ -1489,7 +1614,6 @@ app.addEventListener("click", e => {
   if (ds.obj) return cliqueObj(ds.obj);
   if (ds.feito) return marcaFeito(...ds.feito.split("|"));
   if (ds.modelo) return aplicaModelo(ds.modelo);
-  if (ds.rev) { const [id, k] = ds.rev.split("|"); const e0 = D.estudos.find(x => x.id === id); if (e0) { e0[k] = !e0[k]; salva(); render(); } return; }
   if (ds.delrev) { if (confirm("Tirar " + ds.delrev + " da revisão espaçada?")) { D.estudos = D.estudos.filter(x => x.id !== ds.delrev); salva(); render(); } return; }
   if (ds.act === "mais-hora") { const c = document.getElementById("c_hs"), n = c.querySelectorAll("textarea").length + 1; if (n <= 8) { c.insertAdjacentHTML("beforeend", campoHora(n, "")); document.getElementById("c_h" + n).focus(); } b.hidden = n >= 8; return; }
   if (ds.act === "crono-zero") { D.crono = { modelo: "", dias: {}, feitos: {}, ...levaObj() }; salva(); editDia = null; if (view === "cronograma") render(); else location.hash = "#cronograma"; return; }
@@ -1574,10 +1698,10 @@ app.addEventListener("submit", e => {
   if (e.target.id === "frev") {
     const id = v("r_cod").toUpperCase(), data = v("r_data"); if (!id || !data) return;
     const ex = D.estudos.find(x => x.id === id);
-    if (ex && !confirm(id + " já está na revisão. Recomeçar R1, R2 e R3 a partir de " + br(data) + "?")) return;
-    D.estudos = D.estudos.filter(x => x.id !== id);
-    D.estudos.push({ id, titulo: v("r_tit") || nomeMat(id), data, r1: false, r2: false, r3: false });
-    salva(); render(); aviso(id + " salvo. R1 em " + br(addD(data, 1)) + ".");
+    if (ex && !confirm(id + " já está na revisão. Recomeçar as revisões a partir de " + br(data) + "?")) return;
+    const n = { id, titulo: v("r_tit") || nomeMat(id), data, r1: false, r2: false, r3: false };
+    if (ex) Object.assign(ex, n, { corte: lista(ex.feitas).length }); else D.estudos.push(n);
+    salva(); render(); aviso(id + " salvo. Primeira revisão em " + br(addD(data, 1)) + ".");
   }
   if (e.target.id === "fcrono") {
     const C = D.crono; if (!C) return;

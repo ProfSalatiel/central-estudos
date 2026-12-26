@@ -86,13 +86,17 @@ Quando `ficha` é um arquivo do site (`fichas/mg01.json`), ela abre dentro do ap
 
 Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no aparelho dela) e marca **Feito** em cada hora do dia na tela Início. Para começar mais rápido, ela pode carregar um modelo de `cronogramas/` e editar.
 
+### Revisões
+
+A matéria volta no dia seguinte ao estudo. Depois, o acerto no quiz de revisão decide a data: 90% ou mais demora mais, menos de 60% volta amanhã. Nenhuma revisão passa da prova do cronograma da pessoa, e cada matéria volta uma última vez na semana antes dela. O botão **Começar a revisão do dia** mistura as matérias do dia (3, ou até 5 se juntar muita coisa). A barra de memória é uma estimativa. As regras completas estão no comentário "revisão espaçada" do `js/app.js`.
+
 ### Cronograma automático
 
 O botão **Criar cronograma automático** (endereço direto: `.../#montar`, ou `.../#montar-receita` com um grupo já escolhido) faz quatro perguntas e monta os dias. As opções saem de `grupos.json`: um grupo aparece quando tem pelo menos uma ficha ligada e a prova não passou.
 
 A pessoa pode marcar mais de um concurso. O plano segue a ordem das datas: a prova mais próxima primeiro, e o que já foi lido para ela não repete na seguinte; só entram as seções a mais. Quem escolhe só as matérias comuns pode pôr uma data-limite própria (`meta`).
 
-**Horas e data de fim.** A pessoa diz quantas horas estuda por dia, de 1 a 8, e cada hora vira um campo do dia: `h1` até `h8`. Tarefa que ocupa mais de uma hora, como o simulado, guarda a duração em `t1` a `t8`. Quem tem prova marcada pode pôr uma data de fim (`fim`): em branco, o estudo vai até a véspera; antes da prova, a matéria nova para naquele dia e o resto fica para revisão; no dia da prova ou depois, a tela avisa e o estudo segue só até a véspera. A partir de 3 horas por dia, as revisões R1, R2 e R3 previstas ganham uma hora do dia, desde que a matéria continue cabendo; se não couber, voltam a ser lembrete. Com 1 ou 2 horas são sempre lembrete. O tempo que sobra vira treino, caderno de erros e simulado.
+**Horas e data de fim.** A pessoa diz quantas horas estuda por dia, de 1 a 8, e cada hora vira um campo do dia: `h1` até `h8`. Tarefa que ocupa mais de uma hora, como o simulado, guarda a duração em `t1` a `t8`. Quem tem prova marcada pode pôr uma data de fim (`fim`): em branco, o estudo vai até a véspera; antes da prova, a matéria nova para naquele dia e o resto fica para revisão; no dia da prova ou depois, a tela avisa e o estudo segue só até a véspera. A partir de 3 horas por dia, as revisões previstas ganham uma hora do dia, desde que a matéria continue cabendo; se não couber, voltam a ser lembrete. Com 1 ou 2 horas são sempre lembrete. O tempo que sobra vira treino, caderno de erros e simulado.
 
 Ao salvar um cronograma novo, os dias que já passaram e os que têm Feito ficam guardados (`hist: true`), para o mapa de constância não perder nada.
 
