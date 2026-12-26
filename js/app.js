@@ -822,24 +822,21 @@ V.revisoes = () => {
 
 /* ---------- navegação ---------- */
 let view = "inicio";
-/* sombra na ponta do menu enquanto houver aba escondida daquele lado; some quando a pessoa chega ao fim */
-const nav = document.getElementById("nav"), navw = document.getElementById("navw");
-function sombraNav() {
-  navw.classList.toggle("esq", nav.scrollLeft > 4);
-  navw.classList.toggle("dir", nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4);
+/* botão Mais do menu: abre por cima da página as abas que não cabem no celular; em tela larga as nove aparecem lado a lado e ele some (css) */
+const nav = document.getElementById("nav"), nmais = document.getElementById("nmais"), nbotao = document.getElementById("nbotao");
+function menuMais(abre, foco) {
+  nmais.classList.toggle("aberto", abre); nbotao.setAttribute("aria-expanded", abre);
+  if (foco) nbotao.focus();
 }
-/* deixa a aba aberta à vista quando se chega nela por um botão da página */
-function mostraAba() {
-  const a = nav.querySelector('[aria-current="page"]'); if (!a) return;
-  const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect(), f = 40;
-  if (r.left < n.left) nav.scrollLeft -= n.left - r.left + f; else if (r.right > n.right) nav.scrollLeft += r.right - n.right + f;
-  sombraNav();
-}
-nav.addEventListener("scroll", sombraNav, { passive: true });
-addEventListener("resize", sombraNav);
+const maisAberto = () => nmais.classList.contains("aberto");
+nbotao.addEventListener("click", () => menuMais(!maisAberto()));
+document.addEventListener("pointerdown", e => { if (maisAberto() && !nmais.contains(e.target)) menuMais(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && maisAberto()) menuMais(false, true); });
+nmais.addEventListener("focusout", e => { if (e.relatedTarget && !nmais.contains(e.relatedTarget)) menuMais(false); });
 function render() {
   const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("materiais-") ? "materiais" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
+  const aq = nmais.querySelector('[aria-current="page"]'); nmais.classList.toggle("aqui", !!aq); document.getElementById("naqui").textContent = aq ? ", aberta agora: " + aq.textContent : "";
   if (play) return play.fc ? telaFc() : play.fim ? telaResultado() : telaQuestao();
   if (view.startsWith("quiz-")) { const q = quizPorHash(view.slice(5)); if (q) return V.quiz(q); view = "quizzes"; }
   if (view.startsWith("materiais-")) return V.materiais(view.slice(10));
@@ -851,7 +848,7 @@ function rota() {
   const nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") ? h : "inicio";
   if (view === "cronograma" && nv !== "cronograma") editDia = null;
   view = nv;
-  render(); mostraAba(); scrollTo({ top: 0 });
+  menuMais(false); render(); scrollTo({ top: 0 });
 }
 addEventListener("hashchange", rota);
 nav.addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); rota(); } });
