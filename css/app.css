@@ -335,3 +335,9 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 @keyframes tx-mao{0%,70%,99%,100%{transform:scale(.68)}77%,92%{transform:none}}
 @keyframes tx-palma{0%,72%,97%,100%{opacity:0}75%,94%{opacity:1}}
 @keyframes tx-pisca{0%,96%,100%{transform:none}97.500%,98.500%{transform:scaleY(.1)}}
+/* criar cronograma: datas lado a lado e horas por dia */
+.dts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:0 12px}.dts label{margin:0 0 4px}.dts input{width:100%;min-width:0;margin:0}
+.avf{margin:10px 0 0;overflow-wrap:break-word}.avf .btn{display:block;margin-top:10px}
+.nh{display:flex;align-items:center;gap:10px}.nh .btn{flex:none;width:52px;min-height:52px;padding:0;font-size:24px;line-height:1}.nh input{width:76px;min-height:52px;margin:0;text-align:center;font-size:22px;font-weight:700;appearance:textfield;-moz-appearance:textfield}.nh input::-webkit-inner-spin-button,.nh input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.nh span{font-weight:600}
+.dbar{display:block;height:6px;margin:5px 6px 1px;border-radius:3px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden}.dbar i{display:block;height:100%;background:#34A853}
+.hn{font-weight:600;color:var(--muted);font-size:14px}

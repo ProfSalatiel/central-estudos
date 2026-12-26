@@ -81,17 +81,21 @@ Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `le
 
 ## Cronograma
 
-Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no aparelho dela) e marca **Feito** em cada parte do dia na tela Início. Para começar mais rápido, ela pode carregar um modelo de `cronogramas/` e editar.
+Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no aparelho dela) e marca **Feito** em cada hora do dia na tela Início. Para começar mais rápido, ela pode carregar um modelo de `cronogramas/` e editar.
 
 ### Cronograma automático
 
 O botão **Criar cronograma automático** (endereço direto: `.../#montar`, ou `.../#montar-receita` com um grupo já escolhido) faz quatro perguntas e monta os dias. As opções saem de `grupos.json`: um grupo aparece quando tem pelo menos uma ficha ligada e a prova não passou.
 
-A pessoa pode marcar mais de um concurso. O plano segue a ordem das datas: a prova mais próxima primeiro, e o que já foi lido para ela não repete na seguinte; só entram as seções a mais. Quem escolhe só as matérias comuns pode pôr uma data-limite própria (`meta`). Ao salvar um cronograma novo, os dias que já passaram e os que têm Feito ficam guardados (`hist: true`), para o mapa de constância não perder nada.
+A pessoa pode marcar mais de um concurso. O plano segue a ordem das datas: a prova mais próxima primeiro, e o que já foi lido para ela não repete na seguinte; só entram as seções a mais. Quem escolhe só as matérias comuns pode pôr uma data-limite própria (`meta`).
 
-- `fichas.json`: um item por ficha, `{"id": "NC03", "n": "Constituição", "secoes": [{"id": "S1", "t": "Direitos individuais e coletivos", "p": 1709}]}`. `p` é o número de palavras da seção, e uma parte do dia leva cerca de 1800. `mapas` (opcional) diz quais seções cada mapa extra cobre: `{"mapa2": ["S7"]}`. Ficha sem item aqui também entra, com as seções que aparecem nos quizzes dela, mas sem os nomes das seções.
+**Horas e data de fim.** A pessoa diz quantas horas estuda por dia, de 1 a 8, e cada hora vira um campo do dia: `h1` até `h8`. Tarefa que ocupa mais de uma hora, como o simulado, guarda a duração em `t1` a `t8`. Quem tem prova marcada pode pôr uma data de fim (`fim`): em branco, o estudo vai até a véspera; antes da prova, a matéria nova para naquele dia e o resto fica para revisão; no dia da prova ou depois, a tela avisa e o estudo segue só até a véspera. A partir de 3 horas por dia, as revisões R1, R2 e R3 previstas ganham uma hora do dia, desde que a matéria continue cabendo; se não couber, voltam a ser lembrete. Com 1 ou 2 horas são sempre lembrete. O tempo que sobra vira treino, caderno de erros e simulado.
+
+Ao salvar um cronograma novo, os dias que já passaram e os que têm Feito ficam guardados (`hist: true`), para o mapa de constância não perder nada.
+
+- `fichas.json`: um item por ficha, `{"id": "NC03", "n": "Constituição", "secoes": [{"id": "S1", "t": "Direitos individuais e coletivos", "p": 1709}]}`. `p` é o número de palavras da seção, e uma hora do dia leva cerca de 1800. `mapas` (opcional) diz quais seções cada mapa extra cobre: `{"mapa2": ["S7"]}`. Ficha sem item aqui também entra, com as seções que aparecem nos quizzes dela, mas sem os nomes das seções.
 - Para criar o item: baixe a ficha como texto (Arquivo > Fazer download > Texto simples) e rode `python3 ferramentas/secoes.py ficha.txt`. Confira os nomes e cole no `fichas.json`. Refaça quando a ficha ganhar ou perder seção.
-- Em `grupos.json`: `materias[].secoes` e `menos` dizem o que cai; `simulado.blocos` dá o peso de cada ficha; `falta` vira aviso e partes "Por fora" (`vezes`: 2 ou 3 para o item que pesa mais); `cargos` (opcional) faz a pergunta do cargo: `[{"id": "1", "t": "Cargo 1", "fora": ["NC06"], "secoes": {"NC11": ["S2"]}}]`, e um item de `falta` com `"cargo": "1"` só vale para ele; `ordem` (só nas matérias comuns) é a ordem de entrada.
+- Em `grupos.json`: `materias[].secoes` e `menos` dizem o que cai; `simulado.blocos` dá o peso de cada ficha; `falta` vira aviso e horas "Por fora" (`vezes`: 2 ou 3 para o item que pesa mais); `cargos` (opcional) faz a pergunta do cargo: `[{"id": "1", "t": "Cargo 1", "fora": ["NC06"], "secoes": {"NC11": ["S2"]}}]`, e um item de `falta` com `"cargo": "1"` só vale para ele; `ordem` (só nas matérias comuns) é a ordem de entrada.
 - `desde` (AAAA-MM-DD) em um quiz, ou `mapa3_desde` em um material, só entra no plano a partir desse dia.
 
 ### Concurso novo, a partir do edital
@@ -113,7 +117,7 @@ Para oferecer um modelo novo, crie `cronogramas/nome.json`:
 ]}
 ```
 
-`tipo` pode ser estudo, simulado, folga ou prova. `h2` é opcional. `**texto**` vira negrito, e códigos como MG04, MG04-M e MG04-Q viram botões. Depois acrescente o modelo em `cronogramas/index.json`:
+`tipo` pode ser estudo, simulado, folga ou prova. `h2` até `h8` são opcionais, uma por hora de estudo. `**texto**` vira negrito, e códigos como MG04, MG04-M e MG04-Q viram botões. Depois acrescente o modelo em `cronogramas/index.json`:
 
 ```json
 {"id": "nome", "arquivo": "cronogramas/nome.json", "titulo": "Nome do cronograma"}
