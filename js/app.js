@@ -1427,6 +1427,20 @@ function ondas(){
   oIO=new IntersectionObserver(l=>{for(const e of l)e.target.classList.toggle("on",e.isIntersecting)});for(const o of app.querySelectorAll(".onda"))oIO.observe(o);
 }
 addEventListener("visibilitychange",()=>document.documentElement.classList.toggle("fora",document.hidden));
+/* o rio do topo: margem de casa à esquerda, trapiche com açaizeiro à direita. A canoa vai de --x 0 a 1 com a leitura; em 1 encosta, a lamparina acende e tem festa pequena (classe chegou). */
+const FMARG=`<svg class="marg" viewBox="0 0 46 30" aria-hidden="true"><path d="M0 8c12-2 20 3 28 9 5 4 10 5 16 6v7H0z" fill="#2C5A3C"/><path d="M0 14c10-1 18 4 26 10 3 2 6 3 9 3v3H0z" fill="#1E422B"/></svg>`;
+const FTRAP=`<svg class="trap" viewBox="0 0 80 64" aria-hidden="true"><path d="M80 34c-10-1-17 3-22 9-3 4-6 6-10 7v14h32z" fill="#2C5A3C"/><path d="M80 44c-8-1-13 3-17 8-2 3-4 4-7 5v7h24z" fill="#1E422B"/><path d="M68 42c1-10 0-18-2-26" fill="none" stroke="#C9A27A" stroke-width="2.200" stroke-linecap="round"/><g fill="none" stroke="#4E9A62" stroke-width="2.200" stroke-linecap="round"><path d="M66 16c-5-5-11-5-15-1M66 16c-3-6-8-9-13-8M66 16c1-6 5-10 10-10M66 16c5-4 10-3 13 1M66 16c4 0 8 4 9 9M66 16c-5 0-9 3-10 8"/></g><g stroke="#7A4A22" stroke-width="3" stroke-linecap="round"><path d="M9 46v15M25 46v16M41 46v14"/></g><path d="M3 41h50v5H3z" rx="1" fill="#C98A3A"/><path d="M3 46h50" stroke="#8A5524" stroke-width="1.600"/><path d="M14 41v5M25 41v5M36 41v5M46 41v5" stroke="#8A5524" stroke-width="1.200"/><path d="M41 41V22h-6" fill="none" stroke="#7A4A22" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><circle class="luz" cx="34" cy="28" r="10" fill="#FFC94D" fill-opacity=".45"/><path d="M34 22v3M31 25h6l-1 7h-4z" fill="#FFC94D" stroke="#FFE3A3" stroke-width="1"/></svg>`;
+const FCONF=`<div class="fconf" aria-hidden="true">${[[-34,-26,"#FFC94D"],[-20,-38,"#F0A02C"],[-6,-34,"#6FA8DC"],[10,-40,"#FFE3A3"],[24,-28,"#E58AC8"],[34,-16,"#FFC94D"],[-44,-12,"#6FA8DC"],[-12,-22,"#E58AC8"],[16,-20,"#FFC94D"]].map(([a,b,c],i)=>`<b style="--a:${a}px;--b:${b}px;--c:${c};--d:${i*50}ms"></b>`).join("")}</div>`;
+let fY=0,fPara=0;
+/* mostra ou esconde a linha dos botões; `fPara` segura a detecção enquanto a página vai sozinha para uma seção */
+function fichaTopo(some){const b=app.querySelector(".fbar");if(!b||some&&b.hasAttribute("data-ab"))return;b.classList.toggle("some",some)}
+function fichaDirecao(){
+  const y=window.scrollY,b=app.querySelector(".fbar");if(!b)return;const d=y-fY;
+  if(y<b.parentNode.offsetTop+90){fichaTopo(false);fY=y;return}
+  if(performance.now()<fPara){fY=y;return}if(Math.abs(d)<10)return;fY=y;fichaTopo(d>0);
+}
+app.addEventListener("click",e=>{if(e.target.closest?.("#frio"))fichaTopo(false)});
+app.addEventListener("focusin",e=>{if(e.target.closest?.(".fbt")&&e.target.matches(":focus-visible"))fichaTopo(false)});
 function fichaHTML(d){
   const li=l=>`<ul class="lfi">${l.map(([i,c,n])=>`<li><button data-fsec="${esc(i)}"><b>${esc(c?c.split("-")[1]:"•")}</b><span>${esc(n)}</span><i data-li="${esc(c)}"></i></button></li>`).join("")}</ul>`,m=matPor(d.codigo)||{};
   const CAB={CONTEXTO:"ctx","LEI SECA":"lei","TRADUÇÃO":"tra",PEGADINHA:"peg",MACETE:"mac",PRAZOS:"num"};
@@ -1441,10 +1455,10 @@ function fichaHTML(d){
     :b.t==="h2"||b.t==="h3"?`<h3 class="lfh">${esc(b.x)}</h3>`:b.t==="rod"?`<p class="frd">${ftxt(b.x)}</p>`
     :b.t==="leg"?`<div class="fleg"><span>LEGENDA:</span>${[...String(d.legenda||"").matchAll(/[🟦🟨■🟥🟩🟪]\s*([^🟦🟨■🟥🟩🟪]+)/gu)].map(([,x])=>`<span class="lfk k-${CAB[x.trim()]||"qst"}">${fico(CAB[x.trim()])}${esc(x.trim())}</span>`).join("")}</div>`:"";
   let corpo="",ps="";for(const b of d.blocos){if(b.t==="p"){ps+=fpar(b.x);continue}if(ps){corpo+=`<div class="ftx">${ps}</div>`;ps=""}corpo+=bl(b);
-    if(b.t==="leg")corpo+=`<details class="ftx fnes" data-fora><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.500 1.500L8.500 6l-5 4.500"/></svg><b>Nesta ficha</b><span id="fpartes">${d.secoes.length} partes</span></summary>${li(d.secoes)}</details><p class="gdica" id="gdica" data-fora hidden>${gic("lapis")}Segure o dedo num trecho do texto para grifar ou anotar.</p>`}
+    if(b.t==="leg")corpo+=`<details class="ftx fnes" data-fora><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.500 1.500L8.500 6l-5 4.500"/></svg><b>Nesta ficha</b><span id="fpartes">${d.secoes.length} partes</span></summary>${li(d.secoes)}</details><button type="button" class="btn main fouvb" id="fouvt" data-fora>${fou("fone")}Ouvir a ficha</button><p class="gdica" id="gdica" data-fora hidden>${gic("lapis")}Segure o dedo num trecho do texto para grifar ou anotar.</p>`}
   if(ps)corpo+=`<div class="ftx">${ps}</div>`;
   const cod=d.codigo,topo=String(d.topo||"").replace(new RegExp("\\s*\\|\\s*"+cod+"$"),""),tit=String(d.titulo||"").replace(new RegExp("^"+cod+"\\s*\\|?\\s*"),""),qz=LISTA.filter(q=>base(q.id)===cod).map(q=>q.id)[0];
-  return`<div class="fbar" data-fora><button id="fvolta" aria-label="Voltar">‹ Voltar</button><div class="fr1"><span id="fonde"></span><div class="fr2" id="frio"><i></i>${fcanoa()}</div></div><button id="fsecs" aria-expanded="false" aria-controls="flista">Seções</button><div id="flista" hidden><ul class="lfi"><li><button data-fsec="topo"><b>↑</b><span>Começo da ficha</span></button></li><li><button data-gl hidden><b>${gic("lapis")}</b><span>Meus grifos (<i></i>)</span></button></li></ul><hr style="border:0;border-top:1px solid var(--line);margin:0">${li(d.secoes)}${zapFicha(d, `class="zapm"`)}</div><div class="fcont" id="fcont" hidden><span></span><button data-fsec="topo">Ir para o começo</button></div></div>
+  return`<div class="fbar" data-fora><div class="fbt"><button id="fvolta" aria-label="Voltar">‹ Voltar</button><button id="fouv" aria-label="Ouvir a partir daqui">${fou("fone")}Ouvir</button><button id="fsecs" aria-expanded="false" aria-controls="flista">Seções</button></div><div class="frio" id="frio"><span id="fonde"></span><div class="onds"></div>${FMARG}${FTRAP}<div class="fcam"><i></i><div class="cn">${fcanoa()}</div></div>${FCONF}</div><div id="flista" hidden><ul class="lfi"><li><button data-fsec="topo"><b>↑</b><span>Começo da ficha</span></button></li><li><button data-gl hidden><b>${gic("lapis")}</b><span>Meus grifos (<i></i>)</span></button></li></ul><hr style="border:0;border-top:1px solid var(--line);margin:0">${li(d.secoes)}${zapFicha(d, `class="zapm"`)}</div><div class="fcont" id="fcont" hidden><span></span><button data-fsec="topo">Ir para o começo</button></div></div>
   <article class="lfx" data-ficha="${esc(cod)}"><div class="fcapa"><div class="sol"></div><div class="mata"></div><div class="agua"></div><div class="tp"><span class="tag">${esc(cod)}</span><span>${esc(topo)}</span></div><h2>${esc(tit)}</h2>${(d.meta||[]).map(x=>`<p>${esc(x)}</p>`).join("")}${fcanoa()}</div>
   ${corpo}</article>
   <div class="card" style="margin-top:18px" data-fora><h2>Terminou a leitura?</h2><div class="row rb" style="margin-top:0">${qz?`<a class="btn main" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz ${esc(qz)}</a>`:""}${url(m.mapa)?`<a class="btn" href="${esc(m.mapa)}" target="_blank" rel="noopener">Abrir mapa</a>`:""}<button class="btn" data-gl hidden>Meus grifos (<i></i>)</button></div>${d.drive?`<p class="muted" style="margin:10px 0 0">Ficha atualizada em ${br(d.drive)}.</p>`:""}${ZAP?`<p class="zap">${zapFicha(d)}</p>`:""}</div>`;
@@ -1514,11 +1528,11 @@ function fichaRetoma(c) {
   const s = fichaD[c].secoes.find(y => y[0] === l.s); fichaCont("Você parou aqui" + (s && s[1] ? " (" + s[1].split("-")[1] + ")" : "") + ".");
 }
 let fT = 0;
-function fichaRola() {
-  fT = 0; const r = document.getElementById("frio"), a = app.querySelector("[data-ficha]"); if (!r || !a || !lendo()) return;
-  const c = a.getBoundingClientRect(), tot = c.height - innerHeight + 70; r.style.setProperty("--x", (tot > 0 ? Math.min(1, Math.max(0, -(c.top - 60) / tot)) : 1).toFixed(4));
-  let n = null; for (const h of a.querySelectorAll("[data-fs]")) { if (h.getBoundingClientRect().top < 120) n = h.dataset.fs; else break; }
-  const s = lista(fichaD[fichaSel]?.secoes).find(y => y[0] === n), t = s ? (s[1] ? s[1].split("-")[1] + " · " : "") + s[2] : fichaSel + " · começo", o = document.getElementById("fonde"); if (o.textContent !== t) o.textContent = t;
+function fichaRola(){
+  fT=0;const r=document.getElementById("frio"),a=app.querySelector("[data-ficha]");if(!r||!a||!lendo())return;
+  const c=a.getBoundingClientRect(),tot=c.height-innerHeight+70,x=tot>0?Math.min(1,Math.max(0,-(c.top-60)/tot)):1;r.style.setProperty("--x",x.toFixed(4));fichaDirecao();const fim=tot>0&&x>.995;if(fim||x<.97)r.classList.toggle("chegou",fim);
+  let n=null;for(const h of a.querySelectorAll("[data-fs]")){if(h.getBoundingClientRect().top<120)n=h.dataset.fs;else break}
+  const s=(fichaD[fichaSel]?.secoes||[]).find(y=>y[0]===n),t=s?(s[1]?s[1].split("-")[1]+" · ":"")+s[2]:fichaSel+" · começo",ch=r.classList.contains("chegou"),o=document.getElementById("fonde");const tt=ch?"Chegou! Ficha lida até o fim.":t;if(o.textContent!==tt)o.textContent=tt;
 }
 addEventListener("scroll", () => { if (lendo()) { if (!fT) fT = requestAnimationFrame(fichaRola); fichaAnota(); } }, { passive: true });
 addEventListener("resize", () => { if (lendo()) fichaRola(); });
@@ -1527,9 +1541,119 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && lendo()) f
 function fichaVai(i) {
   fichaMenu(false); fichaCont("");
   if (i === "topo") { scrollTo({ top: 0 }); fichaRola(); return true; }
-  const h = [...app.querySelectorAll("[data-fs]")].find(x => x.dataset.fs === i); if (h) { h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
+  const h = [...app.querySelectorAll("[data-fs]")].find(x => x.dataset.fs === i); if (h) { fPara = performance.now() + 700; fichaTopo(true); h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
   fichaRola(); return !!h;
 }
+/* ---------- ouvir a ficha ----------
+   Lê em voz alta o que está na tela, a partir do ponto em que a pessoa está, um trecho de cada vez, marcando o parágrafo ou a linha da tabela.
+   Voz: só as do próprio aparelho (speechSynthesis), que não gastam nada. Sem escolha da pessoa, vale a que parece mais natural (vozNota); se a escolhida não responder, tenta a seguinte sozinha.
+   Não lê legenda, lista de questões nem rodapé. Pausar = calar e recomeçar no mesmo trecho, porque a pausa do aparelho falha em celular. Velocidade e voz ficam no aparelho (central-estudos:voz-vel e central-estudos:voz). */
+const le=k=>{try{return localStorage.getItem(k)}catch(e){return null}},guarda=(k,x)=>{try{localStorage.setItem(k,x)}catch(e){}};
+const SV=window.speechSynthesis,VELS=[.8,1,1.2,1.5,1.75,2,2.5],FOU={play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pausa:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',volta:'<path d="M18 6l-8 6 8 6zM6 6v12"/>',vai:'<path d="M6 6l8 6-8 6zM18 6v12"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',fone:'<path d="M4 15v-3a8 8 0 0116 0v3M4 15a2 2 0 012-2h1v6H6a2 2 0 01-2-2zM20 15a2 2 0 00-2-2h-1v6h1a2 2 0 002-2z"/>'};
+const fou=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${FOU[k]}</svg>`,ovEl=document.getElementById("fala");
+let ov=null; /* {c: ficha, it: [{e: elemento, t: trechos}], i, k: trecho, on, vez, av: aviso, aj: ajustes abertos} */
+const vel=()=>{const v=+le("central-estudos:voz-vel");return VELS.includes(v)?v:1};
+/* números romanos de inciso, título e anexo viram número; siglas (CF, LC, CC) ficam, porque só valem I, V, X e L */
+const rom=s=>{const V={I:1,V:5,X:10,L:50};let n=0;for(let i=0;i<s.length;i++)n+=V[s[i]]<(V[s[i+1]]||0)?-V[s[i]]:V[s[i]];return n};
+const ROM="(?:XL|L?X{0,3})(?:IX|IV|V?I{0,3})";
+function vozTxt(x){
+  return String(x).replace(/\s+/g," ").replace(/[▶✔█☐•]/g," ").replace(/→/g,", ").replace(/×/g," vezes ").replace(/÷/g," dividido por ").replace(/(\d) ?= ?/g,"$1 é igual a ").replace(/√/g," raiz de ").replace(/ [|·] /g,", ")
+    .replace(/§§/g,"parágrafos").replace(/§/g,"parágrafo").replace(/\barts\. ?/gi,"artigos ").replace(/\bart\. ?/gi,"artigo ").replace(/\bincs?\. ?/gi,"inciso ").replace(/\bex\.: ?/gi,"exemplo: ").replace(/\bobs\.: ?/gi,"Observação: ").replace(/\bp\. ex\.,? ?/gi,"por exemplo, ").replace(/\bc\/c\b/g,"combinado com").replace(/\be\/ou\b/g,"e, ou").replace(/\bn\. ?º ?(?=\d)/g,"número ").replace(/\bnº ?(?=\d)/g,"número ")
+    .replace(/(\d)\/((?:19|20)\d\d)\b/g,"$1 de $2").replace(/\bCF\/(\d\d)\b/g,"CF de $1").replace(/(\d+)\/(\d+)(?=\D|$)/g,"$1 barra $2")
+    .replace(new RegExp(`((?:incisos?|t[íi]tulo|cap[íi]tulo|se[çc][ãa]o|anexo|parte)\\s+)(${ROM})(?![\\wÀ-ú])`,"gi"),(m,a,r)=>r&&r===r.toUpperCase()?a+rom(r):m)
+    .replace(new RegExp(`^(${ROM})(?=$|[ ,.)-])(?! ?[a-zà-ú])`),m=>m?rom(m)+"":m)
+    .replace(new RegExp(`(^|[\\s,("])(${ROM})(?=$|[\\s,.;:)"-])`,"g"),(m,a,r)=>r.length>1?a+rom(r):m)
+    .replace(/["“”]/g,"").replace(/\s+([,.;:])/g,"$1").replace(/\s+/g," ").trim();
+}
+/* corta em trechos curtos: o aparelho pode calar no meio de uma fala comprida */
+function trechos(t,max=210){
+  const o=[];let a="";const poe=s=>{if(a&&(a+" "+s).length>max){o.push(a);a=s}else a=a?a+" "+s:s};
+  for(const f of t.split(/(?<=[.!?;:])\s+/)){if(f.length<=max){poe(f);continue}for(const p of f.split(/(?<=,)\s+/)){if(p.length<=max)poe(p);else for(const q of p.split(" "))poe(q)}}
+  if(a)o.push(a);return o.filter(x=>/[\wÀ-ú]/.test(x));
+}
+const fimF=t=>/[.!?;:]$/.test(t)?t:t+".",cab=x=>String(x||"").replace(/\s*\(.*?\)/g,"").toLowerCase().replace(/^./,c=>c.toUpperCase());
+function ouveItens(){
+  const it=[],poe=(e,t)=>{const l=trechos(vozTxt(t));if(l.length)it.push({e,t:l})};
+  for(const b of fichaBlocos()){
+    if(b.matches(".fcapa,.fleg,.frd,.k-qst,[data-fora]"))continue;
+    if(b.matches(".lfs")){const s=b.querySelector("span"),n=[...b.childNodes].filter(x=>x.nodeType===3).map(x=>x.data).join(" "),m=s?.textContent.match(/-S(\d+)$/);poe(b,(m?"Seção "+m[1]+". ":"")+fimF(n.trim()))}
+    else if(b.matches("h3"))poe(b,fimF(b.textContent));
+    else if(b.matches("table"))for(const r of b.tBodies[0].rows){const c=[...r.cells].map(x=>[cab(x.dataset.l),x.textContent.trim()]).filter(x=>x[1]&&x[1]!=="-"),lei=b.classList.contains("lei");poe(r,c.map(([h,x],i)=>lei?(i?"Tradução: ":"Lei seca: ")+fimF(x):c.length>2&&i&&h?h+": "+fimF(x):i||c.length<2?fimF(x):x+":").join(" "))}
+    else{let k=b.querySelector(":scope>.lfk")?.textContent.trim();for(const p of b.querySelectorAll("p")){if(p.querySelector("a.btn"))continue;poe(p,(k?cab(k)+". ":"")+p.textContent);k=""}}
+  }
+  return it;
+}
+/* nota da voz: quanto maior, mais natural. Vozes "natural", "neural" ou "aprimorada" primeiro; depois as que falam pela internet; por último as simples do aparelho. */
+const vozNota=v=>(/natural|neural|premium|enhanced|aprimorad|melhorad|wavenet|studio|siri/i.test(v.name+" "+v.voiceURI)?8:0)+(!v.localService||/network|online/i.test(v.name+v.voiceURI)?3:0)+(/google/i.test(v.name)?1:0)-(/espeak|compact|eloquence|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(v.name+v.voiceURI)?6:0)+(/^pt[-_]BR/i.test(v.lang)?20:0);
+const vozId=v=>v.voiceURI||v.name,vozRuim=new Set();let vozTeto=9;
+/* todas as vozes em português, sem repetir, da mais natural para a mais simples */
+function vozes(){let l=[];try{l=SV.getVoices()}catch(e){}const p=new Map();for(const v of l)if(/^pt([-_]|$)/i.test(v.lang)&&!p.has(vozId(v)))p.set(vozId(v),v);return{tem:l.length>0,l:[...p.values()].map((v,i)=>[v,i]).sort((a,b)=>vozNota(b[0])-vozNota(a[0])||a[1]-b[1]).map(x=>x[0])}}
+function vozPt(){const{tem,l}=vozes(),q=le("central-estudos:voz"),ok=l.filter(v=>!vozRuim.has(vozId(v))),s=ok.length?ok:l;return{tem,v:s.find(v=>vozId(v)===q)||s[0]||null}}
+/* nome para a tela: tira a marca e o idioma; código de voz (pt-br-x-afs-network) vira "Voz AFS" */
+function vozNome(v,i){const m=String(v.name).match(/-x-([a-z]+)/i);let n=m?"Voz "+m[1].toUpperCase():String(v.name).replace(/\b(google|microsoft|online|natural)\b|\(.*?\)|- .*$/gi,"").replace(/\s+/g," ").trim();if(!n||/^(portugu[eê]s?|portuguese)?( do)?( brasil| brazil| portugal)?$/i.test(n)||/^pt[-_]/i.test(n))n="Voz "+(i+1);return n}
+const vozObs=(v,i,l)=>[/^pt[-_]BR/i.test(v.lang)?"":"de Portugal",i===0&&l.length>1?"a mais natural daqui":"",!v.localService||/network|online/i.test(v.name+v.voiceURI)?"usa internet":""].filter(Boolean).join(", ");
+/* devolve "fim", "mudo" (não respondeu), "sem" (não dá aqui) ou "sempt" */
+function falaUma(t,v,ve){return new Promise(ok=>{
+  let u,feito=false,ini=false,tm;const f=r=>{if(feito)return;feito=true;clearTimeout(tm);ok(r)};
+  try{u=new SpeechSynthesisUtterance(t);u.lang=v?.lang?.replace("_","-")||"pt-BR";if(v)u.voice=v;u.rate=ve;u.onstart=()=>{ini=true;clearTimeout(tm);tm=setTimeout(()=>f("fim"),8000+t.length*220/ve)};u.onend=()=>f(ini?"fim":"mudo");u.onerror=e=>f(e.error==="interrupted"||e.error==="canceled"?"fim":ini&&e.error!=="network"?"fim":"mudo");
+    if(ov)ov.u=u;tm=setTimeout(()=>{if(!ini)f("mudo")},5000);SV.speak(u)}catch(e){f("mudo")}
+})}
+async function falaAp(t){
+  if(!SV||!window.SpeechSynthesisUtterance)return"sem";const me=ov,n=me?.vez;
+  for(let k=0;k<4;k++){
+    const{tem,v}=vozPt();if(tem&&!v)return"sempt";const ve=Math.min(vel(),vozTeto),r=await falaUma(t,v,ve);
+    if(r!=="mudo"||ov!==me||me?.vez!==n)return r;try{SV.cancel()}catch(e){}
+    if(ve>2){vozTeto=2;aviso("Esta voz só vai até 2x.");continue}
+    if(v&&vozes().l.some(x=>x!==v&&!vozRuim.has(vozId(x)))){vozRuim.add(vozId(v));continue}
+    return r}
+  return"mudo";
+}
+const cala=()=>{try{SV?.cancel()}catch(e){}};
+function ouve(de){
+  if(!lendo())return;const it=ouveItens();if(!it.length)return;
+  let i=0;if(de)i=it.findIndex(x=>x.e===de);else {const y=(app.querySelector(".fbar")?.getBoundingClientRect().bottom||66)+14;i=it.findIndex(x=>x.e.getBoundingClientRect().bottom>y)}
+  cala();ov={c:fichaSel,it,i:Math.max(0,i),k:0,on:true,vez:(ov?.vez||0)+1,zero:0,av:""};ouveVai();
+}
+async function ouveVai(){
+  const me=ov,n=++me.vez;me.on=true;me.av="";let ult=-1;try{ovTrava=await navigator.wakeLock?.request("screen")}catch(e){}
+  while(ov===me&&me.on&&me.vez===n){
+    const x=me.it[me.i];if(!x){ouveFim();aviso("Fim da leitura.");return}
+    if(ult!==me.i){ouveMarca();ult=me.i}ouvePinta();
+    const t0=performance.now(),r=await falaAp(x.t[me.k]);
+    if(ov!==me||me.vez!==n||!me.on)return;
+    if(r!=="fim"||performance.now()-t0<25&&++me.zero>8){me.on=false;solta();me.av=r;ouvePinta();return}
+    if(performance.now()-t0>=25)me.zero=0;
+    if(++me.k>=x.t.length){me.k=0;me.i++}
+  }
+}
+let ovTrava=null;const solta=()=>{try{ovTrava?.release()?.catch?.(()=>{})}catch(e){}ovTrava=null};
+function ouvePausa(){if(!ov)return;if(ov.on){ov.on=false;ov.vez++;cala();solta();ouvePinta()}else{cala();ouveVai()}}
+function ouvePula(d){if(!ov)return;const on=ov.on;ov.vez++;ov.i=Math.max(0,Math.min(ov.it.length-1,d<0&&ov.k>0?ov.i:ov.i+d));ov.k=0;cala();if(on)ouveVai();else{ouveMarca();ouvePinta()}}
+function ouveFim(){if(!ov)return;ov.vez++;ov=null;cala();solta();for(const x of app.querySelectorAll(".ouvindo"))x.classList.remove("ouvindo");ovEl.hidden=true;ovEl.innerHTML="";document.body.classList.remove("comvoz")}
+/* acompanha a leitura na tela só se a pessoa não rolou para outro lugar */
+function ouveMarca(){
+  const e=ov.it[ov.i]?.e,a=app.querySelector(".ouvindo");if(!e)return;const r0=a?.getBoundingClientRect(),perto=!a||r0.bottom>-40&&r0.top<innerHeight+40;a?.classList.remove("ouvindo");e.classList.add("ouvindo");
+  const r=e.getBoundingClientRect();if(perto&&(r.top<74||r.bottom>innerHeight-110))window.scrollTo({top:Math.max(0,window.scrollY+r.top-90),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+const VOZDICA="Para ter outras vozes no Android: Configurações, procure por \"texto para voz\", abra a engrenagem do motor de voz e baixe as vozes de Português (Brasil).";
+const OVA={sem:"A voz deste aparelho não funciona aqui dentro.",mudo:"A voz deste aparelho não respondeu.",sempt:"Este aparelho não tem voz em português instalada."};
+function ouvePinta(){
+  if(!ov)return;ovEl.hidden=false;document.body.classList.add("comvoz");
+  const x=ov.it[ov.i];let s="";for(let i=ov.i;i>=0;i--){const m=ov.it[i].e.matches(".lfs")&&ov.it[i].e.querySelector("span")?.textContent.match(/-(S\d+)$/);if(m){s=m[1];break}}
+  if(ov.av){const h=`<div class="fav" role="alert"><p><b>${OVA[ov.av]||OVA.mudo}</b></p><p>${VOZDICA}</p><div class="row"><button class="btn main" data-ov="denovo">Tentar de novo</button><button class="btn" data-ov="x">Fechar</button></div></div>`;if(ovEl.innerHTML!==h)ovEl.innerHTML=h;return}
+  const f=document.activeElement?.closest?.("#fala [data-ov]")?.dataset.ov,v=String(vel()).replace(".",",")+"x";
+  const rot=`${s?`<em>${ov.on?"Lendo":"Pausado"} · </em>${s}`:ov.on?"Lendo":"Pausado"}<small>${ov.i+1} de ${ov.it.length}</small>`,vs=ov.aj?vozes().l:[],at0=vozPt().v,sig=[ov.on,ov.aj,v,at0&&vozId(at0),vs.length].join("|"),ro=ovEl.querySelector(".fpl>span");if(ro&&ovEl.dataset.sig===sig){ro.innerHTML=rot;return}ovEl.dataset.sig=sig;const at=ov.aj&&vozPt().v;
+  ovEl.innerHTML=(ov.aj?`<div class="faj"><h3>Velocidade</h3><div class="fvl" role="group" aria-label="Velocidade">${VELS.map(x=>`<button data-ov="vl${x}" aria-pressed="${x===vel()}">${String(x).replace(".",",")}x</button>`).join("")}</div>${vel()>2?`<p class="nt">Algumas vozes só vão até 2x.</p>`:""}<h3>Voz</h3>${vs.length?`<div class="fvz" role="group" aria-label="Voz">${vs.map((x,i)=>`<button data-ov="vz${i}" aria-pressed="${x===at}"><b>${esc(vozNome(x,i))}</b><small>${esc(vozObs(x,i,vs))}</small></button>`).join("")}</div>`:""}<details class="nt" ${vs.length<2?"open":""}><summary>${vs.length<2?"Este aparelho só mostra uma voz em português":"Quer outras vozes?"}</summary>${VOZDICA}</details></div>`:"")+`<div class="fpl" role="group" aria-label="Leitura em voz alta"><button data-ov="volta" aria-label="Trecho anterior">${fou("volta")}</button><button class="p" data-ov="play" aria-label="${ov.on?"Pausar":"Continuar"}">${fou(ov.on?"pausa":"play")}</button><button data-ov="vai" aria-label="Próximo trecho">${fou("vai")}</button><span>${rot}</span><button class="v" data-ov="aj" aria-expanded="${!!ov.aj}" aria-label="Voz e velocidade, agora ${v}"><b>${v}</b><small>voz</small></button><button data-ov="x" aria-label="Fechar a leitura">${fou("x")}</button></div>`;
+  if(f)ovEl.querySelector(`[data-ov="${f}"]`)?.focus({preventScroll:true});
+}
+ovEl.addEventListener("click",e=>{
+  const o=e.target.closest("[data-ov]")?.dataset.ov;if(!o||!ov)return;
+  if(o==="play")ouvePausa();else if(o==="volta")ouvePula(-1);else if(o==="vai")ouvePula(1);else if(o==="x")ouveFim();
+  else if(o==="aj"){ov.aj=!ov.aj;ouvePinta()}
+  else if(/^v[lz]/.test(o)){const n=+o.slice(2);if(o[1]==="l"){guarda("central-estudos:voz-vel",String(n));vozTeto=9}else{const x=vozes().l[n];if(!x)return;guarda("central-estudos:voz",vozId(x));vozRuim.delete(vozId(x))}ov.vez++;cala();ouveVai()} /* troca e já continua lendo, para ouvir a diferença */
+  else if(o==="denovo"){vozRuim.clear();cala();ouveVai()}
+});
+addEventListener("pagehide",()=>ouveFim());
 /* ---------- grifar e anotar na ficha ----------
    Segurar o dedo num trecho abre a barrinha (Grifar, Anotar). Cada grifo é um item de D.grifos, neste aparelho e dentro do backup: {id: <CÓDIGO>-<letras>, c: ficha, p: [{s: seção, b: quantos blocos depois do título dela, o: posição no texto do bloco, t: trecho}], n: anotação, em}. Trecho que passa de um bloco para outro vira mais de um p.
    Nada vai para o arquivo da ficha: o grifo é pintado por cima, na tela, com <mark class="gr">. Se a ficha mudar, o trecho é procurado pelo texto; sem achar, ele continua na lista "Meus grifos". */
@@ -1596,7 +1720,7 @@ folha.addEventListener("click",ev=>{
   if(b.id==="ffecha")folha.close();
   else if(b.dataset.gs){const g=D.grifos.find(x=>x.id===b.dataset.gs),n=document.getElementById("gnota").value.trim();if(!g)return folha.close();const ok=gTroca(D.grifos.map(x=>x===g?{...g,n}:x));folha.close();if(ok)aviso(n?"Anotação salva.":"Trecho grifado.")}
   else if(b.dataset.gx){const g=D.grifos.find(x=>x.id===b.dataset.gx);folha.close();if(g&&gApaga(g.id))aviso("Grifo retirado.",()=>gTroca(D.grifos.filter(x=>x.id!==g.id).concat(g)))}
-  else if(b.dataset.gv){const id=b.dataset.gv,m=app.querySelector(`mark[data-gr="${id}"]`);if(!m)return gAbre(id);folha.close();m.scrollIntoView({block:"center"});m.focus({preventScroll:true});m.classList.add("pisca");setTimeout(()=>m.classList.remove("pisca"),1600)}
+  else if(b.dataset.gv){const id=b.dataset.gv,m=app.querySelector(`mark[data-gr="${id}"]`);if(!m)return gAbre(id);folha.close();fPara=performance.now()+700;fichaTopo(true);m.scrollIntoView({block:"center"});m.focus({preventScroll:true});m.classList.add("pisca");setTimeout(()=>m.classList.remove("pisca"),1600)}
 });
 folha.addEventListener("close",()=>{folha.innerHTML=""});
 app.addEventListener("click",e=>{const m=e.target.closest("mark.gr");if(m&&!e.target.closest("a,button")&&getSelection()?.isCollapsed!==false)gAbre(m.dataset.gr);else if(e.target.closest("[data-gl]")){fichaMenu(false);gLista()}});
@@ -1629,6 +1753,7 @@ document.addEventListener("pointerdown", e => { if (maisAberto() && !nmais.conta
 document.addEventListener("keydown", e => { if (e.key === "Escape" && maisAberto()) menuMais(false, true); });
 nmais.addEventListener("focusout", e => { if (e.relatedTarget && !nmais.contains(e.relatedTarget)) menuMais(false); });
 function render() {
+  ouveFim();
   if (!gEl.hidden && !lendo()) gBarra(false);
   document.body.classList.toggle("lendo", lendo()); document.body.classList.toggle("jogando", !!play);
   const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("ficha-") ? "materiais" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
@@ -1677,6 +1802,8 @@ app.addEventListener("click", e => {
   if (ds.fsec) return void fichaVai(ds.fsec);
   if (ds.ferro) return fichaRefaz(ds.ferro);
   if (b.id === "fvolta") return voltaFicha();
+  if (b.id === "fouv") return ouve();
+  if (b.id === "fouvt") return ouve(app.querySelector(".lfs"));
   if (b.id === "fsecs") return fichaMenu(document.getElementById("flista").hidden);
   if (ds.act === "fdenovo") { fichaErro = ""; return render(); }
   if (ds.salto) {
