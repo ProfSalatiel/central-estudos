@@ -190,3 +190,8 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 
 /* capa do Início (mesma imagem da prévia do link, ver as metas og: no index.html) */
 .capa{display:block;width:100%;height:auto;aspect-ratio:1200/630;max-height:300px;object-fit:cover;border-radius:16px;margin-bottom:14px}
+/* Início: resto dos prazos, abre e fecha ali mesmo */
+.mais{margin-top:8px}
+.mais summary{list-style:none}
+.mais summary::-webkit-details-marker{display:none}
+.mais[open] summary{margin-bottom:8px}

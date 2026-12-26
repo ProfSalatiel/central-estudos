@@ -310,7 +310,7 @@ function contaLiga(n) {
 }
 V.inicio = () => {
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
-  const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 4);
+  const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos();
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
@@ -322,7 +322,7 @@ V.inicio = () => {
    <div class="stat"><b>${venc.length}</b><span>erros para revisar hoje</span></div>
    <div class="stat"><b>${D.tentativas.reduce((a, t) => a + (t.acertosNoChute || 0), 0)}</b><span>acertos no chute</span></div></div>
   <div class="card"><h2>Revisão rápida dos erros</h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
-  ${pz.length ? `<div class="card"><h2>Próximos prazos</h2>${pz.map(linhaPrazo).join("")}<div class="row"><a class="btn sm" href="#prazos">Ver todos</a></div></div>` : ""}
+  ${pz.length ? `<div class="card"><h2>Próximos prazos</h2>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}</div>` : ""}
   <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. Em vermelho, abaixo de 60%. As que têm só 1 ou 2 respostas ficam no fim.</p>${barras(rx.slice(0, 12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}
    ${rx.length > 12 ? `<details><summary class="muted">Ver todas as ${rx.length} seções</summary>${barras(rx.slice(12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}</details>` : ""}` : `<p class="muted">Faça um quiz para ver o acerto por seção.</p>`}</div>
   ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { rot: nomeMat(k), p, val: p + "%", cls: p < 60 ? "bad" : "" }; }))}</div>` : ""}
