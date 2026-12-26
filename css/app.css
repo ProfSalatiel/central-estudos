@@ -33,7 +33,7 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;padding
 .top{display:flex;align-items:center;gap:10px;padding:10px 0 2px}
 .top h1{font-size:20px;margin:0}
 /* nome Ganbá: o desenho das letras já vem em SVG no index.html */
-.nm{flex:1}.marca{display:block;height:24px;width:auto}.lema{margin:3px 0 0}.lema svg{display:block;height:16px;width:auto}@media(max-width:350px){.lema svg{height:14px}}
+.nm{flex:1}/* nome e lema com a mesma largura: a haste do R começa sob o corpo do G. Se mudar um tamanho, manter 42.8 : 16 : 2.65 : 5 */.marca{display:block;height:42.8px;width:auto}.lema{margin:5px 0 0}.lema svg{display:block;height:16px;width:auto;margin-left:2.65px}@media(max-width:350px){.marca{height:37.45px}.lema{margin-top:4px}.lema svg{height:14px;margin-left:2.32px}}
 .tema{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:4px 12px;min-height:36px;font-size:14px}
 nav{display:flex;justify-content:space-between;position:relative}
 nav a,.nmais button{color:#C9D9EC;text-decoration:none;font-weight:700;font-size:clamp(13px,3.85vw,15px);min-height:44px;display:flex;align-items:center;white-space:nowrap}
