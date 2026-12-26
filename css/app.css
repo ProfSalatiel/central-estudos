@@ -125,7 +125,10 @@ input,select{width:100%;min-height:44px;border:1px solid var(--line);border-radi
 details.item{display:block}
 details summary{cursor:pointer;list-style-position:outside}
 .corr p{margin:6px 0}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:0 14px 30px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 14px 30px}footer p{margin:0}
+/* autoria no fim das abas; some no meio de um quiz e na leitura da ficha */
+.autor{max-width:460px;margin:20px auto 0;padding-top:18px;border-top:1px solid var(--line);line-height:1.5}.autor p+p{margin-top:3px}.autor .an{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;margin-bottom:8px;text-align:left}.autor .an strong{color:var(--ink)}.autor img{border-radius:9px;flex:none}
+.jogando .autor,.lendo .autor{display:none}
 
 /* cronograma */
 textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);resize:vertical}

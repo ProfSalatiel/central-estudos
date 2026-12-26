@@ -82,6 +82,8 @@ Quando `ficha` é um arquivo do site (`fichas/mg01.json`), ela abre dentro do ap
 
 `js/visual.js` tem só os desenhos: a capa com a canoa, os ícones das matérias e a comemoração. A capa com a canoa e o mapa de constância aparecem para quem tem cronograma e usam só o progresso daquele aparelho; sem cronograma, aparece o texugo no trapiche, que acena a cada 10 segundos (`VISUAL.espera`). A imagem `img/capa.jpg` é só a prévia do link. Cada dia com tipo `prova` no cronograma vira uma bandeira (até três por vez, com o `curto` do grupo da mesma data), verde depois que passa. Quem não tem prova marcada pela frente (só matérias comuns, com ou sem data-limite) vê o objetivo que escreveu no topo e, no rio, um porto por matéria: verde quando todas as partes dela têm Feito. Ao terminar uma matéria e em 25%, 50% e 75% dos dias, sai um recado (`MARCOS` no `js/app.js`). O mapa mostra meses inteiros, até 9 semanas por tela, com setas para os outros meses. Ficha nova ganha a cor pelo prefixo (MG = Guarda e leis penais, o resto = Constituição e administração) e um ícone padrão. Para escolher, ponha no item dela em `materiais.json` os campos `familia` (`l` língua, `x` exatas e tecnologia, `d` Constituição e administração, `g` Guarda e leis penais) e `icone` (um nome da lista `FIG`).
 
+O rodapé com a autoria fica no `index.html` (`div.autor`) e aparece no fim de todas as abas. Ele some no meio de um quiz ou de flashcards e na leitura da ficha.
+
 ## Cronograma
 
 Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no aparelho dela) e marca **Feito** em cada hora do dia na tela Início. Para começar mais rápido, ela pode carregar um modelo de `cronogramas/` e editar.

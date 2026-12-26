@@ -1533,7 +1533,7 @@ document.addEventListener("pointerdown", e => { if (maisAberto() && !nmais.conta
 document.addEventListener("keydown", e => { if (e.key === "Escape" && maisAberto()) menuMais(false, true); });
 nmais.addEventListener("focusout", e => { if (e.relatedTarget && !nmais.contains(e.relatedTarget)) menuMais(false); });
 function render() {
-  document.body.classList.toggle("lendo", lendo());
+  document.body.classList.toggle("lendo", lendo()); document.body.classList.toggle("jogando", !!play);
   const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("ficha-") ? "materiais" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
   const aq = nmais.querySelector('[aria-current="page"]'); nmais.classList.toggle("aqui", !!aq); document.getElementById("naqui").textContent = aq ? ", aberta agora: " + aq.textContent : "";
