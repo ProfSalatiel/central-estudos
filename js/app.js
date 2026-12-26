@@ -57,8 +57,8 @@ function carregaLocal() {
 }
 let D = carregaLocal();
 function salva() {
-  try { localStorage.setItem(KEY, JSON.stringify(D)); }
-  catch (e) { semStorage = true; aviso("Não foi possível salvar neste aparelho. Baixe um backup em Backup."); }
+  try { localStorage.setItem(KEY, JSON.stringify(D)); return true; }
+  catch (e) { semStorage = true; aviso("Não foi possível salvar neste aparelho. Baixe um backup em Backup."); return false; }
 }
 function aviso(t) {
   let el = document.getElementById("toast");
@@ -819,13 +819,20 @@ function comHist(novos) {
 }
 const levaObj = (o = D.crono && D.crono.objetivo) => limpaObj(o) ? { objetivo: limpaObj(o) } : {};
 const temFeito = () => !!D.crono && Object.values(D.crono.feitos).some(algumFeito);
+/* cronograma novo salvo: sempre volta para o Início. Se o aparelho não deixou salvar, o anterior continua e a pessoa fica na mesma tela */
+function trocaCrono(novo, msg) {
+  const antes = D.crono; D.crono = novo; if (!salva()) { D.crono = antes; return; }
+  diaSel = null; editDia = null; mapaPg = null; rioX = null; G = null;
+  if (view === "inicio") { render(); scrollTo({ top: 0 }); } else location.hash = "#inicio";
+  aviso(msg);
+}
 async function aplicaModelo(id) {
   const c = CRONOS.find(x => x.id === id); if (!c) return;
   if (D.crono && Object.keys(D.crono.dias).length && !confirm("Trocar o seu cronograma por este modelo, de hoje em diante? O que você já marcou como Feito continua no mapa de constância.")) return;
   try {
     const m = await jget(/\//.test(c.arquivo) ? c.arquivo : "cronogramas/" + c.arquivo), dias = {};
     for (const d of m.dias || []) if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.data)) dias[d.data] = { ...d };
-    const lidos = [...jaFeito()]; D.crono = { modelo: id, ...comHist(dias), ...(lidos.length ? { auto: { lidos } } : {}), ...levaObj() }; diaSel = null; mapaPg = null; rioX = null; salva(); if (view.startsWith("montar")) location.hash = "#inicio"; else render(); aviso("Cronograma carregado. Edite o que quiser na aba Cronograma.");
+    const lidos = [...jaFeito()]; trocaCrono({ modelo: id, ...comHist(dias), ...(lidos.length ? { auto: { lidos } } : {}), ...levaObj() }, "Cronograma salvo. Você pode editar qualquer dia na aba Cronograma.");
   } catch (e) { aviso("Não consegui carregar o modelo. Tente de novo."); }
 }
 function vizinhos(dias, id) { let a = "", b = ""; for (const x of dias) { if (x < id) a = x; else if (x > id && !b) b = x; } return [a, b]; }
@@ -1032,8 +1039,7 @@ function salvaPlano() {
   /* seções que caem, para as revisões: a soma dos concursos; ficha que cai inteira em um deles não tem limite */
   const secoes = {}, tudo = new Set(); for (const s of r.segs) for (const f of s.fs) { if (!f.parcial) tudo.add(f.id); secoes[f.id] = [...new Set([...lista(secoes[f.id]), ...f.secoes.map(x => x.id)])]; } tudo.forEach(id => delete secoes[id]);
   const gs = r.segs.map(s => s.g.id), cargos = {}; for (const s of r.segs) if (cargoDe(s.g)) cargos[s.g.id] = cargoDe(s.g).id;
-  D.crono = { modelo: "auto-" + gs.join("-"), ...comHist(r.dias), auto: { grupo: gs[0], grupos: gs, cargo: cargos[gs[0]] || "", cargos, ...(G.fim ? { [semData() ? "meta" : "fim"]: G.fim } : {}), dias: [...G.dias], partes: G.p, secoes, lidos: [...jaFeito()] }, ...levaObj(semData() ? G.obj : undefined) }; mapaPg = null; rioX = null;
-  diaSel = null; editDia = null; G = null; salva(); location.hash = r.resumo.inicio === hoje() ? "#inicio" : "#cronograma"; aviso("Cronograma salvo. Você pode editar qualquer dia na aba Cronograma.");
+  trocaCrono({ modelo: "auto-" + gs.join("-"), ...comHist(r.dias), auto: { grupo: gs[0], grupos: gs, cargo: cargos[gs[0]] || "", cargos, ...(G.fim ? { [semData() ? "meta" : "fim"]: G.fim } : {}), dias: [...G.dias], partes: G.p, secoes, lidos: [...jaFeito()] }, ...levaObj(semData() ? G.obj : undefined) }, "Cronograma salvo. Você pode editar qualquer dia na aba Cronograma.");
 }
 V.montar = (gid) => {
   if (!temGerador()) { app.innerHTML = escolhaCrono("Monte seu cronograma"); return; }
