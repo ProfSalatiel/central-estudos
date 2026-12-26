@@ -2,6 +2,7 @@
 (() => {
 "use strict";
 
+const SOM = window.SOM || { toca() { }, troca: () => false, ligado: () => false, tem: false }; // js/som.js; se ele não carregar, o app segue sem som
 const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
@@ -1630,6 +1631,7 @@ app.addEventListener("click", e => {
     const k = +ds.alt;
     play.ans[i] = prova() && play.ans[i] === k ? null : k;
     play.hint = false;
+    if (corrigeNaHora() && k === it.c) SOM.toca("acerto");
     if (play.modo === "revisao" && it.erroId && !play.rv) marcaRev(it.erroId, k === it.c);
     salvaProgresso(); return telaQuestao();
   }
@@ -1660,10 +1662,11 @@ function marcaFeito(id, k) {
   const ps = partesDe(C.dias[id]), dia = f[k] && ps.length && ps.every(x => f[x]), r = rioDe(), ja = lista(C.marcos), m = f[k] ? [75, 50, 25].find(n => pc(r0) < n && pc(r) >= n && pc(r) < 100 && !ja.includes(n)) : 0;
   const p0 = r0 && r0.portos ? r0.portos.v.filter(o => o.feito).map(o => o.c) : [], porto = f[k] && r && r.portos && r.portos.v.find(o => o.feito && !p0.includes(o.c));
   if (m) C.marcos = [...new Set([...ja, ...[25, 50, 75].filter(n => n <= m)])];
-  salva(); render(); const rec = m ? `${m}% do caminho` : "";
+  const sv = salva(); render(); const rec = m ? `${m}% do caminho` : "";
   if (porto) VISUAL.festa("Porto: " + porto.n, m ? rec + ". " + MARCOS[m] : dia ? "Teimoso até a posse" : "Matéria concluída", 3200);
   else if (m) VISUAL.festa(rec, MARCOS[m], 3200);
   else if (dia) VISUAL.festa("Dia fechado!", "Teimoso até a posse");
+  else if (f[k] && sv) SOM.toca("carimbo");
 }
 function avanca() {
   if (play.rv) fechaRev(play.i);
@@ -1752,7 +1755,7 @@ function restaurar(f) {
 
 /* ---------- tema ---------- */
 const temaBtn = document.getElementById("tema");
-function mostraTema() { const t = document.documentElement.dataset.theme; temaBtn.textContent = "Tema: " + (t === "light" ? "claro" : t === "dark" ? "escuro" : "automático"); }
+function mostraTema() { const t = document.documentElement.dataset.theme; const n = t === "light" ? "claro" : t === "dark" ? "escuro" : "automático"; temaBtn.innerHTML = "Tema: " + n.replace("mático", "<span>mático</span>"); temaBtn.setAttribute("aria-label", "Tema: " + n); }
 temaBtn.addEventListener("click", () => {
   const ord = [undefined, "light", "dark"], t = document.documentElement.dataset.theme;
   const nt = ord[(ord.indexOf(t) + 1) % 3];
@@ -1761,6 +1764,11 @@ temaBtn.addEventListener("click", () => {
   mostraTema();
 });
 mostraTema();
+
+/* ---------- sons (js/som.js) ---------- */
+const bsom = document.getElementById("bsom");
+bsom.hidden = !SOM.tem; bsom.setAttribute("aria-pressed", SOM.ligado());
+bsom.addEventListener("click", () => { const on = SOM.troca(); bsom.setAttribute("aria-pressed", on); aviso(on ? "Sons ligados." : "Sons desligados."); });
 
 /* ---------- início ---------- */
 carregaConteudo().then(rota);

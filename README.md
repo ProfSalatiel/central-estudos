@@ -10,6 +10,7 @@ Site estático de quizzes para concursos. Cada pessoa usa os mesmos quizzes e ma
 index.html            página única do app
 css/app.css           visual (celular primeiro, tema claro e escuro)
 js/app.js             toda a lógica
+js/som.js             os sons e a escolha de ligar ou desligar
 js/plano.js           a conta do cronograma automático (não mexe na tela)
 fichas/               o texto de cada ficha, que abre dentro do app
 fichas.json           nome curto, seções e tamanho de cada ficha, para o cronograma automático
@@ -136,7 +137,7 @@ Mudar um modelo não altera o cronograma de quem já carregou ele antes.
 
 ## Depois de mudar js ou css
 
-No `index.html`, aumente o número em `?v=` nos quatro arquivos (`css/app.css`, `js/plano.js`, `js/visual.js` e `js/app.js`), para o navegador não misturar arquivo novo com antigo.
+No `index.html`, aumente o número em `?v=` nos cinco arquivos (`css/app.css`, `js/plano.js`, `js/som.js`, `js/visual.js` e `js/app.js`), para o navegador não misturar arquivo novo com antigo.
 
 ## Testar no computador
 
