@@ -9,6 +9,8 @@ const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 m
 const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "cronograma", "prazos", "taf", "backup"];
 
 const app = document.getElementById("app");
+/* desenhos (js/visual.js). Se o navegador guardou um index.html antigo, sem esse arquivo, o app funciona sem os desenhos até a próxima visita */
+const VISUAL = window.VISUAL || { visual: () => null, cena: (x, dentro) => dentro, festa: () => { } };
 
 /* ---------- utilidades ---------- */
 const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -340,7 +342,7 @@ function rioHTML(r) {
 }
 function rioAnda(r) {
   if (!r) { rioX = null; return; }
-  const el = document.getElementById("rio"), mudou = rioX !== null && rioX !== r.x; rioX = r.x;
+  const el = document.getElementById("rio"), mudou = el && rioX !== null && rioX !== r.x; rioX = r.x;
   if (mudou) requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("anda"); el.style.setProperty("--x", r.x); }));
 }
 /* ---------- mapa de constância ----------
