@@ -253,3 +253,48 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .montop{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:14px;border-radius:16px;background:var(--yel);color:#1F3A5F;text-decoration:none}
 .montop svg{flex:none}.montop span{flex:1}.montop b{display:block;font-size:19px;line-height:1.2}
 .montop small{display:block;margin-top:4px;font-size:14px;line-height:1.35}.montop i{flex:none;font-style:normal;font-size:28px;line-height:1}
+/* capa com a canoa: entra no lugar da imagem quando a pessoa tem cronograma. --x vai de 0 (casa) a 1 (outra margem), calculado em rioDe() no app.js */
+.palco{position:relative;overflow:hidden;margin-bottom:14px;border-radius:16px;padding:12px 0 100px;background:linear-gradient(#10264400 40%,#5D8DBE66 calc(100% - 72px),#0000 0),linear-gradient(#102644,#1D4270 calc(100% - 72px),#1B3E69 0,#132C4B)}
+.sol{position:absolute;right:19%;bottom:58px;width:54px;height:54px;border-radius:50%;background:#FFC94D;box-shadow:0 0 0 9px #FFC94D22,0 0 34px 12px #FFC94D3D}
+.mata{position:absolute;left:0;right:0;bottom:69px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='46' viewBox='0 0 300 46'%3E%3Cpath d='M38 34q2 -8 0 -17' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M38 17q-7 -5 -11 2M38 17q7 -5 11 2M38 17q-5 -9 -9 -7M38 17q5 -9 9 -7M38 17q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M52 34q-2 -11 0 -22' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M52 12q-7 -5 -11 2M52 12q7 -5 11 2M52 12q-5 -9 -9 -7M52 12q5 -9 9 -7M52 12q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M131 34q1 -7 0 -15' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M131 19q-7 -5 -11 2M131 19q7 -5 11 2M131 19q-5 -9 -9 -7M131 19q5 -9 9 -7M131 19q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M214 34q2 -10 0 -20' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M214 14q-7 -5 -11 2M214 14q7 -5 11 2M214 14q-5 -9 -9 -7M214 14q5 -9 9 -7M214 14q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M229 34q-1 -7 0 -14' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M229 20q-7 -5 -11 2M229 20q7 -5 11 2M229 20q-5 -9 -9 -7M229 20q5 -9 9 -7M229 20q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M278 34q1 -9 0 -18' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M278 16q-7 -5 -11 2M278 16q7 -5 11 2M278 16q-5 -9 -9 -7M278 16q5 -9 9 -7M278 16q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M0 44V33q9 -7 18 -3q8 -6 18 -1q11 -7 22 0q10 -4 18 1q12 -9 24 -1q9 -4 17 1q13 -7 24 0q9 -5 19 0q12 -8 25 0q10 -4 19 1q11 -7 23 -1q10 -5 19 0q11 -6 22 0q8 -4 17 1q8 -4 15 2V44z' fill='%230B1D35'/%3E%3C/svg%3E") -20px 0 repeat-x}
+.agua{position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(#24507F,#132C4B)}
+.agua::before{content:"";position:absolute;right:calc(19% - 13px);top:3px;width:80px;height:34px;background:repeating-linear-gradient(#FFC94DB0 0 2px,#0000 2px 7px);-webkit-mask:radial-gradient(50% 100% at 50% 0,#000 30%,#0000);mask:radial-gradient(50% 100% at 50% 0,#000 30%,#0000)}
+.rio{position:absolute;left:0;right:0;bottom:0;height:120px}
+.marg{position:absolute;bottom:22px}.marg.a{left:0}.marg.b{right:0}
+.rota{position:absolute;bottom:31px;left:66px;right:100px;height:2px;background:repeating-linear-gradient(90deg,#FFFFFF59 0 5px,#0000 5px 11px)}
+.rota i{display:block;height:100%;width:calc(var(--x)*100%);background:repeating-linear-gradient(90deg,#FFC94D 0 5px,#132C4B00 5px 11px)}
+.barco{position:absolute;bottom:27px;left:calc(58px + (100% - 58px - 76px - 76px)*var(--x))}
+.anda .barco{transition:left 1.6s cubic-bezier(.4,0,.2,1)}.anda .rota i{transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.canoa{display:block;animation:boia 4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes boia{0%,100%{transform:rotate(-1.2deg)}50%{transform:translateY(1.5px) rotate(1.4deg)}}
+.rtx{position:absolute;left:0;right:0;padding:0 16px;bottom:2px;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#D5E2F1;max-width:860px;margin:0 auto}
+.rtx b{color:#fff}
+.palco .conta{position:relative;z-index:1;background:none;margin:0;padding:0 14px;min-height:74px;border-radius:0}.palco .conta b{font-size:38px}.palco .conta .cd{margin:0 0 0 -16px}.palco .conta .cd i{background:#8FAECF}.palco .conta .cd [aria-pressed=true] i{background:var(--yel)}
+.palco .rtx{padding:0 14px}
+/* mapa de constância */
+.mcw{overflow-x:auto;margin:0 -4px;padding:0 4px 4px}
+.mc{display:grid;width:max-content;grid-template-columns:2.4em repeat(var(--n),clamp(24px,calc((min(100vw,820px) - 110px)/var(--n) - 4px),40px));grid-template-rows:auto repeat(7,28px);gap:4px;margin-top:12px;font-size:13px;color:var(--muted)}
+.mc span{display:flex;align-items:center}.mc .dn{position:sticky;left:-4px;z-index:1;background:var(--card)}.mc .ms{justify-content:center;font-weight:600}
+.mc button,.lg i{position:relative;display:grid;place-items:center;height:28px;padding:0;border-radius:7px;border:1.5px solid light-dark(#C6D1DE,#3A4C66);background:transparent;color:#fff;overflow:hidden}
+.mc .ok,.lg .ok{background:#188038;border-color:#188038}.mc .me,.lg .me{background:linear-gradient(135deg,#188038 50%,transparent 50.500%);border-color:#188038}
+.mc .fo,.lg .fo{border-color:transparent}.mc .fo::before,.lg .fo::before{content:"";width:6px;height:6px;border-radius:50%;background:light-dark(#9AA9BA,#5B7090)}
+.mc .pv,.lg .pv{background:var(--yel);border-color:var(--yel);color:#1F3A5F}
+.mc .hj{outline:2.5px solid var(--blueb);outline-offset:1px}.mc .se{border-color:var(--ink)}
+.mc svg,.lg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:359px){.mc{gap:3px;font-size:12px}}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:var(--muted)}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:20px;height:20px;border-radius:5px}.lg svg{width:12px;height:12px}
+/* cor por família de matéria e ícone por matéria (ICO em js/visual.js). Rosa, índigo, ardósia e cobre: fora das cores da legenda das fichas (azul, amarelo, turquesa, vermelho, verde e roxo) */
+.f-l{--a:light-dark(#B0256F,#E88ABD)}.f-x{--a:light-dark(#4A4FC4,#A3A9FA)}.f-d{--a:light-dark(#4D6078,#A9BCD3)}.f-g{--a:light-dark(#9A5010,#DDA061)}
+.code[class*=" f-"]{display:inline-flex;align-items:center;gap:5px;vertical-align:-3px;padding:2px 9px 2px 7px;color:var(--a);background:light-dark(color-mix(in srgb,var(--a) 12%,#fff),color-mix(in srgb,var(--a) 18%,#182333))}
+.code svg,.ic svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.code svg{width:14px;height:14px}
+.ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;color:var(--a);background:light-dark(color-mix(in srgb,var(--a) 12%,#fff),color-mix(in srgb,var(--a) 18%,#182333))}.ic svg{width:22px;height:22px}
+.ic.p{width:30px;height:30px;border-radius:9px}.ic.p svg{width:17px;height:17px}
+.mt .ic+.grow{flex:1}.mt .cdm{display:block;font:700 13px/1.3 system-ui,sans-serif;color:var(--a)}.mt strong{display:block}
+.parte h3{display:flex;align-items:center;gap:6px}.parte h3 .ic{margin:-3px 0 -1px}.parte h3 .ic:first-of-type{margin-left:auto}
+.bars .r.sc{grid-template-columns:7.2em 1fr 3em}
+.bars .r.mm{grid-template-columns:30px 1fr 3em;margin:12px 0}.bars .mm .t{margin-top:5px}.bars .mm .t i,.bars .r.sc .t i{background:var(--a)!important}.bars .r b{text-align:right}.bars .bx{color:light-dark(#C5221F,#F28B82)}
+/* comemoração: dia fechado e meta de 80% num quiz */
+#festa{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+#festa i{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:2px}
+#festa div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 30px 16px;border-radius:20px;background:#1F4675;color:#fff;border:2px solid var(--yel);box-shadow:0 14px 44px rgba(8,17,31,.45);font-size:16px;text-align:center}
+#festa b{font:700 24px/1.2 system-ui,sans-serif;color:var(--yel)}#festa .canoa{width:114px;height:69px}

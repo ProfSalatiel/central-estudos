@@ -73,6 +73,10 @@ Se um arquivo tiver erro de formato, o app avisa na tela Início qual arquivo n�
 
 Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais, com Ficha, Mapa e Quiz sempre na primeira fileira. No `titulo`, o que vem antes de `: ` é o nome da ficha e o resto vira uma linha menor.
 
+## Visual
+
+`js/visual.js` tem só os desenhos: a capa com a canoa, os ícones das matérias e a comemoração. A capa com a canoa e o mapa de constância aparecem para quem tem cronograma e usam só o progresso daquele aparelho; sem cronograma, fica a imagem `img/capa.jpg`. Ficha nova ganha a cor pelo prefixo (MG = Guarda e leis penais, o resto = Constituição e administração) e um ícone padrão. Para escolher, ponha no item dela em `materiais.json` os campos `familia` (`l` língua, `x` exatas e tecnologia, `d` Constituição e administração, `g` Guarda e leis penais) e `icone` (um nome da lista `FIG`).
+
 ## Cronograma
 
 Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no aparelho dela) e marca **Feito** em cada parte do dia na tela Início. Para começar mais rápido, ela pode carregar um modelo de `cronogramas/` e editar.
