@@ -430,3 +430,5 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .mem{display:flex;align-items:center;gap:10px;margin-top:4px}.mem .pt{flex:1;height:8px;margin:0}.mem b{flex:none;width:5.4em;font-size:13px;font-weight:600;color:var(--muted)}
 .mem.fi .pt u{background:#34A853}.mem.es .pt u{background:#F2A20C}.mem.fr .pt u{background:var(--blueb)}
 .rfim .code{background:var(--card)}
+/* avisar erro (abre o WhatsApp com a mensagem pronta) */
+.zap{margin:8px 0 0}.zap a,.zapm{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.zapm{display:flex;border-top:1px solid var(--line);color:var(--ink)}.zap svg,.zapm svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

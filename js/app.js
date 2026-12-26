@@ -159,6 +159,26 @@ document.addEventListener("visibilitychange", () => {
 });
 addEventListener("pagehide", () => { if (play && !play.fim) salvaProgresso(); });
 
+/* ---------- avisar erro ----------
+   Abre o WhatsApp do autor com a mensagem pronta; quem envia é a pessoa. Nada é mandado sozinho e nada do progresso dela vai junto. Para trocar o número, mudar ZAP (55, DDD e número); vazio tira os botões. */
+const ZAP = "5591984499050";
+const zapUrl = l => `https://wa.me/${ZAP}?text=${encodeURIComponent(l.filter(x => x !== null).join("\n"))}`;
+const semMarca = x => String(x || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(), curto_ = (x, n) => x.length > n ? x.slice(0, n).replace(/\s\S*$/, "") + "…" : x;
+const ZICO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-3 4.500 3 4.500H5"/></svg>`;
+/* na questão: matéria, quiz, número da questão no quiz e o começo do enunciado; o gabarito só depois de respondida */
+function zapQuestao(it, vista) {
+  if (!ZAP) return "";
+  const qid = it.qid || play.qid, n = +String(chaveIt(it)).split(":").pop() + 1;
+  return `<p class="zap"><a href="${esc(zapUrl(["Oi, Salatiel! Achei um erro no Ganbá.", "", "Matéria: " + nomeMat(qid), "Questão: " + qid + (n > 0 ? ", número " + n : "") + (it.s ? " (" + it.s + ")" : ""), "\"" + curto_(semMarca(it.q), 180) + "\"", vista ? "Resposta que o site dá como certa: " + curto_(semMarca(it.o[it.c]), 140) : null, "", "O que está errado: "]))}" target="_blank" rel="noopener">${ZICO}Avisar erro nesta questão</a></p>`;
+}
+/* na ficha: a seção em que a pessoa está entra na mensagem na hora do toque */
+const zapFicha = (d, x) => ZAP ? `<a data-zapf="${esc(d.codigo)}" href="${esc(zapUrl(["Oi, Salatiel! Achei um erro na ficha " + d.codigo + " do Ganbá.", "", "O que está errado: "]))}" target="_blank" rel="noopener" ${x || ""}>${ZICO}<span>Avisar erro nesta ficha</span></a>` : "";
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-zapf]"); if (!a) return;
+  const c = a.dataset.zapf, s = a.closest("#flista") ? (document.getElementById("fonde") || {}).textContent || "" : "";
+  a.href = zapUrl(["Oi, Salatiel! Achei um erro na ficha " + c + " do Ganbá.", "Matéria: " + nomeMat(c), s && !/começo|Chegou/.test(s) ? "Seção: " + s : null, "", "O trecho com erro: ", "O que está errado: "]);
+}, true);
+
 function telaQuestao() {
   const its = play.items, i = play.i, it = its[i];
   if (it.flash) return telaFlash(it, i);
@@ -198,6 +218,7 @@ function telaQuestao() {
     h += `<p class="muted" style="margin-bottom:0">${respondidas} de ${its.length} respondidas. Dá para trocar a resposta até finalizar (toque de novo para deixar em branco).</p>
       <div class="mapa" aria-label="Ir para a questão">${its.map((_, k) => `<button data-ir="${k}" class="${play.ans[k] !== null ? "r" : ""} ${k === i ? "at" : ""} ${play.chute[k] ? "c" : ""}" aria-label="Questão ${k + 1}${play.ans[k] !== null ? ", respondida" : ", em branco"}">${k + 1}</button>`).join("")}</div>`;
   }
+  h += zapQuestao(it, corrigida);
   app.innerHTML = h + `</div>`;
   if (prova()) iniciaRelogio();
 }
@@ -1420,10 +1441,10 @@ function fichaHTML(d){
     if(b.t==="leg")corpo+=`<details class="ftx fnes" data-fora><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.500 1.500L8.500 6l-5 4.500"/></svg><b>Nesta ficha</b><span id="fpartes">${d.secoes.length} partes</span></summary>${li(d.secoes)}</details>`}
   if(ps)corpo+=`<div class="ftx">${ps}</div>`;
   const cod=d.codigo,topo=String(d.topo||"").replace(new RegExp("\\s*\\|\\s*"+cod+"$"),""),tit=String(d.titulo||"").replace(new RegExp("^"+cod+"\\s*\\|?\\s*"),""),qz=LISTA.filter(q=>base(q.id)===cod).map(q=>q.id)[0];
-  return`<div class="fbar" data-fora><button id="fvolta" aria-label="Voltar">‹ Voltar</button><div class="fr1"><span id="fonde"></span><div class="fr2" id="frio"><i></i>${fcanoa()}</div></div><button id="fsecs" aria-expanded="false" aria-controls="flista">Seções</button><div id="flista" hidden><ul class="lfi"><li><button data-fsec="topo"><b>↑</b><span>Começo da ficha</span></button></li></ul><hr style="border:0;border-top:1px solid var(--line);margin:0">${li(d.secoes)}</div><div class="fcont" id="fcont" hidden><span></span><button data-fsec="topo">Ir para o começo</button></div></div>
+  return`<div class="fbar" data-fora><button id="fvolta" aria-label="Voltar">‹ Voltar</button><div class="fr1"><span id="fonde"></span><div class="fr2" id="frio"><i></i>${fcanoa()}</div></div><button id="fsecs" aria-expanded="false" aria-controls="flista">Seções</button><div id="flista" hidden><ul class="lfi"><li><button data-fsec="topo"><b>↑</b><span>Começo da ficha</span></button></li></ul><hr style="border:0;border-top:1px solid var(--line);margin:0">${li(d.secoes)}${zapFicha(d, `class="zapm"`)}</div><div class="fcont" id="fcont" hidden><span></span><button data-fsec="topo">Ir para o começo</button></div></div>
   <article class="lfx" data-ficha="${esc(cod)}"><div class="fcapa"><div class="sol"></div><div class="mata"></div><div class="agua"></div><div class="tp"><span class="tag">${esc(cod)}</span><span>${esc(topo)}</span></div><h2>${esc(tit)}</h2>${(d.meta||[]).map(x=>`<p>${esc(x)}</p>`).join("")}${fcanoa()}</div>
   ${corpo}</article>
-  <div class="card" style="margin-top:18px" data-fora><h2>Terminou a leitura?</h2><div class="row rb" style="margin-top:0">${qz?`<a class="btn main" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz ${esc(qz)}</a>`:""}${url(m.mapa)?`<a class="btn" href="${esc(m.mapa)}" target="_blank" rel="noopener">Abrir mapa</a>`:""}</div>${d.drive?`<p class="muted" style="margin:10px 0 0">Ficha atualizada em ${br(d.drive)}.</p>`:""}</div>`;
+  <div class="card" style="margin-top:18px" data-fora><h2>Terminou a leitura?</h2><div class="row rb" style="margin-top:0">${qz?`<a class="btn main" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz ${esc(qz)}</a>`:""}${url(m.mapa)?`<a class="btn" href="${esc(m.mapa)}" target="_blank" rel="noopener">Abrir mapa</a>`:""}</div>${d.drive?`<p class="muted" style="margin:10px 0 0">Ficha atualizada em ${br(d.drive)}.</p>`:""}${ZAP?`<p class="zap">${zapFicha(d)}</p>`:""}</div>`;
 }
 function fichaMenu(ab) { const b = app.querySelector(".fbar"); if (!b) return; b.toggleAttribute("data-ab", ab); document.getElementById("flista").hidden = !ab; document.getElementById("fsecs").setAttribute("aria-expanded", ab); }
 /* botão que leva de uma questão errada à seção da ficha: só quando a questão diz a seção e a ficha abre aqui */
