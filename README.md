@@ -1,4 +1,6 @@
-# Central de Estudos
+# Ganbá
+
+Nome na tela: Ganbá, "Remando até a posse". O endereço continua `central-estudos`.
 
 Site estático de quizzes para concursos. Cada pessoa usa os mesmos quizzes e materiais, e o progresso fica salvo só no aparelho dela (localStorage). Não precisa de conta nem de servidor.
 

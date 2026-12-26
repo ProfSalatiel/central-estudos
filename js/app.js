@@ -1,4 +1,4 @@
-/* Central de Estudos - site estático. Progresso salvo só no aparelho (localStorage). */
+/* Ganbá - site estático. Progresso salvo só no aparelho (localStorage). */
 (() => {
 "use strict";
 
@@ -1194,7 +1194,7 @@ app.addEventListener("click", e => {
   if (ds.act === "baixar") return baixar();
   if (ds.mapa && !play) { mapaPg = +ds.mapa; const f = ds.mapa; render(); (app.querySelector(`[data-mapa="${+f + (b.nextElementSibling ? -1 : 1)}"]:not(:disabled)`) || app.querySelector("[data-mapa]:not(:disabled)"))?.focus({ preventScroll: true }); return; }
   if (ds.dia !== undefined && !play) { if (!ds.dia) return; if (ds.dia === hoje()) mapaPg = null; diaSel = ds.dia === hoje() ? null : ds.dia; const sobe = ds.sobe; render(); const c = sobe && app.querySelector(".dia"); if (c) scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) }); return; }
-  if (ds.feito) { const [id, k] = ds.feito.split("|"); if (!D.crono) return; const f = D.crono.feitos[id] = D.crono.feitos[id] || {}; f[k] = !f[k]; if (!f.h1 && !f.h2) delete D.crono.feitos[id]; salva(); render(); const ps = partesDe(D.crono.dias[id]); if (f[k] && ps.length && ps.every(x => f[x])) VISUAL.festa("Dia fechado!", "A canoa avançou mais um pouco."); return; }
+  if (ds.feito) { const [id, k] = ds.feito.split("|"); if (!D.crono) return; const f = D.crono.feitos[id] = D.crono.feitos[id] || {}; f[k] = !f[k]; if (!f.h1 && !f.h2) delete D.crono.feitos[id]; salva(); render(); const ps = partesDe(D.crono.dias[id]); if (f[k] && ps.length && ps.every(x => f[x])) VISUAL.festa("Dia fechado!", "Teimoso até a posse"); return; }
   if (ds.modelo) return aplicaModelo(ds.modelo);
   if (ds.rev) { const [id, k] = ds.rev.split("|"); const e0 = D.estudos.find(x => x.id === id); if (e0) { e0[k] = !e0[k]; salva(); render(); } return; }
   if (ds.delrev) { if (confirm("Tirar " + ds.delrev + " da revisão espaçada?")) { D.estudos = D.estudos.filter(x => x.id !== ds.delrev); salva(); render(); } return; }
@@ -1300,7 +1300,7 @@ function restaurar(f) {
       const n = normaliza(d);
       if (!confirm(`Restaurar backup de ${br((o.exportado || "").slice(0, 10)) || "data desconhecida"}? Ele tem ${n.tentativas.length} tentativa(s) e ${n.erros.length} registro(s) no caderno e vai substituir o progresso atual.`)) return render();
       D = n; salva(); render(); aviso("Backup restaurado.");
-    } catch (e) { aviso("Esse arquivo não é um backup da Central de Estudos."); render(); }
+    } catch (e) { aviso("Esse arquivo não é um backup do Ganbá."); render(); }
   };
   r.readAsText(f);
 }

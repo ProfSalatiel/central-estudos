@@ -1,4 +1,4 @@
-/* Central de Estudos - monta o cronograma automático. Só faz conta: não mexe na tela nem no aparelho.
+/* Ganbá - monta o cronograma automático. Só faz conta: não mexe na tela nem no aparelho.
    PLANO.gera(cfg) devolve { erro } ou { dias, resumo }. Quem chama é a parte "montar cronograma" do app.js.
    cfg: inicio e prova.data em AAAA-MM-DD, dias (0 = domingo a 6 = sábado), partes (1 ou 2), fichas, revs, falta, simulados.
    prova: { data, nome, curto, meta }; meta: true = data-limite escolhida pela pessoa, sem prova. pula: Set de datas que não recebem estudo.

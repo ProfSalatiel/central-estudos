@@ -31,7 +31,9 @@ a{color:var(--blueb)}
 /* header */
 header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 0 2px}
-.top h1{font-size:20px;margin:0;flex:1}
+.top h1{font-size:20px;margin:0}
+/* nome Ganbá: o desenho das letras já vem em SVG no index.html */
+.nm{flex:1}.marca{display:block;height:24px;width:auto}.lema{margin:3px 0 0;font-size:12.5px;line-height:1.2;font-weight:600;color:#D5E2F1;white-space:nowrap}
 .tema{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:4px 12px;min-height:36px;font-size:14px}
 nav{display:flex;justify-content:space-between;position:relative}
 nav a,.nmais button{color:#C9D9EC;text-decoration:none;font-weight:700;font-size:clamp(13px,3.85vw,15px);min-height:44px;display:flex;align-items:center;white-space:nowrap}
@@ -305,7 +307,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 #festa{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;display:grid;place-items:center}
 #festa i{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:2px}
 #festa div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 30px 16px;border-radius:20px;background:#1F4675;color:#fff;border:2px solid var(--yel);box-shadow:0 14px 44px rgba(8,17,31,.45);font-size:16px;text-align:center}
-#festa b{font:700 24px/1.2 system-ui,sans-serif;color:var(--yel)}#festa .canoa{width:114px;height:69px}
+#festa b{font:700 24px/1.2 system-ui,sans-serif;color:var(--yel)}#festa .texugo{display:block;margin:0 0 6px}
 /* cronograma com mais de um concurso: quadradinho de marcar e resumo por prova */
 .monta .esc button{display:flex;align-items:center;gap:12px}.monta .esc button>span{flex:1}
 .monta .cx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid light-dark(#8FA3BA,#5B7090);display:grid;place-items:center;color:#1F3A5F}
