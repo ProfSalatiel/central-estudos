@@ -271,9 +271,17 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .rtx b{color:#fff}
 .palco .conta{position:relative;z-index:1;background:none;margin:0;padding:0 14px;min-height:74px;border-radius:0}.palco .conta b{font-size:38px}.palco .conta .cd{margin:0 0 0 -16px}.palco .conta .cd i{background:#8FAECF}.palco .conta .cd [aria-pressed=true] i{background:var(--yel)}
 .palco .rtx{padding:0 14px}
+/* paradas: com duas ou três provas à vista, cada uma do meio ganha uma ilha com bandeira em --k do caminho; verde = já passou */
+.ilha{position:absolute;bottom:36px;width:64px;height:58px;left:calc(78px + (100% - 210px)*var(--k))}
+.rm{position:absolute;bottom:2px;left:calc(110px + (100% - 210px)*var(--k));transform:translateX(-50%);font-size:13px;color:#D5E2F1;white-space:nowrap}
+.multi .rtx span{white-space:nowrap}
+@media (max-width:374px){.multi .rtx,.rm{font-size:12px}.multi .rtx{padding:0 12px!important}}
+@media (max-width:349px){.rm .nm,.rm.some{display:none}}
 /* mapa de constância */
 .mcw{overflow-x:auto;margin:0 -4px;padding:0 4px 4px}
-.mc{display:grid;width:max-content;grid-template-columns:2.4em repeat(var(--n),clamp(24px,calc((min(100vw,820px) - 110px)/var(--n) - 4px),40px));grid-template-rows:auto repeat(7,28px);gap:4px;margin-top:12px;font-size:13px;color:var(--muted)}
+.mset{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.mset b{font-size:16px;line-height:1.25;text-align:center}
+.mset .btn{flex:none;width:44px;padding:0;font-size:22px;line-height:1}.mset .btn:disabled{opacity:.3;cursor:default}
+.mc{display:grid;width:max-content;grid-template-columns:2.4em repeat(var(--n),clamp(20px,calc((min(100vw,820px) - 110px)/var(--n) - 4px),40px));grid-template-rows:auto repeat(7,28px);gap:4px;margin-top:12px;font-size:13px;color:var(--muted)}
 .mc span{display:flex;align-items:center}.mc .dn{position:sticky;left:-4px;z-index:1;background:var(--card)}.mc .ms{justify-content:center;font-weight:600}
 .mc button,.lg i{position:relative;display:grid;place-items:center;height:28px;padding:0;border-radius:7px;border:1.5px solid light-dark(#C6D1DE,#3A4C66);background:transparent;color:#fff;overflow:hidden}
 .mc .ok,.lg .ok{background:#188038;border-color:#188038}.mc .me,.lg .me{background:linear-gradient(135deg,#188038 50%,transparent 50.500%);border-color:#188038}
@@ -298,3 +306,12 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 #festa i{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:2px}
 #festa div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 30px 16px;border-radius:20px;background:#1F4675;color:#fff;border:2px solid var(--yel);box-shadow:0 14px 44px rgba(8,17,31,.45);font-size:16px;text-align:center}
 #festa b{font:700 24px/1.2 system-ui,sans-serif;color:var(--yel)}#festa .canoa{width:114px;height:69px}
+/* cronograma com mais de um concurso: quadradinho de marcar e resumo por prova */
+.monta .esc button{display:flex;align-items:center;gap:12px}.monta .esc button>span{flex:1}
+.monta .cx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid light-dark(#8FA3BA,#5B7090);display:grid;place-items:center;color:#1F3A5F}
+.monta [aria-pressed=true]>.cx{background:var(--yel);border-color:var(--yel)}
+.monta .cx svg,.cq svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3.400;stroke-linecap:round;stroke-linejoin:round}
+.et{border-left:4px solid var(--blueb);padding:0 0 2px 14px;margin-top:20px}.monta .et h3{margin:0 0 2px;font-size:18px}.et p{margin:0 0 6px}.et .r{margin:10px 0 6px;font-weight:600;font-size:15px}
+.cq{display:inline-flex;align-items:center;gap:5px;margin:0 6px 6px 0;padding:4px 10px;border-radius:10px;border:1.5px solid var(--line);font-size:14px;font-weight:600}
+.cq.dup{background:light-dark(#FFF3D1,#3A2F12);border-color:light-dark(#F3C74A,#8A6D1D);color:light-dark(#5A4300,#FFE3A3)}
+.cq.ja{background:var(--ok);border-color:light-dark(#A9D5B6,#2C6B45);color:light-dark(#14602C,#8FD9A8)}.cq svg{width:14px;height:14px}

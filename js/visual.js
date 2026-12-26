@@ -1,5 +1,6 @@
 /* Central de Estudos - visual: capa com a canoa, ícones das matérias e comemoração. Só desenho: não lê nem grava o progresso.
-   VISUAL.cena(x, dentro, esq, dir): o rio, com a canoa em x (0 = casa, 1 = outra margem) e a contagem das provas por cima.
+   VISUAL.cena(x, dentro, esq, dir, meio): o rio, com a canoa em x (0 = casa, 1 = outra margem) e a contagem das provas por cima.
+   meio (opcional): as paradas antes da última, [{ n: nome, d: "14/02", ok: já passou, some: rótulo que sai em tela estreita }]. Cada uma vira uma ilha com bandeira.
    VISUAL.visual(codigo, material): cor da família e ícone. ICO: l língua, x exatas e tecnologia, d Constituição e administração, g Guarda e leis penais.
    Ficha nova sem linha em ICO usa o prefixo (MG = g, o resto = d) e o ícone marca; para escolher, pôr familia e icone no item dela em materiais.json.
    VISUAL.festa(titulo, texto): 2,2 segundos, sem som e sem segurar o toque; quem pediu menos movimento vê só o cartão.
@@ -16,7 +17,8 @@ function visual(codigo, m) {
   m = m || {}; const [f, i] = (ICO[k] || (k.startsWith("MG") ? "g" : "d") + " marca").split(" ");
   return { f: /^[lxdg]$/.test(m.familia) ? m.familia : f, svg: `<svg viewBox="0 0 24 24" aria-hidden="true">${FIG[m.icone] || FIG[i]}</svg>` };
 }
-const cena = (x, dentro, esq, dir) => `<div class="palco"><div class="sol"></div><div class="mata"></div><div class="agua"></div>${dentro}<div class="rio" id="rio" style="--x:${x}">${MARGEM}<div class="rota"><i></i></div><div class="barco">${CANOA}</div><div class="rtx"><span>${esq}</span><span>${dir}</span></div></div></div>`;
+const ilha = (p, k, q) => `<svg class="ilha" style="--k:${k}" viewBox="0 0 64 58" width="64" height="58" aria-hidden="true"><path d="M2 58c6-9 16-13 30-13s24 4 30 13z" fill="#0B1D35"/><path d="M31 47V15" stroke="#F2F6FB" stroke-width="2.200" stroke-linecap="round"/>${p.ok ? '<path d="M32 15.500h19v14H32z" fill="#34A853"/><path d="M37 22.500l3.200 3.200 6-6.200" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M32 15.500c6-3 9 2.500 16 0v12c-7 2.500-10-3-16 0z" fill="#FFC94D"/>'}</svg><span class="rm ${p.some ? "some" : ""}" style="--k:${k}"><span class="sr">${esc(p.n)}${p.ok ? ", já passou" : ""} </span>${q === 2 ? `<span class="nm" aria-hidden="true">${esc(p.n)} </span>` : ""}${p.d}</span>`;
+const cena = (x, dentro, esq, dir, meio = []) => `<div class="palco"><div class="sol"></div><div class="mata"></div><div class="agua"></div>${dentro}<div class="rio ${meio.length ? "multi" : ""}" id="rio" style="--x:${x}">${MARGEM}${meio.map((p, k) => ilha(p, ((k + 1) / (meio.length + 1)).toFixed(4), meio.length + 1)).join("")}<div class="rota"><i></i></div><div class="barco">${CANOA}</div><div class="rtx"><span>${esq}</span><span>${dir}</span></div></div></div>`;
 function festa(t,sub){
   let el=document.getElementById("festa");if(!el){el=document.createElement("div");el.id="festa";el.setAttribute("role","status");document.body.appendChild(el)}
   const leve=matchMedia("(prefers-reduced-motion:reduce)").matches,CO=["#FFC94D","#F0A02C","#6FA8DC","#1F3A5F","#FFE3A3"];clearTimeout(tFesta);

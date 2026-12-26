@@ -1,6 +1,8 @@
 /* Central de Estudos - monta o cronograma automático. Só faz conta: não mexe na tela nem no aparelho.
    PLANO.gera(cfg) devolve { erro } ou { dias, resumo }. Quem chama é a parte "montar cronograma" do app.js.
    cfg: inicio e prova.data em AAAA-MM-DD, dias (0 = domingo a 6 = sábado), partes (1 ou 2), fichas, revs, falta, simulados.
+   prova: { data, nome, curto, meta }; meta: true = data-limite escolhida pela pessoa, sem prova. pula: Set de datas que não recebem estudo.
+   Mais de um concurso: quem chama roda uma vez por prova, na ordem das datas, com os itens da anterior em feitos e as revisões que sobraram (resumo.revs).
    falta: [{ t, vezes }] = itens do edital sem ficha.
    ficha: { id, n, w (peso na prova), secoes: [{id, t, p}] que caem, quizzes: [{id, n, secs: {S1: 6}, desde}],
             mapas: [{cod, secs, desde}], leis: ["LS-036"], feitos: Set com "NC01-S1", "NC01-Q"..., marcada } */
@@ -84,7 +86,7 @@ function texto(u, data) {
 const reparte = (l, n) => { const out = []; for (let i = 0, a = 0; i < n; i++) { const b = Math.round((i + 1) * l.length / n); if (b > a) out.push(l.slice(a, b)); a = b; } return out; };
 
 function gera(cfg) {
-  const { inicio, partes, prova } = cfg, dias = new Set(cfg.dias || []), fim = prova && prova.data;
+  const { inicio, partes, prova } = cfg, dias = new Set(cfg.dias || []), fim = prova && prova.data, pula = cfg.pula || new Set();
   if (!dias.size) return { erro: "dias" };
   if (fim && inicio >= fim) return { erro: "prova" };
   const todas = cfg.fichas.map((f, i) => ({ ...f, i })); todas.forEach(f => { f.un = unidades(f); });
@@ -94,7 +96,7 @@ function gera(cfg) {
 
   /* vagas: cada parte de cada dia livre, até a véspera da prova */
   const vagas = [], pega = i => vagas[i]; let cur = inicio, nd = 0, idx = 0;
-  const mais = () => { while (nd < MAXDIAS) { if (fim && cur >= fim) return false; const d = cur; cur = soma(cur, 1); if (dias.has(dow(d))) { nd++; for (let k = 0; k < partes; k++) vagas.push({ d, k }); return true; } } return false; };
+  const mais = () => { while (nd < MAXDIAS) { if (fim && cur >= fim) return false; const d = cur; cur = soma(cur, 1); if (dias.has(dow(d)) && !pula.has(d)) { nd++; for (let k = 0; k < partes; k++) vagas.push({ d, k }); return true; } } return false; };
   if (fim) { while (mais()); if (!vagas.length) return { erro: "semdia" }; }
   const D = nd, finais = !fim || vagas.length < 2 ? 0 : D <= 2 ? 1 : Math.max(1, Math.min(7, Math.round(D * 0.12))) * partes;
   const S = fim ? vagas.length - finais : Infinity;
@@ -179,10 +181,10 @@ function gera(cfg) {
   for (const d of ds) { const v = []; while (revs.length && revs[0].d <= d) v.push(revs.shift()); if (v.length) { nRev += v.length; res[d].nota = (l => `**${l.length > 1 ? "Revisões previstas" : "Revisão prevista"}:** ${l.join(", ")}. ${l.length > 1 ? "Elas aparecem" : "Ela aparece"} em Revisões depois que você termina o quiz`)([...new Set(v.map(r => r.n + " (" + r.r + ")"))]); } }
   const sem = {}; for (const o of out) { const s = soma(o.d, -dow(o.d)), l = sem[s] = sem[s] || []; const n = o.u.f ? o.u.f.n : o.u.k === "fora" ? "por fora" : o.u.k === "sim" ? "simulado" : "revisão"; if (!l.includes(n)) l.push(n); }
   for (const d of ds) { const l = sem[soma(d, -dow(d))], m = l.filter(x => !["por fora", "revisão", "simulado"].includes(x)), y = m.length ? m : l; res[d].tema = y.length > 3 ? y.slice(0, 3).join(", ") + " e mais " + (y.length - 3) : y.join(", ").replace(/^./, c => c.toUpperCase()); }
-  if (fim) res[fim] = { data: fim, tipo: "prova", tema: "Dia da prova", h1: `**Prova:** ${prova.nome}` };
+  if (fim) res[fim] = { data: fim, tipo: "prova", tema: prova.meta ? "Data da sua meta" : "Dia da prova", h1: `**${prova.meta ? "Meta" : "Prova"}:** ${prova.nome}`, ...(prova.curto ? { curto: prova.curto } : {}), ...(prova.meta ? { meta: true } : {}) };
   const secs = un => [...new Set(un.filter(u => u.k === "ler").flatMap(u => u.secs))];
   return { dias: res, resumo: {
-    inicio: ds[0], fim: fim || ds[ds.length - 1], nDias: ds.length, nPartes: out.length, cabe: cabe && !fora.length, semLei, semErros: !op.err && nBase >= CADA && cabe, fimMateria, cont, nRev, revDepois: revs.length ? revs[revs.length - 1].d : "", finais: finais ? new Set(vagas.slice(S).map(v => v.d)).size : 0, inicioFinal: finais ? vagas[S].d : "", folga: Math.max(0, folga - nF),
+    inicio: ds[0], fim: fim || ds[ds.length - 1], nDias: ds.length, nPartes: out.length, cabe: cabe && !fora.length, semLei, semErros: !op.err && nBase >= CADA && cabe, fimMateria, cont, nRev, revs, revDepois: revs.length ? revs[revs.length - 1].d : "", finais: finais ? new Set(vagas.slice(S).map(v => v.d)).size : 0, inicioFinal: finais ? vagas[S].d : "", folga: Math.max(0, folga - nF),
     ordem: [...info].map(([f, x]) => ({ id: f.id, n: f.n, de: x.de, ate: x.ate })),
     fora: fora.map(x => { const s = secs(x.un), q = x.un.some(u => u.k === "quiz" || u.k === "rec"); return { id: x.f.id, n: x.f.n, tudo: !!x.tudo, secs: s.length ? faixa(s, x.f.secoes.map(y => y.id)) : "", quiz: q, desde: x.espera ? (x.un[0].desde || "") : "" }; })
   } };

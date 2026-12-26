@@ -75,7 +75,7 @@ Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `le
 
 ## Visual
 
-`js/visual.js` tem só os desenhos: a capa com a canoa, os ícones das matérias e a comemoração. A capa com a canoa e o mapa de constância aparecem para quem tem cronograma e usam só o progresso daquele aparelho; sem cronograma, fica a imagem `img/capa.jpg`. Ficha nova ganha a cor pelo prefixo (MG = Guarda e leis penais, o resto = Constituição e administração) e um ícone padrão. Para escolher, ponha no item dela em `materiais.json` os campos `familia` (`l` língua, `x` exatas e tecnologia, `d` Constituição e administração, `g` Guarda e leis penais) e `icone` (um nome da lista `FIG`).
+`js/visual.js` tem só os desenhos: a capa com a canoa, os ícones das matérias e a comemoração. A capa com a canoa e o mapa de constância aparecem para quem tem cronograma e usam só o progresso daquele aparelho; sem cronograma, fica a imagem `img/capa.jpg`. Cada dia com tipo `prova` no cronograma vira uma bandeira (até três por vez, com o `curto` do grupo da mesma data), verde depois que passa. O mapa mostra meses inteiros, até 9 semanas por tela, com setas para os outros meses. Ficha nova ganha a cor pelo prefixo (MG = Guarda e leis penais, o resto = Constituição e administração) e um ícone padrão. Para escolher, ponha no item dela em `materiais.json` os campos `familia` (`l` língua, `x` exatas e tecnologia, `d` Constituição e administração, `g` Guarda e leis penais) e `icone` (um nome da lista `FIG`).
 
 ## Cronograma
 
@@ -84,6 +84,8 @@ Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no
 ### Cronograma automático
 
 O botão **Criar cronograma automático** (endereço direto: `.../#montar`, ou `.../#montar-receita` com um grupo já escolhido) faz quatro perguntas e monta os dias. As opções saem de `grupos.json`: um grupo aparece quando tem pelo menos uma ficha ligada e a prova não passou.
+
+A pessoa pode marcar mais de um concurso. O plano segue a ordem das datas: a prova mais próxima primeiro, e o que já foi lido para ela não repete na seguinte; só entram as seções a mais. Quem escolhe só as matérias comuns pode pôr uma data-limite própria (`meta`). Ao salvar um cronograma novo, os dias que já passaram e os que têm Feito ficam guardados (`hist: true`), para o mapa de constância não perder nada.
 
 - `fichas.json`: um item por ficha, `{"id": "NC03", "n": "Constituição", "secoes": [{"id": "S1", "t": "Direitos individuais e coletivos", "p": 1709}]}`. `p` é o número de palavras da seção, e uma parte do dia leva cerca de 1800. `mapas` (opcional) diz quais seções cada mapa extra cobre: `{"mapa2": ["S7"]}`. Ficha sem item aqui também entra, com as seções que aparecem nos quizzes dela, mas sem os nomes das seções.
 - Para criar o item: baixe a ficha como texto (Arquivo > Fazer download > Texto simples) e rode `python3 ferramentas/secoes.py ficha.txt`. Confira os nomes e cole no `fichas.json`. Refaça quando a ficha ganhar ou perder seção.
@@ -116,6 +118,10 @@ Para oferecer um modelo novo, crie `cronogramas/nome.json`:
 ```
 
 Mudar um modelo não altera o cronograma de quem já carregou ele antes.
+
+## Depois de mudar js ou css
+
+No `index.html`, aumente o número em `?v=` nos quatro arquivos (`css/app.css`, `js/plano.js`, `js/visual.js` e `js/app.js`), para o navegador não misturar arquivo novo com antigo.
 
 ## Testar no computador
 
