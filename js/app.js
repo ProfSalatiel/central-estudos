@@ -310,7 +310,7 @@ function contaLiga(n) {
 }
 V.inicio = () => {
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
-  const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 8);
+  const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 4);
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
