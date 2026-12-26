@@ -147,7 +147,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .parte.feita{background:var(--ok);border-color:var(--okb)}
 .parte h3{font-size:15px;margin:0 0 4px}
 .parte p{margin:0;font-size:17px;overflow-wrap:break-word}
-.parte .links{margin:10px 0 12px}
+.parte .links{margin:10px 0 12px}.parte .links .duo{flex:1 1 100%;flex-direction:column;gap:1px;min-height:44px;padding:7px 12px;font-size:16px;line-height:1.25;text-align:center}.duo small{font-size:13px;font-weight:600;opacity:.85}
 .parte .btn.feito{margin-top:auto;width:100%}
 .parte.feita .btn.feito{border-color:var(--okb)}
 .cdia{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
@@ -179,8 +179,8 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .mat{padding:14px 0}.mat:last-child{padding-bottom:2px}
 .mt{display:flex;align-items:flex-start;gap:8px}.mt .code{flex:none;margin:3px 0 0}.mt strong{flex:1;font-size:17px;line-height:1.35}.mt .pill{margin-left:4px;vertical-align:1px}
 .mat .muted{margin-top:3px}.mat summary.muted,.dob>summary.muted{padding:6px 0}
-.mb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;max-width:460px}
-.mb .btn{text-align:center;padding:4px 2px;min-height:44px;white-space:nowrap}.mb .fx{font-size:13px;letter-spacing:-.01em}
+.mb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px;max-width:460px}
+.mb>.btn{grid-column:span 2}.mb>.m2{grid-column:span 3}.mb>.m1,.mb>.ler{grid-column:1/-1}.mb .btn{text-align:center;padding:4px 2px;min-height:44px;white-space:nowrap}.mb .fx{font-size:13px;letter-spacing:-.01em}
 .mat .btn:not(.main),.saltos .btn{border-color:light-dark(#1F3A5F,#5F86B5)}
 .mat.um{align-items:center}.mat.um .btn{flex:none;min-height:44px}
 @media (max-width:350px){.mb{gap:6px}.mb .btn{font-size:13px}.mb .fx{font-size:12px}}
@@ -345,6 +345,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 /* ficha para ler dentro do app (#ficha-mg01, arquivos em fichas/). Cores das caixas = legenda das fichas. Lendo, o topo do app rola junto e a faixa de leitura fica no lugar dele */
 .lendo header{position:relative}.lendo main{padding-top:0}
 .ler{background:var(--yel)!important;color:#1F3A5F!important;border-color:var(--yel)!important}
+.mat .ler{gap:8px}.ler svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tag{flex:none;display:inline-block;background:var(--yel);color:#1F3A5F;font-weight:700;padding:3px 12px;border-radius:20px}
 .fcapa{position:relative;overflow:hidden;border-radius:18px;padding:16px 16px 132px;margin-bottom:14px;color:#fff;background:linear-gradient(#10264400 40%,#5D8DBE66 calc(100% - 72px),#0000 0),linear-gradient(#102644,#1D4270 calc(100% - 72px),#1B3E69 0,#132C4B)}
 .fcapa>*{position:relative}.fcapa .sol,.fcapa .mata,.fcapa .agua{position:absolute}

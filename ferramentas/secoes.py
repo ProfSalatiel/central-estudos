@@ -16,6 +16,6 @@ for i, m in enumerate(ms):
     if g:
         b = b[: g.start()]
     secoes.append({"id": m[1], "t": re.sub(r"\s*\([^()]*\)\s*$", "", m[2].strip()), "p": len(b.split())})
-print(' {"id": "%s", "n": "NOME CURTO", "secoes": [' % c)
+print(' {"id": "%s", "n": "NOME CURTO", "de": "de NOME CURTO", "secoes": [' % c)
 print(",\n".join("  " + json.dumps(s, ensure_ascii=False) for s in secoes))
 print(" ]}")

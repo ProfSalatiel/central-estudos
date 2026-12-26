@@ -447,8 +447,8 @@ function mapaCard() {
 /* só para quem ainda não terminou nenhum quiz: os três primeiros passos, logo abaixo da capa */
 const PASSOS = [
   ["Escolha o concurso", "Em Materiais, cada concurso mostra as matérias que caem nele.", "#materiais", "Escolher"],
-  ["Leia a ficha", "É o botão Ficha de cada matéria. Sem concurso definido? Comece pelas matérias comuns.", "#materiais-comuns", "Ver fichas"],
-  ["Faça o quiz", "É o botão Quiz, junto da ficha. O que você errar fica guardado para revisar.", "#quizzes", "Ver quizzes"]
+  ["Leia a ficha", "É o botão dourado, Ler a ficha, em cada matéria. Sem concurso definido? Comece pelas matérias comuns.", "#materiais-comuns", "Ver fichas"],
+  ["Faça o quiz", "É o botão Quiz, logo abaixo dela. O que você errar fica guardado para revisar.", "#quizzes", "Ver quizzes"]
 ];
 function comecarHTML() {
   if (D.tentativas.length) return "";
@@ -704,18 +704,20 @@ function simCard(g) {
   ${ult.length ? `<p class="muted" style="margin:4px 0 0">Último: ${ult[0].acertos} de ${ult[0].total} em ${br(ult[0].data)}${ult[0].nota != null ? " · nota " + num(ult[0].nota) : ""}${ult.length > 1 ? " · " + ult.length + " simulados feitos" : ""}</p>` : ""}
   <details style="margin-top:8px"><summary class="muted">Como o sorteio é montado</summary><div class="sb">${pl.blocos.map(b => `<span class="${b.tem ? "" : "fora"}">${esc(b.nome)}</span><b class="${b.tem ? "" : "fora"}">${b.tem === b.n ? b.n : b.tem + " de " + b.n}</b>`).join("")}</div>${lista(s.como).map(x => `<p class="muted">${rico(x)}</p>`).join("")}<p class="muted">O resultado entra nas suas métricas e os erros vão para o caderno. O simulado não marca ficha como estudada.</p>${s.fonte ? `<p class="muted">Fonte: ${esc(s.fonte)}</p>` : ""}</details></div>`;
 }
+const LIVRO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13.500c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.5-7 0-9 1.500zM12 6.500V20"/></svg>`;
+const fileiras = l => { const n = l.length, r = n % 3, k = n === 1 ? 1 : r === 1 ? 4 : r === 2 ? 2 : 0; return l.map((x, i) => i < n - k ? x : x.replace('class="btn', 'class="btn ' + (n === 1 ? "m1" : "m2"))); };
 function matItem(m, obs, st) {
   const ks = re => Object.keys(m).filter(k => re.test(k) && url(m[k])).sort();
   const bt = (re, n) => ks(re).map((k, i, a) => `<a class="btn sm" href="${esc(m[k])}" target="_blank" rel="noopener">${n}${a.length > 1 ? " " + (i + 1) : ""}</a>`);
-  /* Ficha, Mapa e Quiz sempre na primeira fileira e na mesma ordem; o resto (lei seca, flashcards, segundos mapas e quizzes) vem depois */
+  /* Um botão só para a ficha: o dourado, em cima. Embaixo, Mapa e Quiz primeiro e o resto depois; as fileiras fecham sempre a largura toda (três por fileira; sobrando, duas) */
   const id = mid(m), mp = bt(/^mapa/, "Mapa"), qz = LISTA.filter(q => base(q.id) === id).map((q, i, a) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${a.length > 1 ? " " + (i + 1) : ""}</a>`);
   const fc = conjuntosDe(id).map((x, i, a) => `<button class="btn sm ${a.length > 1 ? "fx" : ""}" data-fcmat="${esc(x.id)}">Flashcards${a.length > 1 ? " " + (i + 1) : ""}</button>`);
-  const fi = arqFicha(m) ? [`<a class="btn sm" href="${linkFicha(id)}">Ficha</a>`] : bt(/^ficha/, "Ficha");
-  const bs = [...fi, ...mp.slice(0, 1), ...qz.slice(0, 1), ...mp.slice(1), ...qz.slice(1), ...bt(/^leiseca/, "Lei seca"), ...fc, ...bt(/^cronograma/, "Cronograma")], um = bs.length === 1;
+  const fi = arqFicha(m) ? [`<a class="btn sm ler" href="${linkFicha(id)}">${LIVRO}Ler a ficha</a>`] : bt(/^ficha/, "Abrir");
+  const re = [...mp.slice(0, 1), ...qz.slice(0, 1), ...mp.slice(1), ...qz.slice(1), ...bt(/^leiseca/, "Lei seca"), ...fc, ...bt(/^cronograma/, "Cronograma")], bs = [...fi, ...fileiras(re)], um = bs.length === 1;
   const [, nome, det] = String(m.titulo || "").match(/^([^:]{3,60}):\s+(.+)$/) || [0, m.titulo, ""], [, o1, o2] = String(obs || "").match(/^(.{15,90}?\.)\s+(?=[A-ZÀ-Ý])(.+)$/) || [0, obs, ""];
   return `<div class="item mat ${um ? "um" : ""}"><div class="grow"><div class="mt">${icone(m.codigo)}<div class="grow f-${visual(m.codigo)?.f || "d"}"><span class="cdm">${esc(m.codigo)}</span><strong>${esc(nome)}${st ? ` <span class="pill ${st === "ok" ? "ok" : "ch"}">${st === "ok" ? "✓ estudada" : "em andamento"}</span>` : ""}</strong></div></div>${det ? `<div class="muted">${esc(det[0].toUpperCase() + det.slice(1))}</div>` : ""}${o2 ? `<details ${aberto("obs-" + id)}><summary class="muted">${esc(o1)}</summary><div class="muted">${esc(o2)}</div></details>` : o1 ? `<div class="muted">${esc(o1)}</div>` : ""}${um ? "" : `<div class="mb">${bs.join("")}</div>`}</div>${um ? bs[0] : ""}</div>`;
 }
-const ROD_MAT = `<p class="muted">As fichas abrem aqui mesmo. Mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
+const ROD_MAT = `<p class="muted">As fichas abrem aqui mesmo, no botão dourado. Mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
 function grupoView(g, todos) {
   const fs = fichasDe(g), comum = todos.find(x => x.tipo === "comum"), ehC = m => comum && temPref(comum, mid(m)), souC = g.tipo === "comum", falta = faltaDe(g), st = progressoDe(g).st;
   const caiEm = m => todos.filter(x => x.tipo !== "comum" && fichasDe(x).some(f => f.m === m)).map(x => x.curto || x.nome).join(", ");
@@ -771,18 +773,24 @@ const emHoras = n => n + (n === 1 ? " hora" : " horas");
 const semKey = d => d.semana !== undefined && d.semana !== null && d.semana !== "" ? "s" + d.semana : "w" + addD(d.data, -parseD(d.data).getDay());
 const semNome = (d) => d.semana !== undefined && d.semana !== null && d.semana !== "" ? "Semana " + esc(d.semana) : "Semana de " + br(addD(d.data, -parseD(d.data).getDay())).slice(0, 5);
 let diaSel = null, editDia = null;
+/* nome da matéria com a preposição (campo `de` do fichas.json): "Ler ficha de Português", "Fazer quiz da Constituição". Sem ele, o botão mostra só o código */
+const deF = c => (FICHAS.find(x => x && x.id === c) || {}).de || "";
+/* seções citadas no texto: [1,2,3,4] vira "S1 a S4", [4,5] vira "S4 e S5" */
+const secTxt = l => { const a = [...new Set(l)].sort((x, y) => x - y), n = a.length; return !n ? "" : n === 1 ? "S" + a[0] : n > 2 && a[n - 1] - a[0] === n - 1 ? `S${a[0]} a S${a[n - 1]}` : a.slice(0, -1).map(x => "S" + x).join(", ") + " e S" + a[n - 1]; };
 function linksDe(txt, refs) {
   const t = plano(txt), out = new Map();
   const mat = (c, k, nome) => { const m = MAT.find(x => String(x.codigo).toUpperCase() === c); if (m && url(m[k])) out.set(nome, [m[k], nome, "", true]); };
-  const quiz = id => { const q = LISTA.find(x => x.id.toUpperCase() === id.toUpperCase()); if (q) out.set(q.id, ["#quiz-" + q.id.toLowerCase(), q.ordemFixa ? q.titulo.split(" - ")[0] : "Quiz " + q.id, "main ", false]); };
-  /* ficha que abre aqui: com seções no texto ("MG02 S5 a S8", "ficha MG02, S5 a S8" ou "MG02-S5"), vai direto à primeira delas, a não ser que a pessoa tenha parado de ler no meio desse trecho */
-  const ler = (c, pos) => {
-    const m = matPor(c); if (!arqFicha(m)) return mat(c, "ficha", "Ficha " + c); if (out.has("Ficha " + c)) return;
-    const x = t.slice(pos).match(/^(?:-|[,:]? +(?:seç(?:ão|ões) )?)S(\d+)[ab]?(?:(?: a |, | e )(?:S|[A-Z]+\d+-S)(\d+))*/i), a = x ? +x[1] : 0, b = x ? +(x[2] || x[1]) : 0, l = D.leituras[c], s = l && !l.fim && /^s\d+$/.test(l.s || "") ? +l.s.slice(1) : 0;
-    out.set("Ficha " + c, [linkFicha(c, a > 1 && !(s >= a && s <= b) ? "s" + a : ""), "Ficha " + c, "", false]);
+  const quiz = id => { const q = LISTA.find(x => x.id.toUpperCase() === id.toUpperCase()); if (q) out.set(q.id, ["#quiz-" + q.id.toLowerCase(), q.ordemFixa ? q.titulo.split(" - ")[0] : deF(base(q.id)) ? ["Fazer quiz " + deF(base(q.id)), q.id] : "Quiz " + q.id, "main ", false]); };
+  /* ficha que abre aqui: com seções no texto, vai direto à primeira delas, a não ser que a pessoa tenha parado de ler no meio desse trecho */
+  const cita = {}, cods = [...t.toUpperCase().matchAll(/\b(?:NC|MG|FT|LS-)\d+/g)];
+  cods.forEach((m, i) => { for (const [, a, b] of t.slice(m.index + m[0].length, cods[i + 1]?.index).matchAll(/\bS(\d+)[ab]?(?: a S(\d+))?/gi)) for (let k = +a; k <= Math.min(+(b || a), 60); k++) (cita[m[0]] ??= []).push(k); });
+  const ler = c => {
+    const m = matPor(c); if (!arqFicha(m)) return mat(c, "ficha", "Ficha " + c);
+    const x = cita[c] || [], a = Math.min(...x), l = D.leituras[c], p = l && !l.fim && /^s\d+$/.test(l.s || "") ? +l.s.slice(1) : 0;
+    out.set("ler " + c, [linkFicha(c, x.length && a > 1 && !x.includes(p) ? "s" + a : ""), deF(c) ? ["Ler ficha " + deF(c), c + (x.length ? " · " + secTxt(x) : "")] : "Ler ficha " + c, "ler ", false]);
   };
-  for (const { 1: c, 2: suf, index } of t.toUpperCase().matchAll(/\b((?:NC|MG|FT)\d+)(?:-([A-Z]\d*))?/g)) {
-    if (!suf || suf[0] === "S") ler(c, index + c.length);
+  for (const { 1: c, 2: suf } of t.toUpperCase().matchAll(/\b((?:NC|MG|FT)\d+)(?:-([A-Z]\d*))?/g)) {
+    if (!suf || suf[0] === "S") ler(c);
     else if (suf[0] === "M") mat(c, "mapa" + suf.slice(1), "Mapa " + c + (suf.slice(1) ? " " + suf.slice(1) : ""));
     else if (suf[0] === "Q") quiz(c + "-" + suf);
   }
@@ -795,7 +803,7 @@ function linksDe(txt, refs) {
     else quiz(id);
   }
   if (/caderno de erros|quiz de erros|cada erro/i.test(t)) out.set("erros", ["#erros", "Caderno de erros", "", false]);
-  return [...out.values()].map(v => typeof v === "string" ? v : (([h, n, c, ext]) => `<a class="btn ${c}sm" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(n)}</a>`)(v)).join("");
+  return [...out.values()].map(v => typeof v === "string" ? v : (([h, n, c, ext]) => `<a class="btn ${c}sm${Array.isArray(n) ? " duo" : ""}" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${Array.isArray(n) ? `<span>${esc(n[0])}</span> <small>${esc(n[1])}</small>` : esc(n)}</a>`)(v)).join("");
 }
 function escolhaCrono(titulo) {
   return `<div class="card dia"><h2>${titulo}</h2>${temGerador() ? `<p>Responda quatro perguntas e receba o que estudar em cada dia, com fichas, quizzes e revisões. Serve para um ou mais concursos daqui e para as matérias comuns.</p>

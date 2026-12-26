@@ -1,5 +1,5 @@
 [
- {"id": "MG01", "n": "Estatuto das Guardas", "secoes": [
+ {"id": "MG01", "n": "Estatuto das Guardas", "de": "do Estatuto das Guardas", "secoes": [
   {"id": "S1", "t": "O que é a guarda municipal", "p": 645},
   {"id": "S2", "t": "Competências", "p": 595},
   {"id": "S3", "t": "Criação, efetivo e carreira", "p": 484},
@@ -7,7 +7,7 @@
   {"id": "S5", "t": "Controle: corregedoria e ouvidoria", "p": 403},
   {"id": "S6", "t": "Prerrogativas, vedações e disposições finais", "p": 678}
  ]},
- {"id": "MG02", "n": "RJU de Marituba", "secoes": [
+ {"id": "MG02", "n": "RJU de Marituba", "de": "do RJU de Marituba", "secoes": [
   {"id": "S1", "t": "Disposições preliminares", "p": 404},
   {"id": "S2", "t": "Provimento, do concurso à estabilidade", "p": 1241},
   {"id": "S3", "t": "Vacância, redistribuição, substituição e jornada", "p": 420},
@@ -17,7 +17,7 @@
   {"id": "S7", "t": "Processo disciplinar", "p": 459},
   {"id": "S8", "t": "Seguridade social e disposições finais", "p": 1176}
  ]},
- {"id": "MG03", "n": "Leis da Guarda de Marituba", "secoes": [
+ {"id": "MG03", "n": "Leis da Guarda de Marituba", "de": "das Leis da Guarda", "secoes": [
   {"id": "S1", "t": "As leis e o que mudou nelas", "p": 442},
   {"id": "S2", "t": "Lei 316/2015", "p": 959},
   {"id": "S3", "t": "Lei 318/2015: quadros e cargos", "p": 460},
@@ -26,7 +26,7 @@
   {"id": "S6", "t": "Jornada, remuneração e gratificações", "p": 627},
   {"id": "S7", "t": "Avaliação de desempenho e disposições finais", "p": 522}
  ]},
- {"id": "MG04", "n": "Direito Penal", "secoes": [
+ {"id": "MG04", "n": "Direito Penal", "de": "de Direito Penal", "secoes": [
   {"id": "S1", "t": "Infração penal e aplicação da lei", "p": 917},
   {"id": "S2", "t": "Tipicidade e ilicitude", "p": 1663},
   {"id": "S3", "t": "Culpabilidade, erro e punibilidade", "p": 1429},
@@ -36,7 +36,7 @@
   {"id": "S7", "t": "Crimes contra a dignidade sexual", "p": 983},
   {"id": "S8", "t": "Crimes contra a administração pública", "p": 1888}
  ]},
- {"id": "MG05", "n": "Processo Penal", "secoes": [
+ {"id": "MG05", "n": "Processo Penal", "de": "de Processo Penal", "secoes": [
   {"id": "S1", "t": "Inquérito policial e notícia-crime", "p": 1558},
   {"id": "S2", "t": "Ação penal", "p": 1137},
   {"id": "S3", "t": "Jurisdição e competência", "p": 722},
@@ -47,7 +47,7 @@
   {"id": "S8", "t": "Crimes de responsabilidade dos funcionários", "p": 365},
   {"id": "S9", "t": "Habeas corpus", "p": 738}
  ]},
- {"id": "MG06", "n": "Leis penais especiais", "secoes": [
+ {"id": "MG06", "n": "Leis penais especiais", "de": "das Leis Penais Especiais", "secoes": [
   {"id": "S1", "t": "Visão geral das cinco leis", "p": 522},
   {"id": "S2", "t": "Organização criminosa: conceito e penas", "p": 952},
   {"id": "S3", "t": "Organização criminosa: meios de prova", "p": 1267},
@@ -56,7 +56,7 @@
   {"id": "S6", "t": "Lei Anticorrupção", "p": 864},
   {"id": "S7", "t": "Abuso de autoridade", "p": 1706}
  ]},
- {"id": "MG07", "n": "ECA, Idoso e PcD", "secoes": [
+ {"id": "MG07", "n": "ECA, Idoso e PcD", "de": "de ECA, Idoso e PcD", "secoes": [
   {"id": "S1", "t": "ECA: direitos fundamentais", "p": 965},
   {"id": "S2", "t": "ECA: família, escola, trabalho e viagem", "p": 1140},
   {"id": "S3", "t": "ECA: medidas de proteção e Conselho Tutelar", "p": 921},
@@ -68,7 +68,7 @@
   {"id": "S9", "t": "Pessoa com Deficiência: violência e crimes", "p": 611},
   {"id": "S10", "t": "Quadro comparativo e o que mudou", "p": 719}
  ]},
- {"id": "MG08", "n": "Informática", "secoes": [
+ {"id": "MG08", "n": "Informática", "de": "de Informática de Marituba", "secoes": [
   {"id": "S1", "t": "Windows", "p": 1063},
   {"id": "S2", "t": "Word", "p": 916},
   {"id": "S3", "t": "Excel", "p": 1437},
@@ -77,7 +77,7 @@
   {"id": "S6", "t": "Arquivos, pastas e programas", "p": 726},
   {"id": "S7", "t": "Versões antigas do Windows e do Office", "p": 1313}
  ]},
- {"id": "NC01", "n": "Português", "secoes": [
+ {"id": "NC01", "n": "Português", "de": "de Português", "secoes": [
   {"id": "S1", "t": "Interpretação de textos", "p": 289},
   {"id": "S2", "t": "Ortografia, acentuação, hífen e porquês", "p": 724},
   {"id": "S3", "t": "Significação das palavras", "p": 285},
@@ -95,7 +95,7 @@
   {"id": "S15", "t": "Reescrita e paralelismo", "p": 613},
   {"id": "S16", "t": "Formalidade e variação linguística", "p": 474}
  ]},
- {"id": "NC02", "n": "Informática", "mapas": {"mapa2": ["S7"], "mapa3": ["S8", "S9", "S10", "S11", "S12"]}, "secoes": [
+ {"id": "NC02", "n": "Informática", "de": "de Informática geral", "mapas": {"mapa2": ["S7"], "mapa3": ["S8", "S9", "S10", "S11", "S12"]}, "secoes": [
   {"id": "S1", "t": "Windows", "p": 1441},
   {"id": "S2", "t": "Word", "p": 866},
   {"id": "S3", "t": "Excel", "p": 1446},
@@ -109,7 +109,7 @@
   {"id": "S11", "t": "Hardware, Linux e LibreOffice", "p": 220},
   {"id": "S12", "t": "Google e Microsoft 365", "p": 287}
  ]},
- {"id": "NC03", "n": "Constituição", "secoes": [
+ {"id": "NC03", "n": "Constituição", "de": "da Constituição", "secoes": [
   {"id": "S1", "t": "Direitos individuais e coletivos", "p": 1709},
   {"id": "S2", "t": "Direitos sociais", "p": 649},
   {"id": "S3", "t": "Nacionalidade", "p": 307},
@@ -120,7 +120,7 @@
   {"id": "S8", "t": "Segurança pública", "p": 1254},
   {"id": "S9", "t": "Meio ambiente, família, criança e idoso", "p": 610}
  ]},
- {"id": "NC04", "n": "Direito Administrativo", "secoes": [
+ {"id": "NC04", "n": "Direito Administrativo", "de": "de Direito Administrativo", "secoes": [
   {"id": "S1", "t": "Estado, Governo e Administração", "p": 347},
   {"id": "S2", "t": "Administração direta e indireta", "p": 745},
   {"id": "S3", "t": "Poderes administrativos", "p": 916},
@@ -130,7 +130,7 @@
   {"id": "S7", "t": "Improbidade administrativa", "p": 1517},
   {"id": "S8", "t": "Processo administrativo", "p": 971}
  ]},
- {"id": "NC05", "n": "Três Poderes", "secoes": [
+ {"id": "NC05", "n": "Três Poderes", "de": "dos Três Poderes", "secoes": [
   {"id": "S1", "t": "A separação dos Poderes", "p": 446},
   {"id": "S2", "t": "Câmara, Senado e Congresso", "p": 505},
   {"id": "S3", "t": "Deputados, senadores e CPI", "p": 383},
@@ -138,7 +138,7 @@
   {"id": "S5", "t": "Presidente e Ministros", "p": 522},
   {"id": "S6", "t": "Poder Judiciário", "p": 867}
  ]},
- {"id": "NC06", "n": "Licitações", "secoes": [
+ {"id": "NC06", "n": "Licitações", "de": "de Licitações", "secoes": [
   {"id": "S1", "t": "Aplicação, princípios e objetivos", "p": 399},
   {"id": "S2", "t": "Fases da licitação", "p": 390},
   {"id": "S3", "t": "Modalidades", "p": 409},
@@ -152,7 +152,7 @@
   {"id": "S11", "t": "Sanções e controle", "p": 271},
   {"id": "S12", "t": "Obras e vendas de bens", "p": 173}
  ]},
- {"id": "NC07", "n": "LGPD", "secoes": [
+ {"id": "NC07", "n": "LGPD", "de": "da LGPD", "secoes": [
   {"id": "S1", "t": "Onde a lei vale", "p": 452},
   {"id": "S2", "t": "Conceitos", "p": 578},
   {"id": "S3", "t": "Princípios", "p": 360},
@@ -164,7 +164,7 @@
   {"id": "S9", "t": "Poder Público", "p": 340},
   {"id": "S10", "t": "Sanções e ANPD", "p": 479}
  ]},
- {"id": "NC08", "n": "Matemática e Lógica", "secoes": [
+ {"id": "NC08", "n": "Matemática e Lógica", "de": "de Matemática e Lógica", "secoes": [
   {"id": "S1", "t": "Razão e proporção", "p": 806},
   {"id": "S2", "t": "Regra de três", "p": 686},
   {"id": "S3", "t": "Porcentagem", "p": 580},
@@ -176,7 +176,7 @@
   {"id": "S9", "t": "PA e PG", "p": 554},
   {"id": "S10", "t": "Conjuntos", "p": 605}
  ]},
- {"id": "NC09", "n": "Administração e Finanças", "secoes": [
+ {"id": "NC09", "n": "Administração e Finanças", "de": "de Administração e Finanças", "secoes": [
   {"id": "S1", "t": "Teorias da administração", "p": 247},
   {"id": "S2", "t": "Funções da administração", "p": 372},
   {"id": "S3", "t": "Pessoas e comportamento", "p": 431},
@@ -191,7 +191,7 @@
   {"id": "S12", "t": "Finanças públicas", "p": 326},
   {"id": "S13", "t": "Receitas públicas", "p": 303}
  ]},
- {"id": "NC11", "n": "Dados e IA", "secoes": [
+ {"id": "NC11", "n": "Dados e IA", "de": "de Dados e IA", "secoes": [
   {"id": "S1", "t": "Dados: conceitos e métricas", "p": 466},
   {"id": "S2", "t": "Análise de dados", "p": 330},
   {"id": "S3", "t": "Visualização e Microsoft Fabric", "p": 515},

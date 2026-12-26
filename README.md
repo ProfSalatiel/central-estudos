@@ -74,7 +74,7 @@ As fichas abrem dentro do app. Os links dos mapas e da lei seca só abrem para o
 
 Se um arquivo tiver erro de formato, o app avisa na tela Início qual arquivo não carregou.
 
-Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais, com Ficha, Mapa e Quiz sempre na primeira fileira. No `titulo`, o que vem antes de `: ` é o nome da ficha e o resto vira uma linha menor.
+Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais, com o botão dourado **Ler a ficha** em cima e, embaixo, Mapa e Quiz primeiro. No `titulo`, o que vem antes de `: ` é o nome da ficha e o resto vira uma linha menor.
 
 Quando `ficha` é um arquivo do site (`fichas/mg01.json`), ela abre dentro do app, em `.../#ficha-mg01` (continua de onde a pessoa parou) ou `.../#ficha-mg01-s3` (direto na seção 3). O arquivo é baixado só ao abrir. O formato está no comentário "ficha para ler dentro do app" do `js/app.js`. As etiquetas "Você errou aqui", o botão "Ler na ficha" e o lugar da leitura (`leituras`) usam só o progresso daquele aparelho e entram no backup. Ficha nova ou corrigida: trocar o arquivo em `fichas/`. Nada que seja só de uma pessoa entra na ficha.
 
@@ -96,7 +96,7 @@ A pessoa pode marcar mais de um concurso. O plano segue a ordem das datas: a pro
 
 Ao salvar um cronograma novo, os dias que já passaram e os que têm Feito ficam guardados (`hist: true`), para o mapa de constância não perder nada.
 
-- `fichas.json`: um item por ficha, `{"id": "NC03", "n": "Constituição", "secoes": [{"id": "S1", "t": "Direitos individuais e coletivos", "p": 1709}]}`. `p` é o número de palavras da seção, e uma hora do dia leva cerca de 1800. `mapas` (opcional) diz quais seções cada mapa extra cobre: `{"mapa2": ["S7"]}`. Ficha sem item aqui também entra, com as seções que aparecem nos quizzes dela, mas sem os nomes das seções.
+- `fichas.json`: um item por ficha, `{"id": "NC03", "n": "Constituição", "de": "da Constituição", "secoes": [{"id": "S1", "t": "Direitos individuais e coletivos", "p": 1709}]}`. `de` é o nome com a preposição, usado nos botões do cronograma ("Ler ficha da Constituição", "Fazer quiz da Constituição"); sem ele, o botão mostra só o código. `p` é o número de palavras da seção, e uma hora do dia leva cerca de 1800. `mapas` (opcional) diz quais seções cada mapa extra cobre: `{"mapa2": ["S7"]}`. Ficha sem item aqui também entra, com as seções que aparecem nos quizzes dela, mas sem os nomes das seções.
 - Para criar o item: baixe a ficha como texto (Arquivo > Fazer download > Texto simples) e rode `python3 ferramentas/secoes.py ficha.txt`. Confira os nomes e cole no `fichas.json`. Refaça quando a ficha ganhar ou perder seção.
 - Em `grupos.json`: `materias[].secoes` e `menos` dizem o que cai; `simulado.blocos` dá o peso de cada ficha; `falta` vira aviso e horas "Por fora" (`vezes`: 2 ou 3 para o item que pesa mais); `cargos` (opcional) faz a pergunta do cargo: `[{"id": "1", "t": "Cargo 1", "fora": ["NC06"], "secoes": {"NC11": ["S2"]}}]`, e um item de `falta` com `"cargo": "1"` só vale para ele; `ordem` (só nas matérias comuns) é a ordem de entrada.
 - `desde` (AAAA-MM-DD) em um quiz, ou `mapa3_desde` em um material, só entra no plano a partir desse dia.
