@@ -367,7 +367,9 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .fbx a.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:16px}
 .ftx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin:0 0 14px}
 .lfs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:30px 0 14px;scroll-margin-top:74px;font-size:clamp(21px,5.8vw,27px);line-height:1.2;color:light-dark(#1F3A5F,#E6ECF3)}
-.lfs::before{content:"";align-self:stretch;height:8px;margin-bottom:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 5q10-6 20 0t20 0' fill='none' stroke='%235D8DBE' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center}
+/* divisa de ondas: um traço só, contínuo, com folga em cima e embaixo. Anda uma onda (40px) a cada 8 s, só enquanto aparece na tela (classe on, em ondas()) */
+.onda{align-self:stretch;position:relative;overflow:hidden;height:12px;margin-bottom:2px}.onda svg{position:absolute;left:0;top:0;fill:none;stroke:#5D8DBE;stroke-width:2}
+.onda.on svg{animation:onda 8s linear infinite}@keyframes onda{to{transform:translateX(-40px)}}.fora .onda svg{animation-play-state:paused}
 .lfs span{font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#1F3A5F;color:#FFC94D;border-radius:20px;padding:3px 12px}.lfs:focus{outline:none}
 .lfh{font-size:18px;margin:22px 0 10px;color:light-dark(#1F3A5F,#E6ECF3)}
 .frd{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 6px;overflow-wrap:break-word}

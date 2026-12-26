@@ -1269,6 +1269,13 @@ async function fichaBusca(c) {
 const ftxt = x => esc(x).replace(/&lt;(\/?(?:b|i|u|s|sup|sub|mark))&gt;/g, "<$1>").replace(/&lt;a (\S+?)&gt;([\s\S]*?)&lt;\/a&gt;/g, (_, h, t) => /^#quiz-[\w-]+$/.test(h) ? `<a class="btn main" href="${h}">${t}</a>` : url(h) ? `<a href="${h}" target="_blank" rel="noopener">${t}</a>` : t);
 const fpar=x=>x.split(/(?=☐)/).length>2?x.split(/(?=☐)/).filter(y=>y.trim()).map(y=>`<p class="pc">${ftxt(y.trim())}</p>`).join(""):`<p${/^(<[bi]>)?•/.test(x)?' class="pt1"':/^\d+\. /.test(x)?' class="pn"':""}>${ftxt(x)}</p>`;
 const fcanoa = () => VISUAL.canoa ? VISUAL.canoa.replaceAll("cps", "cpf" + ++fichaQ) : "";
+const ONDA=`<i class="onda" aria-hidden="true"><svg width="1880" height="12"><path d="M-20 6q10-6 20 0${"t20 0".repeat(95)}"/></svg></i>`;
+let oIO=null;
+function ondas(){
+  oIO?.disconnect();if(!("IntersectionObserver"in window))return;
+  oIO=new IntersectionObserver(l=>{for(const e of l)e.target.classList.toggle("on",e.isIntersecting)});for(const o of app.querySelectorAll(".onda"))oIO.observe(o);
+}
+addEventListener("visibilitychange",()=>document.documentElement.classList.toggle("fora",document.hidden));
 function fichaHTML(d){
   const li=l=>`<ul class="lfi">${l.map(([i,c,n])=>`<li><button data-fsec="${esc(i)}"><b>${esc(c?c.split("-")[1]:"•")}</b><span>${esc(n)}</span><i data-li="${esc(c)}"></i></button></li>`).join("")}</ul>`,m=matPor(d.codigo)||{};
   const CAB={CONTEXTO:"ctx","LEI SECA":"lei","TRADUÇÃO":"tra",PEGADINHA:"peg",MACETE:"mac",PRAZOS:"num"};
@@ -1279,7 +1286,7 @@ function fichaHTML(d){
   /* tabela dobrada (Atalho, Ação, Atalho, Ação) vira uma só de duas colunas, na mesma ordem de leitura */
   const tb=b0=>{const b=b0.h.length===4&&b0.h[0]===b0.h[2]&&b0.h[1]===b0.h[3]?{...b0,h:b0.h.slice(0,2),r:b0.r.flatMap(l=>[l.slice(0,2),l.slice(2)]).filter(l=>l.some(x=>x))}:b0;return`<table class="lft ${b.c==="lei"?"lei":"az"+(cur(b)?" c":b.h.length>2||lon(b,0)+lon(b,1)>27?" n":"")}"><thead><tr>${b.h.map((x,i)=>`<th${b.c==="lei"?` class="k-${i?"tra":"lei"}"`:""} scope="col">${b.c==="lei"?`<span class="lfk">${fico(i?"tra":"lei")}${esc(x)}</span>`:esc(x)}</th>`).join("")}</tr></thead><tbody>${b.r.map(l=>`<tr>${l.map((x,i)=>`<td${b.c==="lei"?` class="k-${i?"tra":"lei"}"`:""} data-l="${esc(b.h[i]||"")}">${ftxt(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`};
   const bl=b=>b.t==="cx"?`<div class="fbx k-${/^\w+$/.test(b.c)?b.c:"qst"}">${b.k?`<span class="lfk">${fico(b.c)}${esc(b.k)}</span>`:""}${b.p.map(fpar).join("")}</div>`
-    :b.t==="tb"?tb(b):b.t==="h"?(()=>{const[c,n]=b.x.includes(" | ")?b.x.split(" | "):["",b.x];return`<h2 class="lfs" data-fs="${esc(b.i)}" tabindex="-1">${c?`<span>${esc(c)}</span>`:""}${esc(n)}</h2>${c?`<div data-fora data-fe="${esc(c)}"></div>`:""}`})()
+    :b.t==="tb"?tb(b):b.t==="h"?(()=>{const[c,n]=b.x.includes(" | ")?b.x.split(" | "):["",b.x];return`<h2 class="lfs" data-fs="${esc(b.i)}" tabindex="-1">${ONDA}${c?`<span>${esc(c)}</span>`:""}${esc(n)}</h2>${c?`<div data-fora data-fe="${esc(c)}"></div>`:""}`})()
     :b.t==="h2"||b.t==="h3"?`<h3 class="lfh">${esc(b.x)}</h3>`:b.t==="rod"?`<p class="frd">${ftxt(b.x)}</p>`
     :b.t==="leg"?`<div class="fleg"><span>LEGENDA:</span>${[...String(d.legenda||"").matchAll(/[🟦🟨■🟥🟩🟪]\s*([^🟦🟨■🟥🟩🟪]+)/gu)].map(([,x])=>`<span class="lfk k-${CAB[x.trim()]||"qst"}">${fico(CAB[x.trim()])}${esc(x.trim())}</span>`).join("")}</div>`:"";
   let corpo="",ps="";for(const b of d.blocos){if(b.t==="p"){ps+=fpar(b.x);continue}if(ps){corpo+=`<div class="ftx">${ps}</div>`;ps=""}corpo+=bl(b);
@@ -1379,7 +1386,7 @@ V.ficha = () => {
       : `<div class="card" style="margin-top:14px"><button class="btn sm" id="fvolta">‹ Voltar</button><p class="muted" role="status">Abrindo a ficha ${esc(c)}…</p></div>`;
     if (fichaErro !== c) fichaBusca(c); return;
   }
-  app.innerHTML = fichaHTML(d); fichaErros(d);
+  app.innerHTML = fichaHTML(d); fichaErros(d); ondas();
   document.getElementById("fvolta").textContent = parado ? "‹ Quiz" : "‹ Voltar";
   const i = fichaAlvo; fichaAlvo = "";
   if (i === "topo") { scrollTo({ top: 0 }); fichaRetoma(c); } else if (i && !fichaVai(i)) scrollTo({ top: 0 });
