@@ -48,10 +48,22 @@
   "questoes": 40
  },
  {
+  "id": "MG08-Q",
+  "arquivo": "quizzes/mg08-q.json",
+  "titulo": "Informática para Marituba (estilo CETAP)",
+  "questoes": 40
+ },
+ {
   "id": "NC01-Q",
   "arquivo": "quizzes/nc01-q.json",
   "titulo": "Língua Portuguesa: as pegadinhas da banca (estilo CETAP e FGV)",
   "questoes": 40
+ },
+ {
+  "id": "NC01-Q2",
+  "arquivo": "quizzes/nc01-q2.json",
+  "titulo": "Português: coesão e tempos verbais",
+  "questoes": 12
  },
  {
   "id": "NC02-Q",
@@ -64,6 +76,12 @@
   "arquivo": "quizzes/nc02-q2.json",
   "titulo": "Informática: versões antigas do edital (Windows 7 e 8, Office 2007 e 2010)",
   "questoes": 20
+ },
+ {
+  "id": "NC02-Q3",
+  "arquivo": "quizzes/nc02-q3.json",
+  "titulo": "Informática: partes novas da ficha geral (segurança, redes, nuvem e mais)",
+  "questoes": 30
  },
  {
   "id": "NC03-Q",
@@ -84,9 +102,33 @@
   "questoes": 20
  },
  {
+  "id": "NC06-Q",
+  "arquivo": "quizzes/nc06-q.json",
+  "titulo": "Licitações e contratos: Lei 14.133/2021",
+  "questoes": 40
+ },
+ {
+  "id": "NC07-Q",
+  "arquivo": "quizzes/nc07-q.json",
+  "titulo": "LGPD: Lei Geral de Proteção de Dados Pessoais",
+  "questoes": 40
+ },
+ {
   "id": "NC08-Q",
   "arquivo": "quizzes/nc08-q.json",
   "titulo": "Matemática e Raciocínio Lógico (estilo CETAP e FGV)",
+  "questoes": 40
+ },
+ {
+  "id": "NC09-Q",
+  "arquivo": "quizzes/nc09-q.json",
+  "titulo": "Administração Geral, Administração Pública e Finanças Públicas",
+  "questoes": 40
+ },
+ {
+  "id": "NC11-Q",
+  "arquivo": "quizzes/nc11-q.json",
+  "titulo": "Fluência em Dados e Inteligência Artificial",
   "questoes": 40
  },
  {

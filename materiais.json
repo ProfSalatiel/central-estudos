@@ -51,17 +51,24 @@
   "titulo": "ECA, Pessoa Idosa e PcD"
  },
  {
+  "codigo": "MG08",
+  "ficha": "https://docs.google.com/document/d/1WBHAuH6wj2yV32sLt2E97kNpGFmRmWh2sKLT3NNMKVg/edit",
+  "mapa": "https://drive.google.com/file/d/1MLxP3gWeA4QOl1CKYWlNafu5uEJonrKa/view",
+  "titulo": "Informática para Marituba"
+ },
+ {
   "codigo": "NC01",
-  "ficha": "https://docs.google.com/document/d/1ntlLM2jHBxQR5cNzk-BjB0lKtINracBHeqaCa3Icgqo/edit",
+  "ficha": "https://docs.google.com/document/d/1zBQ73-ENpCapPzIGLMjSy0aJxG54NKCie5cHv1OIVcw/edit",
   "mapa": "https://drive.google.com/file/d/1ihu7oemFEZQIi65hCAhFm7cFaaZTs5eb/view",
   "titulo": "Língua Portuguesa: as pegadinhas da banca"
  },
  {
   "codigo": "NC02",
-  "ficha": "https://docs.google.com/document/d/1UnaGG0MzdbsuohKBBPnGsBid-LnIfT472GqNmbaRsW8/edit",
+  "ficha": "https://docs.google.com/document/d/1PfPrPOQs-ieRPSxfww36ckl6QsOnLndFeY0LIQRWbns/edit",
   "mapa": "https://drive.google.com/file/d/1y8WVWgsDcVayOlZr91dhurShI0Xf8iRz/view",
   "mapa2": "https://drive.google.com/file/d/1rrqimXYfLxf-fkg8TsH9ly6EyIGKfq5p/view",
-  "titulo": "Informática"
+  "mapa3": "https://drive.google.com/file/d/11jUWAUV3kGjD5-A8a7lzprM04oAJttmr/view",
+  "titulo": "Informática (geral)"
  },
  {
   "codigo": "NC03",
@@ -82,9 +89,33 @@
   "titulo": "Os três Poderes: Legislativo, Executivo e Judiciário"
  },
  {
+  "codigo": "NC06",
+  "ficha": "https://docs.google.com/document/d/13KXRsJF9Kr2HNkwQ04v6lLsGfAdarxRJKMB97jI_e1Q/edit",
+  "mapa": "https://drive.google.com/file/d/1Z-dg6ZTsFK-Ba3NC6pQO7Cd8TDIF5i-2/view",
+  "titulo": "Licitações e contratos (Lei 14.133/2021)"
+ },
+ {
+  "codigo": "NC07",
+  "ficha": "https://docs.google.com/document/d/1a4r3fHJSZr0LM3ghsA3tV6HZk30TJsyaKQLVZ5LorfU/edit",
+  "mapa": "https://drive.google.com/file/d/1Iv76zdf3K4gwyCrHgCdjnMB7KbY2YBp7/view",
+  "titulo": "LGPD: Lei Geral de Proteção de Dados Pessoais (Lei 13.709/2018)"
+ },
+ {
   "codigo": "NC08",
   "ficha": "https://docs.google.com/document/d/13o6WAbO3Oj1Gp5jvTJoDd9LpUUO62RQ88rWtakpC2lw/edit",
   "mapa": "https://drive.google.com/file/d/1C1D7PlgXxU1XfxXj-baXmOpRU9RiddC_/view",
   "titulo": "Matemática e Raciocínio Lógico"
+ },
+ {
+  "codigo": "NC09",
+  "ficha": "https://docs.google.com/document/d/1DXWXkIENqZaTWQYvVYpTX3YB6-R3uoes1nLeLzVAwRY/edit",
+  "mapa": "https://drive.google.com/file/d/1mMr3AWSvBpcuebEBUG6IyyY3HC-qN38S/view",
+  "titulo": "Administração Geral, Administração Pública e Finanças Públicas"
+ },
+ {
+  "codigo": "NC11",
+  "ficha": "https://docs.google.com/document/d/1r9q-WAE6T23d6hzg0kOT1kufynAGeK6EqD0mw8WjqrY/edit",
+  "mapa": "https://drive.google.com/file/d/155VDx5-JhxXX_AgMkB0i92YuFpHyW4p2/view",
+  "titulo": "Fluência em Dados e Inteligência Artificial"
  }
 ]

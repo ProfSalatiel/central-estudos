@@ -28,7 +28,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 /* ---------- dados do aparelho ---------- */
 let semStorage = false;
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [] }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {} }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -39,6 +39,7 @@ function normaliza(d) {
     erros: Array.isArray(d.erros) ? d.erros : [],
     taf: { metas: { ...METAS0, ...(d.taf?.metas || {}) }, registros: Array.isArray(d.taf?.registros) ? d.taf.registros : [] },
     estudos: Array.isArray(d.estudos) ? d.estudos.filter(e => e && e.id && /^\d{4}-\d{2}-\d{2}$/.test(e.data || "")) : [],
+    flash: d.flash && typeof d.flash === "object" && !Array.isArray(d.flash) ? d.flash : {},
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
       ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {} } : null
   };
@@ -59,7 +60,7 @@ function aviso(t) {
 }
 
 /* ---------- conteúdo compartilhado (arquivos do site) ---------- */
-let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [], CRONOS = [], GRUPOS = [], CONC = [];
+let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [], CRONOS = [], GRUPOS = [], CONC = [], FCS = [];
 async function jget(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.json(); }
 function validaQuiz(d) {
   if (!d || !Array.isArray(d.questoes)) return null;
@@ -72,7 +73,8 @@ async function carregaConteudo() {
   [MAT, PRZ] = await Promise.all([jget("materiais.json").catch(() => (FALHAS.push("materiais.json"), [])), jget("prazos.json").catch(() => (FALHAS.push("prazos.json"), []))]);
   if (!Array.isArray(MAT)) MAT = []; if (!Array.isArray(PRZ)) PRZ = [];
   CRONOS = await jget("cronogramas/index.json").catch(() => []); if (!Array.isArray(CRONOS)) CRONOS = [];
-  [GRUPOS, CONC] = await Promise.all([jget("grupos.json").catch(() => []), jget("concursos.json").catch(() => [])]);
+  [GRUPOS, CONC, FCS] = await Promise.all([jget("grupos.json").catch(() => []), jget("concursos.json").catch(() => []), jget("flashcards.json").catch(() => (FALHAS.push("flashcards.json"), []))]);
+  FCS = Array.isArray(FCS) ? FCS.filter(x => x && typeof x.id === "string" && cartoesDe(x).length) : [];
   GRUPOS = Array.isArray(GRUPOS) ? GRUPOS.filter(g => g && typeof g.id === "string" && g.nome) : [];
   CONC = Array.isArray(CONC) ? CONC.filter(c => c && typeof c.id === "string" && c.nome) : [];
   await Promise.all((Array.isArray(idx) ? idx : []).map(async x => {
@@ -127,7 +129,7 @@ function salvaProgresso() {
   D.progresso[play.qid] = { modo: play.modo, ord: play.ord, perm: play.perm, i: play.i, ans: play.ans, chute: play.chute, risc: play.risc, elapsed: Math.round(tempo()), quando: new Date().toISOString() };
   salva();
 }
-function encerra() { if (play && !play.fim) salvaProgresso(); clearInterval(tick); play = null; }
+function encerra() { if (play && play.rv && !play.fim) fechaRev(play.i); if (play && !play.fim) salvaProgresso(); clearInterval(tick); play = null; }
 const prova = () => play.modo === "prova";
 const corrigeNaHora = () => play.modo !== "prova";
 
@@ -153,7 +155,7 @@ function telaQuestao() {
   if (it.flash) return telaFlash(it, i);
   const a = play.ans[i], corrigida = corrigeNaHora() && a !== null, risc = play.risc[i] || [];
   const alvo = its.length * play.minq * 60;
-  const rot = play.sim ? "Simulado" : play.modo === "revisao" ? "Revisão rápida" : play.modo === "refazer" ? "Refazendo" : play.modo === "prova" ? "Modo prova" : "Modo estudo";
+  const rot = play.sim ? "Simulado" : play.modo === "revisao" ? play.rot || "Revisão rápida" : play.modo === "refazer" ? "Refazendo" : play.modo === "prova" ? "Modo prova" : "Modo estudo";
   const respondidas = play.ans.filter(x => x !== null).length;
   let h = `<div class="card"><div class="qhead"><span>${play.sim ? `<b>${esc(play.sim.blocos[it.b]?.nome || "")}</b>` : `<span class="code">${esc(it.s || it.qid)}</span>${esc(it.t || "")}`}</span>
     <span>${rot} · ${i + 1} de ${its.length}${prova() ? ` · <span class="timer ${tempo() > alvo ? "over" : ""}" id="timer">${mm(tempo())} de ${mm(alvo)}</span>` : ""}</span></div>
@@ -191,7 +193,7 @@ function telaQuestao() {
 }
 function telaFlash(it, i) {
   const e = it.erro, sh = play.show[i];
-  app.innerHTML = `<div class="card"><div class="qhead"><span><span class="code">${esc(e.codigo)}</span>${esc(e.assunto)}</span><span>Revisão rápida · ${i + 1} de ${play.items.length}</span></div>
+  app.innerHTML = `<div class="card"><div class="qhead"><span><span class="code">${esc(e.codigo)}</span>${esc(e.assunto)}</span><span>${esc(play.rot || "Revisão rápida")} · ${i + 1} de ${play.items.length}</span></div>
   <div class="q">${esc(e.enunciado || "Lembra da regra deste erro?")}</div><p class="muted">Você marcou: ${esc(e.marquei || "-")}</p>
   ${sh ? `<div class="box hint"><strong>Certo:</strong> ${esc(e.certo || "-")}${e.explicacao ? "\n" + esc(e.explicacao) : ""}</div>
   <div class="row"><button class="btn main" data-flash="1">Lembrei</button><button class="btn" data-flash="0">Não lembrei</button><button class="btn" data-act="sair">Sair</button></div>`
@@ -202,6 +204,7 @@ function finaliza() {
   play.elapsed = tempo(); play.t0 = null; play.fim = true; clearInterval(tick);
   const its = play.items;
   play.ok = its.map((it, k) => it.flash ? !!play.flashOk?.[k] : play.ans[k] === it.c);
+  if (play.rv) salvaRev();
   if (play.salvar && !play.gravado) {
     const d = hoje(), secoes = {};
     its.forEach((it, k) => { const s = it.s || it.qid; (secoes[s] = secoes[s] || { a: 0, t: 0 }).t++; if (play.ok[k]) secoes[s].a++; });
@@ -242,12 +245,12 @@ function telaResultado() {
   ${prova() ? `<p>${t > alvo ? `<span style="color:var(--badb);font-weight:700">Acima do tempo-alvo</span> (${mm(alvo)}, ${virg(play.minq)} min por questão).` : `Dentro do tempo-alvo (${mm(alvo)}).`}</p>` : ""}
   ${play.sim ? simResultado(ok) : ""}
   ${play.salvar ? `<p class="muted">${refazer.length || branco ? "Erros, chutes e questões em branco foram para o caderno de erros e entram na revisão de 1, 7 e 30 dias." : "Nenhum erro: nada foi para o caderno."}</p>` : ""}
-  ${play.modo === "revisao" ? `<p class="muted">O que você acertou avança para a próxima revisão. O que errou volta para amanhã.</p>` : ""}
+  ${play.rv ? revFim() : play.modo === "revisao" ? `<p class="muted">${play.rot ? "O que estava no dia e você acertou avança para a próxima revisão. Antes do dia, acertar não muda a data." : "O que você acertou avança para a próxima revisão."} O que errou volta para amanhã.</p>` : ""}
   <div class="row">${refazer.length && play.modo !== "revisao" ? `<button class="btn main" data-act="refazer">Refazer erradas e chutadas (${refazer.length})</button>` : ""}
-   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}${play.sim ? `<a class="btn" href="#materiais-${esc(play.sim.gid)}" data-act="sairlink">Voltar ao concurso</a>` : `<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a>`}</div></div>`;
-  if (play.modo !== "revisao") {
+   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}${play.sim ? `<a class="btn" href="#materiais-${esc(play.sim.gid)}" data-act="sairlink">Voltar ao concurso</a>` : play.volta ? `<a class="btn main" href="${esc(play.volta[0])}" data-act="sairlink">${esc(play.volta[1])}</a>` : `<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a>`}</div></div>`;
+  if (play.modo !== "revisao" || play.rv) {
     h += `<div class="card"><h2>Correção completa</h2>${its.map((it, k) => {
-      const a = play.ans[k];
+      const a = play.ans[k]; if (it.flash) return "";
       return `<details class="item corr"><summary><span class="pill ${ok[k] ? "ok" : "bad"}">${ok[k] ? "certo" : a === null ? "em branco" : "errado"}</span>${play.chute[k] ? ' <span class="pill ch">chute</span>' : ""} <b>${k + 1}.</b> ${play.sim ? `<span class="code">${esc(it.s || it.qid)}</span>` : ""}${esc(it.q.length > 100 ? it.q.slice(0, 100) + "…" : it.q)}</summary>
       <p style="white-space:pre-line">${esc(it.q)}</p><p class="muted">Marquei: ${esc(txtAlt(k, a))}<br>Certo: ${esc(txtAlt(k, it.c))}</p>${it.e ? `<p>${esc(it.e)}</p>` : ""}</details>`;
     }).join("")}</div>`;
@@ -262,7 +265,8 @@ const proxRev = e => addD(revDe(e).base, INT[revDe(e).etapa]);
 const vencido = e => ativo(e) && proxRev(e) <= hoje();
 function marcaRev(id, acertou) {
   const e = D.erros.find(x => x.id === id); if (!e) return;
-  const r = revDe(e);
+  const r = revDe(e); e.feito_em = new Date().toISOString();
+  if (r.etapa >= 3 || (acertou && !vencido(e))) return salva(); // antes do dia, acertar não muda a data; errar volta para amanhã
   e.rev = { base: hoje(), etapa: acertou ? r.etapa + 1 : 0 };
   if (e.rev.etapa >= 3) e.concluido = hoje();
   salva();
@@ -276,7 +280,7 @@ function itemDoErro(e) {
 function raioX() {
   const agg = {};
   for (const t of D.tentativas) for (const [s, v] of Object.entries(t.secoes || {})) { const a = agg[s] = agg[s] || { a: 0, t: 0 }; a.a += v.a; a.t += v.t; }
-  return Object.entries(agg).map(([s, v]) => ({ s, p: Math.round(v.a / v.t * 100), t: v.t })).sort((a, b) => a.p - b.p || b.t - a.t);
+  return Object.entries(agg).map(([s, v]) => ({ s, p: Math.round(v.a / v.t * 100), t: v.t })).sort((a, b) => (a.t < 3) - (b.t < 3) || a.p - b.p || b.t - a.t);
 }
 const barras = (rows) => `<div class="bars">${rows.map(r => `<div class="r"><span>${esc(r.rot)}</span><div class="t"><i class="${r.cls || ""}" style="width:${Math.max(0, Math.min(100, r.p))}%"></i></div><b>${esc(r.val)}</b></div>`).join("")}</div>`;
 
@@ -287,14 +291,30 @@ function linhaPrazo(p) {
   return `<div class="item"><div class="grow"><strong>${esc(p.titulo)}</strong><div class="muted">${br(p.data)}</div></div><span class="pill ${n <= 7 ? "bad" : "n"}">${n === 0 ? "hoje" : n === 1 ? "amanhã" : "faltam " + n + " dias"}</span></div>`;
 }
 const V = {};
+/* provas com data pela frente: trocam sozinhas a cada TROCA ms; as bolinhas escolhem à mão */
+const TROCA = 5000; let ci = 0, cT = null;
+function contaHTML() {
+  const l = CONC.filter(c => c.data && diasAte(c.data) >= 0).sort((a, b) => a.data < b.data ? -1 : 1); if (!l.length) return "";
+  ci = ci % l.length; contaLiga(l.length);
+  return `<div class="conta"><div class="cw">${l.map((c, k) => { const n = diasAte(c.data); return `<div class="cs ${k === ci ? "on" : ""}" aria-hidden="${k !== ci}"><b>${n || "Hoje"}</b><span>${n === 0 ? "é dia de" : n === 1 ? "dia para" : "dias para"} <strong>${esc(c.nome)}</strong> · ${br(c.data)}${c.banca && c.banca !== "a definir" ? " · " + esc(c.banca) : ""}</span></div>`; }).join("")}</div>
+  ${l.length > 1 ? `<div class="cd" role="group" aria-label="Escolher a prova">${l.map((c, k) => `<button data-hprova="${k}" aria-pressed="${k === ci}" aria-label="${esc(c.nome)}"><i></i></button>`).join("")}</div>` : ""}</div>`;
+}
+function contaMostra(n) {
+  const l = [...document.querySelectorAll(".conta .cs")]; if (!l.length) return; ci = (n + l.length) % l.length;
+  l.forEach((x, k) => { x.classList.toggle("on", k === ci); x.setAttribute("aria-hidden", k !== ci); });
+  document.querySelectorAll("[data-hprova]").forEach((x, k) => x.setAttribute("aria-pressed", k === ci));
+}
+function contaLiga(n) {
+  clearInterval(cT); if (n < 2 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  cT = setInterval(() => { if (!document.hidden && !play && view === "inicio") contaMostra(ci + 1); }, TROCA);
+}
 V.inicio = () => {
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
-  const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 3);
-  const px = CONC.filter(c => c.data && diasAte(c.data) >= 0).sort((a, b) => a.data < b.data ? -1 : 1)[0];
+  const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos().slice(0, 8);
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${px ? `<div class="conta"><b>${diasAte(px.data)}</b><span>dias para <strong>${esc(px.nome)}</strong> · ${br(px.data)}${px.banca && px.banca !== "a definir" ? " · " + esc(px.banca) : ""}</span></div>` : ""}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
@@ -303,7 +323,7 @@ V.inicio = () => {
    <div class="stat"><b>${D.tentativas.reduce((a, t) => a + (t.acertosNoChute || 0), 0)}</b><span>acertos no chute</span></div></div>
   <div class="card"><h2>Revisão rápida dos erros</h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
   ${pz.length ? `<div class="card"><h2>Próximos prazos</h2>${pz.map(linhaPrazo).join("")}<div class="row"><a class="btn sm" href="#prazos">Ver todos</a></div></div>` : ""}
-  <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. Em vermelho, abaixo de 60%.</p>${barras(rx.slice(0, 12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}
+  <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. Em vermelho, abaixo de 60%. As que têm só 1 ou 2 respostas ficam no fim.</p>${barras(rx.slice(0, 12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}
    ${rx.length > 12 ? `<details><summary class="muted">Ver todas as ${rx.length} seções</summary>${barras(rx.slice(12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}</details>` : ""}` : `<p class="muted">Faça um quiz para ver o acerto por seção.</p>`}</div>
   ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { rot: nomeMat(k), p, val: p + "%", cls: p < 60 ? "bad" : "" }; }))}</div>` : ""}
   ${!D.tentativas.length ? `<div class="card"><h2>Como começar</h2><p>Escolha um quiz em <a href="#quizzes">Quizzes</a>. Tudo o que você fizer fica salvo só neste aparelho. Ninguém mais vê.</p></div>` : ""}`;
@@ -334,12 +354,34 @@ V.quiz = (q) => {
   <div class="row"><a class="btn sm" href="#quizzes">Todos os quizzes</a></div></div>`;
 };
 let filtroErro = "", filtroTipo = "";
+/* fazer meus erros: questões do caderno a qualquer hora. Acertar antes do dia não muda a data da revisão; errar volta para amanhã. */
+const QTD = [10, 20, 40], fz = { q: "", m: "", n: 10 };
+const chaveErro = e => e.quiz && Number.isInteger(e.qn) ? e.quiz + ":" + e.qn : e.id;
+/* primeiro o que vence hoje, depois o que nunca foi refeito, depois o refeito há mais tempo; questão repetida entra uma vez só */
+function filaE(l) {
+  const v = new Set();
+  return embaralha(l.length).map(i => l[i]).sort((a, b) => vencido(b) - vencido(a) || ((a.feito_em || "") < (b.feito_em || "") ? -1 : (a.feito_em || "") > (b.feito_em || "") ? 1 : 0)).filter(e => { const k = chaveErro(e); return !v.has(k) && v.add(k); });
+}
+function errosEscolhidos() { return filaE(D.erros.filter(e => ativo(e) && (fz.q === "hoje" ? vencido(e) : fz.q === "mat" ? base(e.codigo) === fz.m : true))); }
+function errosPainel() {
+  const ab = filaE(D.erros.filter(ativo)), nh = filaE(ab.filter(vencido)).length; if (!ab.length) return "";
+  const por = {}; for (const e of ab) por[base(e.codigo)] = (por[base(e.codigo)] || 0) + 1;
+  const mats = Object.entries(por).sort((a, b) => b[1] - a[1]);
+  if (!fz.q || (fz.q === "hoje" && !nh)) fz.q = nh ? "hoje" : "todos";
+  if (!por[fz.m]) fz.m = mats[0][0];
+  const n = Math.min(fz.n, errosEscolhidos().length), op = (d, on, t, off) => `<button type="button" data-fz="${d}" aria-pressed="${on}" ${off ? "disabled" : ""}>${t}</button>`;
+  return `<div class="card" id="pfazer"><h2>Fazer meus erros</h2><div class="op" role="group" aria-label="Quais erros">${op("q|hoje", fz.q === "hoje", `Para hoje (${nh})`, !nh)}${op("q|todos", fz.q === "todos", `Todos (${ab.length})`)}${op("q|mat", fz.q === "mat", "Uma matéria")}</div>
+  ${fz.q === "mat" ? `<label for="fzmat">Matéria</label><select id="fzmat">${mats.map(([k, c]) => `<option value="${esc(k)}" ${k === fz.m ? "selected" : ""}>${esc(nomeMat(k).split(/[:(]/)[0].trim())} (${c})</option>`).join("")}</select>` : ""}
+  <p style="margin:12px 0 6px;font-weight:600">Quantos de cada vez?</p><div class="op" role="group" aria-label="Quantos de cada vez">${QTD.map(x => op("n|" + x, fz.n === x, x)).join("")}</div>
+  <div class="row"><button class="btn main" data-act="fazererros" style="width:100%">Começar (${n} ${n === 1 ? "erro" : "erros"})</button></div>
+  <p class="muted" style="margin:10px 0 0">Acertar antes do dia não muda a data da revisão. Se errar, a questão volta amanhã.</p></div>`;
+}
 V.erros = () => {
   const f = filtroErro.toLowerCase();
   const lista = D.erros.filter(e => (!filtroTipo || e.tipo === filtroTipo || (filtroTipo === "revisar" && ativo(e)))
     && (!f || [e.codigo, e.assunto, e.enunciado, e.explicacao, e.quiz].join(" ").toLowerCase().includes(f))).sort((a, b) => (a.data || "") < (b.data || "") ? 1 : -1);
   const ops = [["", "Todos"], ["revisar", "Em revisão"], ["erro", "Erros"], ["erro no chute", "Erros no chute"], ["acerto no chute", "Acertos no chute"], ["em branco", "Em branco"]];
-  app.innerHTML = `<div class="card"><h2>Caderno de erros</h2>
+  app.innerHTML = `${errosPainel()}<div class="card"><h2>Caderno de erros</h2>
   <div class="f2"><div><label for="busca">Buscar</label><input id="busca" type="search" placeholder="Código ou assunto" value="${esc(filtroErro)}"></div>
   <div><label for="tipo">Mostrar</label><select id="tipo">${ops.map(([v, t]) => `<option value="${v}" ${v === filtroTipo ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
   <p class="muted">${lista.length} registro(s) · ${D.erros.filter(ativo).length} em revisão</p><div id="lista">
@@ -426,8 +468,8 @@ const barraP = (p, rot, verde) => `<span class="pt ${verde ? "g" : ""}" role="pr
 function progressoHTML(g) {
   const r = progressoDe(g), nf = faltaDe(g).length; if (!r.n) return "";
   return `<div class="pg"><div class="pl"><span>Fichas estudadas</span><b>${r.ok} de ${r.n}</b></div>${barraP(Math.round(r.ok / r.n * 100), "Fichas estudadas", r.ok === r.n)}<div class="muted">${[r.and.length ? "Em andamento: " + esc(juntaE(r.and)) : "", nf ? `Conta só as fichas prontas. ${nf === 1 ? "Falta 1 item" : "Faltam " + nf + " itens"} do edital sem ficha` : ""].filter(Boolean).join(". ")}${r.and.length || nf ? "." : ""}</div></div>
-  <div class="pg"><div class="pl"><span>Acerto nas questões</span><b>${r.p === null ? "sem dados" : r.p + "%"}</b></div>${barraP(r.p || 0, "Acerto nas questões", r.p >= 80)}<div class="muted">${r.t ? `${r.a} certas em ${r.t} respondidas. Meta: 80%.` : "Aparece quando você terminar um quiz deste concurso."}</div></div>
-  <details style="margin-top:10px"><summary class="muted">O que conta aqui</summary><p class="muted">A ficha conta como estudada quando você termina o quiz dela, registra o assunto em Revisões ou marca como Feito todas as partes do seu cronograma que mandam ler a ficha. O acerto soma todas as vezes que você fez as questões, só nas seções que caem neste concurso.</p></details>`;
+  <div class="pg"><div class="pl"><span>Acerto nas questões</span><b>${r.p === null ? "sem dados" : r.p + "%"}</b></div>${barraP(r.p || 0, "Acerto nas questões", r.p >= 80)}<div class="muted">${r.t ? `${r.a} certas em ${r.t} respondidas. Meta: 80%.` : "Aparece quando você terminar um quiz " + (g.tipo === "comum" ? "destas matérias." : "deste concurso.")}</div></div>
+  <details style="margin-top:10px"><summary class="muted">O que conta aqui</summary><p class="muted">A ficha conta como estudada quando você termina o quiz dela, registra o assunto em Revisões ou marca como Feito todas as partes do seu cronograma que mandam ler a ficha. O acerto soma todas as vezes que você fez as questões, ${g.tipo === "comum" ? "em todas as seções destas matérias" : "só nas seções que caem neste concurso"}.</p></details>`;
 }
 /* simulado por concurso: sorteia questões dos quizzes na divisão da prova */
 const simDe = g => g && g.simulado && lista(g.simulado.blocos).length ? g.simulado : null;
@@ -515,17 +557,17 @@ function matItem(m, obs, st) {
   const bt = (re, n) => ks(re).map((k, i, a) => `<a class="btn sm" href="${esc(m[k])}" target="_blank" rel="noopener">${n}${a.length > 1 ? " " + (i + 1) : ""}</a>`).join("");
   const qs = LISTA.filter(q => base(q.id) === mid(m));
   return `<div class="item"><div class="grow"><span class="code">${esc(m.codigo)}</span><strong>${esc(m.titulo)}</strong>${st ? ` <span class="pill ${st === "ok" ? "ok" : "ch"}">${st === "ok" ? "✓ estudada" : "em andamento"}</span>` : ""}${obs ? `<div class="muted">${esc(obs)}</div>` : ""}
-  <div class="row" style="margin-top:6px">${bt(/^cronograma/, "Cronograma")}${bt(/^ficha/, "Ficha")}${bt(/^mapa/, "Mapa")}${bt(/^leiseca/, "Lei seca")}${qs.map((q, i) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${qs.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div></div></div>`;
+  <div class="row" style="margin-top:6px">${bt(/^cronograma/, "Cronograma")}${bt(/^ficha/, "Ficha")}${bt(/^mapa/, "Mapa")}${bt(/^leiseca/, "Lei seca")}${conjuntosDe(mid(m)).map((x, i, a) => `<button class="btn sm" data-fcmat="${esc(x.id)}">Flashcards${a.length > 1 ? " " + (i + 1) : ""}</button>`).join("")}${qs.map((q, i) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${qs.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div></div></div>`;
 }
-const AVISO_MAT = `<div class="aviso"><strong>Atenção:</strong> o botão "Fazer o quiz" que aparece dentro das fichas e dos mapas abre o app pessoal do Salatiel Sousa e não funciona para você. Para treinar, use o botão <b>Quiz</b> ao lado de cada material, aqui no app.</div>`;
+const AVISO_MAT = `<div class="aviso"><strong>Atenção:</strong> o botão "Fazer o quiz" que aparece dentro das fichas e dos mapas abre o app pessoal do Salatiel Sousa e não funciona para você. Para treinar, use o botão <b>Quiz</b> ao lado de cada material, aqui no app. Alguns trechos das fichas também falam do plano de estudo dele.</div>`;
 const ROD_MAT = `<p class="muted">Fichas, mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
 function grupoView(g, todos) {
-  const fs = fichasDe(g), comum = todos.find(x => x.tipo === "comum"), ehC = m => comum && temPref(comum, mid(m)), souC = g.tipo === "comum", falta = faltaDe(g), st = souC ? {} : progressoDe(g).st;
+  const fs = fichasDe(g), comum = todos.find(x => x.tipo === "comum"), ehC = m => comum && temPref(comum, mid(m)), souC = g.tipo === "comum", falta = faltaDe(g), st = progressoDe(g).st;
   const caiEm = m => todos.filter(x => x.tipo !== "comum" && fichasDe(x).some(f => f.m === m)).map(x => x.curto || x.nome).join(", ");
   const bloco = (t, l) => l.length ? `<div class="card"><h2>${t}</h2>${l.map(f => matItem(f.m, souC ? (caiEm(f.m) ? "Cai em: " + caiEm(f.m) : "") : f.obs, st[mid(f.m)])).join("")}</div>` : "";
   const ex = lista(g.extras).map(x => { const q = x.quiz && QUIZ[x.quiz], h = q ? "#quiz-" + q.id.toLowerCase() : url(x.url); return h ? `<div class="item"><div class="grow"><strong>${esc(x.t)}</strong>${x.obs ? `<div class="muted">${esc(x.obs)}</div>` : ""}<div class="row" style="margin-top:6px"><a class="btn ${q ? "main " : ""}sm" href="${esc(h)}"${q ? "" : ' target="_blank" rel="noopener"'}>${q ? "Abrir prova" : "Abrir"}</a></div></div></div>` : ""; }).join("");
   const onde = { geral: "Vai para a ficha geral", so: "Ficha só deste concurso" };
-  return `<div class="card"><a class="btn sm" href="#materiais">‹ Todos os concursos</a><h2 style="font-size:22px;margin:14px 0 4px">${esc(g.nome)}</h2><div class="muted">${souC ? "Uma ficha por matéria. O progresso e os erros são os mesmos quando você entra por um concurso." : esc(linhaProva(g))}</div>${g.nota ? `<p style="margin:10px 0 0">${rico(g.nota)}</p>` : ""}${souC ? "" : progressoHTML(g)}</div>${souC ? "" : simCard(g)}
+  return `<div class="card"><a class="btn sm" href="#materiais">‹ Todos os concursos</a><h2 style="font-size:22px;margin:14px 0 4px">${esc(g.nome)}</h2><div class="muted">${souC ? "Uma ficha por matéria. O progresso e os erros são os mesmos quando você entra por um concurso." : esc(linhaProva(g))}</div>${g.nota ? `<p style="margin:10px 0 0">${rico(g.nota)}</p>` : ""}${progressoHTML(g)}</div>${souC ? "" : simCard(g)}
   ${souC ? bloco("Fichas gerais", fs) : bloco("Matérias comuns que caem aqui", fs.filter(f => ehC(f.m))) + bloco("Só deste concurso", fs.filter(f => !ehC(f.m)))}
   ${ex ? `<div class="card"><h2>Prova anterior e cronograma</h2>${ex}</div>` : ""}
   ${souC ? "" : falta.length ? `<div class="card"><h2>O que ainda falta</h2><ul class="falta">${falta.map(f => `<li><strong>${esc(f.t)}</strong><div class="muted">${[onde[f.onde] || "", f.obs ? esc(f.obs) : ""].filter(Boolean).join(" · ")}</div></li>`).join("")}</ul></div>` : fs.length ? `<div class="card"><h2>O que ainda falta</h2><p style="margin:0">Nada: toda matéria deste edital já tem ficha.</p></div>` : g.solto ? `<div class="card"><p style="margin:0">Ainda sem matérias ligadas.</p></div>` : ""}`;
@@ -536,13 +578,13 @@ V.materiais = (gid) => {
   const todos = gruposTodos(), g = gid && todos.find(x => x.id === gid);
   if (g) { app.innerHTML = AVISO_MAT + grupoView(g, todos) + ROD_MAT; return; }
   const ligados = new Set(todos.flatMap(x => fichasDe(x).map(f => f.m))), resto = ord.filter(m => !ligados.has(m));
-  app.innerHTML = AVISO_MAT + `<div class="card"><h2>Escolha um concurso</h2><div class="grupos">${todos.map(x => { const n = fichasDe(x).length, f = faltaDe(x).length, c = provaDe(x), r = x.tipo !== "comum" && n ? progressoDe(x) : null;
+  app.innerHTML = AVISO_MAT + `<div class="card"><h2>Escolha um concurso</h2><div class="grupos">${todos.map(x => { const n = fichasDe(x).length, f = faltaDe(x).length, c = provaDe(x), r = n ? progressoDe(x) : null;
     return `<a class="gbtn ${x.tipo === "comum" ? "comum" : ""}" href="#materiais-${esc(x.id)}"><span><b>${esc(x.nome)}</b><small>${x.tipo === "comum" ? n + " fichas que valem para mais de um concurso" : esc([c.data ? br(c.data) : "", c.status || ""].filter(Boolean).join(" · ")) + (n || f ? `<br>${n} ficha${n === 1 ? "" : "s"}${f ? " · falta" + (f === 1 ? "" : "m") + " " + f + (f === 1 ? " item" : " itens") : " · completo"}` : "") + (r ? `<br>${r.ok} de ${r.n} estudada${r.n === 1 ? "" : "s"}${r.p === null ? "" : " · " + r.p + "% de acerto"}` : "")}</small>${r ? barraP(Math.round(r.ok / r.n * 100), "Fichas estudadas", r.ok === r.n) : ""}</span><i aria-hidden="true">›</i></a>`; }).join("")}</div></div>
   ${resto.length ? `<div class="card"><h2>Guia e outros</h2>${resto.map(m => matItem(m, "")).join("")}</div>` : ""}${ROD_MAT}`;
 };
 V.backup = () => {
   app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
-  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, revisões R1/R2/R3, tentativas, caderno de erros, revisões, quizzes em andamento e treinos do TAF.</p>
+  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, revisões R1/R2/R3, tentativas, caderno de erros, flashcards, quizzes em andamento e treinos do TAF.</p>
   <div class="row"><button class="btn main" data-act="baixar">Baixar backup</button></div></div>
   <div class="card"><h2>Restaurar backup</h2><p class="muted">Escolha um arquivo baixado antes. Ele substitui o progresso atual deste aparelho.</p>
   <label for="arq">Arquivo de backup</label><input id="arq" type="file" accept=".json,application/json"></div>
@@ -641,21 +683,113 @@ V.cronograma = () => {
 
 /* ---------- revisão espaçada dos assuntos (R1 = 1 dia, R2 = 7, R3 = 30 depois do estudo) ---------- */
 const REV = [["r1", 1, "R1"], ["r2", 7, "R2"], ["r3", 30, "R3"]];
-function revPendentes() {
-  const out = [], h = hoje();
-  for (const e of D.estudos) for (const [k, n, l] of REV) if (!e[k]) { const due = addD(e.data, n); if (due <= h) out.push({ e, k, l, due }); }
-  return out.sort((a, b) => a.due < b.due ? -1 : 1);
+const juntaRev = v => juntaE(v.map(x => x[2]));
+const vencidasDe = e => REV.filter(([k, n]) => !e[k] && addD(e.data, n) <= hoje());
+function revPendentes() { return D.estudos.map(e => ({ e, v: vencidasDe(e) })).filter(x => x.v.length).map(x => ({ ...x, due: addD(x.e.data, x.v[0][1]) })).sort((a, b) => a.due < b.due ? -1 : 1); }
+/* quiz de revisão, com até NREV questões da matéria: 1) erros e chutes do caderno, os de hoje primeiro;
+   2) sorteio nos quizzes que a pessoa já terminou; 3) sorteio nos outros. Terminar marca todas as revisões vencidas da matéria; sair no meio não marca. */
+const NREV = 10;
+const mapasDe = c => { const m = matPor(c); return m ? Object.keys(m).filter(k => /^mapa/.test(k) && url(m[k])).sort().map(k => m[k]) : []; };
+const errosDe = c => filaE(D.erros.filter(e => ativo(e) && base(e.codigo) === c)).map(itemDoErro).filter(x => !x.flash);
+function sorteaveis(c) {
+  const ab = new Set(D.erros.filter(ativo).map(chaveErro)), fim = new Set(D.tentativas.map(x => x.quiz)), out = [[], []];
+  for (const q of LISTA) if (!q.ordemFixa) q.questoes.forEach((it, j) => { const k = q.id + ":" + j; if (base(it.s || q.id) === c && !ab.has(k)) out[fim.has(q.id) ? 0 : 1].push({ ...it, qid: q.id, j, _k: k }); });
+  return out;
 }
+const quantasRev = c => Math.min(NREV, errosDe(c).length + sorteaveis(c).flat().length);
+function itensRev(c) {
+  const its = errosDe(c).slice(0, NREV), usos = {};
+  for (const x of D.tentativas) if (x.revisao) for (const k of lista(x.itens)) usos[k] = (usos[k] || 0) + 1;
+  for (const p of sorteaveis(c)) { const n = Math.min(NREV - its.length, p.length); if (n > 0) { const s = sorteia(p, n, usos); its.push(...embaralha(s.length).map(i => s[i])); } }
+  return its;
+}
+function botoesRev(e, feitas) {
+  const c = base(e.id), mp = mapasDe(c), n = quantasRev(c);
+  return `<div class="row rb">${mp.map((u, i, a) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${a.length > 1 ? "Mapa " + (i + 1) : "Abrir mapa"}</a>`).join("")}${conjuntosRev(c).length ? `<button class="btn sm" data-fcrev="${esc(e.id)}">Flashcards</button>` : ""}${n ? `<button class="btn main sm" data-qrev="${esc(e.id)}">Quiz de revisão${n < NREV ? " (" + n + ")" : ""}</button>` : ""}${feitas ? `<button class="btn sm" data-feitas="${esc(e.id)}|${feitas}">Feita</button>` : ""}</div>`;
+}
+const voltaDaqui = () => view === "revisoes" ? ["#revisoes", "Voltar às revisões"] : ["#inicio", "Voltar ao início"];
+function comecaRev(id) {
+  const e = D.estudos.find(x => x.id === id); if (!e) return; const c = base(e.id), its = itensRev(c); if (!its.length) return;
+  abre({ ...sessaoAvulsa("Revisão: " + e.titulo, "revisao", its, "REV-" + c), rot: "Quiz de revisão", rv: { id, mat: c, reg: [], novos: 0, v: [] }, volta: voltaDaqui() });
+}
+/* ao sair de cada questão: erro do caderno segue as datas dele, e acerto no chute volta amanhã; questão sorteada errada ou chutada entra no caderno */
+function fechaRev(i) {
+  const it = play.items[i], a = play.ans[i], rv = play.rv; if (!it || it.flash || a === null || a === undefined || rv.reg[i]) return;
+  const ok = a === it.c, ch = !!play.chute[i], d = hoje(); rv.reg[i] = true;
+  if (it.erroId) return marcaRev(it.erroId, ok && !ch);
+  if (ok && !ch) return;
+  const reg = { data: d, codigo: it.s || it.qid, assunto: it.t || "", enunciado: it.q, marquei: txtAlt(i, a), certo: txtAlt(i, it.c), explicacao: it.e || "", tipo: ok ? "acerto no chute" : ch ? "erro no chute" : "erro", quiz: it.qid, qn: it.j, modo: "revisao", rev: { base: d, etapa: 0 } };
+  const ja = D.erros.find(x => x.quiz === it.qid && x.qn === it.j);
+  if (ja) { delete ja.concluido; Object.assign(ja, reg, { vezes: (ja.vezes || 1) + 1 }); } else D.erros.push({ id: uid(), vezes: 1, ...reg });
+  rv.novos++; salva();
+}
+function salvaRev() {
+  if (play.gravado) return; const its = play.items, rv = play.rv, e = D.estudos.find(x => x.id === rv.id), secoes = {};
+  its.forEach((it, k) => { fechaRev(k); const s = it.s || it.qid; (secoes[s] = secoes[s] || { a: 0, t: 0 }).t++; if (play.ok[k]) secoes[s].a++; });
+  rv.v = e ? vencidasDe(e) : []; rv.v.forEach(([k]) => { e[k] = true; });
+  D.tentativas.push({ id: uid(), quiz: play.qid, titulo: play.titulo, modo: "revisao", revisao: true, materia: rv.mat, revs: rv.v.map(x => x[0]), itens: its.map(chaveIt), data: hoje(), quando: new Date().toISOString(), tempo: Math.round(play.elapsed), acertos: play.ok.filter(Boolean).length, total: its.length, chutes: its.filter((_, k) => play.chute[k]).length, acertosNoChute: its.filter((_, k) => play.chute[k] && play.ok[k]).length, secoes });
+  play.gravado = true; salva();
+}
+function revFim() {
+  const { v, novos } = play.rv;
+  return (v.length ? `<div class="box good"><strong>${juntaRev(v)} marcada${v.length > 1 ? "s" : ""} como feita${v.length > 1 ? "s" : ""}.</strong></div>` : `<p>Foi um treino extra. Nenhuma revisão desta matéria estava vencida.</p>`) + (novos ? `<p class="muted">${novos === 1 ? "1 questão foi" : novos + " questões foram"} para o caderno de erros.</p>` : "");
+}
+
+/* ---------- flashcards (flashcards.json; as respostas ficam em D.flash, no aparelho) ----------
+   Ordem da rodada, com até NCARD cartões: os que não sabia, os nunca vistos e os que sabia, do mais antigo para o mais novo.
+   Não conta no acerto, não marca revisão e não marca ficha como estudada. */
+const NCARD = 20;
+function cartoesDe(x) { return (Array.isArray(x && x.cartoes) ? x.cartoes : []).filter(c => c && c.id && c.q && c.r); }
+const conjuntosDe = c => FCS.filter(x => base(x.id) === c).sort((a, b) => a.id < b.id ? -1 : 1);
+const conjuntosRev = c => conjuntosDe(c).filter(x => !x.depois || D.tentativas.some(t => t.quiz === x.depois));
+function comecaFc(conj, nome, rv) {
+  const l = conj.flatMap(x => { const r = D.flash[x.id] || {}; return cartoesDe(x).map(c => ({ ...c, _d: x.id, _r: r[c.id] })); }), k = c => !c._r ? "1" : c._r.ok ? "2" + c._r.em : "0";
+  const its = embaralha(l.length).map(i => l[i]).sort((a, b) => k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0).slice(0, NCARD); if (!its.length) return;
+  play = { fc: true, fim: false, items: its, i: 0, virou: [], sabia: [], tot: l.length, nome, rv: null, rvId: rv || null, y: scrollY, ans: [], modo: "fc" }; render(); fcSobe();
+}
+const fcSobe = () => scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) });
+function telaFc() {
+  const n = play.items.length, i = play.i; if (i >= n) return telaFcFim();
+  const c = play.items[i], v = !!play.virou[i], s = play.sabia[i];
+  app.innerHTML = `<div class="card fcw"><div class="qhead"><span><span class="code">${esc(c.s || base(c._d))}</span>${esc(c.t || "")}</span><span>${i + 1} de ${n}</span></div>${barraP(Math.round(i / n * 100), "Cartões passados")}
+  ${v ? `<div class="fc verso" id="fcard" tabindex="-1"><span class="fp">${esc(c.q)}</span><span class="fr ${c.r.length > 60 ? "longa" : ""}">${esc(c.r)}</span>${c.e ? `<span class="fe">${esc(c.e)}</span>` : ""}</div>
+  <div class="fb"><button class="btn nao" data-fc="0" ${s === undefined ? "" : `aria-pressed="${s === false}"`}>Não sabia</button><button class="btn sim" data-fc="1" ${s === undefined ? "" : `aria-pressed="${s}"`}>Sabia</button></div>`
+    : `<button class="fc" id="fcard" data-fcvira="1"><span class="fp">${esc(c.q)}</span><span class="ft">Responda de cabeça e toque para ver</span></button>`}
+  <div class="row">${i ? `<button class="btn" data-act="fcvolta">Anterior</button>` : ""}<button class="btn" data-act="fcsair">Sair</button></div></div>`;
+  document.getElementById("fcard").focus({ preventScroll: true });
+}
+function telaFcFim() {
+  const n = play.items.length, a = play.sabia.filter(Boolean).length, f = n - a, e = play.rvId && D.estudos.find(x => x.id === play.rvId), qz = e && quantasRev(base(e.id));
+  play.fim = true;
+  app.innerHTML = `<div class="card"><div class="muted">Flashcards · ${esc(play.nome)}</div><h2 style="font-size:24px;margin:12px 0 6px">Você sabia ${a} de ${n}</h2>${barraP(Math.round(a / n * 100), "Cartões que você sabia", a === n)}
+  <p>${play.treino ? "Foi um treino. Eles ainda aparecem primeiro na próxima vez, para confirmar." : f ? `${f === 1 ? "O que você não sabia aparece" : `Os ${f} que você não sabia aparecem`} primeiro na próxima vez.` : "Todos de cabeça."}${!play.treino && play.tot > n ? ` Esta rodada teve ${n} dos ${play.tot} cartões. Os outros vêm nas próximas.` : ""}</p>
+  ${qz ? `<p class="muted">A revisão é marcada como feita quando você termina o quiz.</p>` : ""}
+  <div class="row">${qz ? `<button class="btn main" data-qrev="${esc(e.id)}">Fazer o quiz de revisão</button>` : ""}${f ? `<button class="btn ${qz ? "" : "main"}" data-act="fcrep">Repetir ${f === 1 ? "o que" : `os ${f} que`} não sabia</button>` : ""}<button class="btn" data-act="fcsair">Voltar</button></div></div>`;
+}
+function fcClique(b) {
+  const i = play.i, ds = b.dataset;
+  if (ds.fcvira) { play.virou[i] = true; return telaFc(); }
+  if (ds.fc) {
+    const c = play.items[i], ok = ds.fc === "1"; play.sabia[i] = ok;
+    if (!play.treino) { (D.flash[c._d] = D.flash[c._d] || {})[c.id] = { ok, em: new Date().toISOString() }; salva(); }
+    play.i++; telaFc(); return play.fim ? scrollTo({ top: 0 }) : fcSobe();
+  }
+  if (ds.act === "fcvolta") { play.i--; telaFc(); return fcSobe(); }
+  if (ds.act === "fcrep") { const its = play.items.filter((_, k) => !play.sabia[k]); play = { ...play, items: embaralha(its.length).map(k => its[k]), i: 0, virou: [], sabia: [], treino: true, fim: false }; telaFc(); return fcSobe(); }
+  if (ds.qrev) return comecaRev(ds.qrev);
+  if (ds.act === "fcsair") { const y = play.y; play = null; render(); scrollTo({ top: y }); }
+}
+
 function revisoesCard() {
   const pend = revPendentes(); if (!pend.length && !D.estudos.length) return "";
-  return `<div class="card"><h2>Revisões de hoje</h2>${pend.length ? pend.map(p => `<div class="item"><div class="grow"><span class="code">${esc(p.e.id)}</span>${esc(p.e.titulo)}<div class="muted">${p.l} · prevista para ${br(p.due)}${p.due < hoje() ? ' · <span style="color:var(--badb)">atrasada</span>' : ""}</div></div><button class="btn sm" data-rev="${esc(p.e.id)}|${p.k}">Feita</button></div>`).join("")
+  return `<div class="card"><h2>Revisões de hoje</h2>${pend.length ? pend.map(p => { const m = p.v.length > 1; return `<div class="item"><div class="grow"><span class="code">${esc(p.e.id)}</span>${esc(p.e.titulo)}<div class="muted">${juntaRev(p.v)} · ${m ? "a primeira era para" : "prevista para"} ${br(p.due)}${!m && p.due < hoje() ? ' · <span style="color:var(--badb)">atrasada</span>' : ""}</div>${botoesRev(p.e, p.v.map(x => x[0]).join(","))}</div></div>`; }).join("")
     : `<p class="muted">Nenhuma revisão para hoje.</p>`}<div class="row"><a class="btn sm" href="#revisoes">Ver todas</a></div></div>`;
 }
 V.revisoes = () => {
   const lista = D.estudos.slice().sort((a, b) => a.data < b.data ? 1 : -1), h = hoje();
-  app.innerHTML = `<div class="card"><h2>Revisão espaçada</h2><p class="muted">R1 = 1 dia, R2 = 7 dias e R3 = 30 dias depois do estudo. Toque para marcar como feita (ou desmarcar). Quando você termina um quiz, o assunto entra aqui sozinho.</p>
+  app.innerHTML = `<div class="card"><h2>Revisão espaçada</h2><p class="muted">R1 = 1 dia, R2 = 7 dias e R3 = 30 dias depois do estudo. Toque para marcar como feita (ou desmarcar). Quando você termina um quiz, o assunto entra aqui sozinho.</p><p class="muted">No dia, siga a ordem dos botões: mapa, flashcards e quiz de até ${NREV} questões, que começa pelas que você errou ou chutou. Terminar o quiz marca as revisões vencidas.</p>
   ${lista.map(e => `<div class="item"><div class="grow"><span class="code">${esc(e.id)}</span><strong>${esc(e.titulo)}</strong><div class="muted">estudado em ${br(e.data)}</div>
-   <div class="chk" style="margin-top:6px">${REV.map(([k, n, l]) => { const due = addD(e.data, n); return `<button class="${e[k] ? "done" : due < h ? "late" : ""}" data-rev="${esc(e.id)}|${k}" aria-pressed="${!!e[k]}">${e[k] ? "✓ " : ""}${l} · ${br(due).slice(0, 5)}</button>`; }).join("")}</div></div>
+   <div class="chk" style="margin-top:6px">${REV.map(([k, n, l]) => { const due = addD(e.data, n); return `<button class="${e[k] ? "done" : due < h ? "late" : ""}" data-rev="${esc(e.id)}|${k}" aria-pressed="${!!e[k]}">${e[k] ? "✓ " : ""}${l} · ${br(due).slice(0, 5)}</button>`; }).join("")}</div>${botoesRev(e)}</div>
    <button class="btn sm" data-delrev="${esc(e.id)}" aria-label="Apagar ${esc(e.id)}">✕</button></div>`).join("") || `<p class="muted">Nenhum assunto ainda.</p>`}</div>
   <div class="card"><h2>Registrar assunto estudado</h2><form id="frev"><div class="f2">
    <div><label for="r_cod">Código</label><input id="r_cod" placeholder="Ex.: NC03" required></div>
@@ -669,7 +803,7 @@ let view = "inicio";
 function render() {
   const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("materiais-") ? "materiais" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
-  if (play) return play.fim ? telaResultado() : telaQuestao();
+  if (play) return play.fc ? telaFc() : play.fim ? telaResultado() : telaQuestao();
   if (view.startsWith("quiz-")) { const q = quizPorHash(view.slice(5)); if (q) return V.quiz(q); view = "quizzes"; }
   if (view.startsWith("materiais-")) return V.materiais(view.slice(10));
   (V[view] || V.inicio)();
@@ -690,6 +824,14 @@ function abre(s) { play = s; render(); scrollTo({ top: 0 }); }
 app.addEventListener("click", e => {
   const b = e.target.closest("button,a"); if (!b) return;
   const ds = b.dataset;
+  if (play && play.fc) return fcClique(b);
+  if (ds.hprova !== undefined) { contaMostra(+ds.hprova); return contaLiga(2); }
+  if (ds.fcmat) { const x = FCS.find(y => y.id === ds.fcmat); if (x) comecaFc([x], x.titulo || nomeMat(x.id)); return; }
+  if (ds.fcrev) { const e0 = D.estudos.find(x => x.id === ds.fcrev); if (e0) comecaFc(conjuntosRev(base(e0.id)), e0.titulo, e0.id); return; }
+  if (ds.qrev) return comecaRev(ds.qrev);
+  if (ds.feitas) { const [id, ks] = ds.feitas.split("|"), e0 = D.estudos.find(x => x.id === id); if (e0) { ks.split(",").forEach(k => { e0[k] = true; }); salva(); render(); } return; }
+  if (ds.fz) { const [k, v] = ds.fz.split("|"); fz[k] = k === "n" ? +v : v; const y = scrollY; V.erros(); return scrollTo({ top: y }); }
+  if (ds.act === "fazererros") { const its = errosEscolhidos().slice(0, fz.n).map(itemDoErro); if (its.length) abre({ ...sessaoAvulsa("Meus erros", "revisao", its), qid: "ERROS", rot: "Meus erros", volta: ["#erros", "Voltar aos erros"] }); return; }
   if (ds.play) { const [id, modo] = ds.play.split("|"); const q = QUIZ[id]; if (!q) return; if (D.progresso[id] && !confirm("Você tem este quiz em andamento. Começar de novo e descartar o andamento?")) return; delete D.progresso[id]; abre(novaSessao(q, modo)); salvaProgresso(); return; }
   if (ds.sim) { const [gid, m] = ds.sim.split("|"); return abrirSim(gid, m === "novo"); }
   if (ds.cont) { const q = QUIZ[ds.cont]; if (q) abre(novaSessao(q, "estudo", D.progresso[ds.cont])); return; }
@@ -716,7 +858,7 @@ app.addEventListener("click", e => {
     const k = +ds.alt;
     play.ans[i] = prova() && play.ans[i] === k ? null : k;
     play.hint = false;
-    if (play.modo === "revisao" && it.erroId) marcaRev(it.erroId, k === it.c);
+    if (play.modo === "revisao" && it.erroId && !play.rv) marcaRev(it.erroId, k === it.c);
     salvaProgresso(); return telaQuestao();
   }
   if (ds.ir !== undefined) { play.i = +ds.ir; play.confirmar = false; salvaProgresso(); telaQuestao(); return scrollTo({ top: 0 }); }
@@ -733,6 +875,7 @@ app.addEventListener("click", e => {
   if (ds.act === "sair") { encerra(); render(); return scrollTo({ top: 0 }); }
 });
 function avanca() {
+  if (play.rv) fechaRev(play.i);
   if (play.i + 1 < play.items.length) { play.i++; play.hint = false; salvaProgresso(); telaQuestao(); }
   else finaliza();
   scrollTo({ top: 0 });
@@ -742,6 +885,7 @@ app.addEventListener("input", e => {
 });
 app.addEventListener("change", e => {
   if (e.target.id === "tipo") { filtroTipo = e.target.value; V.erros(); }
+  if (e.target.id === "fzmat") { fz.m = e.target.value; V.erros(); }
   if (e.target.id === "arq") restaurar(e.target.files[0]);
 });
 app.addEventListener("submit", e => {

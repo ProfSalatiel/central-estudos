@@ -1,0 +1,606 @@
+{
+ "criado": "2026-12-25",
+ "questoes": [
+  {
+   "c": 1,
+   "e": "Tempos e movimentos, padronização e pagamento por produção são marcas de Taylor, com ênfase na tarefa.",
+   "h": "A ênfase está na tarefa, na estrutura ou nas pessoas? (NC09-S1)",
+   "o": [
+    "teoria da contingência",
+    "administração científica de Taylor",
+    "teoria clássica de Fayol",
+    "teoria das relações humanas de Mayo",
+    "teoria estruturalista de Etzioni"
+   ],
+   "q": "Um gestor cronometrou cada movimento dos operários, definiu a melhor maneira de executar a tarefa e passou a pagar por peça produzida. A prática se inspira na:",
+   "s": "NC09-S1",
+   "t": "Teorias: ênfase"
+  },
+  {
+   "c": 1,
+   "e": "Weber descreve um tipo ideal racional, com regras e impessoalidade. Lentidão e papelada são disfunções, e a confusão patrimonial é do patrimonialismo.",
+   "h": "Separe o modelo ideal das suas disfunções (NC09-S1).",
+   "o": [
+    "confusão entre o patrimônio público e o do governante",
+    "impessoalidade, normas escritas e autoridade racional-legal",
+    "ausência de hierarquia e decisão por consenso do grupo",
+    "autoridade baseada no carisma e na devoção ao líder",
+    "excesso de papel e lentidão, considerados o seu objetivo"
+   ],
+   "q": "No modelo de Max Weber, a burocracia caracteriza-se por:",
+   "s": "NC09-S1",
+   "t": "Burocracia de Weber"
+  },
+  {
+   "c": 4,
+   "e": "A teoria contingencial rejeita o modelo único e liga a estrutura às condições do ambiente e da tecnologia.",
+   "h": "Palavra-chave: depende (NC09-S1).",
+   "o": [
+    "burocrática",
+    "da administração científica",
+    "clássica",
+    "das relações humanas",
+    "contingencial"
+   ],
+   "q": "\"Não existe uma única maneira melhor de organizar: a estrutura adequada depende do ambiente e da tecnologia.\" A afirmação expressa a teoria:",
+   "s": "NC09-S1",
+   "t": "Contingência"
+  },
+  {
+   "c": 2,
+   "e": "O tático é departamental e de médio prazo. O estratégico abrange toda a organização, e o operacional detalha as tarefas.",
+   "h": "Fica entre a direção e a execução da tarefa (NC09-S2).",
+   "o": [
+    "operacional",
+    "situacional",
+    "tático",
+    "normativo",
+    "estratégico"
+   ],
+   "q": "O plano elaborado pela gerência de um departamento, de médio prazo, que traduz a estratégia da organização para aquela área, é o planejamento:",
+   "s": "NC09-S2",
+   "t": "Níveis de planejamento"
+  },
+  {
+   "c": 3,
+   "e": "É fator externo e desfavorável: ameaça. Fraqueza seria um ponto negativo interno.",
+   "h": "A agência controla esse fator? (NC09-S2)",
+   "o": [
+    "meta",
+    "força",
+    "oportunidade",
+    "ameaça",
+    "fraqueza"
+   ],
+   "q": "A direção de uma agência apontou, na análise SWOT, um corte de verbas decidido pelo Congresso Nacional. Esse item deve ser classificado como:",
+   "s": "NC09-S2",
+   "t": "SWOT"
+  },
+  {
+   "c": 3,
+   "e": "PESTEL trata só do macroambiente. As quatro perspectivas são do BSC, e forças e fraquezas são da SWOT.",
+   "h": "Cada letra é uma lente sobre o ambiente (NC09-S2).",
+   "o": [
+    "de risco, pela combinação de probabilidade e impacto",
+    "internos e externos, em um quadro de forças e fraquezas",
+    "internos, nas áreas de pessoal, estoque, tecnologia, equipamentos e logística",
+    "externos, nas dimensões política, econômica, social, tecnológica, ecológica e legal",
+    "de desempenho, em quatro perspectivas ligadas por causa e efeito"
+   ],
+   "q": "A análise PESTEL examina os fatores:",
+   "s": "NC09-S2",
+   "t": "PESTEL"
+  },
+  {
+   "c": 0,
+   "e": "As quatro perspectivas são financeira, dos clientes, dos processos internos e do aprendizado e crescimento.",
+   "h": "Kaplan e Norton propuseram quatro (NC09-S2).",
+   "o": [
+    "financeira, clientes, processos internos e aprendizado e crescimento",
+    "clientes, concorrentes, produtos e preços",
+    "estratégica, tática, operacional e de controle",
+    "financeira, fornecedores, concorrentes e governo",
+    "política, econômica, social e tecnológica"
+   ],
+   "q": "São perspectivas clássicas do Balanced Scorecard:",
+   "s": "NC09-S2",
+   "t": "BSC"
+  },
+  {
+   "c": 4,
+   "e": "Resultado-chave é mensurável. O objetivo é qualitativo, como \"atender o cidadão com rapidez\".",
+   "h": "Tem número e prazo ou é uma frase inspiradora? (NC09-S2)",
+   "o": [
+    "missão",
+    "objetivo",
+    "perspectiva",
+    "valor organizacional",
+    "resultado-chave"
+   ],
+   "q": "No método OKR, \"reduzir o tempo médio de análise dos pedidos de 40 para 15 dias até março\" é exemplo de:",
+   "s": "NC09-S2",
+   "t": "OKR"
+  },
+  {
+   "c": 4,
+   "e": "Salário é fator higiênico: a falta causa insatisfação, mas a presença não motiva. Valência e instrumentalidade são de Vroom.",
+   "h": "O salário está em qual dos dois grupos? (NC09-S3)",
+   "o": [
+    "satisfazer a necessidade de autorrealização",
+    "transformar o empregado da Teoria X em Teoria Y",
+    "gerar motivação, por ser um fator motivacional",
+    "aumentar a instrumentalidade e a valência",
+    "evitar a insatisfação, sem gerar motivação duradoura"
+   ],
+   "q": "Segundo a teoria dos dois fatores de Herzberg, um aumento de salário tende a:",
+   "s": "NC09-S3",
+   "t": "Herzberg"
+  },
+  {
+   "c": 3,
+   "e": "Na teoria de Vroom, a motivação é o produto de expectativa, instrumentalidade e valência. Se um for zero, o resultado é zero.",
+   "h": "Os três fatores se multiplicam (NC09-S3).",
+   "o": [
+    "média, porque dois dos três fatores são altos",
+    "alta, porque a instrumentalidade é alta",
+    "nula, porque a necessidade é de segurança",
+    "nula, porque a valência é zero",
+    "alta, porque a expectativa é alta"
+   ],
+   "q": "Uma servidora acredita que consegue cumprir a meta e sabe que será premiada, mas o prêmio não tem nenhum valor para ela. Pela teoria da expectativa de Vroom, a motivação será:",
+   "s": "NC09-S3",
+   "t": "Vroom"
+  },
+  {
+   "c": 4,
+   "e": "Com maturidade alta, o líder delega. Determinar é para a equipe de baixa maturidade.",
+   "h": "Quanto mais madura a equipe, menos direção ela precisa (NC09-S3).",
+   "o": [
+    "persuadir",
+    "determinar",
+    "compartilhar",
+    "punir",
+    "delegar"
+   ],
+   "q": "No modelo de Hersey e Blanchard, diante de uma equipe com alta competência e alta disposição, o estilo mais adequado é:",
+   "s": "NC09-S3",
+   "t": "Liderança situacional"
+  },
+  {
+   "c": 3,
+   "e": "A estrutura matricial combina a funcional com a de projetos e gera dupla subordinação.",
+   "h": "Ela contraria a unidade de comando (NC09-S3).",
+   "o": [
+    "em rede",
+    "funcional",
+    "linear",
+    "matricial",
+    "divisional"
+   ],
+   "q": "A estrutura em que o empregado responde, ao mesmo tempo, ao chefe do departamento e ao gerente do projeto é a:",
+   "s": "NC09-S3",
+   "t": "Estrutura matricial"
+  },
+  {
+   "c": 0,
+   "e": "Gastar menos é eficiência; cumprir a meta é eficácia; mudar a realidade é efetividade, que não ocorreu.",
+   "h": "Meio, meta e efeito, nessa ordem (NC09-S4).",
+   "o": [
+    "eficiente e eficaz, mas não efetiva",
+    "eficaz e efetiva, mas não eficiente",
+    "efetiva, mas não eficiente nem eficaz",
+    "eficiente e efetiva, mas não eficaz",
+    "eficiente, mas não eficaz nem efetiva"
+   ],
+   "q": "Um município gastou menos do que o previsto e vacinou todas as crianças da meta, mas a doença continuou aumentando. A campanha foi:",
+   "s": "NC09-S4",
+   "t": "Eficiência, eficácia e efetividade"
+  },
+  {
+   "c": 2,
+   "e": "A entrega do bem é produto. A mudança no público atendido é resultado.",
+   "h": "Um é a entrega; o outro é a mudança no público (NC09-S4).",
+   "o": [
+    "resultado e impacto",
+    "insumo e produto",
+    "produto e resultado",
+    "processo e insumo",
+    "resultado e produto"
+   ],
+   "q": "Em um programa de inclusão digital, \"número de tablets entregues\" e \"melhora no desempenho em leitura dos alunos\" são, respectivamente, indicadores de:",
+   "s": "NC09-S4",
+   "t": "Indicadores na cadeia de valor"
+  },
+  {
+   "c": 4,
+   "e": "BPMN é a notação. BPM é a disciplina de gestão de processos.",
+   "h": "Uma letra separa a gestão do desenho (NC09-S5).",
+   "o": [
+    "BPM",
+    "PDCA",
+    "DMAIC",
+    "EAP",
+    "BPMN"
+   ],
+   "q": "A notação gráfica padronizada para desenhar processos, com eventos, atividades e pontos de decisão, é denominada:",
+   "s": "NC09-S5",
+   "t": "BPM e BPMN"
+  },
+  {
+   "c": 1,
+   "e": "O losango é o gateway. Evento é círculo, atividade é retângulo arredondado e participante é piscina.",
+   "h": "Pense no ponto em que se decide por onde seguir (NC09-S5).",
+   "o": [
+    "uma tarefa executada por uma pessoa",
+    "um gateway, que controla a divisão ou a junção de caminhos",
+    "um participante externo ao processo",
+    "um evento de início, que dispara o processo",
+    "um fluxo de mensagem entre participantes"
+   ],
+   "q": "Em um diagrama BPMN, o losango representa:",
+   "s": "NC09-S5",
+   "t": "Símbolos da BPMN"
+  },
+  {
+   "c": 3,
+   "e": "Lean busca eliminar desperdício. Reduzir a variação com estatística é o foco do Six Sigma.",
+   "h": "A palavra central é desperdício (NC09-S5).",
+   "o": [
+    "aumentar o número de conferências e assinaturas em cada etapa",
+    "manter estoques altos para evitar falta de material",
+    "substituir todos os servidores por sistemas automatizados",
+    "eliminar atividades que consomem recursos e não geram valor ao usuário",
+    "reduzir a variação por meio de análise estatística dos defeitos"
+   ],
+   "q": "O pensamento Lean, aplicado ao serviço público, tem como foco principal:",
+   "s": "NC09-S5",
+   "t": "Lean"
+  },
+  {
+   "c": 2,
+   "e": "O RPA imita ações repetitivas em sistemas. Não é robô físico e não serve para julgamento, negociação nem estratégia.",
+   "h": "RPA é software para tarefa repetitiva e com regra clara (NC09-S5).",
+   "o": [
+    "negociar acordo com representantes de sindicatos",
+    "transportar caixas em um depósito, com braço mecânico",
+    "copiar dados padronizados de uma planilha para um sistema, em grande volume",
+    "formular a estratégia de longo prazo do órgão",
+    "julgar recursos administrativos com argumentos jurídicos inéditos"
+   ],
+   "q": "É mais adequada à automação robótica de processos (RPA) a atividade de:",
+   "s": "NC09-S5",
+   "t": "RPA"
+  },
+  {
+   "c": 0,
+   "e": "Reengenharia é o redesenho radical. A melhoria contínua, ou kaizen, avança em pequenos passos.",
+   "h": "Compare o ajuste aos poucos com o recomeço (NC09-S5).",
+   "o": [
+    "reengenharia",
+    "análise de Pareto",
+    "curva ABC",
+    "padronização",
+    "melhoria contínua"
+   ],
+   "q": "Um órgão abandonou o processo atual e o redesenhou do zero, de forma radical. A abordagem adotada foi a:",
+   "s": "NC09-S5",
+   "t": "Reengenharia"
+  },
+  {
+   "c": 3,
+   "e": "Projeto é esforço temporário para um resultado exclusivo. O processo é contínuo e repetido.",
+   "h": "Tem começo e fim? (NC09-S6)",
+   "o": [
+    "só existe em organizações privadas",
+    "é contínuo e gera resultados padronizados",
+    "dispensa planejamento, por ser inovador",
+    "é temporário e gera um resultado único",
+    "não tem restrição de custo nem de prazo"
+   ],
+   "q": "Diferentemente do processo, o projeto:",
+   "s": "NC09-S6",
+   "t": "Projeto e processo"
+  },
+  {
+   "c": 0,
+   "e": "O caminho crítico é a sequência mais longa e define a duração mínima do projeto. As entregas em níveis formam a EAP.",
+   "h": "Atraso nele atrasa tudo (NC09-S6).",
+   "o": [
+    "à sequência mais longa de atividades, que determina o menor prazo do projeto",
+    "ao conjunto de atividades mais caras, que definem o orçamento",
+    "à sequência mais curta de atividades, que permite folga no prazo",
+    "às entregas do projeto, organizadas em níveis hierárquicos",
+    "às atividades com maior risco ambiental, que exigem licença"
+   ],
+   "q": "Em um cronograma, o caminho crítico corresponde:",
+   "s": "NC09-S6",
+   "t": "Caminho crítico"
+  },
+  {
+   "c": 3,
+   "e": "Portfólio liga tudo à estratégia. Programa reúne projetos relacionados entre si.",
+   "h": "É o nível mais amplo (NC09-S6).",
+   "o": [
+    "subprojeto",
+    "programa",
+    "backlog do produto",
+    "portfólio",
+    "termo de abertura"
+   ],
+   "q": "O conjunto de projetos, programas e outros trabalhos agrupados para alcançar os objetivos estratégicos da organização é o:",
+   "s": "NC09-S6",
+   "t": "Portfólio"
+  },
+  {
+   "c": 1,
+   "e": "Residual é o que sobra após os controles. Inerente é o nível antes de qualquer resposta.",
+   "h": "É antes ou depois do controle? (NC09-S7)",
+   "o": [
+    "inerente",
+    "residual",
+    "estratégico",
+    "aceitável",
+    "operacional"
+   ],
+   "q": "Depois de instalar um controle, o gestor recalculou o nível de risco que ainda permanecia. O risco apurado nesse momento é o:",
+   "s": "NC09-S7",
+   "t": "Risco inerente e residual"
+  },
+  {
+   "c": 0,
+   "e": "O controle detectivo identifica a falha já ocorrida. O preventivo evita, e o corretivo repara.",
+   "h": "Ela impede, descobre ou conserta o erro? (NC09-S7)",
+   "o": [
+    "detectivo",
+    "compensatório",
+    "corretivo",
+    "preventivo",
+    "diretivo"
+   ],
+   "q": "A conciliação bancária feita no fim do mês, para descobrir lançamentos indevidos, é um controle:",
+   "s": "NC09-S7",
+   "t": "Tipos de controle"
+  },
+  {
+   "c": 4,
+   "e": "O seguro transfere parte do impacto. O risco não some, e evitar seria desistir da atividade.",
+   "h": "Outra parte passa a suportar o prejuízo financeiro (NC09-S7).",
+   "o": [
+    "explorar",
+    "eliminar",
+    "evitar",
+    "aceitar",
+    "compartilhar ou transferir"
+   ],
+   "q": "Contratar um seguro contra incêndio para o prédio do órgão é uma resposta ao risco do tipo:",
+   "s": "NC09-S7",
+   "t": "Resposta ao risco"
+  },
+  {
+   "c": 0,
+   "e": "O modelo gerencial desloca o controle do procedimento para o resultado, medido depois.",
+   "h": "O burocrático controla os processos, antes (NC09-S8).",
+   "o": [
+    "gerencial",
+    "burocrático",
+    "oligárquico",
+    "patrimonialista",
+    "absolutista"
+   ],
+   "q": "O controle voltado aos resultados, exercido a posteriori, com foco no cidadão, caracteriza o modelo:",
+   "s": "NC09-S8",
+   "t": "Modelos de administração"
+  },
+  {
+   "c": 4,
+   "e": "O DL 200/1967 antecipou ideias gerenciais. O DASP é marco burocrático, e o Plano de 1995, gerencial, que manteve o mérito e o concurso.",
+   "h": "Relacione cada marco ao seu modelo (NC09-S8).",
+   "o": [
+    "O DASP, criado em 1938, implantou o modelo gerencial no país.",
+    "O modelo patrimonialista surgiu como reação à burocracia de Vargas.",
+    "O Plano Diretor de 1995 marcou o início do modelo burocrático.",
+    "O modelo gerencial eliminou o concurso público e a carreira.",
+    "O Decreto-Lei nº 200/1967 é apontado como primeira tentativa de administração gerencial."
+   ],
+   "q": "Sobre a evolução da administração pública brasileira, assinale a afirmativa correta.",
+   "s": "NC09-S8",
+   "t": "Evolução no Brasil"
+  },
+  {
+   "c": 2,
+   "e": "O consumerismo foca o cliente e a qualidade. O gerencialismo puro foca eficiência e o contribuinte, e a fase seguinte, o cidadão e a equidade.",
+   "h": "Contribuinte, cliente e cidadão: qual fase usa \"cliente\"? (NC09-S8)",
+   "o": [
+    "serviço público orientado à equidade",
+    "gerencialismo puro",
+    "consumerismo",
+    "patrimonialismo",
+    "corporativismo"
+   ],
+   "q": "Na evolução da Nova Gestão Pública, a fase que passa a tratar o usuário como cliente, com foco na qualidade do serviço, é o:",
+   "s": "NC09-S8",
+   "t": "Nova Gestão Pública"
+  },
+  {
+   "c": 2,
+   "e": "O art. 2º, I, fala em liderança, estratégia e controle, para avaliar, direcionar e monitorar a gestão.",
+   "h": "São três mecanismos e três verbos; não troque (NC09-S9).",
+   "o": [
+    "avaliação, punição e correção",
+    "organização, direção e coordenação",
+    "liderança, estratégia e controle",
+    "transparência, eficiência e legalidade",
+    "planejamento, execução e controle"
+   ],
+   "q": "Nos termos do Decreto nº 9.203/2017, a governança pública compreende mecanismos de:",
+   "s": "NC09-S9",
+   "t": "Mecanismos de governança"
+  },
+  {
+   "c": 1,
+   "e": "A lista traz capacidade de resposta, integridade, confiabilidade, melhoria regulatória, prestação de contas e responsabilidade, e transparência. Eficiência não aparece.",
+   "h": "São seis, no art. 3º (NC09-S9).",
+   "o": [
+    "capacidade de resposta",
+    "eficiência",
+    "melhoria regulatória",
+    "integridade",
+    "confiabilidade"
+   ],
+   "q": "NÃO é princípio da governança pública listado no Decreto nº 9.203/2017:",
+   "s": "NC09-S9",
+   "t": "Princípios da governança"
+  },
+  {
+   "c": 3,
+   "e": "Na horizontal, órgãos do Estado se controlam. A vertical é a do voto, e a societal, a da sociedade organizada.",
+   "h": "É um órgão controlando outro (NC09-S9).",
+   "o": [
+    "diagonal",
+    "informal",
+    "societal",
+    "horizontal",
+    "vertical"
+   ],
+   "q": "A fiscalização do Poder Executivo pelo Tribunal de Contas da União é exemplo de accountability:",
+   "s": "NC09-S9",
+   "t": "Accountability"
+  },
+  {
+   "c": 3,
+   "e": "Os demais entes federados só se submetem à lei se a adotarem por ato próprio.",
+   "h": "Veja o art. 2º, III (NC09-S10).",
+   "o": [
+    "automaticamente, desde a publicação, como a qualquer ente",
+    "somente se tiver mais de 20 mil habitantes",
+    "somente nas áreas de saúde e educação",
+    "somente se ele adotar os comandos da lei por ato normativo próprio",
+    "em nenhuma hipótese, por ser lei exclusivamente federal"
+   ],
+   "q": "A Lei nº 14.129/2021 (Governo Digital) aplica-se a um Município:",
+   "s": "NC09-S10",
+   "t": "Governo digital: alcance"
+  },
+  {
+   "c": 4,
+   "e": "A lei mantém o atendimento presencial, garante acesso gratuito às plataformas e veda exigir prova de fato já comprovado.",
+   "h": "O digital soma ou substitui? (NC09-S10)",
+   "o": [
+    "exige que o cidadão comprove de novo o que o governo já sabe",
+    "depende de pagamento de taxa pelo uso da plataforma",
+    "substitui o atendimento presencial em até dois anos",
+    "só pode ocorrer por meio de aplicativo de celular",
+    "não elimina o atendimento presencial ao cidadão"
+   ],
+   "q": "Conforme a Lei nº 14.129/2021, a oferta de serviços digitais:",
+   "s": "NC09-S10",
+   "t": "Atendimento presencial"
+  },
+  {
+   "c": 1,
+   "e": "O art. 5º recomenda voz ativa, frases curtas, uma ideia por parágrafo, nome completo antes da sigla e o mais importante primeiro.",
+   "h": "Pense em como se ensina clareza na redação (NC09-S10).",
+   "o": [
+    "reunir várias ideias em um mesmo parágrafo",
+    "dar preferência à voz ativa e às frases curtas",
+    "preferir termos estrangeiros já usados na área técnica",
+    "usar primeiro a sigla e depois, se couber, o nome completo",
+    "deixar a informação mais importante para o final do texto"
+   ],
+   "q": "De acordo com a Lei nº 15.263/2025, é técnica de linguagem simples:",
+   "s": "NC09-S10",
+   "t": "Linguagem simples"
+  },
+  {
+   "c": 0,
+   "e": "Entrar na agenda é receber atenção do governo. A formulação e a decisão vêm depois.",
+   "h": "O tema entrou na lista de prioridades (NC09-S11).",
+   "o": [
+    "formação da agenda",
+    "implementação",
+    "tomada de decisão",
+    "avaliação",
+    "formulação de alternativas"
+   ],
+   "q": "Um problema antigo de um bairro ganhou destaque e passou a receber a atenção do governo, que ainda não estudou soluções. No ciclo de políticas públicas, essa fase é a:",
+   "s": "NC09-S11",
+   "t": "Ciclo de políticas"
+  },
+  {
+   "c": 4,
+   "e": "Lipsky mostrou o poder de decisão do burocrata de nível de rua, ponto central da visão de baixo para cima.",
+   "h": "É o olhar de quem está na ponta (NC09-S11).",
+   "o": [
+    "ao modelo racional, com a escolha da melhor entre todas as opções",
+    "à política constitutiva, que define as regras do jogo",
+    "à implementação de cima para baixo, com a separação entre política e administração",
+    "à avaliação ex ante, feita antes da decisão",
+    "à implementação de baixo para cima, com a burocracia de nível de rua"
+   ],
+   "q": "A ideia de que professores, policiais e atendentes adaptam a política pública ao aplicá-la no dia a dia está associada:",
+   "s": "NC09-S11",
+   "t": "Burocracia de nível de rua"
+  },
+  {
+   "c": 1,
+   "e": "Alterar a repartição da renda é função distributiva. A alocativa oferece bens, e a estabilizadora cuida de preços e emprego.",
+   "h": "A ação mexe na renda, nos bens ou no nível de preços? (NC09-S12)",
+   "o": [
+    "estabilizadora",
+    "distributiva",
+    "monetária",
+    "regulatória",
+    "alocativa"
+   ],
+   "q": "Ao cobrar imposto de renda progressivo e pagar benefício a famílias pobres, o governo exerce, principalmente, a função:",
+   "s": "NC09-S12",
+   "t": "Funções do governo"
+  },
+  {
+   "c": 0,
+   "e": "Bem público puro é não rival e não excludente, como a defesa nacional. Ser gratuito ou estatal não basta.",
+   "h": "O conceito não depende de quem oferece (NC09-S12).",
+   "o": [
+    "não rival e não excludente",
+    "rival e excludente",
+    "rival e não excludente",
+    "não rival e excludente",
+    "gratuito e oferecido pelo Estado"
+   ],
+   "q": "Um bem é público, no sentido econômico, quando o seu consumo é:",
+   "s": "NC09-S12",
+   "t": "Bem público"
+  },
+  {
+   "c": 1,
+   "e": "A ARO é extraorçamentária, conforme o art. 3º, parágrafo único, da Lei 4.320. As outras opções são receitas orçamentárias.",
+   "h": "Uma expressão muda a classificação do empréstimo (NC09-S13).",
+   "o": [
+    "a receita de aluguel de prédio público",
+    "a operação de crédito por antecipação da receita",
+    "a amortização de empréstimo concedido",
+    "a operação de crédito de longo prazo",
+    "a alienação de imóvel público"
+   ],
+   "q": "É ingresso extraorçamentário:",
+   "s": "NC09-S13",
+   "t": "Ingresso extraorçamentário"
+  },
+  {
+   "c": 2,
+   "e": "Serviços é corrente; alienação de bens é de capital. Nas outras opções, a ordem está invertida.",
+   "h": "Use os macetes das duas listas (NC09-S13).",
+   "o": [
+    "alienação de bens e receita patrimonial",
+    "amortização de empréstimos e receita industrial",
+    "receita de serviços e alienação de bens",
+    "transferência de capital e receita de contribuições",
+    "operação de crédito e receita tributária"
+   ],
+   "q": "São, respectivamente, receita corrente e receita de capital:",
+   "s": "NC09-S13",
+   "t": "Categorias da receita"
+  }
+ ],
+ "titulo": "Administração Geral, Administração Pública e Finanças Públicas"
+}

@@ -1,0 +1,1139 @@
+[
+ {
+  "id": "MG01",
+  "cartoes": [
+   {
+    "e": "Art. 2º. É uniformizada e armada conforme previsto em lei. A banca troca por \"militar\".",
+    "id": "MG01-01",
+    "q": "A guarda municipal é instituição de que caráter?",
+    "r": "Civil",
+    "s": "MG01-S1",
+    "t": "Natureza"
+   },
+   {
+    "e": "Art. 1º da lei, que traz as normas gerais para as guardas de todo o país.",
+    "id": "MG01-02",
+    "q": "Que dispositivo da Constituição a Lei 13.022 disciplina?",
+    "r": "Art. 144, § 8º",
+    "s": "MG01-S1",
+    "t": "Base constitucional"
+   },
+   {
+    "e": "Art. 3º. São princípios mínimos, e a palavra da lei é \"progressivo\".",
+    "id": "MG01-03",
+    "q": "Quais são os 5 princípios mínimos da guarda?",
+    "r": "1. Direitos humanos, cidadania e liberdades públicas\n2. Preservação da vida\n3. Patrulhamento preventivo\n4. Evolução social da comunidade\n5. Uso progressivo da força",
+    "s": "MG01-S1",
+    "t": "Princípios"
+   },
+   {
+    "e": "Art. 4º, parágrafo único. A banca costuma tirar um deles.",
+    "id": "MG01-04",
+    "q": "Quais tipos de bens municipais a guarda protege?",
+    "r": "Os três: uso comum, uso especial e dominiais",
+    "s": "MG01-S2",
+    "t": "Competência geral"
+   },
+   {
+    "e": "Art. 5º, XIV. Ela também preserva o local do crime, quando possível. Investigar e lavrar o auto não são tarefas dela.",
+    "id": "MG01-05",
+    "q": "No flagrante, para quem a guarda encaminha o autor?",
+    "r": "Para o delegado de polícia",
+    "s": "MG01-S2",
+    "t": "Flagrante"
+   },
+   {
+    "e": "Art. 5º, VI. Fora disso, ela exerce as competências de trânsito que lhe forem conferidas.",
+    "id": "MG01-06",
+    "q": "O que permite à guarda atuar no trânsito de forma concorrente?",
+    "r": "Convênio com órgão de trânsito estadual ou municipal",
+    "s": "MG01-S2",
+    "t": "Trânsito"
+   },
+   {
+    "e": "Art. 5º, XVII: auxiliar na segurança de grandes eventos e na proteção de autoridades. O verbo da lei é \"auxiliar\".",
+    "id": "MG01-07",
+    "q": "Em grandes eventos e na proteção de autoridades, qual é o papel da guarda?",
+    "r": "Auxiliar",
+    "s": "MG01-S2",
+    "t": "Eventos e autoridades"
+   },
+   {
+    "e": "Art. 6º: o Município \"pode criar, por lei\". Depois de criada, a guarda se subordina ao prefeito.",
+    "id": "MG01-08",
+    "q": "O Município é obrigado a ter guarda? E por qual instrumento ela é criada?",
+    "r": "Não é obrigado. Ela é criada por lei",
+    "s": "MG01-S3",
+    "t": "Criação"
+   },
+   {
+    "e": "Art. 7º. É teto, não mínimo. Nas faixas de 0,3% e 0,2%, o número não pode ficar abaixo do que daria a faixa anterior.",
+    "id": "MG01-09",
+    "q": "Qual é o efetivo máximo da guarda em cada faixa de população?",
+    "r": "Até 50 mil: 0,4%\nMais de 50 mil e menos de 500 mil: 0,3%\nMais de 500 mil: 0,2%",
+    "s": "MG01-S3",
+    "t": "Efetivo"
+   },
+   {
+    "e": "Art. 8º. Limítrofe é o que faz divisa.",
+    "id": "MG01-10",
+    "q": "Quais Municípios podem compartilhar a guarda, e por meio de quê?",
+    "r": "Os limítrofes, por consórcio público",
+    "s": "MG01-S3",
+    "t": "Uso compartilhado"
+   },
+   {
+    "e": "Art. 10, IV e V. A lei municipal pode acrescentar outros requisitos.",
+    "id": "MG01-11",
+    "q": "Quais são a escolaridade e a idade mínimas para entrar na guarda?",
+    "r": "Nível médio completo e 18 anos",
+    "s": "MG01-S4",
+    "t": "Investidura"
+   },
+   {
+    "e": "Art. 10, VI. A banca costuma esquecer a psicológica.",
+    "id": "MG01-12",
+    "q": "Quais são as três aptidões exigidas para entrar na guarda?",
+    "r": "Física, mental e psicológica",
+    "s": "MG01-S4",
+    "t": "Investidura"
+   },
+   {
+    "e": "Art. 11: o exercício do cargo requer capacitação específica. Art. 12: criar órgão próprio de formação é facultativo.",
+    "id": "MG01-13",
+    "q": "O que é obrigatório: o curso de formação ou o órgão próprio de formação?",
+    "r": "O curso",
+    "s": "MG01-S4",
+    "t": "Capacitação"
+   },
+   {
+    "e": "Art. 13, I. Basta uma das duas situações. É o controle interno.",
+    "id": "MG01-14",
+    "q": "Quando a corregedoria é obrigatória?",
+    "r": "Com mais de 50 servidores ou quando a guarda usa arma de fogo",
+    "s": "MG01-S5",
+    "t": "Corregedoria"
+   },
+   {
+    "e": "Art. 13, II. É o controle externo, independente da direção da guarda.",
+    "id": "MG01-15",
+    "q": "Quando a ouvidoria é obrigatória?",
+    "r": "Sempre, com qualquer número de servidores",
+    "s": "MG01-S5",
+    "t": "Ouvidoria"
+   },
+   {
+    "e": "Art. 13, § 2º. O motivo tem de ser relevante, específico e previsto em lei municipal.",
+    "id": "MG01-16",
+    "q": "Quem decide a perda do mandato do corregedor e do ouvidor?",
+    "r": "A Câmara Municipal, por maioria absoluta",
+    "s": "MG01-S5",
+    "t": "Mandato"
+   },
+   {
+    "e": "Art. 15, § 1º. A exceção vale só para a direção. Os outros cargos em comissão são de membros efetivos da carreira.",
+    "id": "MG01-17",
+    "q": "Até quando alguém de fora do quadro pode dirigir a guarda?",
+    "r": "Nos primeiros 4 anos de funcionamento",
+    "s": "MG01-S6",
+    "t": "Direção"
+   },
+   {
+    "e": "Art. 16, parágrafo único. O dirigente é o da própria guarda.",
+    "id": "MG01-18",
+    "q": "Quais são os três motivos que suspendem o porte de arma do guarda?",
+    "r": "Restrição médica, decisão judicial ou justificativa do dirigente",
+    "s": "MG01-S6",
+    "t": "Porte de arma"
+   },
+   {
+    "e": "Art. 15, § 2º. A lei federal manda ter o percentual, mas não diz o número.",
+    "id": "MG01-19",
+    "q": "Quem define o percentual mínimo de mulheres na carreira?",
+    "r": "A lei municipal",
+    "s": "MG01-S6",
+    "t": "Cota feminina"
+   },
+   {
+    "e": "Arts. 17 e 21. A cor é \"preferencialmente\" azul-marinho, não obrigatoriamente.",
+    "id": "MG01-20",
+    "q": "Qual é o número de telefone da guarda e a cor preferencial do uniforme?",
+    "r": "153 e azul-marinho",
+    "s": "MG01-S6",
+    "t": "Telefone e uniforme"
+   }
+  ],
+  "conferido": "2026-12-25",
+  "criado": "2026-12-25",
+  "titulo": "Estatuto Geral das Guardas Municipais"
+ },
+ {
+  "id": "MG02",
+  "cartoes": [
+   {
+    "e": "Arts. 17 e 19. Os dois são improrrogáveis. Na Lei 8.112, o exercício é em 15 dias.",
+    "id": "MG02-01",
+    "q": "Quais são os prazos da posse e do exercício, e de quando contam?",
+    "r": "Posse: 30 dias da publicação do ato\nExercício: 3 dias da posse",
+    "s": "MG02-S2",
+    "t": "Posse e exercício"
+   },
+   {
+    "e": "Art. 23, §§ 1º e 2º. O estágio dura 3 anos.",
+    "id": "MG02-02",
+    "q": "No estágio, de quanto em quanto tempo o chefe avalia, e quando manda o relatório final?",
+    "r": "Avaliação: a cada 90 dias\nRelatório final: 60 dias antes do fim",
+    "s": "MG02-S2",
+    "t": "Estágio probatório"
+   },
+   {
+    "e": "Art. 31. Vale para decisão administrativa ou judicial, com ressarcimento de todas as vantagens. Reversão é a volta do aposentado por invalidez.",
+    "id": "MG02-03",
+    "q": "A demissão do servidor estável foi invalidada. Como se chama a volta dele ao cargo?",
+    "r": "Reintegração",
+    "s": "MG02-S2",
+    "t": "Reintegração"
+   },
+   {
+    "e": "Art. 32. O servidor estável volta ao cargo anterior. Se o demitido voltou, quem estava na vaga dele é reconduzido.",
+    "id": "MG02-04",
+    "q": "Quais são os dois casos de recondução?",
+    "r": "1. Reprovação no estágio de outro cargo\n2. Reintegração de quem ocupava o cargo antes",
+    "s": "MG02-S2",
+    "t": "Recondução"
+   },
+   {
+    "e": "Arts. 42 e 43. Na Lei 8.112, a jornada é de no máximo 40 horas.",
+    "id": "MG02-05",
+    "q": "Quais são a jornada semanal e o acréscimo do trabalho noturno?",
+    "r": "Jornada: 44 horas\nNoturno: mais 25%, das 22h às 6h",
+    "s": "MG02-S3",
+    "t": "Jornada"
+   },
+   {
+    "e": "Art. 57. Vencimento é o valor fixado em lei pelo exercício do cargo. Remuneração é o vencimento mais as vantagens.",
+    "id": "MG02-06",
+    "q": "Quem recebe provento?",
+    "r": "O aposentado e o servidor em disponibilidade",
+    "s": "MG02-S4",
+    "t": "Provento"
+   },
+   {
+    "e": "Arts. 86 e 87. Não se acumulam: o servidor escolhe um. A base é o valor de referência inicial da tabela geral.",
+    "id": "MG02-07",
+    "q": "Quais são os percentuais de insalubridade e de periculosidade?",
+    "r": "Insalubridade: 20%\nPericulosidade: 30%",
+    "s": "MG02-S4",
+    "t": "Adicionais"
+   },
+   {
+    "e": "Arts. 100 e 101. A suspensão conta se ocorrer no período aquisitivo. A advertência não está na lista.",
+    "id": "MG02-08",
+    "q": "Quanto dura a licença-prêmio, e que penalidade a impede?",
+    "r": "6 meses a cada 10 anos\nA suspensão impede",
+    "s": "MG02-S5",
+    "t": "Licença-prêmio"
+   },
+   {
+    "e": "Art. 95, § 2º. Depois disso, continua sem remuneração. Na Lei 8.112, a parte remunerada vai até 60 dias.",
+    "id": "MG02-09",
+    "q": "Até quando a licença por doença na família é remunerada?",
+    "r": "Até 90 dias",
+    "s": "MG02-S5",
+    "t": "Doença na família"
+   },
+   {
+    "e": "Art. 109. Os 5 dias valem também para luto por cônjuge, pais, filhos e irmão, entre outros. Na Lei 8.112 são 8 dias.",
+    "id": "MG02-10",
+    "q": "Quantos dias o servidor pode faltar por doação de sangue, alistamento eleitoral e casamento?",
+    "r": "Sangue: 1 dia\nAlistamento: até 2 dias\nCasamento: até 5 dias",
+    "s": "MG02-S5",
+    "t": "Concessões"
+   },
+   {
+    "e": "Art. 129, I a III, e art. 141, I.",
+    "id": "MG02-11",
+    "q": "Quais são as 3 proibições punidas com advertência por escrito?",
+    "r": "1. Sair no expediente sem autorização\n2. Recusar fé a documento público\n3. Delegar tarefa a pessoa estranha à repartição",
+    "s": "MG02-S6",
+    "t": "Advertência"
+   },
+   {
+    "e": "Art. 129, IV e IX, e art. 141, II. É de até 90 dias. Na Lei 8.112, retirar documento dá advertência.",
+    "id": "MG02-12",
+    "q": "Quais são as 2 proibições punidas com suspensão?",
+    "r": "1. Retirar documento ou objeto da repartição sem autorização por escrito\n2. Vender bens ou serviços dentro da repartição",
+    "s": "MG02-S6",
+    "t": "Suspensão"
+   },
+   {
+    "e": "Art. 129, XVI, e art. 143, XIII. Também dão demissão: aceitar presente em razão do cargo, exercer comércio, usar material da repartição para fim particular e praticar usura.",
+    "id": "MG02-13",
+    "q": "Agir com desídia, sem diligência no trabalho, dá que pena?",
+    "r": "Demissão",
+    "s": "MG02-S6",
+    "t": "Demissão"
+   },
+   {
+    "e": "Art. 142. Na Lei 8.112, o art. 130 só prevê a primeira passagem.",
+    "id": "MG02-14",
+    "q": "Na reincidência, que pena substitui a advertência, e qual substitui a suspensão?",
+    "r": "Advertência vira suspensão\nSuspensão vira demissão",
+    "s": "MG02-S6",
+    "t": "Reincidência"
+   },
+   {
+    "e": "Arts. 146 e 147. A lei diz \"interpoladamente\". Na Lei 8.112, a inassiduidade são 60 dias em 12 meses.",
+    "id": "MG02-15",
+    "q": "Quantas faltas são abandono de cargo, e quantas são inassiduidade habitual?",
+    "r": "Abandono: mais de 30 dias seguidos\nInassiduidade: 20 dias alternados em 6 meses",
+    "s": "MG02-S6",
+    "t": "Abandono e inassiduidade"
+   },
+   {
+    "e": "Art. 149. Na Câmara, na autarquia ou na fundação, quem demite é o Presidente ou o dirigente.",
+    "id": "MG02-16",
+    "q": "Quem aplica a demissão, a suspensão e a advertência?",
+    "r": "Demissão: Prefeito\nSuspensão acima de 30 dias: autoridade logo abaixo dele\nAté 30 dias e advertência: chefe da repartição",
+    "s": "MG02-S6",
+    "t": "Quem aplica a pena"
+   },
+   {
+    "e": "Art. 152. Conta da data em que o ilícito foi praticado. Na Lei 8.112, a advertência prescreve em 180 dias, e o prazo conta de quando o fato ficou conhecido.",
+    "id": "MG02-17",
+    "q": "Em quanto tempo prescreve a ação disciplinar para cada pena?",
+    "r": "Demissão: 5 anos\nSuspensão: 2 anos\nAdvertência: 1 ano",
+    "s": "MG02-S6",
+    "t": "Prescrição"
+   },
+   {
+    "e": "Arts. 155 e 156. Acima disso, o processo disciplinar é obrigatório.",
+    "id": "MG02-18",
+    "q": "Qual é a pena mais grave que a sindicância pode aplicar?",
+    "r": "Suspensão de até 30 dias",
+    "s": "MG02-S7",
+    "t": "Sindicância"
+   },
+   {
+    "e": "Arts. 164, 171 e 177. Na citação por edital, a defesa é em 15 dias (art. 173).",
+    "id": "MG02-19",
+    "q": "Quais são os prazos do inquérito, da defesa e do julgamento no PAD?",
+    "r": "Inquérito: 60 dias, mais 60\nDefesa: 10 dias, ou 20 com dois ou mais indiciados\nJulgamento: 30 dias",
+    "s": "MG02-S7",
+    "t": "Prazos do PAD"
+   },
+   {
+    "e": "Arts. 218 e 220. As duas são remuneradas.",
+    "id": "MG02-20",
+    "q": "Quantos dias dura a licença da gestante, e quantos a da adotante?",
+    "r": "Gestante: 120 dias\nAdotante, criança de até 1 ano: 90 dias\nAdotante, mais de 1 ano: 30 dias",
+    "s": "MG02-S8",
+    "t": "Gestante e adotante"
+   }
+  ],
+  "conferido": "2026-12-25",
+  "criado": "2026-12-25",
+  "titulo": "RJU dos Servidores de Marituba (Lei 036/1998)"
+ },
+ {
+  "id": "MG03",
+  "cartoes": [
+   {
+    "e": "A Lei 414/2017 trocou os números. No PDF original, a lei de criação ainda aparece como 318.",
+    "id": "MG03-01",
+    "q": "Qual lei criou a Guarda, e qual traz o PCCR?",
+    "r": "316/2015: criação\n318/2015: PCCR",
+    "s": "MG03-S1",
+    "t": "Número das leis"
+   },
+   {
+    "e": "As duas mudanças estão no art. 6º da Lei 316 e no art. 18 da Lei 318. A idade mínima continua 18 anos.",
+    "id": "MG03-02",
+    "q": "O que mudou com a Lei 414/2017, além dos números, e com a Lei 704/2023?",
+    "r": "414/2017: idade máxima de 35 para 50 anos\n704/2023: CNH de no mínimo categoria B",
+    "s": "MG03-S1",
+    "t": "Alterações"
+   },
+   {
+    "e": "Art. 3º. Pela Lei 13.022, é ao chefe do Poder Executivo municipal. A sigla da Guarda é Gmari (art. 1º).",
+    "id": "MG03-03",
+    "q": "Pela Lei 316, a quem a Guarda é subordinada?",
+    "r": "À Secretaria Municipal de Segurança Pública e Mobilidade Urbana",
+    "s": "MG03-S2",
+    "t": "Subordinação"
+   },
+   {
+    "e": "Art. 9º da Lei 316.",
+    "id": "MG03-04",
+    "q": "Sem estatuto próprio, quais são as 3 leis que regem a disciplina da Guarda?",
+    "r": "1. Lei 036/1998 (RJU)\n2. Lei 13.022/2014 (Estatuto Geral)\n3. Lei 300/2014 (Reforma Administrativa)",
+    "s": "MG03-S2",
+    "t": "Normas aplicáveis"
+   },
+   {
+    "e": "Art. 5º, §§ 2º e 4º, da Lei 316. Se não houver na Guarda, serve qualquer membro efetivo com nível superior.",
+    "id": "MG03-05",
+    "q": "Quem pode ocupar a Gerência de Corregedoria?",
+    "r": "Bacharel em Direito",
+    "s": "MG03-S2",
+    "t": "Corregedoria"
+   },
+   {
+    "e": "Art. 5º, § 5º, da Lei 316. Na Lei 13.022, são os 4 primeiros anos de funcionamento, e só para a direção.",
+    "id": "MG03-06",
+    "q": "Até quando os cargos em comissão podem ter gente de fora da Guarda?",
+    "r": "Nos 4 primeiros anos da realização do primeiro concurso",
+    "s": "MG03-S2",
+    "t": "Pessoas de fora"
+   },
+   {
+    "e": "Anexo I e art. 10, § 2º. É \"até\", não \"no mínimo\". A Banda de Música pode ter de 30 a 60 guardas (§ 3º).",
+    "id": "MG03-07",
+    "q": "Quantas vagas de guarda a Lei 318 prevê, e que parte vai para mulheres?",
+    "r": "360 vagas\nAté 20% para mulheres",
+    "s": "MG03-S3",
+    "t": "Vagas"
+   },
+   {
+    "e": "Art. 12, § 8º. Vale também para Subinspetor Geral, Chefe de Divisão e Chefe Operacional.",
+    "id": "MG03-08",
+    "q": "A partir de que classe o guarda pode ser Inspetor Geral?",
+    "r": "Classe II",
+    "s": "MG03-S3",
+    "t": "Chefias"
+   },
+   {
+    "e": "Responda pelo artigo que a questão citar. A Lei 316 traz os mesmos números do art. 18.",
+    "id": "MG03-09",
+    "q": "Que alturas mínimas a Lei 318 traz no art. 18 e no art. 20?",
+    "r": "Art. 18: homem 1,60 m e mulher 1,55 m\nArt. 20: homem 1,65 m e mulher 1,60 m",
+    "s": "MG03-S4",
+    "t": "Altura"
+   },
+   {
+    "e": "Art. 20, II a IV. As outras etapas são a prova escrita e o curso de formação.",
+    "id": "MG03-10",
+    "q": "Quais são as 3 etapas do concurso que são somente eliminatórias?",
+    "r": "Exame médico, prova de aptidão física e avaliação psicológica",
+    "s": "MG03-S4",
+    "t": "Etapas do concurso"
+   },
+   {
+    "e": "Art. 22. Devolve tudo, com correção. Também devolve quem desiste do curso ou não toma posse. A Bolsa é de até 100% do vencimento base.",
+    "id": "MG03-11",
+    "q": "Depois da posse, em que caso o guarda devolve a Bolsa Formação?",
+    "r": "Se pedir exoneração ou for demitido em menos de 12 meses",
+    "s": "MG03-S4",
+    "t": "Bolsa Formação"
+   },
+   {
+    "e": "Art. 24, § 2º, da Lei 318. Na Lei 036, é o chefe imediato, a cada 90 dias.",
+    "id": "MG03-12",
+    "q": "No estágio da Guarda, de quanto em quanto tempo é a avaliação, e quem a promove?",
+    "r": "A cada 6 meses, pelo setor de recursos humanos",
+    "s": "MG03-S4",
+    "t": "Estágio probatório"
+   },
+   {
+    "e": "Art. 25, §§ 2º e 3º. A decisão final é do chefe do Poder Executivo.",
+    "id": "MG03-13",
+    "q": "Proposta a exoneração no estágio, qual é o prazo de defesa, e como a Comissão decide?",
+    "r": "15 dias úteis\nMaioria absoluta",
+    "s": "MG03-S4",
+    "t": "Exoneração no estágio"
+   },
+   {
+    "e": "Arts. 29, 37 e 43. São 10 níveis e 5 classes.",
+    "id": "MG03-14",
+    "q": "O que o guarda sobe na progressão, e o que sobe na promoção?",
+    "r": "Progressão: nível, de A a J\nPromoção: classe, de I a V",
+    "s": "MG03-S5",
+    "t": "Progressão e promoção"
+   },
+   {
+    "e": "Arts. 37 e 38. O cálculo é sobre o vencimento inicial da classe.",
+    "id": "MG03-15",
+    "q": "Na progressão, quais são o tempo mínimo, o aumento e o teto?",
+    "r": "3 anos\n3% por nível\nTeto de 30%",
+    "s": "MG03-S5",
+    "t": "Progressão"
+   },
+   {
+    "e": "Arts. 43 e 44. O cálculo é sobre o vencimento inicial da Classe I.",
+    "id": "MG03-16",
+    "q": "Na promoção, quais são o tempo mínimo, o aumento e o teto?",
+    "r": "5 anos\n10% por classe\nTeto de 40%",
+    "s": "MG03-S5",
+    "t": "Promoção"
+   },
+   {
+    "e": "Art. 49. São as cargas horárias mínimas.",
+    "id": "MG03-17",
+    "q": "Quantas horas de curso são exigidas para cada classe, da II à V?",
+    "r": "II: 120 h\nIII: 120 h\nIV: 180 h\nV: 240 h",
+    "s": "MG03-S5",
+    "t": "Curso de cada classe"
+   },
+   {
+    "e": "Arts. 67 e 70. Risco à vida \"deverá ser atribuída\", até 100%. O guarda não recebe insalubridade nem periculosidade do RJU.",
+    "id": "MG03-18",
+    "q": "Que gratificação a lei manda pagar, e qual tem mínimo em vez de máximo?",
+    "r": "Manda pagar: risco à vida\nTem mínimo: serviço operacional especializado, 40%",
+    "s": "MG03-S6",
+    "t": "Gratificações"
+   },
+   {
+    "e": "Arts. 72 e 73. O funeral exige morte no exercício das funções. O deslocamento é de 15 a 30 dias, nas ilhas ou fora da sede.",
+    "id": "MG03-19",
+    "q": "Sobre que valor são calculados os 100% do auxílio-funeral e do auxílio-deslocamento?",
+    "r": "Funeral: última remuneração\nDeslocamento: vencimento inicial da carreira",
+    "s": "MG03-S6",
+    "t": "Auxílios"
+   },
+   {
+    "e": "Art. 74, §§ 6º e 8º. A nota vai de 0 a 100.",
+    "id": "MG03-20",
+    "q": "Qual é o prazo para pedir reconsideração da avaliação, e qual é o do recurso?",
+    "r": "Reconsideração: 10 dias, ao Inspetor Geral\nRecurso: 30 dias, à Secretaria de Administração",
+    "s": "MG03-S7",
+    "t": "Avaliação de desempenho"
+   }
+  ],
+  "conferido": "2026-12-25",
+  "criado": "2026-12-25",
+  "titulo": "Guarda de Marituba (Leis 316 e 318/2015)"
+ },
+ {
+  "id": "MG08",
+  "cartoes": [
+   {
+    "e": "Eles também aparecem com o mouse parado no botão Maximizar.",
+    "id": "MG08-01",
+    "q": "Que atalho abre os layouts de ajuste, os modelos prontos de dividir a tela?",
+    "r": "Win + Z",
+    "s": "MG08-S1",
+    "t": "Windows 11"
+   },
+   {
+    "e": "Win + A abre as configurações rápidas: Wi-Fi, volume e brilho.",
+    "id": "MG08-02",
+    "q": "No Windows 11, o que Win + N e Win + W abrem?",
+    "r": "Win + N: notificações e calendário\nWin + W: Widgets",
+    "s": "MG08-S1",
+    "t": "Windows 11"
+   },
+   {
+    "e": "O primeiro menu que aparece é curto, só com os comandos mais usados.",
+    "id": "MG08-03",
+    "q": "Onde fica o menu completo do botão direito no Windows 11?",
+    "r": "Em Mostrar mais opções",
+    "s": "MG08-S1",
+    "t": "Windows 11"
+   },
+   {
+    "e": "O suporte terminou em 14/10/2025. Ele funciona, mas sem as atualizações comuns de segurança.",
+    "id": "MG08-04",
+    "q": "O Windows 10 parou de funcionar com o fim do suporte?",
+    "r": "Não",
+    "s": "MG08-S1",
+    "t": "Windows 10"
+   },
+   {
+    "e": "Para uma página com orientação diferente, é preciso quebra de seção.",
+    "id": "MG08-05",
+    "q": "No Word, o que fazem Enter, Shift + Enter e Ctrl + Enter?",
+    "r": "Enter: novo parágrafo\nShift + Enter: nova linha, no mesmo parágrafo\nCtrl + Enter: nova página",
+    "s": "MG08-S2",
+    "t": "Quebras"
+   },
+   {
+    "e": "Quando o texto muda, é preciso mandar atualizar o sumário.",
+    "id": "MG08-06",
+    "q": "De onde o Word tira os títulos do sumário automático?",
+    "r": "Dos estilos de título (Título 1, Título 2)",
+    "s": "MG08-S2",
+    "t": "Sumário"
+   },
+   {
+    "e": "F5 sozinho: no Word abre Ir para; no PowerPoint inicia do primeiro slide.",
+    "id": "MG08-07",
+    "q": "O que Shift + F5 faz no Word? E no PowerPoint?",
+    "r": "Word: volta ao último ponto editado\nPowerPoint: inicia do slide atual",
+    "s": "MG08-S2",
+    "t": "Shift + F5"
+   },
+   {
+    "e": "SOMASES aceita várias condições, e todas precisam ser cumpridas.",
+    "id": "MG08-08",
+    "q": "Onde fica o intervalo da soma no SOMASE e no SOMASES?",
+    "r": "SOMASE: no fim\nSOMASES: no começo",
+    "s": "MG08-S3",
+    "t": "SOMASE e SOMASES"
+   },
+   {
+    "e": "VERDADEIRO, ou o argumento vazio, aceita o mais próximo e exige a primeira coluna em ordem.",
+    "id": "MG08-09",
+    "q": "O que FALSO pede no último argumento do PROCV?",
+    "r": "Valor exato",
+    "s": "MG08-S3",
+    "t": "PROCV"
+   },
+   {
+    "e": "E só traz dados do que está à direita dela. A contagem das colunas começa em 1, dentro da tabela.",
+    "id": "MG08-10",
+    "q": "Em que coluna da tabela o PROCV procura?",
+    "r": "Só na primeira",
+    "s": "MG08-S3",
+    "t": "PROCV"
+   },
+   {
+    "e": "O primeiro toque trava tudo: $A$1.",
+    "id": "MG08-11",
+    "q": "Para que serve F4 ao editar uma fórmula?",
+    "r": "Alternar a referência: A1, $A$1, A$1 e $A1",
+    "s": "MG08-S3",
+    "t": "F4"
+   },
+   {
+    "e": ".potx é modelo.",
+    "id": "MG08-12",
+    "q": "Qual a diferença entre .pptx e .ppsx?",
+    "r": ".pptx abre para editar\n.ppsx abre direto em apresentação",
+    "s": "MG08-S4",
+    "t": "Formatos"
+   },
+   {
+    "e": "Aspas procuram a frase exata, o hífen exclui a palavra e site: limita a um site. Sem espaço depois dos dois-pontos.",
+    "id": "MG08-13",
+    "q": "Como procurar só arquivos PDF no Google?",
+    "r": "filetype:pdf",
+    "s": "MG08-S5",
+    "t": "Google"
+   },
+   {
+    "e": "A internet é a rede. A Web é um dos serviços que passam por ela, como o e-mail.",
+    "id": "MG08-14",
+    "q": "A Web e a internet são a mesma coisa?",
+    "r": "Não",
+    "s": "MG08-S5",
+    "t": "Internet e Web"
+   },
+   {
+    "e": "Espaço, acento, hífen e ponto no meio podem.",
+    "id": "MG08-15",
+    "q": "Quais são os nove caracteres proibidos em nome de arquivo?",
+    "r": "\\ / : * ? \" < > |",
+    "s": "MG08-S6",
+    "t": "Nome de arquivo"
+   },
+   {
+    "e": "Ctrl + A seleciona tudo na pasta. No Word em português, selecionar tudo é Ctrl + T.",
+    "id": "MG08-16",
+    "q": "Como selecionar arquivos salteados? E em sequência?",
+    "r": "Salteados: Ctrl + clique\nEm sequência: Shift + clique no último",
+    "s": "MG08-S6",
+    "t": "Seleção"
+   },
+   {
+    "e": "O atalho só aponta para ele. Apagar o ícone também não desinstala o programa.",
+    "id": "MG08-17",
+    "q": "Apagar o atalho apaga o arquivo?",
+    "r": "Não",
+    "s": "MG08-S6",
+    "t": "Atalho"
+   },
+   {
+    "e": "Só muda o nome, e ele pode não abrir. Para converter, use Salvar como.",
+    "id": "MG08-18",
+    "q": "Mudar o nome de .docx para .pdf converte o arquivo?",
+    "r": "Não",
+    "s": "MG08-S6",
+    "t": "Extensão"
+   },
+   {
+    "e": "Entre unidades diferentes, copia. Na mesma unidade, move. Com Ctrl sempre copia, e com Shift sempre move.",
+    "id": "MG08-19",
+    "q": "Você arrasta um arquivo do C: para o pendrive. O Windows copia ou move?",
+    "r": "Copia",
+    "s": "MG08-S6",
+    "t": "Arrastar arquivos"
+   },
+   {
+    "e": "A tecla Delete sozinha manda o arquivo para a Lixeira. O que é apagado do pendrive não vai para a Lixeira do computador.",
+    "id": "MG08-20",
+    "q": "Que atalho exclui o arquivo sem passar pela Lixeira?",
+    "r": "Shift + Delete",
+    "s": "MG08-S6",
+    "t": "Lixeira"
+   },
+   {
+    "e": "Compare: F1 abre a ajuda e F5 atualiza.",
+    "id": "MG08-21",
+    "q": "Que tecla renomeia o item selecionado?",
+    "r": "F2",
+    "s": "MG08-S6",
+    "t": "Atalhos"
+   },
+   {
+    "e": "L de \"lock\", trancar. Os programas continuam abertos.",
+    "id": "MG08-22",
+    "q": "O que Win + L faz?",
+    "r": "Bloqueia o computador",
+    "s": "MG08-S1",
+    "t": "Atalhos"
+   },
+   {
+    "e": "Win + K transmite para outra tela, e Win + P escolhe o modo de projeção.",
+    "id": "MG08-23",
+    "q": "Que atalho procura dispositivos na rede?",
+    "r": "Win + Ctrl + F",
+    "s": "MG08-S1",
+    "t": "Atalhos"
+   },
+   {
+    "e": "O que muda a cara da tela fica nela. Desinstalar programa fica em Programas.",
+    "id": "MG08-24",
+    "q": "Em que categoria do Painel de Controle ficam as Fontes?",
+    "r": "Aparência e Personalização",
+    "s": "MG08-S1",
+    "t": "Painel de Controle"
+   },
+   {
+    "e": "Ctrl + B salva e Ctrl + N põe em negrito. Em inglês, Ctrl + S é salvar, e daí vem a pegadinha.",
+    "id": "MG08-25",
+    "q": "No Word em português, o que Ctrl + S faz?",
+    "r": "Sublinha",
+    "s": "MG08-S2",
+    "t": "Atalhos do Word"
+   },
+   {
+    "e": "Ctrl + E centraliza e Ctrl + Q alinha à esquerda.",
+    "id": "MG08-26",
+    "q": "No Word em português, que atalho justifica o texto?",
+    "r": "Ctrl + J",
+    "s": "MG08-S2",
+    "t": "Atalhos do Word"
+   },
+   {
+    "e": "Shift + Enter só quebra a linha, no mesmo parágrafo.",
+    "id": "MG08-27",
+    "q": "Que atalho insere uma quebra de página?",
+    "r": "Ctrl + Enter",
+    "s": "MG08-S2",
+    "t": "Atalhos do Word"
+   },
+   {
+    "e": "No mesmo grupo estão Margens, Orientação, Tamanho e Colunas.",
+    "id": "MG08-28",
+    "q": "Onde ficam Quebras, Números de Linha e Hifenização no Word atual?",
+    "r": "Layout > Configurar Página",
+    "s": "MG08-S2",
+    "t": "Guias do Word"
+   },
+   {
+    "e": "Grupo Plano de Fundo da Página. No Word 2007 e no 2010 ela ficava em Layout da Página.",
+    "id": "MG08-29",
+    "q": "Em que guia fica a Marca d'Água no Word atual?",
+    "r": "Design",
+    "s": "MG08-S2",
+    "t": "Guias do Word"
+   },
+   {
+    "e": "O cifrão trava o que vem logo depois dele. Em A$1 é o contrário: a linha fica e a coluna muda.",
+    "id": "MG08-30",
+    "q": "Ao copiar uma fórmula com $A1, o que muda: a coluna ou a linha?",
+    "r": "Só a linha",
+    "s": "MG08-S3",
+    "t": "Referências"
+   },
+   {
+    "e": "CONT.VALORES conta número, texto e até erro.",
+    "id": "MG08-31",
+    "q": "Qual é a diferença entre CONT.NÚM e CONT.VALORES?",
+    "r": "CONT.NÚM conta células com números\nCONT.VALORES conta as que não estão vazias",
+    "s": "MG08-S3",
+    "t": "Funções"
+   },
+   {
+    "e": "#REF! aparece, por exemplo, quando a célula usada na fórmula foi excluída. #NOME? é comum em nome de função escrito errado.",
+    "id": "MG08-32",
+    "q": "No Excel, o que significam #REF! e #NOME?",
+    "r": "#REF!: referência a uma célula que não é válida\n#NOME?: texto da fórmula que o Excel não reconhece",
+    "s": "MG08-S3",
+    "t": "Erros"
+   },
+   {
+    "e": "Mantém o cabeçalho visível ao rolar a planilha. A banca troca por Página Inicial.",
+    "id": "MG08-33",
+    "q": "Em que guia do Excel fica Congelar Painéis?",
+    "r": "Exibir",
+    "s": "MG08-S3",
+    "t": "Guias do Excel"
+   },
+   {
+    "e": "F5 sozinho começa do primeiro slide.",
+    "id": "MG08-34",
+    "q": "Que atalho inicia a apresentação a partir do slide atual?",
+    "r": "Shift + F5",
+    "s": "MG08-S4",
+    "t": "Atalhos do PowerPoint"
+   },
+   {
+    "e": "Ele define o visual de todos os slides. A banca troca por Design, onde fica o Tamanho do Slide.",
+    "id": "MG08-35",
+    "q": "Em que guia se abre o Slide Mestre?",
+    "r": "Exibir",
+    "s": "MG08-S4",
+    "t": "Slide Mestre"
+   },
+   {
+    "e": "O S indica conexão segura, com criptografia.",
+    "id": "MG08-36",
+    "q": "Quais são as portas padrão do HTTP e do HTTPS?",
+    "r": "HTTP: 80\nHTTPS: 443",
+    "s": "MG08-S5",
+    "t": "Portas"
+   },
+   {
+    "e": "No 2010 ele deu lugar à guia Arquivo, que abre o Backstage.",
+    "id": "MG08-37",
+    "q": "No Office 2007, onde ficavam Salvar, Abrir e Imprimir?",
+    "r": "No Botão Office",
+    "s": "MG08-S7",
+    "t": "Office 2007"
+   },
+   {
+    "e": "No 2010 ela chegou a todos os programas e passou a ser personalizável.",
+    "id": "MG08-38",
+    "q": "Em que versão do Office a Faixa de Opções estreou?",
+    "r": "Office 2007",
+    "s": "MG08-S7",
+    "t": "Faixa de Opções"
+   },
+   {
+    "e": "Grupo Plano de Fundo da Página. A guia Design só apareceu no Word 2013.",
+    "id": "MG08-39",
+    "q": "Em que guia fica a Marca d'Água no Word 2007 e no 2010?",
+    "r": "Layout da Página",
+    "s": "MG08-S7",
+    "t": "Word 2007 e 2010"
+   },
+   {
+    "e": "A guia Transições só existe a partir do 2010.",
+    "id": "MG08-40",
+    "q": "Em que guia ficam as transições no PowerPoint 2007?",
+    "r": "Animações",
+    "s": "MG08-S7",
+    "t": "PowerPoint 2007"
+   },
+   {
+    "e": "No Excel 2003 eram 65.536 linhas e 256 colunas.",
+    "id": "MG08-41",
+    "q": "Quantas linhas e colunas tem a planilha do Excel desde o 2007?",
+    "r": "1.048.576 linhas\n16.384 colunas",
+    "s": "MG08-S7",
+    "t": "Excel"
+   },
+   {
+    "e": "O .xlsx, criado no Excel 2007, não guarda macros. O M é de macro.",
+    "id": "MG08-42",
+    "q": "Uma planilha do Excel com macros deve ser salva com qual extensão?",
+    "r": ".xlsm",
+    "s": "MG08-S7",
+    "t": "Formatos"
+   },
+   {
+    "e": "São marcas do Windows 7. No Snap, arrastar para o topo maximiza.",
+    "id": "MG08-43",
+    "q": "O que fazem Aero Snap, Aero Shake e Aero Peek?",
+    "r": "Snap: encaixa a janela arrastada para a borda\nShake: sacudir a janela minimiza as outras\nPeek: o mouse no canto direito da barra de tarefas deixa ver a área de trabalho",
+    "s": "MG08-S7",
+    "t": "Windows 7"
+   },
+   {
+    "e": "A biblioteca só reúne pastas de vários lugares. As pastas continuam onde estavam.",
+    "id": "MG08-44",
+    "q": "No Windows 7, excluir uma biblioteca apaga os arquivos dela?",
+    "r": "Não",
+    "s": "MG08-S7",
+    "t": "Bibliotecas"
+   },
+   {
+    "e": "No Windows 7 essa barra não existe.",
+    "id": "MG08-45",
+    "q": "Que atalho abre a barra de Charms, e em que Windows?",
+    "r": "Win + C, no Windows 8",
+    "s": "MG08-S7",
+    "t": "Windows 8"
+   },
+   {
+    "e": "O nome Explorador de Arquivos veio no Windows 8, junto com a Faixa de Opções na janela.",
+    "id": "MG08-46",
+    "q": "Como se chamava o Explorador de Arquivos no Windows 7?",
+    "r": "Windows Explorer",
+    "s": "MG08-S7",
+    "t": "Gerenciador de arquivos"
+   }
+  ],
+  "conferido": "2026-12-25",
+  "criado": "2026-12-25",
+  "titulo": "Informática para Marituba"
+ },
+ {
+  "id": "NC02",
+  "cartoes": [
+   {
+    "e": "Entre unidades diferentes, copia. Na mesma unidade, move. Com Ctrl sempre copia, e com Shift sempre move.",
+    "id": "NC02-01",
+    "q": "Você arrasta um arquivo do C: para o pendrive. O Windows copia ou move?",
+    "r": "Copia",
+    "s": "NC02-S1",
+    "t": "Arrastar arquivos"
+   },
+   {
+    "e": "A tecla Delete sozinha manda o arquivo para a Lixeira. O que é apagado do pendrive não vai para a Lixeira do computador.",
+    "id": "NC02-02",
+    "q": "Que atalho exclui o arquivo sem passar pela Lixeira?",
+    "r": "Shift + Delete",
+    "s": "NC02-S1",
+    "t": "Lixeira"
+   },
+   {
+    "e": "Compare: F1 abre a ajuda e F5 atualiza.",
+    "id": "NC02-03",
+    "q": "Que tecla renomeia o item selecionado?",
+    "r": "F2",
+    "s": "NC02-S1",
+    "t": "Atalhos"
+   },
+   {
+    "e": "L de \"lock\", trancar. Os programas continuam abertos.",
+    "id": "NC02-04",
+    "q": "O que Win + L faz?",
+    "r": "Bloqueia o computador",
+    "s": "NC02-S1",
+    "t": "Atalhos"
+   },
+   {
+    "e": "Win + K transmite para outra tela, e Win + P escolhe o modo de projeção.",
+    "id": "NC02-05",
+    "q": "Que atalho procura dispositivos na rede?",
+    "r": "Win + Ctrl + F",
+    "s": "NC02-S1",
+    "t": "Atalhos"
+   },
+   {
+    "e": "O que muda a cara da tela fica nela. Desinstalar programa fica em Programas.",
+    "id": "NC02-06",
+    "q": "Em que categoria do Painel de Controle ficam as Fontes?",
+    "r": "Aparência e Personalização",
+    "s": "NC02-S1",
+    "t": "Painel de Controle"
+   },
+   {
+    "e": "Ctrl + B salva e Ctrl + N põe em negrito. Em inglês, Ctrl + S é salvar, e daí vem a pegadinha.",
+    "id": "NC02-07",
+    "q": "No Word em português, o que Ctrl + S faz?",
+    "r": "Sublinha",
+    "s": "NC02-S2",
+    "t": "Atalhos do Word"
+   },
+   {
+    "e": "Ctrl + E centraliza e Ctrl + Q alinha à esquerda.",
+    "id": "NC02-08",
+    "q": "No Word em português, que atalho justifica o texto?",
+    "r": "Ctrl + J",
+    "s": "NC02-S2",
+    "t": "Atalhos do Word"
+   },
+   {
+    "e": "Shift + Enter só quebra a linha, no mesmo parágrafo.",
+    "id": "NC02-09",
+    "q": "Que atalho insere uma quebra de página?",
+    "r": "Ctrl + Enter",
+    "s": "NC02-S2",
+    "t": "Atalhos do Word"
+   },
+   {
+    "e": "No mesmo grupo estão Margens, Orientação, Tamanho e Colunas.",
+    "id": "NC02-10",
+    "q": "Onde ficam Quebras, Números de Linha e Hifenização no Word atual?",
+    "r": "Layout > Configurar Página",
+    "s": "NC02-S2",
+    "t": "Guias do Word"
+   },
+   {
+    "e": "Grupo Plano de Fundo da Página. No Word 2007 e no 2010 ela ficava em Layout da Página.",
+    "id": "NC02-11",
+    "q": "Em que guia fica a Marca d'Água no Word atual?",
+    "r": "Design",
+    "s": "NC02-S2",
+    "t": "Guias do Word"
+   },
+   {
+    "e": "O cifrão trava o que vem logo depois dele. Em A$1 é o contrário: a linha fica e a coluna muda.",
+    "id": "NC02-12",
+    "q": "Ao copiar uma fórmula com $A1, o que muda: a coluna ou a linha?",
+    "r": "Só a linha",
+    "s": "NC02-S3",
+    "t": "Referências"
+   },
+   {
+    "e": "CONT.VALORES conta número, texto e até erro.",
+    "id": "NC02-13",
+    "q": "Qual é a diferença entre CONT.NÚM e CONT.VALORES?",
+    "r": "CONT.NÚM conta células com números\nCONT.VALORES conta as que não estão vazias",
+    "s": "NC02-S3",
+    "t": "Funções"
+   },
+   {
+    "e": "#REF! aparece, por exemplo, quando a célula usada na fórmula foi excluída. #NOME? é comum em nome de função escrito errado.",
+    "id": "NC02-14",
+    "q": "No Excel, o que significam #REF! e #NOME?",
+    "r": "#REF!: referência a uma célula que não é válida\n#NOME?: texto da fórmula que o Excel não reconhece",
+    "s": "NC02-S3",
+    "t": "Erros"
+   },
+   {
+    "e": "Mantém o cabeçalho visível ao rolar a planilha. A banca troca por Página Inicial.",
+    "id": "NC02-15",
+    "q": "Em que guia do Excel fica Congelar Painéis?",
+    "r": "Exibir",
+    "s": "NC02-S3",
+    "t": "Guias do Excel"
+   },
+   {
+    "e": "F5 sozinho começa do primeiro slide.",
+    "id": "NC02-16",
+    "q": "Que atalho inicia a apresentação a partir do slide atual?",
+    "r": "Shift + F5",
+    "s": "NC02-S4",
+    "t": "Atalhos do PowerPoint"
+   },
+   {
+    "e": "Ele define o visual de todos os slides. A banca troca por Design, onde fica o Tamanho do Slide.",
+    "id": "NC02-17",
+    "q": "Em que guia se abre o Slide Mestre?",
+    "r": "Exibir",
+    "s": "NC02-S4",
+    "t": "Slide Mestre"
+   },
+   {
+    "e": "O S indica conexão segura, com criptografia.",
+    "id": "NC02-18",
+    "q": "Quais são as portas padrão do HTTP e do HTTPS?",
+    "r": "HTTP: 80\nHTTPS: 443",
+    "s": "NC02-S5",
+    "t": "Portas"
+   },
+   {
+    "e": "No IMAP as mensagens ficam sincronizadas no servidor.",
+    "id": "NC02-19",
+    "q": "Qual protocolo envia e-mail e quais recebem?",
+    "r": "SMTP envia\nPOP3 e IMAP recebem",
+    "s": "NC02-S5",
+    "t": "E-mail"
+   },
+   {
+    "e": "O incremental é mais rápido de fazer e mais lento de restaurar.",
+    "id": "NC02-20",
+    "q": "Desde quando o backup incremental copia o que mudou? E o diferencial?",
+    "r": "Incremental: desde o último backup, completo ou incremental\nDiferencial: desde o último completo",
+    "s": "NC02-S6",
+    "t": "Backup"
+   }
+  ],
+  "conferido": "2026-12-25",
+  "criado": "2026-12-25",
+  "titulo": "Informática"
+ },
+ {
+  "id": "NC02-2",
+  "cartoes": [
+   {
+    "e": "No 2010 ele deu lugar à guia Arquivo, que abre o Backstage.",
+    "id": "NC02-2-01",
+    "q": "No Office 2007, onde ficavam Salvar, Abrir e Imprimir?",
+    "r": "No Botão Office",
+    "s": "NC02-S7",
+    "t": "Office 2007"
+   },
+   {
+    "e": "No 2010 ela chegou a todos os programas e passou a ser personalizável.",
+    "id": "NC02-2-02",
+    "q": "Em que versão do Office a Faixa de Opções estreou?",
+    "r": "Office 2007",
+    "s": "NC02-S7",
+    "t": "Faixa de Opções"
+   },
+   {
+    "e": "Grupo Plano de Fundo da Página. A guia Design só apareceu no Word 2013.",
+    "id": "NC02-2-03",
+    "q": "Em que guia fica a Marca d'Água no Word 2007 e no 2010?",
+    "r": "Layout da Página",
+    "s": "NC02-S7",
+    "t": "Word 2007 e 2010"
+   },
+   {
+    "e": "A guia Transições só existe a partir do 2010.",
+    "id": "NC02-2-04",
+    "q": "Em que guia ficam as transições no PowerPoint 2007?",
+    "r": "Animações",
+    "s": "NC02-S7",
+    "t": "PowerPoint 2007"
+   },
+   {
+    "e": "No Excel 2003 eram 65.536 linhas e 256 colunas.",
+    "id": "NC02-2-05",
+    "q": "Quantas linhas e colunas tem a planilha do Excel desde o 2007?",
+    "r": "1.048.576 linhas\n16.384 colunas",
+    "s": "NC02-S7",
+    "t": "Excel"
+   },
+   {
+    "e": "O .xlsx, criado no Excel 2007, não guarda macros. O M é de macro.",
+    "id": "NC02-2-06",
+    "q": "Uma planilha .xlsx com macros deve ser salva com qual extensão?",
+    "r": ".xlsm",
+    "s": "NC02-S7",
+    "t": "Formatos"
+   },
+   {
+    "e": "São marcas do Windows 7. No Snap, arrastar para o topo maximiza.",
+    "id": "NC02-2-07",
+    "q": "O que fazem Aero Snap, Aero Shake e Aero Peek?",
+    "r": "Snap: encaixa a janela arrastada para a borda\nShake: sacudir a janela minimiza as outras\nPeek: o mouse no canto direito da barra de tarefas deixa ver a área de trabalho",
+    "s": "NC02-S7",
+    "t": "Windows 7"
+   },
+   {
+    "e": "A biblioteca só reúne pastas de vários lugares. As pastas continuam onde estavam.",
+    "id": "NC02-2-08",
+    "q": "No Windows 7, excluir uma biblioteca apaga os arquivos dela?",
+    "r": "Não",
+    "s": "NC02-S7",
+    "t": "Bibliotecas"
+   },
+   {
+    "e": "No Windows 7 essa barra não existe.",
+    "id": "NC02-2-09",
+    "q": "Que atalho abre a barra de Charms, e em que Windows?",
+    "r": "Win + C, no Windows 8",
+    "s": "NC02-S7",
+    "t": "Windows 8"
+   },
+   {
+    "e": "O nome Explorador de Arquivos veio no Windows 8, junto com a Faixa de Opções na janela.",
+    "id": "NC02-2-10",
+    "q": "Como se chamava o Explorador de Arquivos no Windows 7?",
+    "r": "Windows Explorer",
+    "s": "NC02-S7",
+    "t": "Gerenciador de arquivos"
+   }
+  ],
+  "conferido": "2026-12-25",
+  "criado": "2026-12-25",
+  "depois": "NC02-Q2",
+  "titulo": "Informática: versões antigas"
+ }
+]

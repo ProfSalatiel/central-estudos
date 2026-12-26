@@ -1,0 +1,566 @@
+{
+ "criado": "2026-12-25",
+ "questoes": [
+  {
+   "c": 1,
+   "e": "Windows + Z abre os layouts de ajuste. Windows + W abre os Widgets, Windows + N as notificações e Windows + Tab a Visão de Tarefas.",
+   "h": "Está na tabela do que mudou no Windows 11, na S1.",
+   "o": [
+    "Windows + Tab",
+    "Windows + Z",
+    "Windows + W",
+    "Windows + N"
+   ],
+   "q": "No Windows 11, um servidor quer escolher um modelo pronto para dividir a tela entre três janelas. O atalho que abre esses layouts de ajuste é:",
+   "s": "MG08-S1",
+   "t": "Windows 11: layouts de ajuste"
+  },
+  {
+   "c": 0,
+   "e": "No Windows 11 o padrão é o centro. Nas configurações da barra de tarefas dá para alinhar à esquerda. Os blocos dinâmicos ficaram no Windows 8 e no 10.",
+   "h": "Compare com o Windows 10 na tabela da S1.",
+   "o": [
+    "fica centralizado por padrão, mas pode ser alinhado à esquerda",
+    "fica sempre no centro da tela, sem opção de alinhamento",
+    "foi trocado pela Tela Inicial de tela cheia, como no Windows 8",
+    "fica à esquerda por padrão, com blocos dinâmicos, como no Windows 10"
+   ],
+   "q": "Sobre o menu Iniciar do Windows 11, é correto afirmar que ele:",
+   "s": "MG08-S1",
+   "t": "Windows 11: menu Iniciar"
+  },
+  {
+   "c": 3,
+   "e": "O menu curto traz os comandos mais usados, e \"Mostrar mais opções\" abre o menu completo. Propriedades mostra dados do arquivo.",
+   "h": "Veja a linha Botão direito, na tabela da S1.",
+   "o": [
+    "Propriedades",
+    "Exibir detalhes do item",
+    "Abrir com",
+    "Mostrar mais opções"
+   ],
+   "q": "No Windows 11, ao clicar com o botão direito em um arquivo, aparece um menu curto. Para ver o menu completo, o usuário deve escolher:",
+   "s": "MG08-S1",
+   "t": "Windows 11: menu do botão direito"
+  },
+  {
+   "c": 3,
+   "e": "Windows + D mostra e oculta a área de trabalho. Nada é fechado. Bloquear é Windows + L.",
+   "h": "Compare Windows + D com Windows + M na PEGADINHA da S1.",
+   "o": [
+    "a tela é dividida ao meio e, depois, a divisão entre as janelas é desfeita",
+    "o computador é bloqueado e, depois, volta para a tela em que estava",
+    "as janelas são fechadas e, depois, os programas abrem novamente vazios",
+    "as janelas somem, a área de trabalho aparece e, depois, as janelas voltam"
+   ],
+   "q": "Com várias janelas abertas, um guarda pressiona Windows + D e, em seguida, Windows + D de novo. O resultado é:",
+   "s": "MG08-S1",
+   "t": "Área de trabalho"
+  },
+  {
+   "c": 3,
+   "e": "Windows + P abre os modos de projeção: só a tela do PC, duplicar, estender e só a segunda tela. Não é o atalho de imprimir, que é Ctrl + P.",
+   "h": "Veja a tabela de atalhos menos comuns, na S1.",
+   "o": [
+    "Windows + X",
+    "Windows + R",
+    "Windows + I",
+    "Windows + P"
+   ],
+   "q": "Para apresentar um vídeo em uma palestra, o servidor ligou o projetor ao notebook e quer escolher entre duplicar ou estender a tela. O atalho adequado é:",
+   "s": "MG08-S1",
+   "t": "Projetar em outra tela"
+  },
+  {
+   "c": 3,
+   "e": "O caminho é Programas > Programas e Recursos. Hardware e Sons cuida do que se liga ao computador.",
+   "h": "Pergunte o que você quer mudar: o que se instala, o que se liga ou o que protege?",
+   "o": [
+    "Contas de Usuário",
+    "Sistema e Segurança",
+    "Hardware e Sons",
+    "Programas"
+   ],
+   "q": "No modo de exibição por categoria, o usuário que quer desinstalar um aplicativo pelo Painel de Controle deve entrar em:",
+   "s": "MG08-S1",
+   "t": "Painel de Controle"
+  },
+  {
+   "c": 2,
+   "e": "O Windows 10 segue funcionando. O que acabou foram a assistência e as atualizações de sempre, e por isso ele fica mais exposto.",
+   "h": "Fim do suporte não é o mesmo que fim do funcionamento.",
+   "o": [
+    "para de ligar, até que o Windows 11 seja comprado e instalado",
+    "continua recebendo todas as atualizações, sem nenhuma mudança",
+    "continua funcionando, mas sem as atualizações comuns de segurança",
+    "perde os arquivos pessoais, que são apagados pela Microsoft"
+   ],
+   "q": "Em relação ao fim do suporte da Microsoft ao Windows 10, ocorrido em outubro de 2025, é correto afirmar que o computador com esse sistema:",
+   "s": "MG08-S1",
+   "t": "Suporte do Windows 10"
+  },
+  {
+   "c": 0,
+   "e": "Shift + Enter quebra só a linha. Enter cria outro parágrafo, e Ctrl + Enter insere uma quebra de página.",
+   "h": "São três teclas parecidas, com três \"cortes\" diferentes. Veja o ENTENDA da S2.",
+   "o": [
+    "Shift + Enter",
+    "Alt + Tab",
+    "Ctrl + Enter",
+    "Enter"
+   ],
+   "q": "No Word, o usuário quer passar para a linha de baixo sem começar um novo parágrafo. Ele deve pressionar:",
+   "s": "MG08-S2",
+   "t": "Quebra de linha"
+  },
+  {
+   "c": 0,
+   "e": "A quebra de seção (Layout > Quebras) permite orientações, margens e numerações diferentes no mesmo documento.",
+   "h": "O recurso divide o documento em partes com formatos diferentes.",
+   "o": [
+    "quebra de seção",
+    "espaçamento duplo",
+    "quebra de coluna",
+    "quebra de linha"
+   ],
+   "q": "Em um relatório do Word, só a página que tem uma tabela larga deve ficar na orientação paisagem. Para isso, é preciso usar:",
+   "s": "MG08-S2",
+   "t": "Quebra de seção"
+  },
+  {
+   "c": 0,
+   "e": "O Pincel de Formatação leva só a formatação. Copiar e colar leva o texto junto.",
+   "h": "Fica na Página Inicial, no grupo Área de Transferência.",
+   "o": [
+    "Pincel de Formatação",
+    "Controlar Alterações",
+    "Modo de Leitura",
+    "Localizar e Substituir"
+   ],
+   "q": "No Word, o recurso que copia a aparência de um trecho (fonte, tamanho e cor) para outro, sem copiar o texto, é o:",
+   "s": "MG08-S2",
+   "t": "Pincel de Formatação"
+  },
+  {
+   "c": 3,
+   "e": "O sumário lê os estilos de título. Texto só em negrito ou maiúscula não é reconhecido como título.",
+   "h": "O Word reconhece o título pelo nome da formatação, não pela cara.",
+   "o": [
+    "escritos no cabeçalho das páginas, em ordem de aparecimento",
+    "digitados em letras maiúsculas e em negrito, em todo o texto",
+    "colocados dentro de uma tabela, na primeira página do texto",
+    "formatados com estilos de título, como Título 1 e Título 2"
+   ],
+   "q": "Para que o Word monte um sumário automático, com os títulos e as páginas, os títulos do documento precisam estar:",
+   "s": "MG08-S2",
+   "t": "Sumário"
+  },
+  {
+   "c": 3,
+   "e": "F12 é Salvar como, que cria outro arquivo. Ctrl + B grava por cima do mesmo arquivo. F7 é a ortografia, F5 abre Ir para e F1 a ajuda.",
+   "h": "Revise a tabela de atalhos do Word, na S2.",
+   "o": [
+    "F1",
+    "F7",
+    "F5",
+    "F12"
+   ],
+   "q": "Um servidor abriu o arquivo modelo.docx, preencheu os dados e quer gravar com outro nome, sem mudar o original. No Word, a tecla que abre a janela para isso é:",
+   "s": "MG08-S2",
+   "t": "Salvar como"
+  },
+  {
+   "c": 0,
+   "e": "A Mala Direta combina a carta modelo com uma lista de dados e gera uma cópia para cada pessoa.",
+   "h": "Junta um modelo com uma lista.",
+   "o": [
+    "Mala Direta, na guia Correspondências",
+    "Comparação, na guia Revisão",
+    "Caixa de Texto, na guia Inserir",
+    "Marca d'Água, na guia Design"
+   ],
+   "q": "A guarda precisa enviar a mesma carta a 120 moradores, trocando só o nome e o endereço em cada cópia. O recurso do Word indicado é a:",
+   "s": "MG08-S2",
+   "t": "Mala Direta"
+  },
+  {
+   "c": 1,
+   "e": "No Word em português, Ctrl + S liga o sublinhado. Para salvar, é Ctrl + B.",
+   "h": "O Word em português traduziu as letras. Qual palavra começa com S?",
+   "o": [
+    "O documento é salvo no mesmo arquivo, sem nenhuma pergunta ao usuário.",
+    "O texto digitado passa a ficar sublinhado, e o documento não é salvo.",
+    "O documento é fechado, e o Word pergunta se deve salvar as mudanças.",
+    "O Word abre a janela Salvar como, para escolher o nome do arquivo."
+   ],
+   "q": "No Word em português, um candidato quer salvar o documento e aperta Ctrl + S. O que acontece?",
+   "s": "MG08-S2",
+   "t": "Atalhos em português"
+  },
+  {
+   "c": 0,
+   "e": "As linhas com Centro têm 4 e 9 rondas: 4 + 9 = 13. O total de todas as linhas seria 22.",
+   "h": "Some só as rondas das linhas em que o bairro é Centro.",
+   "o": [
+    "13",
+    "9",
+    "4",
+    "22"
+   ],
+   "q": "Considere a planilha: em A2:A5 estão os bairros Centro, Novo, Centro e Novo; em B2:B5 estão as rondas 4, 6, 9 e 3. O resultado de =SOMASE(A2:A5;\"Centro\";B2:B5) é:",
+   "s": "MG08-S3",
+   "t": "SOMASE"
+  },
+  {
+   "c": 0,
+   "e": "Há duas linhas com Novo (6 e 3), mas só uma tem mais de 5 rondas. CONT.SES conta, não soma: resultado 1.",
+   "h": "A função conta linhas que cumprem todas as condições ao mesmo tempo.",
+   "o": [
+    "1",
+    "9",
+    "2",
+    "6"
+   ],
+   "q": "Considere a planilha: em A2:A5 estão os bairros Centro, Novo, Centro e Novo; em B2:B5 estão as rondas 4, 6, 9 e 3. O resultado de =CONT.SES(A2:A5;\"Novo\";B2:B5;\">5\") é:",
+   "s": "MG08-S3",
+   "t": "CONT.SES"
+  },
+  {
+   "c": 0,
+   "e": "No SOMASES, o intervalo da soma vem primeiro. No SOMASE, ele é o último argumento.",
+   "h": "É justamente o que a diferencia do SOMASE.",
+   "o": [
+    "como primeiro argumento",
+    "entre aspas, no meio da função",
+    "só quando houver mais de um critério",
+    "como último argumento"
+   ],
+   "q": "Na função SOMASES do Excel, o intervalo com os valores que serão somados deve ser informado:",
+   "s": "MG08-S3",
+   "t": "SOMASES: ordem dos argumentos"
+  },
+  {
+   "c": 0,
+   "e": "FALSO (ou 0) pede correspondência exata. VERDADEIRO, ou o argumento vazio, aceita a mais próxima. O 3 é que indica a coluna a trazer.",
+   "h": "Volte ao ENTENDA dos quatro argumentos, na S3.",
+   "o": [
+    "procurar exatamente o valor \"Ana\"",
+    "trazer o resultado em ordem alfabética",
+    "procurar o valor mais próximo de \"Ana\"",
+    "ignorar a primeira coluna da tabela"
+   ],
+   "q": "Em =PROCV(\"Ana\";A2:C20;3;FALSO), o argumento FALSO serve para:",
+   "s": "MG08-S3",
+   "t": "PROCV: correspondência exata"
+  },
+  {
+   "c": 1,
+   "e": "A tabela começa em B, que é a coluna 1. A coluna 2 da tabela é a C.",
+   "h": "Conte as colunas a partir do começo da tabela informada, e não da letra A.",
+   "o": [
+    "B",
+    "C",
+    "D",
+    "A"
+   ],
+   "q": "Na fórmula =PROCV(E1;B2:D50;2;FALSO), o Excel procura o valor de E1 na coluna B e traz o dado que está na coluna:",
+   "s": "MG08-S3",
+   "t": "PROCV: coluna"
+  },
+  {
+   "c": 0,
+   "e": "6 não é maior ou igual a 8; então vai para o segundo teste, 6 >= 6, que é verdadeiro. Resultado: Bom.",
+   "h": "Teste as condições da esquerda para a direita e pare na primeira que for verdadeira.",
+   "o": [
+    "Bom",
+    "VERDADEIRO",
+    "Regular",
+    "Ótimo"
+   ],
+   "q": "A célula A1 contém 6. A fórmula =SE(A1>=8;\"Ótimo\";SE(A1>=6;\"Bom\";\"Regular\")) retorna:",
+   "s": "MG08-S3",
+   "t": "SE dentro de SE"
+  },
+  {
+   "c": 1,
+   "e": "SEERRO faz a conta e, se ela der erro (como #DIV/0!), mostra o texto indicado.",
+   "h": "Qual delas faz a conta e já traz o texto para o caso de erro? Veja a tabela da S3.",
+   "o": [
+    "=SE(A1/B1;\"Conferir\")",
+    "=SEERRO(A1/B1;\"Conferir\")",
+    "=CONT.SE(A1/B1;\"Conferir\")",
+    "=ERRO(A1:B1;\"Conferir\")"
+   ],
+   "q": "No Excel, para que a célula mostre \"Conferir\" quando a divisão =A1/B1 der erro, a fórmula adequada é:",
+   "s": "MG08-S3",
+   "t": "SEERRO"
+  },
+  {
+   "c": 1,
+   "e": "O primeiro toque deixa a referência absoluta: $B$2. Os toques seguintes passam por B$2, $B2 e voltam a B2.",
+   "h": "Veja na S3 a ordem em que o F4 alterna.",
+   "o": [
+    "$B2",
+    "$B$2",
+    "B2$",
+    "B$2"
+   ],
+   "q": "Ao editar uma fórmula do Excel, com o cursor sobre a referência B2, o usuário aperta F4 uma vez. A referência passa a ser:",
+   "s": "MG08-S3",
+   "t": "Tecla F4 e referências"
+  },
+  {
+   "c": 0,
+   "e": "O Filtro esconde as linhas que não atendem à condição, e elas voltam quando ele é retirado. Classificar só muda a ordem, e Remover Duplicatas apaga linhas.",
+   "h": "Um muda a ordem das linhas; o outro esconde as que não interessam.",
+   "o": [
+    "Filtro",
+    "Mesclar e Centralizar",
+    "Remover Duplicatas",
+    "Classificar"
+   ],
+   "q": "Em uma planilha com todas as ocorrências do mês, o servidor quer ver só as do bairro Centro, sem apagar as outras. O recurso do Excel indicado é:",
+   "s": "MG08-S3",
+   "t": "Classificar x Filtrar"
+  },
+  {
+   "c": 3,
+   "e": "O slide oculto é pulado durante a apresentação, e continua no arquivo para ser editado ou reexibido.",
+   "h": "Ocultar não é excluir.",
+   "o": [
+    "fica visível só para quem usa o mesmo tema",
+    "é apagado do arquivo assim que ele é salvo",
+    "aparece na apresentação em preto e branco",
+    "é pulado na apresentação, mas continua no arquivo"
+   ],
+   "q": "No PowerPoint, um slide marcado com Ocultar Slide:",
+   "s": "MG08-S4",
+   "t": "Ocultar slide"
+  },
+  {
+   "c": 3,
+   "e": ".ppsx é o formato Apresentação de Slides e abre direto na apresentação. O .pptx abre para edição, e o .potx é modelo.",
+   "h": "Compare .pptx, .ppsx e .potx na S4.",
+   "o": [
+    "abre no modo Normal, pronto para edição",
+    "mostra só as anotações de quem apresenta",
+    "abre no Word, como um documento de texto",
+    "já começa em modo de apresentação de slides"
+   ],
+   "q": "Um arquivo salvo com a extensão .ppsx, ao ser aberto com dois cliques:",
+   "s": "MG08-S4",
+   "t": "Formato .ppsx"
+  },
+  {
+   "c": 0,
+   "e": "A lista é um objeto dentro do slide, então o efeito é de animação. Transições vale para a troca de um slide por outro.",
+   "h": "O efeito é na passagem entre slides ou em um objeto do slide?",
+   "o": [
+    "Animações",
+    "Exibir",
+    "Transições",
+    "Design"
+   ],
+   "q": "Em uma palestra, o instrutor quer que cada item de uma lista apareça só depois de um clique, no mesmo slide. No PowerPoint, isso é feito na guia:",
+   "s": "MG08-S4",
+   "t": "Transição x animação"
+  },
+  {
+   "c": 2,
+   "e": "F5 começa do primeiro slide, e Shift + F5 do slide atual. No navegador, F5 recarrega a página.",
+   "h": "No PowerPoint, lembre a diferença entre F5 e Shift + F5.",
+   "o": [
+    "No PowerPoint, inicia do slide atual; no navegador, abre o histórico.",
+    "No PowerPoint, encerra a apresentação; no navegador, fecha a janela.",
+    "No PowerPoint, inicia do primeiro slide; no navegador, atualiza a página.",
+    "No PowerPoint, insere um novo slide; no navegador, abre uma nova aba."
+   ],
+   "q": "A tecla F5 muda de função conforme o programa. Assinale a alternativa correta.",
+   "s": "MG08-S4",
+   "t": "Tecla F5 em programas diferentes"
+  },
+  {
+   "c": 2,
+   "e": "A internet é a rede; a Web é o serviço de páginas ligadas por links, que usa essa rede. E-mail e FTP são outros serviços.",
+   "h": "Pense na estrada e no que passa por ela.",
+   "o": [
+    "a Web só funciona dentro da rede interna de uma organização",
+    "a internet é um dos serviços que funcionam por meio da Web",
+    "a Web é um dos serviços que funcionam por meio da internet",
+    "a Web e a internet são dois nomes para a mesma rede de cabos"
+   ],
+   "q": "Sobre internet e Web (WWW), é correto afirmar que:",
+   "s": "MG08-S5",
+   "t": "Internet x Web"
+  },
+  {
+   "c": 2,
+   "e": "Aspas procuram a expressão exata, e filetype:pdf limita o tipo de arquivo. O hífen exclui, e site: limita a um site.",
+   "h": "Junte o operador da frase exata com o do tipo de arquivo.",
+   "o": [
+    "plano diretor -pdf",
+    "site:pdf \"plano diretor\"",
+    "\"plano diretor\" filetype:pdf",
+    "plano + diretor .pdf:sim"
+   ],
+   "q": "Um servidor quer encontrar no Google só arquivos PDF que tragam a expressão exata plano diretor. Ele deve digitar:",
+   "s": "MG08-S5",
+   "t": "Busca no Google"
+  },
+  {
+   "c": 3,
+   "e": "I e III estão corretas. A II está errada: a intranet pode estar ligada à internet; o que muda é quem pode entrar.",
+   "h": "Desconfie de \"não pode\".",
+   "o": [
+    "II e III, apenas",
+    "I, II e III",
+    "I e II, apenas",
+    "I e III, apenas"
+   ],
+   "q": "Analise: I. A intranet usa protocolos da internet, como TCP/IP e HTTP. II. A intranet não pode estar ligada à internet. III. O que caracteriza a intranet é o acesso restrito a pessoas autorizadas. Está correto o que se afirma em:",
+   "s": "MG08-S5",
+   "t": "Intranet"
+  },
+  {
+   "c": 2,
+   "e": "Upload é o envio do seu aparelho para a internet. Download é o caminho contrário.",
+   "h": "O arquivo está subindo ou descendo?",
+   "o": [
+    "download",
+    "hiperlink",
+    "upload",
+    "backup"
+   ],
+   "q": "Ao anexar uma foto da ocorrência em um sistema na internet, o guarda envia o arquivo do celular para o servidor. Essa operação se chama:",
+   "s": "MG08-S5",
+   "t": "Download e upload"
+  },
+  {
+   "c": 1,
+   "e": "https é o protocolo, www.marituba.pa.gov.br é o domínio e /guarda/escala.pdf é o caminho. Não há parâmetro, que começaria com ?.",
+   "h": "Leia da esquerda para a direita: como buscar, em qual servidor, qual arquivo.",
+   "o": [
+    "parâmetro",
+    "domínio",
+    "protocolo",
+    "caminho"
+   ],
+   "q": "No endereço https://www.marituba.pa.gov.br/guarda/escala.pdf, o trecho www.marituba.pa.gov.br corresponde ao:",
+   "s": "MG08-S5",
+   "t": "Partes da URL"
+  },
+  {
+   "c": 3,
+   "e": "Hífen e espaço são permitidos. Dois-pontos, barra e interrogação estão entre os nove caracteres proibidos.",
+   "h": "Lembre os nove caracteres proibidos.",
+   "o": [
+    "Escala janeiro/2027.xlsx",
+    "Escala: janeiro 2027.xlsx",
+    "Escala janeiro?.xlsx",
+    "Escala - janeiro 2027.xlsx"
+   ],
+   "q": "No Windows, qual dos nomes abaixo é aceito para um arquivo?",
+   "s": "MG08-S6",
+   "t": "Nome de arquivo"
+  },
+  {
+   "c": 3,
+   "e": "Ctrl seleciona arquivos salteados. Shift seleciona tudo o que está entre o primeiro e o último clique.",
+   "h": "Uma tecla pega os salteados; a outra, a sequência inteira.",
+   "o": [
+    "Shift",
+    "Tab",
+    "Alt",
+    "Ctrl"
+   ],
+   "q": "No Explorador de Arquivos, para selecionar três arquivos que não estão um ao lado do outro, o usuário deve clicar em cada um mantendo pressionada a tecla:",
+   "s": "MG08-S6",
+   "t": "Selecionar arquivos"
+  },
+  {
+   "c": 0,
+   "e": "O atalho é só um ponteiro. Apagá-lo não muda o arquivo original.",
+   "h": "O atalho só aponta para o arquivo.",
+   "o": [
+    "Continua na pasta Documentos, sem nenhuma mudança.",
+    "É enviado para a Lixeira, junto com o atalho dele.",
+    "Continua na pasta, mas só abre se o atalho for refeito.",
+    "É apagado de vez, porque o atalho era o próprio arquivo."
+   ],
+   "q": "Um servidor apagou da área de trabalho o atalho de um documento que está gravado na pasta Documentos. O que acontece com o documento?",
+   "s": "MG08-S6",
+   "t": "Atalho de arquivo"
+  },
+  {
+   "c": 2,
+   "e": "Compactar junta arquivos em um só e costuma reduzir o espaço. Não remove vírus nem converte o formato.",
+   "h": "Pense no motivo de usar .zip para mandar muitos arquivos.",
+   "o": [
+    "elimina os vírus que existirem dentro dos arquivos",
+    "impede que os arquivos sejam copiados para um pendrive",
+    "reúne vários arquivos em um só e pode reduzir o tamanho",
+    "converte os documentos para o formato .pdf, sem perdas"
+   ],
+   "q": "Sobre a compactação de arquivos em formato .zip, é correto afirmar que ela:",
+   "s": "MG08-S6",
+   "t": "Compactar"
+  },
+  {
+   "c": 0,
+   "e": "Renomear só troca o nome. Para ter um PDF de verdade, use Salvar como e escolha PDF.",
+   "h": "Mudar o nome é diferente de mudar o formato.",
+   "o": [
+    "continua com conteúdo de Word, e o leitor de PDF não deve abri-lo",
+    "foi convertido para PDF, com as mesmas páginas e a mesma formatação",
+    "foi convertido para PDF, mas perdeu as imagens e as tabelas",
+    "foi movido para a Lixeira, porque a extensão não pode mudar"
+   ],
+   "q": "Um colega mudou o nome de relatorio.docx para relatorio.pdf, usando a opção Renomear. O resultado é que o arquivo:",
+   "s": "MG08-S6",
+   "t": "Extensão"
+  },
+  {
+   "c": 2,
+   "e": "No Word 2007 e no 2010, a Marca d'Água fica em Layout da Página. A partir do 2013, passou para a guia Design.",
+   "h": "A guia Design só apareceu no Word 2013.",
+   "o": [
+    "Design e Layout da Página",
+    "Inserir e Design",
+    "Layout da Página e Design",
+    "Layout da Página e Inserir"
+   ],
+   "q": "Um candidato precisa inserir uma Marca d'Água. No Word 2010 e no Word 2016, esse comando fica, respectivamente, nas guias:",
+   "s": "MG08-S7",
+   "t": "Versões do Word"
+  },
+  {
+   "c": 1,
+   "e": "No 2007, os comandos de arquivo ficam no Botão Office. No 2010, voltou a guia Arquivo, que abre o Backstage.",
+   "h": "Qual das duas versões ainda não tinha a guia Arquivo?",
+   "o": [
+    "no Botão Office e na guia Início",
+    "no Botão Office e na guia Arquivo",
+    "na guia Início e na guia Exibição",
+    "na guia Arquivo e no Botão Office"
+   ],
+   "q": "Para imprimir um documento, o usuário do Word 2007 e o usuário do Word 2010 clicam, respectivamente:",
+   "s": "MG08-S7",
+   "t": "Botão Office x guia Arquivo"
+  },
+  {
+   "c": 2,
+   "e": "Tela Inicial e Charms são do Windows 8; Bibliotecas e Aero Snap estrearam no 7; Widgets e layouts de ajuste são do 11.",
+   "h": "Use o macete da S7 e a tabela do Windows 11, na S1.",
+   "o": [
+    "Windows 7, Windows 8 e Windows 10",
+    "Windows 10, Windows 7 e Windows 11",
+    "Windows 8, Windows 7 e Windows 11",
+    "Windows 8, Windows 10 e Windows 7"
+   ],
+   "q": "Associe cada recurso à versão do Windows que ele marcou: Tela Inicial com blocos em tela cheia e barra de Charms; Bibliotecas e Aero Snap; Widgets e layouts de ajuste com Windows + Z. A ordem correta é:",
+   "s": "MG08-S7",
+   "t": "Windows de cada recurso"
+  }
+ ],
+ "titulo": "Informática para Marituba (estilo CETAP)"
+}

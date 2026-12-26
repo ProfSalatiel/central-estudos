@@ -1,0 +1,606 @@
+{
+ "criado": "2026-12-25",
+ "questoes": [
+  {
+   "c": 4,
+   "e": "Empresas públicas, sociedades de economia mista e subsidiárias seguem a Lei 13.303/2016. Os demais estão no art. 1º.",
+   "h": "As estatais têm lei própria (art. 1º, § 1º; NC06-S1).",
+   "o": [
+    "autarquias federais",
+    "câmaras municipais",
+    "fundações públicas estaduais",
+    "tribunais de justiça, na função administrativa",
+    "sociedades de economia mista"
+   ],
+   "q": "A Lei nº 14.133/2021 NÃO rege, em regra, as licitações realizadas por:",
+   "s": "NC06-S1",
+   "t": "Âmbito de aplicação"
+  },
+  {
+   "c": 0,
+   "e": "A segregação de funções proíbe a atuação simultânea em funções mais suscetíveis a riscos, para reduzir a ocultação de erros e fraudes.",
+   "h": "Uma só pessoa acumulou etapas mais expostas a risco (art. 7º, § 1º; NC06-S1).",
+   "o": [
+    "segregação de funções",
+    "competitividade",
+    "economicidade",
+    "vinculação ao edital",
+    "celeridade"
+   ],
+   "q": "Um servidor elaborou o pedido de compra, conduziu a licitação e foi designado fiscal do mesmo contrato. A situação contraria, de forma mais direta, o princípio da:",
+   "s": "NC06-S1",
+   "t": "Segregação de funções"
+  },
+  {
+   "c": 1,
+   "e": "O agente é servidor efetivo ou empregado do quadro permanente, atua até a homologação e responde individualmente. A responsabilidade solidária é a da comissão de contratação.",
+   "h": "Compare com a comissão, em que a regra é outra (art. 8º, §§ 1º e 2º; NC06-S1).",
+   "o": [
+    "é escolhido livremente entre pessoas de fora da Administração, por tempo determinado",
+    "responde individualmente pelos atos que praticar, salvo quando induzido a erro pela atuação da equipe",
+    "é obrigatoriamente substituído por comissão quando o objeto for comum",
+    "atua até a assinatura do contrato, inclusive na fiscalização da execução",
+    "responde solidariamente com a equipe de apoio, em qualquer hipótese, inclusive por erro dela"
+   ],
+   "q": "Sobre a condução da licitação, é correto afirmar que o agente de contratação:",
+   "s": "NC06-S1",
+   "t": "Agente de contratação"
+  },
+  {
+   "c": 0,
+   "e": "A ordem é preparatória, divulgação, propostas e lances, julgamento, habilitação, recursal e homologação.",
+   "h": "Primeiro se julga; depois se confere a documentação (art. 17; NC06-S2).",
+   "o": [
+    "de habilitação",
+    "de homologação",
+    "recursal",
+    "de divulgação do edital",
+    "preparatória"
+   ],
+   "q": "Na sequência estabelecida pela Lei nº 14.133/2021, a fase que vem imediatamente depois do julgamento é a:",
+   "s": "NC06-S2",
+   "t": "Sequência das fases"
+  },
+  {
+   "c": 4,
+   "e": "A inversão exige motivação com os benefícios e previsão no edital. Não depende dos licitantes nem do tribunal de contas.",
+   "h": "São duas exigências no art. 17, § 1º (NC06-S2).",
+   "o": [
+    "concordância de todos os licitantes, registrada em ata",
+    "valor estimado superior a R$ 200 milhões e parecer jurídico",
+    "autorização prévia do tribunal de contas e publicação em jornal",
+    "utilização da forma presencial, com gravação em áudio e vídeo",
+    "ato motivado, com explicitação dos benefícios, e previsão expressa no edital"
+   ],
+   "q": "A habilitação poderá anteceder as fases de apresentação de propostas e de julgamento, desde que haja:",
+   "s": "NC06-S2",
+   "t": "Inversão de fases"
+  },
+  {
+   "c": 3,
+   "e": "É a definição do estudo técnico preliminar, que dá base ao anteprojeto, ao termo de referência ou ao projeto básico.",
+   "h": "Ele vem antes e dá base aos outros documentos (art. 6º, XX; NC06-S2).",
+   "o": [
+    "anteprojeto",
+    "termo de referência",
+    "projeto executivo",
+    "estudo técnico preliminar",
+    "plano de contratações anual"
+   ],
+   "q": "O documento que constitui a primeira etapa do planejamento da contratação, caracteriza o interesse público envolvido e aponta a melhor solução é o:",
+   "s": "NC06-S2",
+   "t": "Estudo técnico preliminar"
+  },
+  {
+   "c": 1,
+   "e": "O sigilo é possível, desde que justificado, e não prevalece para o controle interno e externo. No maior desconto, o preço estimado ou máximo consta do edital.",
+   "h": "Veja o art. 24 e o que ele diz sobre o maior desconto (NC06-S2).",
+   "o": [
+    "pode ser sigiloso apenas quando o critério for o de maior desconto",
+    "pode ser sigiloso, se houver justificativa, mas o sigilo não alcança os órgãos de controle",
+    "deve ser sempre divulgado com o edital, sem nenhuma exceção",
+    "é sigiloso somente nas contratações diretas por inexigibilidade",
+    "deve ser sempre sigiloso até a homologação, inclusive para o controle interno"
+   ],
+   "q": "Sobre o orçamento estimado da contratação, a Lei nº 14.133/2021 estabelece que ele:",
+   "s": "NC06-S2",
+   "t": "Orçamento sigiloso"
+  },
+  {
+   "c": 1,
+   "e": "O art. 28 traz cinco modalidades. Tomada de preços e convite acabaram; credenciamento e registro de preços são procedimentos auxiliares.",
+   "h": "Duas modalidades antigas foram extintas, e procedimento auxiliar não é modalidade (NC06-S3).",
+   "o": [
+    "pregão, credenciamento, concurso, leilão e registro de preços",
+    "pregão, concorrência, concurso, leilão e diálogo competitivo",
+    "pregão, concorrência, tomada de preços, convite e leilão",
+    "concorrência, tomada de preços, concurso, leilão e pregão",
+    "concorrência, concurso, leilão, convite e diálogo competitivo"
+   ],
+   "q": "São modalidades de licitação previstas na Lei nº 14.133/2021:",
+   "s": "NC06-S3",
+   "t": "Modalidades existentes"
+  },
+  {
+   "c": 0,
+   "e": "Bens e serviços comuns são adquiridos por pregão, qualquer que seja o valor.",
+   "h": "O objeto pode ser descrito objetivamente no edital? (art. 6º, XLI; NC06-S3)",
+   "o": [
+    "o pregão",
+    "o leilão",
+    "o concurso",
+    "o diálogo competitivo",
+    "a concorrência"
+   ],
+   "q": "Um órgão federal pretende comprar 200 computadores com especificações usuais de mercado. A modalidade obrigatória é:",
+   "s": "NC06-S3",
+   "t": "Pregão"
+  },
+  {
+   "c": 0,
+   "e": "O pregão não serve para obras nem para serviço intelectual, mas alcança o serviço comum de engenharia. A combinação de modalidades é vedada.",
+   "h": "A vedação do art. 29, parágrafo único, tem uma exceção (NC06-S3).",
+   "o": [
+    "Pode ser usado para serviço comum de engenharia, como a manutenção de um prédio.",
+    "É obrigatório para a construção de uma escola, por ser obra de padrão comum.",
+    "É a modalidade própria para contratar parecer jurídico de alta complexidade.",
+    "Pode ser combinado com a concorrência, se o edital assim previr.",
+    "Não pode ser usado para nenhum serviço que envolva engenharia."
+   ],
+   "q": "Quanto ao uso do pregão, assinale a afirmativa correta.",
+   "s": "NC06-S3",
+   "t": "Pregão e engenharia"
+  },
+  {
+   "c": 4,
+   "e": "O art. 32 reserva o diálogo competitivo a objetos com inovação, sem solução disponível sem adaptação e com especificação imprecisa.",
+   "h": "O órgão conhece o problema, mas não a solução (art. 32; NC06-S3).",
+   "o": [
+    "pregão eletrônico",
+    "concurso",
+    "concorrência por menor preço",
+    "leilão",
+    "diálogo competitivo"
+   ],
+   "q": "Um município precisa de uma solução tecnológica inovadora para prever enchentes, não encontra produto pronto que o atenda e não consegue definir as especificações com precisão. A modalidade adequada é:",
+   "s": "NC06-S3",
+   "t": "Diálogo competitivo"
+  },
+  {
+   "c": 0,
+   "e": "O leilão dispensa habilitação e cadastro prévio, usa o maior lance, pode ser conduzido por servidor designado e só é homologado depois do pagamento.",
+   "h": "É a modalidade mais simples, voltada à venda (art. 31, § 4º; NC06-S3).",
+   "o": [
+    "não tem fase de habilitação nem exige registro cadastral prévio",
+    "tem como critério de julgamento o maior desconto",
+    "só pode ser conduzido por leiloeiro oficial contratado",
+    "serve à compra de bens apreendidos por outros órgãos",
+    "é homologado antes do pagamento pelo vencedor"
+   ],
+   "q": "Na disciplina da Lei nº 14.133/2021, o leilão:",
+   "s": "NC06-S3",
+   "t": "Leilão"
+  },
+  {
+   "c": 1,
+   "e": "O art. 55, I, a, fixa 8 dias úteis para bens com menor preço ou maior desconto. Os 10 dias úteis são dos serviços comuns.",
+   "h": "É o menor prazo do art. 55 (NC06-S4).",
+   "o": [
+    "8 dias corridos",
+    "8 dias úteis",
+    "15 dias úteis",
+    "10 dias úteis",
+    "25 dias úteis"
+   ],
+   "q": "O prazo mínimo para apresentação de propostas na aquisição de bens, quando adotado o critério de menor preço, é de:",
+   "s": "NC06-S4",
+   "t": "Prazo para propostas"
+  },
+  {
+   "c": 3,
+   "e": "A proporção máxima de valoração da técnica é de 70%. Os números 75% e 85% tratam de preço em obras.",
+   "h": "O limite está no art. 36, § 2º (NC06-S4). Não confunda com os percentuais de inexequibilidade.",
+   "o": [
+    "60% da pontuação",
+    "85% da pontuação",
+    "75% da pontuação",
+    "70% da pontuação",
+    "50% da pontuação"
+   ],
+   "q": "No julgamento por técnica e preço, a proposta técnica pode valer, no máximo:",
+   "s": "NC06-S4",
+   "t": "Técnica e preço"
+  },
+  {
+   "c": 3,
+   "e": "O art. 39 restringe esse critério ao contrato de eficiência, em que a remuneração é proporcional à economia obtida.",
+   "h": "O contratado recebe um percentual da economia gerada (art. 39; NC06-S4).",
+   "o": [
+    "ata de registro de preços",
+    "contrato de concessão de uso",
+    "termo de credenciamento",
+    "contrato de eficiência",
+    "contrato de fornecimento contínuo"
+   ],
+   "q": "O critério de maior retorno econômico é utilizado exclusivamente para a celebração de:",
+   "s": "NC06-S4",
+   "t": "Maior retorno econômico"
+  },
+  {
+   "c": 1,
+   "e": "O limite é de 75% do orçado: 75% de 1.000.000 são 750.000. Os 85% servem para exigir garantia adicional.",
+   "h": "Aplique o percentual do art. 59, § 4º (NC06-S4).",
+   "o": [
+    "R$ 850.000,00",
+    "R$ 750.000,00",
+    "R$ 700.000,00",
+    "R$ 800.000,00",
+    "R$ 500.000,00"
+   ],
+   "q": "Em licitação de obra orçada em R$ 1.000.000,00, será considerada inexequível a proposta de valor inferior a:",
+   "s": "NC06-S4",
+   "t": "Inexequibilidade"
+  },
+  {
+   "c": 2,
+   "e": "A ordem é disputa final, desempenho contratual prévio, equidade entre homens e mulheres e programa de integridade. O sorteio não está na lista.",
+   "h": "A lei fixou uma ordem no art. 60 (NC06-S4).",
+   "o": [
+    "a preferência por empresa brasileira",
+    "a existência de programa de integridade",
+    "a disputa final, com possibilidade de nova proposta",
+    "o desempenho em contratos anteriores",
+    "o sorteio público entre os licitantes empatados"
+   ],
+   "q": "Em caso de empate entre propostas, o primeiro critério de desempate previsto na Lei nº 14.133/2021 é:",
+   "s": "NC06-S4",
+   "t": "Desempate"
+  },
+  {
+   "c": 2,
+   "e": "O § 2º duplica os limites. Há soma por unidade gestora e mesma natureza, atualização anual pelo Executivo federal, e a manutenção de veículos segue o limite maior, das obras.",
+   "h": "Veja os §§ 1º e 2º do art. 75 e o art. 182 (NC06-S5).",
+   "o": [
+    "cada compra é considerada isoladamente, sem soma no exercício",
+    "os valores são fixos e só mudam por nova lei",
+    "os limites são duplicados para consórcios públicos e agências executivas",
+    "a manutenção de veículos segue o limite das compras em geral",
+    "os limites são iguais para obras e para compras em geral"
+   ],
+   "q": "A respeito da dispensa de licitação em razão do valor, é correto afirmar que:",
+   "s": "NC06-S5",
+   "t": "Dispensa por valor"
+  },
+  {
+   "c": 2,
+   "e": "O § 1º do art. 75 considera o somatório da unidade gestora no exercício com objetos do mesmo ramo. Dividir para fugir da licitação é fracionamento.",
+   "h": "A lei manda somar o quê, e por quem? (art. 75, § 1º; NC06-S5)",
+   "o": [
+    "irregular, porque material de escritório nunca admite dispensa",
+    "regular, desde que haja intervalo de 30 dias entre as compras",
+    "irregular, porque se soma o gasto do ano com objetos de mesma natureza",
+    "regular, desde que os fornecedores sejam diferentes",
+    "regular, porque cada compra ficou abaixo do limite legal"
+   ],
+   "q": "Para comprar R$ 150 mil em material de escritório no ano, um gestor fez três dispensas de R$ 50 mil, na mesma unidade gestora. A conduta é:",
+   "s": "NC06-S5",
+   "t": "Fracionamento"
+  },
+  {
+   "c": 2,
+   "e": "A licitação deserta há menos de um ano autoriza a dispensa, mantidas todas as condições do edital.",
+   "h": "Há um prazo de um ano e uma condição (art. 75, III; NC06-S5).",
+   "o": [
+    "inexigibilidade, se houver parecer do tribunal de contas",
+    "dispensa, com liberdade para alterar o preço e o objeto",
+    "dispensa, se forem mantidas todas as condições do edital",
+    "nenhuma hipótese, porque a licitação deve ser repetida duas vezes",
+    "inexigibilidade, porque a competição se mostrou inviável"
+   ],
+   "q": "Uma licitação não teve interessados. Seis meses depois, o órgão quer contratar diretamente o mesmo objeto. Isso é possível por:",
+   "s": "NC06-S5",
+   "t": "Licitação deserta"
+  },
+  {
+   "c": 0,
+   "e": "O inciso VIII fixa 1 ano da ocorrência e veda a prorrogação. O § 6º manda apurar a responsabilidade de quem deu causa. Os 180 dias eram da Lei 8.666.",
+   "h": "O prazo mudou em relação à lei antiga (art. 75, VIII e § 6º; NC06-S5).",
+   "o": [
+    "obras e serviços devem poder terminar em até 1 ano da ocorrência",
+    "o prazo máximo é de 180 dias, contado da assinatura do contrato",
+    "o gestor que causou a emergência fica isento de responsabilidade",
+    "os contratos podem ser prorrogados enquanto durar a situação",
+    "podem ser adquiridos bens sem relação com a emergência"
+   ],
+   "q": "Na dispensa por emergência ou calamidade pública, prevista na Lei nº 14.133/2021:",
+   "s": "NC06-S5",
+   "t": "Emergência"
+  },
+  {
+   "c": 1,
+   "e": "Fornecedor exclusivo torna a competição inviável. A exclusividade precisa ser demonstrada, e a preferência por marca é vedada.",
+   "h": "Existe possibilidade de competição? (art. 74, I; NC06-S6)",
+   "o": [
+    "dispensa por valor, qualquer que seja o preço",
+    "inexigibilidade, com prova da exclusividade",
+    "dispensa por emergência, em razão da saúde",
+    "inexigibilidade, por preferência de marca",
+    "dispensa por licitação fracassada"
+   ],
+   "q": "Um hospital público precisa de um equipamento vendido no país por um único representante comercial. A contratação direta se fundamenta em:",
+   "s": "NC06-S6",
+   "t": "Fornecedor exclusivo"
+  },
+  {
+   "c": 3,
+   "e": "O § 2º afasta a inexigibilidade por empresário com representação restrita a evento ou local. A consagração pode ser pela crítica ou pela opinião pública.",
+   "h": "Leia o art. 74, § 2º, sobre representação restrita a evento (NC06-S6).",
+   "o": [
+    "regular, porque o empresário tem exclusividade na data do evento",
+    "irregular, porque artista só pode ser contratado por concurso",
+    "irregular, porque faltou a consagração pela crítica especializada",
+    "irregular, porque a exclusividade deve ser permanente e contínua",
+    "regular, porque a artista é consagrada pela opinião pública"
+   ],
+   "q": "Uma prefeitura quer contratar, por inexigibilidade, uma cantora consagrada pela opinião pública, por meio de um empresário que tem exclusividade só para aquele show. A contratação é:",
+   "s": "NC06-S6",
+   "t": "Setor artístico"
+  },
+  {
+   "c": 0,
+   "e": "O art. 74, III, veda a inexigibilidade para publicidade e divulgação. As outras opções estão na lista dos serviços permitidos.",
+   "h": "A vedação está no próprio inciso III do art. 74 (NC06-S6).",
+   "o": [
+    "publicidade e divulgação",
+    "restauração de obras de arte",
+    "pareceres, perícias e avaliações",
+    "treinamento e aperfeiçoamento de pessoal",
+    "patrocínio de causas judiciais"
+   ],
+   "q": "É VEDADA a inexigibilidade de licitação, ainda que a empresa tenha notória especialização, para serviços de:",
+   "s": "NC06-S6",
+   "t": "Serviço técnico especializado"
+  },
+  {
+   "c": 3,
+   "e": "Licitação fracassada é dispensa (art. 75, III); imóvel singular é inexigibilidade (art. 74, V). As demais opções estão com a ordem invertida.",
+   "h": "Classifique cada um: dava para competir? (arts. 74 e 75; NC06-S5 e S6)",
+   "o": [
+    "Artista consagrado pela crítica; compra de hortifrutigranjeiros",
+    "Notória especialização; intervenção federal",
+    "Fornecedor exclusivo; situação de emergência",
+    "Licitação fracassada; aluguel de imóvel com localização indispensável",
+    "Credenciamento; licitação deserta"
+   ],
+   "q": "Assinale a opção que apresenta, nessa ordem, um caso de dispensa e um de inexigibilidade.",
+   "s": "NC06-S6",
+   "t": "Dispensa e inexigibilidade"
+  },
+  {
+   "c": 1,
+   "e": "O art. 63, III, exige a regularidade fiscal, em qualquer caso, somente após o julgamento e só do mais bem classificado.",
+   "h": "A regra vale \"em qualquer caso\" (art. 63, III; NC06-S7).",
+   "o": [
+    "antes das propostas, e de todos os licitantes inscritos",
+    "depois do julgamento, e apenas do licitante mais bem classificado",
+    "junto com a proposta, e dos três primeiros colocados",
+    "depois da homologação, e apenas do contratado",
+    "antes do julgamento, quando houver inversão de fases"
+   ],
+   "q": "Os documentos relativos à regularidade fiscal serão exigidos:",
+   "s": "NC06-S7",
+   "t": "Regularidade fiscal"
+  },
+  {
+   "c": 2,
+   "e": "Conveniência e oportunidade com fato superveniente comprovado levam à revogação, com manifestação prévia dos interessados. Anulação é para ilegalidade.",
+   "h": "Houve ilegalidade ou mudança de conveniência? (art. 71; NC06-S7)",
+   "o": [
+    "homologar a licitação, por ser ato obrigatório",
+    "revogar a licitação, sem ouvir os interessados",
+    "revogar a licitação, com prévia manifestação dos interessados",
+    "anular a licitação, por ilegalidade insanável",
+    "anular a licitação, por conveniência e oportunidade"
+   ],
+   "q": "Concluída uma licitação sem vícios, um corte orçamentário inesperado e comprovado tornou a compra inconveniente. A autoridade superior poderá:",
+   "s": "NC06-S7",
+   "t": "Revogação e anulação"
+  },
+  {
+   "c": 1,
+   "e": "O art. 164 dá legitimidade a qualquer pessoa, até 3 dias úteis antes da abertura.",
+   "h": "Quem é a parte legítima e o prazo é antes ou depois? (art. 164; NC06-S7)",
+   "o": [
+    "somente os licitantes, até 3 dias úteis antes da abertura",
+    "qualquer pessoa, até 3 dias úteis antes da abertura do certame",
+    "somente o Ministério Público e o tribunal de contas, a qualquer tempo",
+    "qualquer pessoa, até 3 dias úteis depois da abertura",
+    "qualquer cidadão eleitor, até 5 dias úteis antes da abertura"
+   ],
+   "q": "Pode impugnar o edital por irregularidade na aplicação da lei:",
+   "s": "NC06-S7",
+   "t": "Impugnação do edital"
+  },
+  {
+   "c": 2,
+   "e": "O art. 83 diz que os preços registrados geram compromisso de fornecimento, sem obrigar a contratação. A ata dura 1 ano, prorrogável por igual período.",
+   "h": "De quem é o compromisso? (arts. 83 a 85; NC06-S8)",
+   "o": [
+    "A ata tem vigência de dois anos, sem possibilidade de prorrogação.",
+    "A Administração fica obrigada a comprar toda a quantidade registrada.",
+    "A ata obriga o fornecedor, mas não obriga a Administração a contratar.",
+    "O registro de preços é a sexta modalidade de licitação.",
+    "É vedado o registro de preços para obras e serviços de engenharia."
+   ],
+   "q": "Sobre o sistema de registro de preços, assinale a afirmativa correta.",
+   "s": "NC06-S8",
+   "t": "Registro de preços"
+  },
+  {
+   "c": 4,
+   "e": "O § 8º veda a adesão de órgãos federais a atas estaduais, distritais ou municipais. O caminho contrário é possível.",
+   "h": "Olhe a direção da adesão: do federal para o estadual (art. 86, § 8º; NC06-S8).",
+   "o": [
+    "vedada, porque a adesão de não participante foi extinta",
+    "permitida, se houver autorização do tribunal de contas",
+    "permitida, até o dobro dos quantitativos de cada item",
+    "permitida, até 50% dos quantitativos de cada item",
+    "vedada, porque órgão federal não pode aderir a ata estadual"
+   ],
+   "q": "Um órgão federal que não participou do registro de preços quer aderir a uma ata gerenciada por um Estado. A adesão é:",
+   "s": "NC06-S8",
+   "t": "Adesão à ata"
+  },
+  {
+   "c": 1,
+   "e": "A regra é 5%; com complexidade e riscos justificados, até 10%. Os 30% valem para obras e serviços de engenharia de grande vulto.",
+   "h": "São três degraus, nos arts. 98 e 99 (NC06-S9).",
+   "o": [
+    "30% do valor inicial do contrato",
+    "10% do valor inicial do contrato",
+    "20% do valor inicial do contrato",
+    "25% do valor inicial do contrato",
+    "5% do valor inicial do contrato"
+   ],
+   "q": "Em contratação de grande complexidade técnica e com riscos demonstrados, que não é obra de grande vulto, a garantia contratual pode chegar a até:",
+   "s": "NC06-S9",
+   "t": "Garantia contratual"
+  },
+  {
+   "c": 0,
+   "e": "O art. 96, § 1º, diz que cabe ao contratado optar por uma das modalidades.",
+   "h": "Quem exige é um; quem escolhe a forma é outro (art. 96, § 1º; NC06-S9).",
+   "o": [
+    "ao contratado",
+    "ao órgão de assessoramento jurídico",
+    "ao fiscal do contrato",
+    "ao tribunal de contas",
+    "ao agente de contratação"
+   ],
+   "q": "Prevista no edital a prestação de garantia, a escolha entre caução, seguro-garantia, fiança bancária ou título de capitalização cabe:",
+   "s": "NC06-S9",
+   "t": "Escolha da garantia"
+  },
+  {
+   "c": 0,
+   "e": "O art. 107 fala em vigência máxima decenal. Quinze anos é para sistemas estruturantes de TI, e 35 para contrato de receita ou eficiência com investimento.",
+   "h": "O contrato começa com até 5 anos. E o total? (arts. 106 e 107; NC06-S9)",
+   "o": [
+    "10 anos",
+    "35 anos",
+    "4 anos",
+    "15 anos",
+    "5 anos"
+   ],
+   "q": "Os contratos de serviços e fornecimentos contínuos podem ser prorrogados sucessivamente, respeitada a vigência máxima de:",
+   "s": "NC06-S9",
+   "t": "Duração dos contratos"
+  },
+  {
+   "c": 0,
+   "e": "O art. 94 fixa 20 dias úteis no caso de licitação e 10 dias úteis no caso de contratação direta.",
+   "h": "O prazo menor é o da contratação sem disputa (art. 94; NC06-S9).",
+   "o": [
+    "20 dias úteis, na licitação, e 10 dias úteis, na contratação direta",
+    "10 dias úteis, na licitação, e 20 dias úteis, na contratação direta",
+    "5 dias úteis, na licitação, e 10 dias úteis, na contratação direta",
+    "30 dias úteis, na licitação, e 15 dias úteis, na contratação direta",
+    "20 dias corridos, tanto na licitação quanto na contratação direta"
+   ],
+   "q": "A divulgação no PNCP é condição de eficácia do contrato e deve ocorrer, contada da assinatura, em:",
+   "s": "NC06-S9",
+   "t": "Eficácia do contrato"
+  },
+  {
+   "c": 1,
+   "e": "O art. 125 fixa 25% como regra e 50% para acréscimos em reforma de edifício ou de equipamento. O acréscimo é pago, nas mesmas condições.",
+   "h": "Reforma de edifício tem regra especial (art. 125; NC06-S10).",
+   "o": [
+    "pode recusar, porque o limite de acréscimo é sempre de 25%",
+    "é obrigado a aceitar, porque o limite de acréscimo em reforma é de 50%",
+    "pode recusar, porque toda alteração exige acordo entre as partes",
+    "é obrigado a aceitar, mas sem direito a pagamento pelo acréscimo",
+    "é obrigado a aceitar, porque não há limite para acréscimo em reforma"
+   ],
+   "q": "A Administração decidiu, sozinha, aumentar em 40% a reforma de um edifício já contratada. O contratado:",
+   "s": "NC06-S10",
+   "t": "Alteração unilateral"
+  },
+  {
+   "c": 4,
+   "e": "O § 2º do art. 121 traz a exceção: solidária nos previdenciários e subsidiária nos trabalhistas.",
+   "h": "Cada encargo tem um tipo de responsabilidade (art. 121, § 2º; NC06-S10).",
+   "o": [
+    "por nenhum encargo, porque a responsabilidade é só do contratado",
+    "subsidiariamente pelos encargos fiscais e comerciais",
+    "solidariamente pelos encargos previdenciários e pelos trabalhistas",
+    "subsidiariamente pelos encargos previdenciários e solidariamente pelos trabalhistas",
+    "solidariamente pelos encargos previdenciários e subsidiariamente pelos trabalhistas"
+   ],
+   "q": "Em serviço contínuo com dedicação exclusiva de mão de obra, comprovada a falha na fiscalização, a Administração responde:",
+   "s": "NC06-S10",
+   "t": "Encargos trabalhistas"
+  },
+  {
+   "c": 0,
+   "e": "O atraso é de mais de 2 meses. Três meses é a suspensão por ordem escrita, e 90 dias úteis é a soma de suspensões repetidas.",
+   "h": "Não confunda com os prazos de suspensão (art. 137, § 2º; NC06-S10).",
+   "o": [
+    "2 meses",
+    "3 meses",
+    "6 meses",
+    "30 dias",
+    "90 dias úteis"
+   ],
+   "q": "O contratado terá direito à extinção do contrato quando houver atraso no pagamento, contado da emissão da nota fiscal, superior a:",
+   "s": "NC06-S10",
+   "t": "Extinção pelo contratado"
+  },
+  {
+   "c": 3,
+   "e": "A inidoneidade vale para todos os entes, de 3 a 6 anos. O impedimento vale só no ente que aplicou, por até 3 anos.",
+   "h": "Impedimento e inidoneidade têm alcances diferentes (art. 156, §§ 4º e 5º; NC06-S11).",
+   "o": [
+    "apenas com a União e com aquele Estado, por até 5 anos",
+    "apenas com o órgão que fez a licitação, por até 2 anos",
+    "com todos os entes federativos, por prazo indeterminado",
+    "com todos os entes federativos, por 3 a 6 anos",
+    "apenas com o Estado que aplicou a sanção, por até 3 anos"
+   ],
+   "q": "Uma empresa apresentou documento falso em licitação de um Estado e foi declarada inidônea. Ela fica impedida de licitar e contratar:",
+   "s": "NC06-S11",
+   "t": "Impedimento e inidoneidade"
+  },
+  {
+   "c": 0,
+   "e": "A 2ª linha reúne o assessoramento jurídico e o controle interno do órgão. A 3ª, o órgão central de controle interno e o tribunal de contas.",
+   "h": "O controle interno do próprio órgão está mais perto da execução (art. 169; NC06-S11).",
+   "o": [
+    "a segunda e a terceira linhas",
+    "a primeira e a terceira linhas",
+    "ambas a terceira linha",
+    "a primeira e a segunda linhas",
+    "a terceira e a segunda linhas"
+   ],
+   "q": "Nas linhas de defesa das contratações públicas, a unidade de controle interno do próprio órgão e o tribunal de contas integram, respectivamente:",
+   "s": "NC06-S11",
+   "t": "Linhas de defesa"
+  },
+  {
+   "c": 1,
+   "e": "Na integrada, o contratado faz os projetos básico e executivo, a partir do anteprojeto. Na semi-integrada, só o executivo.",
+   "h": "Na semi-integrada, é só um deles (art. 6º, XXXII e XXXIII; NC06-S12).",
+   "o": [
+    "a empresa independente, sorteada entre as credenciadas",
+    "ao contratado, tanto o básico quanto o executivo",
+    "à Administração, tanto o básico quanto o executivo",
+    "à Administração, o básico, e ao contratado, o executivo",
+    "ao contratado, o básico, e à Administração, o executivo"
+   ],
+   "q": "No regime de contratação integrada, a elaboração dos projetos cabe:",
+   "s": "NC06-S12",
+   "t": "Contratação integrada"
+  }
+ ],
+ "titulo": "Licitações e contratos: Lei 14.133/2021"
+}

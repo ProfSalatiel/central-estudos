@@ -1,0 +1,456 @@
+{
+ "criado": "2026-12-25",
+ "questoes": [
+  {
+   "c": 0,
+   "e": "Windows + N abre notificações e calendário. Windows + A abre as configurações rápidas, Windows + W os Widgets e Windows + Z os layouts de ajuste.",
+   "h": "Veja a linha dos avisos, na tabela da S1.",
+   "o": [
+    "Windows + N",
+    "Windows + C",
+    "Windows + W",
+    "Windows + A",
+    "Windows + Z"
+   ],
+   "q": "No Windows 11, o atalho que abre a central de notificações com o calendário é:",
+   "s": "NC02-S1",
+   "t": "Windows 11: notificações"
+  },
+  {
+   "c": 1,
+   "e": "Ctrl + T abre uma nova guia e Ctrl + W fecha a atual. Selecionar tudo é Ctrl + A, e nova pasta é Ctrl + Shift + N.",
+   "h": "Funciona como no navegador.",
+   "o": [
+    "abre outra janela do Explorador",
+    "abre uma nova guia, na mesma janela",
+    "seleciona todos os arquivos da pasta",
+    "cria uma nova pasta no local atual",
+    "fecha a guia que está aberta"
+   ],
+   "q": "No Explorador de Arquivos do Windows 11, o atalho Ctrl + T:",
+   "s": "NC02-S1",
+   "t": "Windows 11: Explorador de Arquivos"
+  },
+  {
+   "c": 4,
+   "e": "No Word, Shift + F5 leva o cursor à última alteração. No PowerPoint, inicia a apresentação do slide atual.",
+   "h": "No PowerPoint, compare com F5 sozinho.",
+   "o": [
+    "verificar a ortografia e abrir o Slide Mestre",
+    "atualizar o sumário e iniciar do primeiro slide",
+    "salvar o documento e encerrar a apresentação",
+    "abrir a janela Ir para e inserir um novo slide",
+    "voltar ao último ponto editado e iniciar do slide atual"
+   ],
+   "q": "O atalho Shift + F5 tem efeitos diferentes no Word e no PowerPoint. São eles, respectivamente:",
+   "s": "NC02-S2",
+   "t": "Tecla Shift + F5"
+  },
+  {
+   "c": 0,
+   "e": "As linhas da Escola têm 4 e 8. (4 + 8) / 2 = 6.",
+   "h": "Separe só as linhas da Escola e tire a média delas.",
+   "o": [
+    "6",
+    "15",
+    "2",
+    "10,5",
+    "12"
+   ],
+   "q": "Em A2:A5 estão os setores Limpeza, Escola, Escola e Limpeza; em B2:B5, os valores 10, 4, 8 e 20. O resultado de =MÉDIASE(A2:A5;\"Escola\";B2:B5) é:",
+   "s": "NC02-S3",
+   "t": "MÉDIASE"
+  },
+  {
+   "c": 0,
+   "e": "Sem o argumento, vale VERDADEIRO: correspondência aproximada, com a primeira coluna em ordem crescente. Para a busca exata, escreva FALSO.",
+   "h": "O padrão é justamente o que a banca espera que você esqueça.",
+   "o": [
+    "faz a busca aproximada, e a primeira coluna deve estar em ordem",
+    "mostra o erro #NOME?, porque os quatro argumentos são obrigatórios",
+    "devolve sempre o valor da primeira linha da tabela, sem fazer a busca",
+    "procura o valor em todas as colunas da tabela, da última para a primeira",
+    "faz a busca exata, e a primeira coluna pode estar fora de ordem"
+   ],
+   "q": "No Excel, se o último argumento do PROCV não for informado, a função:",
+   "s": "NC02-S3",
+   "t": "PROCV sem o último argumento"
+  },
+  {
+   "c": 4,
+   "e": "No PROCX, a matriz de busca e a de retorno são informadas separadamente, então o retorno pode estar à esquerda. Ela não existe no Excel 2016 nem no 2019. Quem devolve a posição é CORRESP.",
+   "h": "Ela recebe a coluna de busca e a coluna de retorno em separado.",
+   "o": [
+    "exige que a coluna de busca esteja em ordem crescente",
+    "devolve a posição do item na lista, em vez do valor",
+    "existe desde o Excel 2007, com o mesmo número de argumentos",
+    "só procura valores na primeira coluna da tabela informada",
+    "pode trazer dados de uma coluna à esquerda da coluna de busca"
+   ],
+   "q": "Sobre a função PROCX do Excel, em comparação com o PROCV, é correto afirmar que ela:",
+   "s": "NC02-S3",
+   "t": "PROCX"
+  },
+  {
+   "c": 4,
+   "e": "Com 2 casas, a terceira casa (6) faz a segunda subir: 3,28.",
+   "h": "O segundo argumento é a quantidade de casas decimais.",
+   "o": [
+    "3,276",
+    "3",
+    "3,3",
+    "3,27",
+    "3,28"
+   ],
+   "q": "A célula A1 contém 3,276. O resultado de =ARRED(A1;2) é:",
+   "s": "NC02-S3",
+   "t": "ARRED"
+  },
+  {
+   "c": 3,
+   "e": ".potx é modelo (template), .ppsx abre direto em apresentação, .pptm guarda macros e .pptx não guarda.",
+   "h": "Veja a tabela de formatos da S4.",
+   "o": [
+    ".potx: apresentação aberta direto em tela cheia",
+    ".pptx: apresentação que guarda macros",
+    ".pptm: apresentação que não aceita macros",
+    ".potx: modelo de apresentação",
+    ".ppsx: modelo de apresentação"
+   ],
+   "q": "Assinale a associação correta entre a extensão e o tipo de arquivo do PowerPoint.",
+   "s": "NC02-S4",
+   "t": "Formatos do PowerPoint"
+  },
+  {
+   "c": 1,
+   "e": "site: limita a busca ao domínio e não pode ter espaço depois dos dois-pontos. O hífen excluiria o termo.",
+   "h": "Cuidado com o espaço depois do operador.",
+   "o": [
+    "edital site: pa.gov.br",
+    "edital site:pa.gov.br",
+    "edital filetype:pa.gov.br",
+    "\"edital pa.gov.br\"",
+    "edital -pa.gov.br"
+   ],
+   "q": "Para procurar no Google a palavra edital só dentro do domínio pa.gov.br, a busca correta é:",
+   "s": "NC02-S5",
+   "t": "Operador site:"
+  },
+  {
+   "c": 0,
+   "e": "FTP transfere arquivos. SMTP envia e-mail, IMAP recebe, DNS traduz nomes e DHCP distribui endereços IP.",
+   "h": "Veja a tabela de siglas da S10.",
+   "o": [
+    "FTP",
+    "IMAP",
+    "DHCP",
+    "DNS",
+    "SMTP"
+   ],
+   "q": "O protocolo da internet criado para a transferência de arquivos entre computadores é o:",
+   "s": "NC02-S5",
+   "t": "FTP"
+  },
+  {
+   "c": 4,
+   "e": "O completo (normal) e o incremental limpam o atributo. Diferencial, diário e de cópia não limpam.",
+   "h": "Veja a coluna \"Limpa o bit?\", na S6.",
+   "o": [
+    "diferencial e o incremental",
+    "completo e o diferencial",
+    "incremental e o diário",
+    "diferencial e o de cópia",
+    "completo e o incremental"
+   ],
+   "q": "Os tipos de backup que, depois de copiar, limpam o atributo de arquivamento dos arquivos são o:",
+   "s": "NC02-S6",
+   "t": "Bit de arquivamento: quem limpa"
+  },
+  {
+   "c": 3,
+   "e": "Cada incremental traz só um pedaço, então todos são necessários, na ordem, depois do completo. Com o diferencial, bastariam o completo e o último.",
+   "h": "Cada incremental guarda só o que mudou desde a cópia anterior.",
+   "o": [
+    "apenas o incremental de quinta, que é o mais recente",
+    "os quatro incrementais, sem o completo de domingo",
+    "o completo de domingo e o incremental de quinta",
+    "o completo de domingo e os quatro incrementais",
+    "o completo de domingo e um incremental qualquer"
+   ],
+   "q": "Um órgão faz backup completo no domingo e incremental de segunda a quinta. Na sexta de manhã, o disco queima. Para restaurar tudo, são necessários:",
+   "s": "NC02-S6",
+   "t": "Restauração"
+  },
+  {
+   "c": 1,
+   "e": "Como o diferencial não limpa o atributo, cada cópia acumula tudo o que mudou desde o completo de domingo.",
+   "h": "O diferencial não baixa a bandeirinha do arquivo.",
+   "o": [
+    "só na segunda-feira",
+    "desde domingo",
+    "desde terça-feira",
+    "desde o último incremental de terça",
+    "só na quarta-feira"
+   ],
+   "q": "No backup diferencial feito toda noite, depois de um completo no domingo, a cópia de quarta-feira contém os arquivos alterados:",
+   "s": "NC02-S6",
+   "t": "Diferencial"
+  },
+  {
+   "c": 1,
+   "e": "O * substitui qualquer sequência de caracteres. Para um caractere só, usa-se o ?.",
+   "h": "O asterisco vale por quantos caracteres?",
+   "o": [
+    "só o arquivo chamado asterisco.xlsx",
+    "todos os arquivos com a extensão .xlsx",
+    "só os arquivos .xlsx de nome com uma letra",
+    "todos os arquivos, menos os .xlsx",
+    "todas as pastas que têm o nome xlsx"
+   ],
+   "q": "No Explorador de Arquivos, a pesquisa por *.xlsx mostra:",
+   "s": "NC02-S8",
+   "t": "Pesquisa com curinga"
+  },
+  {
+   "c": 0,
+   "e": "A remoção é feita pelas Configurações ou pelo Painel de Controle. Apagar o ícone só apaga o atalho, e finalizar a tarefa só fecha o programa.",
+   "h": "Ícone é atalho. O programa está em outro lugar.",
+   "o": [
+    "desinstalar em Configurações > Aplicativos ou em Programas e Recursos",
+    "renomear a pasta do programa e mover os arquivos para um pendrive",
+    "apagar o ícone do programa na área de trabalho e esvaziar a Lixeira",
+    "desafixar o programa da barra de tarefas e reiniciar o computador",
+    "finalizar o programa no Gerenciador de Tarefas e fechar a janela"
+   ],
+   "q": "No Windows, para remover um programa corretamente do computador, o usuário deve:",
+   "s": "NC02-S8",
+   "t": "Desinstalar programa"
+  },
+  {
+   "c": 1,
+   "e": "Integridade é a garantia de que a informação não foi alterada sem autorização. Se alguém só tivesse lido, seria confidencialidade.",
+   "h": "O problema foi a leitura, a mudança ou a falta de acesso?",
+   "o": [
+    "identificação",
+    "integridade",
+    "confidencialidade",
+    "autorização",
+    "disponibilidade"
+   ],
+   "q": "Um relatório foi alterado por alguém sem autorização antes de chegar ao destino. O pilar da segurança da informação que foi quebrado é a:",
+   "s": "NC02-S9",
+   "t": "Integridade"
+  },
+  {
+   "c": 2,
+   "e": "Senha é algo que se sabe, e o celular é algo que se tem. Senha, PIN e pergunta secreta são todos do tipo \"sei\"; digital e rosto, do tipo \"sou\". O nome de usuário só identifica.",
+   "h": "Os tipos são: algo que sei, algo que tenho e algo que sou.",
+   "o": [
+    "PIN e senha",
+    "digital e reconhecimento facial",
+    "senha e código gerado no celular",
+    "senha e pergunta secreta",
+    "nome de usuário e senha"
+   ],
+   "q": "É exemplo de autenticação com dois fatores de tipos diferentes:",
+   "s": "NC02-S9",
+   "t": "Dois fatores"
+  },
+  {
+   "c": 2,
+   "e": "O que a chave pública de Bruna fecha só a privada dela abre. Cifrar com a própria privada serve para assinar. Usar a mesma chave nos dois lados é criptografia simétrica.",
+   "h": "Só a chave que Bruna guarda em segredo deve abrir a mensagem.",
+   "o": [
+    "a mesma chave que Bruna usa para abrir",
+    "a chave privada de Bruna",
+    "a chave pública de Bruna",
+    "a própria chave pública",
+    "a própria chave privada"
+   ],
+   "q": "Na criptografia assimétrica, para enviar a Bruna uma mensagem que só ela consiga abrir, o remetente deve cifrar com:",
+   "s": "NC02-S9",
+   "t": "Chave para o sigilo"
+  },
+  {
+   "c": 2,
+   "e": "A assinatura prova quem fez e que nada mudou, e o autor não pode negar. Para esconder o conteúdo, é preciso criptografá-lo.",
+   "h": "Quem assina esconde o texto?",
+   "o": [
+    "a autenticidade do autor",
+    "a percepção de que o texto foi alterado",
+    "a confidencialidade do conteúdo",
+    "a integridade do documento",
+    "o não repúdio pelo signatário"
+   ],
+   "q": "A assinatura digital, sozinha, NÃO garante:",
+   "s": "NC02-S9",
+   "t": "Assinatura digital"
+  },
+  {
+   "c": 2,
+   "e": "A VPN cifra a comunicação e liga o usuário à rede do órgão como se ele estivesse lá. Não é antivírus nem filtro de golpe.",
+   "h": "Ela protege o caminho, e não as pontas.",
+   "o": [
+    "dispensa o uso de senha para entrar nos sistemas do órgão",
+    "remove os vírus dos arquivos que passam pela conexão",
+    "cria um túnel cifrado até a rede do órgão pela internet",
+    "aumenta a velocidade contratada com o provedor de internet",
+    "impede que o usuário receba mensagens de phishing"
+   ],
+   "q": "A VPN é usada no trabalho remoto porque:",
+   "s": "NC02-S9",
+   "t": "VPN"
+  },
+  {
+   "c": 4,
+   "e": "No DDoS, muitos computadores (em geral uma botnet) sobrecarregam o serviço, que fica indisponível.",
+   "h": "Quantas máquinas atacam, e o que o site deixou de ter?",
+   "o": [
+    "rootkit, contra o não repúdio",
+    "keylogger, contra a autenticidade",
+    "ransomware, contra a integridade",
+    "phishing, contra a confidencialidade",
+    "DDoS, contra a disponibilidade"
+   ],
+   "q": "Um site de inscrição sai do ar porque milhares de computadores infectados o acessam ao mesmo tempo, sob comando de um invasor. Trata-se de ataque:",
+   "s": "NC02-S9",
+   "t": "DDoS"
+  },
+  {
+   "c": 4,
+   "e": "Beto vê o remetente (João) e a Ana. Carla está em cópia oculta, não aparece para ele e não recebe a resposta.",
+   "h": "Quais endereços aparecem para o Beto?",
+   "o": [
+    "Ana, apenas",
+    "João, Ana e Carla",
+    "Ana e Carla",
+    "João, apenas",
+    "João e Ana"
+   ],
+   "q": "João mandou um e-mail para Ana (Para), Beto (Cc) e Carla (Cco). Beto clicou em Responder a todos. A resposta chega a:",
+   "s": "NC02-S10",
+   "t": "Responder a todos e Cco"
+  },
+  {
+   "c": 3,
+   "e": "O IMAP mantém e sincroniza as mensagens no servidor. O POP3, em geral, baixa para um aparelho, e o SMTP só envia.",
+   "h": "Qual deles mantém as mensagens no servidor?",
+   "o": [
+    "HTTP",
+    "SMTP",
+    "POP3",
+    "IMAP",
+    "FTP"
+   ],
+   "q": "Um servidor lê o e-mail no computador e no celular e quer que as mensagens fiquem iguais nos dois. O protocolo de recebimento mais adequado é o:",
+   "s": "NC02-S10",
+   "t": "IMAP"
+  },
+  {
+   "c": 4,
+   "e": "IaaS entrega a infraestrutura, e o cliente instala o resto. Se fosse o programa pronto, seria SaaS.",
+   "h": "O provedor entregou o programa pronto ou só a máquina?",
+   "o": [
+    "nuvem comunitária",
+    "PaaS",
+    "DHCP",
+    "SaaS",
+    "IaaS"
+   ],
+   "q": "Uma prefeitura contrata máquinas virtuais na nuvem e instala nelas o sistema operacional e os programas que quiser. O modelo de serviço é:",
+   "s": "NC02-S10",
+   "t": "Modelo de serviço em nuvem"
+  },
+  {
+   "c": 0,
+   "e": "Elasticidade é aumentar e reduzir recursos conforme a demanda. Amplo acesso é usar de vários dispositivos.",
+   "h": "O recurso cresce e encolhe.",
+   "o": [
+    "elasticidade rápida",
+    "não repúdio",
+    "nuvem híbrida",
+    "amplo acesso pela rede",
+    "serviço medido"
+   ],
+   "q": "No último dia de inscrição, o sistema na nuvem aumenta os recursos sozinho para aguentar os acessos e, depois, volta ao normal. A característica descrita é:",
+   "s": "NC02-S10",
+   "t": "Elasticidade"
+  },
+  {
+   "c": 4,
+   "e": "LAN é a rede local. MAN alcança uma cidade, WAN longas distâncias e PAN poucos metros. VPN não é classificação por alcance.",
+   "h": "Pense no tamanho da área.",
+   "o": [
+    "VPN",
+    "WAN",
+    "PAN",
+    "MAN",
+    "LAN"
+   ],
+   "q": "A rede que liga os computadores das salas de uma mesma escola é classificada como:",
+   "s": "NC02-S10",
+   "t": "Tipos de rede"
+  },
+  {
+   "c": 1,
+   "e": "A RAM guarda o que está em uso e perde o conteúdo sem energia. ROM, HD e SSD não são voláteis.",
+   "h": "Volátil quer dizer que apaga ao desligar.",
+   "o": [
+    "ROM, que é volátil",
+    "RAM, que é volátil",
+    "RAM, que não é volátil",
+    "do HD, que perde os dados ao desligar",
+    "do SSD, que é volátil"
+   ],
+   "q": "Ao faltar energia, um texto que ainda não tinha sido salvo se perdeu, porque estava na memória:",
+   "s": "NC02-S11",
+   "t": "Memória RAM"
+  },
+  {
+   "c": 3,
+   "e": "Calc é a planilha e Writer é o editor de textos. Impress faz apresentações, e Base, bancos de dados.",
+   "h": "Um lembra cálculo; o outro, escrita.",
+   "o": [
+    "Impress e Writer",
+    "Writer e Calc",
+    "Base e Calc",
+    "Calc e Writer",
+    "Calc e Impress"
+   ],
+   "q": "No LibreOffice, os programas equivalentes ao Excel e ao Word são, respectivamente:",
+   "s": "NC02-S11",
+   "t": "LibreOffice"
+  },
+  {
+   "c": 2,
+   "e": "No Word em português, Ctrl + B salva (negrito é Ctrl + N). No Documentos Google, vale o inglês: B de bold, negrito.",
+   "h": "Só um deles traduziu as letras dos atalhos.",
+   "o": [
+    "abrir e negrito",
+    "negrito e negrito",
+    "salvar e negrito",
+    "negrito e salvar",
+    "salvar e sublinhado"
+   ],
+   "q": "O atalho Ctrl + B no Word em português e no Documentos Google produz, respectivamente:",
+   "s": "NC02-S12",
+   "t": "Ctrl + B em cada programa"
+  },
+  {
+   "c": 3,
+   "e": "No modo Sugestões, a mudança fica marcada até ser aceita ou recusada. O histórico mostra versões antigas do arquivo inteiro.",
+   "h": "Equivale ao Controlar Alterações do Word.",
+   "o": [
+    "modo Visualização",
+    "modo off-line",
+    "histórico de versões",
+    "modo Sugestões",
+    "comentário com menção"
+   ],
+   "q": "O recurso do Documentos Google em que as mudanças propostas ficam destacadas até alguém aceitar ou rejeitar é o:",
+   "s": "NC02-S12",
+   "t": "Trabalho em equipe"
+  }
+ ],
+ "titulo": "Informática: partes novas da ficha geral (segurança, redes, nuvem e mais)"
+}

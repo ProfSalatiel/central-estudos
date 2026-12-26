@@ -10,6 +10,7 @@ css/app.css           visual (celular primeiro, tema claro e escuro)
 js/app.js             toda a lógica
 quizzes/index.json    lista dos quizzes
 quizzes/*.json        um arquivo por quiz
+flashcards.json       cartões de pergunta e resposta por matéria
 materiais.json        fichas, mapas e lei seca de cada código
 prazos.json           prazos e datas de prova
 cronogramas/          modelos de cronograma que cada pessoa pode usar como ponto de partida
@@ -60,6 +61,10 @@ Os links das fichas, mapas e lei seca só abrem para os amigos se estiverem comp
    O começo do `id` (antes do hífen) liga o quiz ao material com o mesmo código em `materiais.json`. O link direto do quiz é `.../#quiz-nc06-q`.
 
 3. Envie os dois arquivos pelo GitHub (Add file > Upload files, ou edite o index.json no lápis). Em 1 ou 2 minutos o quiz aparece para todos.
+
+## Flashcards
+
+`flashcards.json` é uma lista de conjuntos: `{"id": "MG01", "titulo": "...", "cartoes": [{"id": "MG01-01", "s": "MG01-S5", "t": "assunto", "q": "pergunta", "r": "resposta", "e": "explicação curta"}]}`. O que vem antes do hífen no `id` liga o conjunto ao material; um segundo conjunto da mesma matéria usa `-2` (ex.: `NC02-2`). `depois: "NC02-Q2"` (opcional) faz o conjunto entrar nas revisões só depois desse quiz. Não mude nem reaproveite o `id` de um cartão: as respostas de cada pessoa ficam ligadas a ele, no aparelho dela.
 
 Se um arquivo tiver erro de formato, o app avisa na tela Início qual arquivo não carregou.
 

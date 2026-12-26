@@ -1,0 +1,606 @@
+{
+ "criado": "2026-12-25",
+ "questoes": [
+  {
+   "c": 2,
+   "e": "O art. 3º alcança a oferta de bens ou serviços a indivíduos localizados no Brasil, independentemente do país da sede ou de onde estejam os dados.",
+   "h": "O país da sede e o local do servidor importam? Veja o art. 3º (NC07-S1).",
+   "o": [
+    "não se aplica, porque a sede da empresa e a decisão sobre os dados ficam fora do país",
+    "aplica-se somente se a empresa abrir filial no Brasil",
+    "aplica-se, porque a atividade oferece serviços a pessoas que estão no Brasil",
+    "aplica-se somente se houver tratado de proteção de dados entre o Brasil e o país de origem",
+    "não se aplica, porque os dados estão armazenados no exterior"
+   ],
+   "q": "Uma empresa estrangeira, sem filial no Brasil e com servidores no exterior, vende cursos on-line a moradores de Belém. Quanto aos dados desses clientes, a LGPD:",
+   "s": "NC07-S1",
+   "t": "Aplicação territorial"
+  },
+  {
+   "c": 4,
+   "e": "O art. 4º, I, exclui a pessoa natural com fim particular e não econômico. Quem vende pela internet tem fim econômico, e o papel também é alcançado.",
+   "h": "O uso doméstico, sem ganho, fica de fora (art. 4º, NC07-S1).",
+   "o": [
+    "por empresa de pequeno porte que guarda fichas de clientes apenas em papel",
+    "por autarquia federal no exercício de suas atribuições",
+    "por pessoa natural que vende produtos pela internet",
+    "por partido político que cadastra seus filiados",
+    "por pessoa natural para fins exclusivamente particulares e não econômicos"
+   ],
+   "q": "A LGPD NÃO se aplica ao tratamento de dados pessoais realizado:",
+   "s": "NC07-S1",
+   "t": "Não aplicação"
+  },
+  {
+   "c": 0,
+   "e": "A autodeterminação informativa é fundamento (art. 2º, II). As demais opções são princípios do art. 6º.",
+   "h": "Uma das listas fala de valores mais amplos, como a livre iniciativa (NC07-S1).",
+   "o": [
+    "a autodeterminação informativa",
+    "a prevenção",
+    "a necessidade",
+    "a transparência",
+    "a qualidade dos dados"
+   ],
+   "q": "É fundamento da disciplina da proteção de dados pessoais, previsto no art. 2º da LGPD, e não um princípio do art. 6º:",
+   "s": "NC07-S1",
+   "t": "Fundamentos e princípios"
+  },
+  {
+   "c": 1,
+   "e": "A lei não se aplica, mas a própria alínea b manda aplicar a essa hipótese os arts. 7º e 11, que tratam das hipóteses legais.",
+   "h": "A exceção acadêmica tem uma ressalva (art. 4º, II, b; NC07-S1).",
+   "o": [
+    "é proibido quando envolve dados sensíveis",
+    "está fora da aplicação geral da lei, mas deve observar os arts. 7º e 11",
+    "depende sempre de autorização prévia da ANPD para cada pesquisa",
+    "é totalmente livre, sem nenhuma exigência, por força da liberdade de ensino",
+    "segue as mesmas regras da segurança pública"
+   ],
+   "q": "O tratamento de dados pessoais para fins exclusivamente acadêmicos, segundo a LGPD:",
+   "s": "NC07-S1",
+   "t": "Fins acadêmicos"
+  },
+  {
+   "c": 2,
+   "e": "Sindicato, biometria e religião estão no art. 5º, II. CPF, renda, conta bancária e histórico de crédito são pessoais, mas não sensíveis.",
+   "h": "Dado financeiro e documento não estão na lista do art. 5º, II (NC07-S2).",
+   "o": [
+    "Histórico de crédito, raça e biometria.",
+    "Renda mensal, dado de saúde e origem étnica.",
+    "Filiação a sindicato, impressão digital e convicção religiosa.",
+    "CPF, endereço e opinião política.",
+    "Número da conta bancária, dado genético e vida sexual."
+   ],
+   "q": "Assinale a opção que apresenta apenas dados pessoais sensíveis, nos termos da LGPD.",
+   "s": "NC07-S2",
+   "t": "Dado sensível"
+  },
+  {
+   "c": 3,
+   "e": "O hospital decide sobre o tratamento (controlador), a empresa trata em nome dele (operador) e os pacientes são os titulares.",
+   "h": "Quem decide, quem executa e de quem são os dados? (NC07-S2)",
+   "o": [
+    "controlador, encarregado e titulares",
+    "encarregado, operador e titulares",
+    "titular, operador e controladores",
+    "controlador, operador e titulares",
+    "operador, controlador e titulares"
+   ],
+   "q": "Um hospital público contratou uma empresa de tecnologia para armazenar, em nome dele, os prontuários dos pacientes, conforme as regras que o hospital definiu.\nNessa situação, o hospital, a empresa e os pacientes são, respectivamente:",
+   "s": "NC07-S2",
+   "t": "Controlador e operador"
+  },
+  {
+   "c": 2,
+   "e": "O art. 5º, IX, define como agentes de tratamento apenas o controlador e o operador. O encarregado é canal de comunicação.",
+   "h": "O encarregado entra na lista? (art. 5º, IX; NC07-S2)",
+   "o": [
+    "o operador e o titular",
+    "o controlador, o operador e o encarregado",
+    "o controlador e o operador",
+    "o titular e o controlador",
+    "o encarregado e a autoridade nacional"
+   ],
+   "q": "Para a LGPD, são agentes de tratamento:",
+   "s": "NC07-S2",
+   "t": "Agentes de tratamento"
+  },
+  {
+   "c": 3,
+   "e": "Se a reidentificação é possível com informação mantida em separado, há pseudonimização (art. 13, § 4º), e o dado continua pessoal.",
+   "h": "Existe uma informação adicional que permite voltar ao nome? (NC07-S2)",
+   "o": [
+    "anonimizados e deixam de ser dados pessoais",
+    "eliminados, pois o nome foi retirado",
+    "bloqueados, pois o acesso está suspenso",
+    "pseudonimizados e continuam sendo dados pessoais",
+    "anonimizados, mas continuam sendo dados sensíveis"
+   ],
+   "q": "Uma pesquisa substituiu o nome dos participantes por códigos e guardou, em separado e em ambiente seguro, a tabela que liga cada código à pessoa. Os dados com código são:",
+   "s": "NC07-S2",
+   "t": "Anonimização e pseudonimização"
+  },
+  {
+   "c": 4,
+   "e": "O art. 5º, X, inclui expressamente armazenamento, arquivamento e eliminação entre as operações de tratamento.",
+   "h": "A definição de tratamento é ampla: \"toda operação\" (NC07-S2).",
+   "o": [
+    "a eliminação é tratamento, mas o simples armazenamento não é",
+    "não há tratamento, porque faltam dados sensíveis na base",
+    "só haverá tratamento se a base for consultada",
+    "não há tratamento, porque os dados são antigos",
+    "tanto o armazenamento quanto a eliminação são operações de tratamento"
+   ],
+   "q": "Um órgão apenas guarda, sem consultar, uma base antiga com nomes e endereços de cidadãos, e estuda apagá-la. À luz da LGPD, é correto afirmar que:",
+   "s": "NC07-S2",
+   "t": "Conceito de tratamento"
+  },
+  {
+   "c": 2,
+   "e": "A necessidade limita o tratamento ao mínimo necessário, com dados pertinentes, proporcionais e não excessivos.",
+   "h": "Pense em \"mínimo\" (art. 6º, III; NC07-S3).",
+   "o": [
+    "segurança",
+    "prevenção",
+    "necessidade",
+    "livre acesso",
+    "qualidade dos dados"
+   ],
+   "q": "Para emitir a carteirinha de uma biblioteca, o formulário pede religião, renda familiar e estado civil. O princípio mais diretamente violado é o da:",
+   "s": "NC07-S3",
+   "t": "Princípio da necessidade"
+  },
+  {
+   "c": 0,
+   "e": "É o art. 6º, II: adequação. A finalidade trata dos propósitos; a necessidade, do mínimo.",
+   "h": "A palavra-chave está no começo da definição (NC07-S3).",
+   "o": [
+    "adequação",
+    "transparência",
+    "prevenção",
+    "finalidade",
+    "necessidade"
+   ],
+   "q": "A \"compatibilidade do tratamento com as finalidades informadas ao titular, de acordo com o contexto do tratamento\" é a definição legal do princípio da:",
+   "s": "NC07-S3",
+   "t": "Princípio da adequação"
+  },
+  {
+   "c": 3,
+   "e": "A finalidade exige propósitos informados ao titular e proíbe tratamento posterior incompatível com eles.",
+   "h": "O uso mudou em relação ao que foi prometido (NC07-S3).",
+   "o": [
+    "segurança",
+    "não discriminação",
+    "qualidade dos dados",
+    "finalidade",
+    "livre acesso"
+   ],
+   "q": "Uma loja coletou o telefone dos clientes para avisar sobre a entrega e, meses depois, passou a usar os números para propaganda de um parceiro, sem informar ninguém. A conduta viola, sobretudo, o princípio da:",
+   "s": "NC07-S3",
+   "t": "Princípio da finalidade"
+  },
+  {
+   "c": 2,
+   "e": "O art. 6º, X, fala em demonstrar a adoção de medidas eficazes e capazes de comprovar o cumprimento das normas, inclusive a eficácia delas.",
+   "h": "Não basta cumprir, é preciso mostrar (NC07-S3).",
+   "o": [
+    "a autorização da ANPD para cada operação",
+    "a contratação obrigatória de seguro contra vazamentos e acessos indevidos",
+    "a demonstração de medidas eficazes e capazes de comprovar o cumprimento das normas",
+    "o pagamento antecipado de indenização aos titulares",
+    "a publicação mensal da lista de todos os titulares cujos dados foram tratados"
+   ],
+   "q": "O princípio da responsabilização e prestação de contas exige do agente de tratamento:",
+   "s": "NC07-S3",
+   "t": "Princípio da responsabilização"
+  },
+  {
+   "c": 3,
+   "e": "O livre acesso garante consulta facilitada e gratuita sobre a forma e a duração do tratamento e a integralidade dos dados.",
+   "h": "São dois adjetivos no art. 6º, IV (NC07-S3).",
+   "o": [
+    "presencial e facilitada",
+    "anual e gratuita",
+    "facilitada, mediante preço de custo",
+    "facilitada e gratuita",
+    "imediata e sigilosa"
+   ],
+   "q": "Um órgão passou a cobrar uma taxa para que o cidadão consulte os próprios dados pessoais em seus cadastros. A cobrança contraria o princípio do livre acesso, que garante consulta:",
+   "s": "NC07-S3",
+   "t": "Livre acesso"
+  },
+  {
+   "c": 4,
+   "e": "O consentimento não é obrigatório em todo tratamento. Obrigação legal e execução de competências do serviço público também autorizam. E a LGPD vale para o poder público.",
+   "h": "O art. 7º traz uma lista com dez hipóteses (NC07-S4).",
+   "o": [
+    "lícita, porque dado fiscal é sempre dado anonimizado",
+    "ilícita, salvo se a ANPD autorizar cada declaração",
+    "ilícita, porque todo tratamento de dados pessoais depende do consentimento do titular",
+    "lícita, porque a LGPD não se aplica aos órgãos e às entidades do Poder Público",
+    "lícita, porque o consentimento é apenas uma das hipóteses que autorizam o tratamento"
+   ],
+   "q": "A Receita Federal trata os dados das declarações de imposto de renda sem pedir o consentimento de cada contribuinte. Essa conduta é:",
+   "s": "NC07-S4",
+   "t": "Hipóteses legais"
+  },
+  {
+   "c": 4,
+   "e": "O art. 8º, § 2º, põe o ônus no controlador. O consentimento pode ser por outro meio, é revogável, e a autorização genérica é nula.",
+   "h": "Quem precisa guardar a prova? (art. 8º, NC07-S4)",
+   "o": [
+    "Cabe ao titular o ônus de provar que não consentiu com o tratamento.",
+    "Pode ser genérico, desde que assinado.",
+    "Só é válido quando dado por escrito e com firma reconhecida.",
+    "Não pode ser revogado depois de concedido.",
+    "Cabe ao controlador o ônus de provar que ele foi obtido conforme a lei."
+   ],
+   "q": "Sobre o consentimento na LGPD, assinale a afirmativa correta.",
+   "s": "NC07-S4",
+   "t": "Consentimento"
+  },
+  {
+   "c": 2,
+   "e": "O art. 8º, § 5º, ratifica os tratamentos feitos com base no consentimento anterior, enquanto não houver requerimento de eliminação.",
+   "h": "A revogação olha para a frente ou para trás? (art. 8º, § 5º; NC07-S4)",
+   "o": [
+    "geram multa automática para a empresa",
+    "dependem de confirmação da ANPD, em até 15 dias, para continuar valendo",
+    "ficam ratificados, enquanto não houver requerimento de eliminação",
+    "tornam-se nulos desde o início",
+    "obrigam a empresa a indenizar Maria, ainda que não haja dano"
+   ],
+   "q": "Maria revogou o consentimento que havia dado a uma empresa, sem pedir a eliminação dos dados. Os tratamentos feitos antes da revogação:",
+   "s": "NC07-S4",
+   "t": "Revogação do consentimento"
+  },
+  {
+   "c": 2,
+   "e": "O § 4º do art. 7º dispensa o consentimento para dados tornados manifestamente públicos pelo titular, mas mantém direitos e princípios.",
+   "h": "Dispensar o consentimento não é dispensar a lei (art. 7º, § 4º; NC07-S4).",
+   "o": [
+    "deixa de se aplicar, porque o dado se tornou público por decisão do próprio titular",
+    "considera o dado sensível, por estar exposto",
+    "dispensa o consentimento, resguardados os direitos do titular e os princípios da lei",
+    "permite qualquer uso, inclusive discriminatório",
+    "exige novo consentimento, por escrito e em cláusula destacada, para qualquer uso"
+   ],
+   "q": "Um profissional publicou, por vontade própria e em página aberta, o seu telefone de trabalho. Quanto a esse dado, a LGPD:",
+   "s": "NC07-S4",
+   "t": "Dados tornados públicos"
+  },
+  {
+   "c": 3,
+   "e": "A redação dada pela Lei 13.853/2019 usa a palavra \"exclusivamente\" e limita a profissionais de saúde, serviços de saúde ou autoridade sanitária.",
+   "h": "Há um advérbio que restringe essa hipótese (NC07-S4).",
+   "o": [
+    "por qualquer empresa que venda produtos saudáveis",
+    "por empregadores, em qualquer situação",
+    "por qualquer controlador, desde que tenha o consentimento escrito do paciente",
+    "exclusivamente por profissionais de saúde, serviços de saúde ou autoridade sanitária",
+    "por seguradoras e bancos, para calcular o preço do seguro de vida do cliente"
+   ],
+   "q": "A hipótese de tratamento para a tutela da saúde, prevista no art. 7º, VIII, da LGPD, pode ser usada:",
+   "s": "NC07-S4",
+   "t": "Tutela da saúde"
+  },
+  {
+   "c": 3,
+   "e": "O interesse legítimo e a proteção do crédito estão no art. 7º, mas não no art. 11. As outras opções estão nos dois.",
+   "h": "Compare as listas dos arts. 7º e 11 (NC07-S5).",
+   "o": [
+    "o cumprimento de obrigação legal ou regulatória",
+    "a proteção da vida do titular ou de terceiro",
+    "a tutela da saúde",
+    "o interesse legítimo do controlador",
+    "a realização de estudos por órgão de pesquisa"
+   ],
+   "q": "Constitui hipótese que autoriza o tratamento de dados pessoais comuns, mas NÃO aparece entre as que autorizam o tratamento de dados sensíveis:",
+   "s": "NC07-S5",
+   "t": "Hipóteses para dados sensíveis"
+  },
+  {
+   "c": 4,
+   "e": "É o texto do art. 11, I. Não há exigência de cartório nem de comparecimento à ANPD.",
+   "h": "O consentimento comum é livre, informado e inequívoco. O do sensível pede mais (NC07-S5).",
+   "o": [
+    "perante servidor da ANPD",
+    "de forma tácita, demonstrada pelo uso continuado do serviço contratado",
+    "por escrito, com firma reconhecida em cartório",
+    "de forma genérica, em termo único de adesão",
+    "de forma específica e destacada, para finalidades específicas"
+   ],
+   "q": "Quando o tratamento de dado sensível se basear no consentimento, este deve ser dado:",
+   "s": "NC07-S5",
+   "t": "Consentimento para dado sensível"
+  },
+  {
+   "c": 4,
+   "e": "O art. 14, § 1º, exige o consentimento de pelo menos um dos pais ou do responsável legal.",
+   "h": "Quantos dos pais precisam autorizar? (art. 14, § 1º; NC07-S5)",
+   "o": [
+    "por ambos os pais, em conjunto, com firma reconhecida",
+    "pela própria criança, se for alfabetizada e tiver mais de 6 anos",
+    "pela escola em que a criança estuda",
+    "pelo Conselho Tutelar",
+    "por pelo menos um dos pais ou pelo responsável legal"
+   ],
+   "q": "Segundo o texto da LGPD, o tratamento de dados pessoais de crianças deverá ser realizado com o consentimento específico e em destaque dado:",
+   "s": "NC07-S5",
+   "t": "Dados de crianças"
+  },
+  {
+   "c": 0,
+   "e": "O art. 16, IV, permite o uso exclusivo do controlador, vedado o acesso por terceiro e desde que anonimizados os dados.",
+   "h": "São duas condições no art. 16, IV (NC07-S5).",
+   "o": [
+    "vedado o acesso por terceiro e anonimizados os dados",
+    "a ANPD renove a autorização a cada seis meses",
+    "os dados sejam publicados em site oficial",
+    "o titular seja pessoa jurídica",
+    "haja pagamento anual ao titular"
+   ],
+   "q": "Encerrado o tratamento, a LGPD autoriza o controlador a conservar os dados para uso exclusivo próprio, desde que:",
+   "s": "NC07-S5",
+   "t": "Término do tratamento"
+  },
+  {
+   "c": 3,
+   "e": "O art. 19, II, fixa até 15 dias da data do requerimento. Os 3 dias úteis são da comunicação de incidente.",
+   "h": "Simplificado é na hora; o completo tem prazo (art. 19, NC07-S6).",
+   "o": [
+    "48 horas, contadas do protocolo",
+    "20 dias úteis, contados da resposta parcial",
+    "30 dias, prorrogáveis por mais 30",
+    "15 dias, contados do requerimento",
+    "3 dias úteis, contados do requerimento"
+   ],
+   "q": "O titular requereu a uma empresa a confirmação da existência de tratamento, por meio de declaração clara e completa, com a origem dos dados e os critérios utilizados. O prazo para o fornecimento é de até:",
+   "s": "NC07-S6",
+   "t": "Prazo de resposta"
+  },
+  {
+   "c": 2,
+   "e": "O art. 20 assegura a revisão de decisões tomadas unicamente com base em tratamento automatizado. A exigência de revisão por pessoa natural saiu do texto, e a tentativa de voltar foi vetada.",
+   "h": "O texto atual fala em revisão, mas não diz por quem (art. 20, NC07-S6).",
+   "o": [
+    "receber indenização automática fixada pela ANPD",
+    "nada, porque a lei só protege contra decisões humanas",
+    "solicitar a revisão da decisão, mas a lei não garante que ela seja feita por uma pessoa",
+    "exigir que a revisão seja feita por pessoa natural, no prazo de 15 dias",
+    "obter o crédito, porque a LGPD considera nula a decisão tomada só por sistema automatizado"
+   ],
+   "q": "Um banco negou crédito a João por decisão tomada unicamente por sistema automatizado. Pela LGPD, João tem direito a:",
+   "s": "NC07-S6",
+   "t": "Decisão automatizada"
+  },
+  {
+   "c": 3,
+   "e": "O art. 18, VI, trata dos dados tratados com consentimento e ressalva o art. 16, que permite conservar para cumprir obrigação legal.",
+   "h": "O direito à eliminação tem exceções no art. 16 (NC07-S6).",
+   "o": [
+    "o direito de eliminação só existe contra empresas privadas, e nunca contra o Estado",
+    "o pedido deveria ser feito primeiro ao Judiciário",
+    "os dados fiscais não são dados pessoais",
+    "a conservação é autorizada para o cumprimento de obrigação legal ou regulatória",
+    "a eliminação só cabe em caso de vazamento"
+   ],
+   "q": "Um contribuinte pediu à Receita Federal que apagasse suas declarações antigas, invocando a LGPD. O pedido pode ser negado porque:",
+   "s": "NC07-S6",
+   "t": "Eliminação de dados"
+  },
+  {
+   "c": 3,
+   "e": "A portabilidade não inclui dados já anonimizados e respeita os segredos comercial e industrial.",
+   "h": "O § 7º do art. 18 traz um limite (NC07-S6).",
+   "o": [
+    "abrange apenas dados sensíveis",
+    "inclui os segredos comercial e industrial do controlador",
+    "só pode ser exercido por ordem judicial",
+    "não inclui dados que o controlador já tenha anonimizado",
+    "é cobrado conforme tabela da ANPD"
+   ],
+   "q": "Sobre o direito à portabilidade previsto na LGPD, é correto afirmar que:",
+   "s": "NC07-S6",
+   "t": "Portabilidade"
+  },
+  {
+   "c": 4,
+   "e": "Os arts. 3º e 12 preveem o ato formal e a pessoa natural ou jurídica. Não há exigência de formação, a indicação pelo operador é facultativa e a responsabilidade é do agente de tratamento.",
+   "h": "A resolução dispensa certificação e trata a indicação pelo operador como faculdade (NC07-S7).",
+   "o": [
+    "não pode exercer nenhuma outra função na organização",
+    "deve ter diploma em Direito e certificação reconhecida",
+    "deve ser indicado obrigatoriamente também pelo operador",
+    "responde sozinho, perante a ANPD, pela conformidade do tratamento",
+    "pode ser pessoa natural ou pessoa jurídica, indicada por ato formal"
+   ],
+   "q": "De acordo com a Resolução CD/ANPD nº 18/2024, o encarregado:",
+   "s": "NC07-S7",
+   "t": "Encarregado"
+  },
+  {
+   "c": 4,
+   "e": "Nesses casos o operador é equiparado ao controlador. Culpa exclusiva do titular e ausência de violação são excludentes do art. 43.",
+   "h": "São duas situações, no art. 42, § 1º, I (NC07-S7).",
+   "o": [
+    "seguir as instruções lícitas do controlador",
+    "o controlador for pessoa jurídica de direito público",
+    "comprovar que não houve violação à legislação de proteção de dados",
+    "o dano decorrer de culpa exclusiva do titular ou de terceiro",
+    "descumprir a lei ou não seguir as instruções lícitas do controlador"
+   ],
+   "q": "O operador responde solidariamente pelos danos causados pelo tratamento quando:",
+   "s": "NC07-S7",
+   "t": "Responsabilidade do operador"
+  },
+  {
+   "c": 3,
+   "e": "As excludentes são: não realizou o tratamento, não houve violação à lei, ou culpa exclusiva do titular ou de terceiro.",
+   "h": "O art. 43 traz três saídas (NC07-S7).",
+   "o": [
+    "a empresa é de pequeno porte",
+    "contrataram um encarregado e publicaram a identidade dele no site",
+    "o dano foi apenas moral, sem nenhum prejuízo patrimonial ao titular",
+    "o dano é decorrente de culpa exclusiva do titular dos dados ou de terceiro",
+    "o titular demorou a reclamar"
+   ],
+   "q": "Os agentes de tratamento NÃO serão responsabilizados quando provarem que:",
+   "s": "NC07-S7",
+   "t": "Excludentes de responsabilidade"
+  },
+  {
+   "c": 3,
+   "e": "I e II estão certas. III está errada: quem comunica é o controlador, à autoridade nacional e ao titular.",
+   "h": "Quem comunica, e a quem? (art. 48, NC07-S8)",
+   "o": [
+    "Apenas I.",
+    "I, II e III.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III."
+   ],
+   "q": "Sobre a comunicação de incidente de segurança, considere a LGPD e a Resolução CD/ANPD nº 15/2024:\nI. A LGPD determina que a comunicação seja feita em prazo razoável, conforme definido pela autoridade nacional.\nII. A Resolução fixou o prazo de três dias úteis para a comunicação à ANPD.\nIII. A comunicação cabe ao operador e se dirige apenas à ANPD.\nEstá correto o que se afirma em:",
+   "s": "NC07-S8",
+   "t": "Comunicação de incidente"
+  },
+  {
+   "c": 1,
+   "e": "O art. 46, § 2º, exige as medidas desde a concepção até a execução. Não há aprovação prévia da ANPD nem limite a dados sensíveis.",
+   "h": "É a ideia de privacidade desde o projeto (art. 46, § 2º; NC07-S8).",
+   "o": [
+    "a responsabilidade termina quando o produto é entregue",
+    "a proteção de dados deve ser planejada já no projeto, e não só depois de pronto",
+    "a ANPD deve aprovar todo produto ou serviço digital antes do lançamento",
+    "apenas dados sensíveis precisam de proteção",
+    "a segurança só é exigida na fase de testes"
+   ],
+   "q": "A regra segundo a qual as medidas de segurança devem ser observadas \"desde a fase de concepção do produto ou do serviço até a sua execução\" significa que:",
+   "s": "NC07-S8",
+   "t": "Segurança desde a concepção"
+  },
+  {
+   "c": 1,
+   "e": "O art. 33, I, permite a transferência para países ou organismos com grau de proteção adequado, avaliado pela autoridade nacional.",
+   "h": "Veja a primeira hipótese do art. 33 (NC07-S8).",
+   "o": [
+    "os dados forem gratuitos",
+    "o país de destino proporcionar grau de proteção adequado ao previsto na LGPD",
+    "o titular for pessoa jurídica",
+    "o controlador for empresa pública ou sociedade de economia mista",
+    "o país de destino fizer fronteira com o Brasil ou integrar o Mercosul"
+   ],
+   "q": "A transferência internacional de dados pessoais é permitida, entre outros casos, quando:",
+   "s": "NC07-S8",
+   "t": "Transferência internacional"
+  },
+  {
+   "c": 0,
+   "e": "Em concorrência, segue o regime das empresas privadas. Se estiver operacionalizando política pública, segue o do Poder Público.",
+   "h": "O que ela está fazendo: competindo no mercado ou executando política pública? (art. 24, NC07-S9)",
+   "o": [
+    "às pessoas jurídicas de direito privado particulares",
+    "às agências reguladoras",
+    "aos órgãos de segurança pública",
+    "aos órgãos e às entidades do Poder Público",
+    "aos serviços notariais e de registro"
+   ],
+   "q": "Uma sociedade de economia mista que atua em regime de concorrência, sem executar política pública, recebe da LGPD o tratamento dispensado:",
+   "s": "NC07-S9",
+   "t": "Empresa pública"
+  },
+  {
+   "c": 1,
+   "e": "É a exceção do inciso IV. Pagamento e autorização verbal não aparecem na lista.",
+   "h": "A regra é a proibição, com lista de exceções no art. 26, § 1º (NC07-S9).",
+   "o": [
+    "o chefe da repartição autorizar a transferência, ainda que verbalmente",
+    "houver previsão legal ou respaldo em contratos, convênios ou instrumentos congêneres",
+    "os dados forem sensíveis",
+    "a entidade privada pagar ao órgão o preço de mercado pelos dados transferidos",
+    "a entidade for estrangeira"
+   ],
+   "q": "É vedado ao Poder Público transferir a entidades privadas dados pessoais constantes de suas bases, EXCETO, entre outros casos, quando:",
+   "s": "NC07-S9",
+   "t": "Transferência a entidade privada"
+  },
+  {
+   "c": 4,
+   "e": "O art. 23 pede finalidade pública, informação clara e atualizada, de preferência nos sítios eletrônicos, e indicação de encarregado.",
+   "h": "O art. 23 exige finalidade pública e transparência (NC07-S9).",
+   "o": [
+    "depender sempre do consentimento do cidadão, que pode ser revogado a qualquer tempo",
+    "ser mantido em sigilo quanto às hipóteses em que ocorre",
+    "dispensar a indicação de encarregado",
+    "ser autorizado, caso a caso, pelo Poder Judiciário ou pelo Ministério Público",
+    "atender à sua finalidade pública e informar com clareza a previsão legal e a finalidade"
+   ],
+   "q": "O tratamento de dados pessoais por pessoas jurídicas de direito público deverá:",
+   "s": "NC07-S9",
+   "t": "Tratamento pelo Poder Público"
+  },
+  {
+   "c": 0,
+   "e": "O art. 52, II, fala em até 2% do faturamento no Brasil no último exercício, sem tributos, com teto de R$ 50 milhões por infração.",
+   "h": "Confira o percentual, a base territorial e a unidade do limite (NC07-S10).",
+   "o": [
+    "2% do faturamento no Brasil no último exercício, excluídos os tributos, limitada a R$ 50 milhões por infração",
+    "10% do lucro líquido, limitada a R$ 20 milhões por infração",
+    "2% do faturamento mundial no último exercício, excluídos os tributos, limitada a R$ 50 milhões por ano",
+    "5% do faturamento no Brasil no último exercício, incluídos os tributos, sem limite de valor",
+    "2% do faturamento no Brasil, limitada a R$ 50 milhões por titular"
+   ],
+   "q": "A multa simples prevista na LGPD para pessoa jurídica de direito privado é de até:",
+   "s": "NC07-S10",
+   "t": "Multa simples"
+  },
+  {
+   "c": 4,
+   "e": "O art. 52, § 3º, não inclui a multa simples nem a multa diária. As demais opções podem ser aplicadas.",
+   "h": "O § 3º do art. 52 lista os incisos que valem para órgãos públicos (NC07-S10).",
+   "o": [
+    "publicização da infração",
+    "eliminação dos dados pessoais",
+    "bloqueio dos dados pessoais",
+    "advertência",
+    "multa simples"
+   ],
+   "q": "Constatada infração à LGPD por um órgão público, NÃO poderá ser aplicada a ele a sanção de:",
+   "s": "NC07-S10",
+   "t": "Sanções a órgão público"
+  },
+  {
+   "c": 2,
+   "e": "O art. 55-A define a Agência Nacional de Proteção de Dados como autarquia de natureza especial, com autonomia e patrimônio próprio.",
+   "h": "Virou agência, nos moldes das reguladoras (art. 55-A, NC07-S10).",
+   "o": [
+    "secretaria do Ministério da Justiça e Segurança Pública",
+    "órgão da Presidência da República, sem personalidade jurídica",
+    "autarquia de natureza especial, vinculada ao Ministério da Justiça e Segurança Pública",
+    "empresa pública federal, vinculada à Casa Civil da Presidência da República",
+    "fundação pública subordinada ao Congresso Nacional"
+   ],
+   "q": "Com a redação dada pela Lei nº 15.352/2026, a ANPD é:",
+   "s": "NC07-S10",
+   "t": "Natureza da ANPD"
+  },
+  {
+   "c": 4,
+   "e": "O § 6º, I, exige ao menos uma das sanções dos incisos II a VI para o mesmo caso. A advertência é o inciso I e não basta.",
+   "h": "São o último degrau. O que precisa vir antes? (art. 52, § 6º; NC07-S10)",
+   "o": [
+    "depois de condenação judicial transitada em julgado pelo mesmo fato",
+    "somente a pessoas jurídicas de direito público",
+    "como primeira medida, em qualquer infração",
+    "depois de advertência com prazo para correção, que basta para autorizá-las",
+    "depois de multa, publicização, bloqueio ou eliminação já aplicados no mesmo caso"
+   ],
+   "q": "As sanções de suspensão do banco de dados, de suspensão da atividade de tratamento e de proibição da atividade somente serão aplicadas:",
+   "s": "NC07-S10",
+   "t": "Aplicação das sanções"
+  }
+ ],
+ "titulo": "LGPD: Lei Geral de Proteção de Dados Pessoais"
+}

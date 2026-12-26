@@ -6,21 +6,17 @@
   "data": "2027-04-18",
   "falta": [
    {
-    "obs": "NC01, cai também na Receita",
-    "onde": "geral",
-    "t": "Português: coesão, tipos de texto, tempos verbais e reescrita"
+    "obs": "cai em Língua Portuguesa, nos básicos",
+    "onde": "so",
+    "t": "Redação oficial (Manual de Redação da Presidência)"
    },
    {
-    "obs": "NC04, cai também na Receita",
+    "obs": "NC04, cai também na Receita. A ANPD cobra ainda os Decretos 7.724 e 7.845/2012",
     "onde": "geral",
     "t": "Lei 8.112, Lei de Acesso à Informação e controle da administração"
    },
    {
-    "obs": "ficha nova, cai também na Receita",
-    "onde": "geral",
-    "t": "LGPD (Lei 13.709/2018)"
-   },
-   {
+    "obs": "Decreto 1.171/1994 e Lei 12.813/2013",
     "onde": "so",
     "t": "Ética pública e conflito de interesses"
    },
@@ -30,36 +26,26 @@
     "t": "Regulação e agências reguladoras"
    },
    {
+    "obs": "Leis 15.211/2025 e 12.965/2014, Decretos 12.880, 12.975 e 12.976/2026 e Resolução 36/2026",
     "onde": "so",
     "t": "ECA Digital, Marco Civil da Internet e normas da ANPD"
    },
    {
-    "cod": "NC09",
-    "obs": "ficha nova NC09, cai também na Receita",
+    "obs": "NC03, cai também na Receita. A Lei 15.352/2026 é só da ANPD",
     "onde": "geral",
-    "t": "Cargo 3: Administração e gestão pública"
-   },
-   {
-    "obs": "NC03 e ficha nova, caem também na Receita",
-    "onde": "geral",
-    "t": "Cargo 3: organização do Estado e licitações"
+    "t": "Cargo 3: organização do Estado"
    },
    {
     "onde": "so",
-    "t": "Cargo 3: gestão de riscos, metodologia de pesquisa e políticas públicas digitais"
+    "t": "Cargo 3: metodologia de pesquisa e políticas públicas digitais"
    },
    {
-    "cod": "NC11",
-    "obs": "ficha nova NC11, cai também na Receita",
+    "obs": "NC08, cai também na Receita. A fundo no cargo 1; no cargo 3, só correlação, regressão e inferência",
     "onde": "geral",
-    "t": "Cargo 1: Fluência em Dados e IA"
+    "t": "Estatística: distribuições, inferência, correlação e regressão"
    },
    {
-    "obs": "NC08, cai também na Receita",
-    "onde": "geral",
-    "t": "Cargo 1: estatística avançada"
-   },
-   {
+    "obs": "a NC11 já dá a base",
     "onde": "so",
     "t": "Cargo 1: programação, ciência de dados e aprendizado de máquina a fundo"
    },
@@ -68,10 +54,14 @@
     "t": "Cargo 1: Economia e Regulação"
    }
   ],
-  "fonte": "Edital nº 1 ANPD, de 18/12/2026, itens 2, 4 e 17 e Anexo I, lidos em 24/12/2026",
+  "fonte": "Edital nº 1 ANPD, de 18/12/2026, itens 2, 4, 6 a 9 e 17 e Anexo I, lidos em 25/12/2026",
   "materias": [
    {
-    "id": "NC01"
+    "id": "NC01",
+    "menos": [
+     "S11"
+    ],
+    "obs": "Figuras de linguagem (S11) não aparecem neste edital."
    },
    {
     "id": "NC04",
@@ -81,12 +71,28 @@
     "obs": "Responsabilidade civil (S6) não aparece neste edital."
    },
    {
+    "id": "NC07",
+    "obs": "Cai nos básicos, em Proteção de Dados e Ambiente Digital."
+   },
+   {
     "id": "NC03",
-    "obs": "Só no cargo 3: Administração Pública e servidores (S6 e S7).",
+    "obs": "Administração Pública e servidores (S6 e S7) caem nos básicos, dentro de Direito Administrativo, e de novo no cargo 3.",
     "secoes": [
      "S6",
      "S7"
     ]
+   },
+   {
+    "id": "NC06",
+    "obs": "Só no cargo 3."
+   },
+   {
+    "id": "NC09",
+    "obs": "Só no cargo 3, em gestão pública, governança e riscos."
+   },
+   {
+    "id": "NC11",
+    "obs": "Pesa no cargo 1. No cargo 3, só correlação (S2), visualização (S3), governança (S4) e IA (S12 e S13). A Portaria RFB 647, na S13, é só da Receita."
    },
    {
     "id": "NC08",
@@ -99,7 +105,7 @@
    }
   ],
   "nome": "ANPD (Especialista em Regulação)",
-  "nota": "Inscrição de 28/12/2026 a 25/01/2027, prova prevista para 18/04/2027 nas capitais e trabalho em Brasília. Há o cargo 1 (Dados e Regulação) e o cargo 3 (Qualquer Formação); confira no edital os requisitos de formação.",
+  "nota": "Inscrição e pedido de isenção de 28/12/2026 às 10h a 25/01/2027 às 18h (R$ 160), pagamento até 19/02, prova prevista para 18/04/2027 nas capitais e trabalho em Brasília. Há o cargo 1 (Dados e Regulação) e o cargo 3 (Qualquer Formação); confira no edital os requisitos de formação.",
   "prefixos": [],
   "simulado": {
    "avisos": [
@@ -145,7 +151,14 @@
      "pts": 1
     },
     {
-     "de": [],
+     "de": [
+      {
+       "f": [
+        "NC07"
+       ],
+       "n": 10
+      }
+     ],
      "n": 10,
      "nome": "Proteção de Dados e Ambiente Digital",
      "pts": 1
@@ -160,7 +173,8 @@
    "como": [
     "O edital só diz que são 50 itens básicos e 70 específicos, **sem dividir por matéria**. Dividi os 50 em partes iguais entre as 5 matérias básicas, e isso é uma estimativa.",
     "Os 70 específicos ficam de fora porque dependem do cargo escolhido (1 ou 3).",
-    "O alvo de 2,5 min por questão vem das 5h para 120 itens. Na prova, esse tempo também cobre a redação e a questão discursiva."
+    "O alvo de 2,5 min por questão vem das 5h para 120 itens. Na prova, esse tempo também cobre a redação e a questão discursiva.",
+    "Para não ser eliminado, o edital pede nota 10 nos básicos, 21 nos específicos e 36 no total, já com o desconto dos erros (item 8.11.4)."
    ],
    "fonte": "Edital nº 1 da ANPD, itens 7.1, 7.2, 8 e 17",
    "minq": 2.5,
@@ -213,14 +227,30 @@
   "fonte": "Edital 005/2026, Anexo 01, lido em 24/12/2026",
   "materias": [
    {
-    "id": "NC01"
+    "id": "NC01",
+    "obs": "Para 14/02, valem a S1 à S13. A S12 (coesão) e a S13 (tempos verbais) são extras. A S14 à S16 são só para Receita e ANPD.",
+    "secoes": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S9",
+     "S10",
+     "S11",
+     "S12",
+     "S13"
+    ]
    },
    {
     "id": "NC08"
    },
    {
-    "id": "NC02",
-    "obs": "A S7 traz o Windows 7 e 8 e o Office 2007 e 2010, que este edital cita."
+    "id": "MG08",
+    "obs": "Só o que este edital pede em Informática. Fica no lugar da NC02. No começo dela, uma tabela liga os dias do cronograma às seções."
    },
    {
     "id": "NC03"
@@ -269,7 +299,7 @@
      "de": [
       {
        "f": [
-        "NC02"
+        "MG08"
        ],
        "n": 5
       }
@@ -375,11 +405,6 @@
   "curto": "Receita",
   "falta": [
    {
-    "obs": "NC01, cai também na ANPD",
-    "onde": "geral",
-    "t": "Português: coesão, tipos de texto, tempos verbais e reescrita"
-   },
-   {
     "obs": "NC03, cai também na ANPD",
     "onde": "geral",
     "t": "Constitucional: organização do Estado e União"
@@ -390,41 +415,19 @@
     "t": "Lei 8.112, Lei de Acesso à Informação e controle da administração"
    },
    {
-    "obs": "ficha nova, cai também na ANPD",
-    "onde": "geral",
-    "t": "LGPD (Lei 13.709/2018)"
-   },
-   {
-    "obs": "ficha nova, cai também na ANPD",
-    "onde": "geral",
-    "t": "Licitações e contratos (Lei 14.133/2021)"
-   },
-   {
     "obs": "NC08, cai também na ANPD",
     "onde": "geral",
     "t": "Estatística: Bayes, distribuições, inferência e regressão"
    },
    {
-    "cod": "NC09",
-    "obs": "ficha nova NC09, cai também na ANPD",
-    "onde": "geral",
-    "t": "Administração Geral e Pública e Finanças Públicas"
-   },
-   {
-    "cod": "NC11",
-    "obs": "ficha nova NC11, cai também na ANPD",
-    "onde": "geral",
-    "t": "Fluência em Dados e IA"
-   },
-   {
     "cod": "FT01",
-    "obs": "ficha FT01, pensada também para o ISS",
+    "obs": "ficha FT01, pensada também para o ISS. Pode cair na discursiva",
     "onde": "so",
     "t": "Direito Tributário, parte 1"
    },
    {
     "cod": "FT02",
-    "obs": "ficha FT02, pensada também para o ISS",
+    "obs": "ficha FT02, pensada também para o ISS. Inclui o Código de Defesa do Contribuinte (LC 225/2026) e o processo fiscal (Decreto 70.235/1972). Pode cair na discursiva",
     "onde": "so",
     "t": "Direito Tributário, parte 2"
    },
@@ -435,8 +438,13 @@
     "t": "Contabilidade Geral"
    },
    {
+    "obs": "divide as 20 questões com o Tributário e pode cair na discursiva (item 9.7.2)",
     "onde": "so",
     "t": "Direito Previdenciário"
+   },
+   {
+    "obs": "44 das 80 específicas. O edital pede 40 acertos nas específicas e nenhum zero (item 9.6.12), e as outras matérias somam só 36. Revisão leve não basta para passar",
+    "t": "Legislação Tributária e Legislação Aduaneira"
    },
    {
     "obs": "interpretação de textos",
@@ -444,31 +452,27 @@
     "t": "Língua Inglesa"
    },
    {
-    "obs": "teoria da Constituição, controle de constitucionalidade, tributação e orçamento, ordem econômica",
+    "obs": "teoria da Constituição, princípios fundamentais, eficácia das normas, controle de constitucionalidade, funções essenciais à Justiça, defesa do Estado, tributação e orçamento, ordem econômica",
     "onde": "so",
     "t": "Complemento de Constitucional"
    },
    {
-    "obs": "serviços e bens públicos, intervenção na propriedade, consórcios e terceiro setor",
+    "obs": "órgãos públicos, serviços e bens públicos, intervenção na propriedade, consórcios e terceiro setor",
     "onde": "so",
     "t": "Complemento de Administrativo"
    },
    {
-    "obs": "lógica proposicional e geometria",
+    "obs": "lógica proposicional, geometria, medidas e plano cartesiano",
     "onde": "so",
     "t": "Complemento de Raciocínio Lógico"
    },
    {
-    "obs": "formação de palavras e variação linguística",
+    "obs": "formação de palavras",
     "onde": "so",
     "t": "Complemento de Português"
-   },
-   {
-    "obs": "44 das 80 questões específicas. Ainda sem ficha",
-    "t": "Legislação Tributária e Legislação Aduaneira"
    }
   ],
-  "fonte": "Edital nº 1/2026 da Receita, de 18/12/2026: tabela de provas (p. 22) e conteúdo básico do Analista (p. 47 a 49). O conteúdo do Módulo II ainda é o da versão provisória de nov/2026. Lidos em 24/12/2026",
+  "fonte": "Edital nº 1/2026 da Receita, de 18/12/2026 (PDF da FGV): itens 4, 5 e 9, conteúdo do Analista-Tributário inteiro (p. 47 a 53) e cronograma (Anexo IV, p. 56). Lido em 25/12/2026. O Módulo II manteve os tópicos da versão provisória de nov/2026",
   "materias": [
    {
     "id": "NC01"
@@ -490,10 +494,26 @@
     "id": "NC04"
    },
    {
+    "id": "NC06",
+    "obs": "Cai dentro de Direito Administrativo."
+   },
+   {
+    "id": "NC07",
+    "obs": "Cai dentro de Direito Administrativo e de Fluência em Dados."
+   },
+   {
+    "id": "NC09"
+   },
+   {
+    "id": "NC11",
+    "obs": "São 10 das 60 questões básicas."
+   },
+   {
     "id": "NC02",
-    "obs": "Só a S6 (segurança) ajuda aqui, dentro de Fluência em Dados.",
+    "obs": "Só a S6 e a S9 (segurança) ajudam aqui, como base. A NC11-S14 trata disso junto com dados e IA.",
     "secoes": [
-     "S6"
+     "S6",
+     "S9"
     ]
    }
   ],
@@ -554,7 +574,9 @@
      "de": [
       {
        "f": [
-        "NC04"
+        "NC04",
+        "NC06",
+        "NC07"
        ],
        "n": 8
       }
@@ -642,6 +664,7 @@
    "questoes": 140,
    "tempo": "8h em dois turnos",
    "total": 220
-  }
+  },
+  "nota": "**Para passar na objetiva:** 30 acertos nas 60 básicas, 40 nas 80 específicas e nenhum zero em disciplina. **Discursiva:** 1 questão de Direito Tributário e Previdenciário, de 20 a 30 linhas, valendo 30 pontos. **Prazos:** isenção até 05/01 às 16h, inscrição até 04/02 às 16h (R$ 130) e pagamento até 05/02."
  }
 ]

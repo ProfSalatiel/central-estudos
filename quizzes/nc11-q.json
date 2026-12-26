@@ -1,0 +1,606 @@
+{
+ "criado": "2026-12-25",
+ "questoes": [
+  {
+   "c": 0,
+   "e": "O CNPJ é um identificador: ninguém calcula com ele, então é nominal. O nível de risco tem ordem, então é ordinal.",
+   "h": "Pergunte se faz sentido tirar a média e se existe ordem entre os valores (NC11-S1).",
+   "o": [
+    "qualitativo nominal e qualitativo ordinal",
+    "qualitativo ordinal e qualitativo nominal",
+    "quantitativo discreto e qualitativo nominal",
+    "quantitativo discreto e qualitativo ordinal",
+    "quantitativo contínuo e quantitativo discreto"
+   ],
+   "q": "Em uma base da Receita, uma coluna guarda o CNPJ das empresas e outra guarda o nível de risco (baixo, médio ou alto). Os dois atributos são classificados, nessa ordem, como:",
+   "s": "NC11-S1",
+   "t": "Tipos de atributo"
+  },
+  {
+   "c": 1,
+   "e": "Extrair, carregar e depois transformar é ELT. No ETL, a transformação vem antes da carga.",
+   "h": "Repare em qual etapa vem antes: transformar ou carregar (NC11-S1).",
+   "o": [
+    "ETL",
+    "ELT",
+    "OLTP",
+    "CRUD",
+    "OLAP"
+   ],
+   "q": "Uma equipe carrega os dados brutos no data lake da nuvem e só depois os limpa e combina, usando o processamento do próprio repositório. Esse fluxo é chamado de:",
+   "s": "NC11-S1",
+   "t": "ETL x ELT"
+  },
+  {
+   "c": 0,
+   "e": "Recomendar o que fazer é análise prescritiva. Só estimar o risco seria preditiva.",
+   "h": "Qual pergunta está sendo respondida: o que aconteceu, por quê, o que vai acontecer ou o que fazer? (NC11-S2)",
+   "o": [
+    "prescritiva",
+    "preditiva",
+    "diagnóstica",
+    "exploratória",
+    "descritiva"
+   ],
+   "q": "Um sistema calcula o risco de cada empresa e, com base na equipe disponível, recomenda quais devem ser fiscalizadas primeiro. A recomendação da ação a tomar caracteriza a análise:",
+   "s": "NC11-S2",
+   "t": "Tipos de analytics"
+  },
+  {
+   "c": 3,
+   "e": "O coeficiente vai de −1 a +1. Perto de −1 a relação linear é forte e inversa. Correlação, sozinha, não prova causa.",
+   "h": "O sinal mostra a direção; o tamanho mostra a força (NC11-S2).",
+   "o": [
+    "não existe relação entre as variáveis, porque o valor é menor que zero",
+    "há associação fraca, porque o coeficiente é negativo",
+    "houve erro de cálculo, porque o coeficiente varia de 0 a 1",
+    "há forte associação linear em sentidos opostos, o que não prova que uma variável cause a outra",
+    "o prazo maior causa a redução dos erros, porque o valor está próximo de −1"
+   ],
+   "q": "Um estudo encontrou coeficiente de correlação de −0,92 entre o prazo de entrega da declaração e o número de erros. É correto concluir que:",
+   "s": "NC11-S2",
+   "t": "Correlação"
+  },
+  {
+   "c": 4,
+   "e": "Padrão que se repete em período fixo é sazonalidade. O ciclo sobe e desce sem período fixo.",
+   "h": "O padrão tem data certa para voltar? (NC11-S2)",
+   "o": [
+    "ruído aleatório",
+    "tendência",
+    "ciclo econômico",
+    "valor discrepante",
+    "sazonalidade"
+   ],
+   "q": "A arrecadação de um tributo sobe todos os anos em dezembro e volta ao patamar normal em janeiro. Esse comportamento, repetido em período fixo, é denominado:",
+   "s": "NC11-S2",
+   "t": "Séries temporais"
+  },
+  {
+   "c": 4,
+   "e": "O boxplot mostra mediana, quartis e valores discrepantes. Linhas servem para evolução; pizza e rosca, para partes de um todo.",
+   "h": "O nome dele lembra uma caixa (NC11-S3).",
+   "o": [
+    "mapa coroplético",
+    "gráfico de rosca",
+    "gráfico de pizza",
+    "gráfico de linhas",
+    "boxplot"
+   ],
+   "q": "A coordenação quer visualizar a distribuição do valor das notas fiscais, identificando em um só desenho a mediana, os quartis e os valores muito fora do padrão. O gráfico mais indicado é o:",
+   "s": "NC11-S3",
+   "t": "Escolha de gráfico"
+  },
+  {
+   "c": 4,
+   "e": "O OneLake é o data lake lógico usado por todas as cargas do Fabric. O Power BI cuida dos painéis e a Data Factory, da ingestão.",
+   "h": "É o \"OneDrive dos dados\" (NC11-S3).",
+   "o": [
+    "Power BI",
+    "Power Query",
+    "Data Factory",
+    "Real-Time Intelligence",
+    "OneLake"
+   ],
+   "q": "No Microsoft Fabric, o repositório lógico único da organização, compartilhado por todas as cargas de trabalho e que evita copiar os dados entre elas, é o:",
+   "s": "NC11-S3",
+   "t": "Microsoft Fabric"
+  },
+  {
+   "c": 1,
+   "e": "ggplot2 é do R, D3.js é do JavaScript e Seaborn é do Python, construída sobre o Matplotlib.",
+   "h": "A extensão .js já entrega uma delas (NC11-S3).",
+   "o": [
+    "ggplot2 e JavaScript; D3.js e Python; Seaborn e R",
+    "ggplot2 e R; D3.js e JavaScript; Seaborn e Python",
+    "ggplot2 e R; D3.js e Python; Seaborn e JavaScript",
+    "ggplot2 e Python; D3.js e JavaScript; Seaborn e R",
+    "ggplot2 e Python; D3.js e R; Seaborn e JavaScript"
+   ],
+   "q": "Associam-se corretamente biblioteca de visualização e linguagem em:",
+   "s": "NC11-S3",
+   "t": "Bibliotecas de visualização"
+  },
+  {
+   "c": 4,
+   "e": "A área de negócio que responde pelo dado é a dona. A TI, que guarda e protege tecnicamente, é a custodiante.",
+   "h": "Quem decide não é quem guarda (NC11-S4).",
+   "o": [
+    "custodiante e dono do dado",
+    "usuário e curador",
+    "custodiante e patrocinador",
+    "curador e usuário",
+    "dono do dado e custodiante"
+   ],
+   "q": "Em um órgão público, a área de cadastro define quem pode acessar a base de contribuintes e quais regras ela deve seguir. A área de TI armazena a base e faz as cópias de segurança. Nessa situação, o cadastro e a TI atuam, respectivamente, como:",
+   "s": "NC11-S4",
+   "t": "Papéis da governança"
+  },
+  {
+   "c": 2,
+   "e": "Regra comum no centro e autonomia nas áreas é o modelo federado. Na centralizada, uma única equipe decide e fiscaliza tudo.",
+   "h": "Compare com um país em que a União fixa a regra geral e os estados têm autonomia (NC11-S4).",
+   "o": [
+    "centralizada",
+    "transacional",
+    "federada",
+    "inexistente",
+    "custodiante"
+   ],
+   "q": "Em certa organização, um núcleo central define as regras mínimas de dados, e cada área tem autonomia para aplicá-las no seu próprio domínio. Esse arranjo corresponde à governança:",
+   "s": "NC11-S4",
+   "t": "Tipos de governança"
+  },
+  {
+   "c": 2,
+   "e": "O dado é válido, porque respeita a regra de formação, mas não corresponde à realidade. Isso é falha de acurácia.",
+   "h": "O formato está certo. E a realidade? (NC11-S4)",
+   "o": [
+    "validade",
+    "unicidade",
+    "acurácia",
+    "completude",
+    "tempestividade"
+   ],
+   "q": "No cadastro, o CPF de um contribuinte tem 11 dígitos e passa na verificação de cálculo, mas pertence a outra pessoa. A dimensão da qualidade de dados comprometida é a:",
+   "s": "NC11-S4",
+   "t": "Dimensões da qualidade"
+  },
+  {
+   "c": 4,
+   "e": "Governança dá direção, monitora e avalia. Gestão planeja, executa e controla dentro dessas diretrizes.",
+   "h": "Uma define o rumo, a outra faz o trabalho andar (NC11-S4).",
+   "o": [
+    "A gestão avalia a governança, que lhe é subordinada.",
+    "As duas expressões são sinônimas e tratam apenas de ferramentas de TI.",
+    "A governança executa as correções diárias; a gestão define as políticas.",
+    "A governança começa somente depois que os dados são eliminados.",
+    "A governança direciona, monitora e avalia; a gestão planeja, executa e controla as atividades."
+   ],
+   "q": "Sobre governança e gestão de dados, assinale a afirmativa correta.",
+   "s": "NC11-S4",
+   "t": "Governança x gestão"
+  },
+  {
+   "c": 1,
+   "e": "O push envia os commits ao remoto. O commit só grava no repositório local e o pull traz as novidades de lá.",
+   "h": "As alterações já estão gravadas localmente; falta empurrar (NC11-S5).",
+   "o": [
+    "git add",
+    "git push",
+    "git commit",
+    "git clone",
+    "git pull"
+   ],
+   "q": "Uma servidora gravou as alterações no repositório do próprio computador e agora precisa enviá-las ao repositório remoto da equipe. O comando adequado para esse envio é:",
+   "s": "NC11-S5",
+   "t": "Comandos Git"
+  },
+  {
+   "c": 3,
+   "e": "I e III estão certas. II está errada: o GitHub é um serviço que hospeda repositórios Git, e o Git funciona sem ele.",
+   "h": "Uma das afirmativas confunde a ferramenta com o site que hospeda (NC11-S5).",
+   "o": [
+    "I, II e III.",
+    "Apenas II e III.",
+    "Apenas I.",
+    "Apenas I e III.",
+    "Apenas II."
+   ],
+   "q": "Sobre versionamento de código, analise:\nI. O Git é um sistema distribuído, em que cada cópia do repositório contém o histórico completo.\nII. GitHub é o nome comercial do programa Git, e um não funciona sem o outro.\nIII. O conflito de merge pode ocorrer quando duas pessoas alteram o mesmo trecho de um arquivo.\nEstá correto o que se afirma em:",
+   "s": "NC11-S5",
+   "t": "Git e GitHub"
+  },
+  {
+   "c": 2,
+   "e": "COUNT(*) conta todas as linhas: 5. COUNT(valor) ignora a linha em que o valor é NULL: 4.",
+   "h": "Uma das contagens ignora o valor desconhecido (NC11-S6).",
+   "o": [
+    "5 e 1700",
+    "5 e 5",
+    "5 e 4",
+    "4 e 4",
+    "4 e 5"
+   ],
+   "q": "Considere a tabela notas (uf, valor), com as linhas: (PA, 500), (PA, 300), (AP, 200), (PA, 700), (AP, NULL).\nOs comandos SELECT COUNT(*) FROM notas e SELECT COUNT(valor) FROM notas retornam, respectivamente:",
+   "s": "NC11-S6",
+   "t": "COUNT e NULL"
+  },
+  {
+   "c": 2,
+   "e": "O resultado de SUM só existe depois do agrupamento, então o filtro vai no HAVING, que vem após o GROUP BY.",
+   "h": "O filtro é sobre a linha ou sobre o grupo? (NC11-S6)",
+   "o": [
+    "SELECT uf, SUM(valor) FROM notas WHERE SUM(valor) > 1000 GROUP BY uf",
+    "SELECT uf, SUM(valor) FROM notas ORDER BY uf WHERE valor > 1000",
+    "SELECT uf, SUM(valor) FROM notas GROUP BY uf HAVING SUM(valor) > 1000",
+    "SELECT uf FROM notas GROUP BY valor WHERE SUM(valor) > 1000",
+    "SELECT uf, SUM(valor) FROM notas HAVING uf > 1000 GROUP BY valor"
+   ],
+   "q": "Considere a tabela notas (uf, valor), com as linhas: (PA, 500), (PA, 300), (AP, 200), (PA, 700), (AP, NULL).\nPara listar apenas os estados cuja soma dos valores seja maior que 1000, o comando correto é:",
+   "s": "NC11-S6",
+   "t": "WHERE x HAVING"
+  },
+  {
+   "c": 0,
+   "e": "DROP apaga a própria tabela. Quem apaga linhas e mantém a estrutura é DELETE ou TRUNCATE; quem retira permissão é REVOKE.",
+   "h": "É um comando de definição, não de manipulação (NC11-S6).",
+   "o": [
+    "remover a tabela, incluindo sua estrutura e seus dados",
+    "desfazer a última transação feita na tabela",
+    "retirar as permissões de acesso à tabela",
+    "apagar as linhas e manter a estrutura da tabela",
+    "remover apenas as linhas repetidas da tabela"
+   ],
+   "q": "Um administrador executou DROP TABLE historico. O efeito desse comando é:",
+   "s": "NC11-S6",
+   "t": "DELETE, TRUNCATE e DROP"
+  },
+  {
+   "c": 2,
+   "e": "O LEFT JOIN traz todas as linhas da esquerda e preenche com NULL o que não tem par. O INNER JOIN deixaria de fora quem não tem nota.",
+   "h": "Qual lado precisa aparecer inteiro? (NC11-S6)",
+   "o": [
+    "CROSS JOIN",
+    "RIGHT JOIN",
+    "LEFT JOIN",
+    "UNION ALL",
+    "INNER JOIN"
+   ],
+   "q": "É preciso listar todos os contribuintes, inclusive os que não têm nenhuma nota emitida. Escrevendo contribuintes à esquerda e notas à direita, deve-se usar:",
+   "s": "NC11-S6",
+   "t": "JOIN"
+  },
+  {
+   "c": 1,
+   "e": "As posições 1 e 2 guardam 20 e 30. A posição 3 fica de fora.",
+   "h": "O índice começa em 0 e o fim da fatia não entra (NC11-S7).",
+   "o": [
+    "[30, 40]",
+    "[20, 30]",
+    "[10, 20]",
+    "[20, 30, 40]",
+    "[10, 20, 30]"
+   ],
+   "q": "Considere, em Python, v = [10, 20, 30, 40]. A expressão v[1:3] resulta em:",
+   "s": "NC11-S7",
+   "t": "Fatiamento em Python"
+  },
+  {
+   "c": 2,
+   "e": "Python conta a partir do 0 e R, a partir do 1. Python usa indentação para os blocos, R usa NA para ausente e pandas é do Python.",
+   "h": "É a pegadinha mais comum entre as duas (NC11-S7).",
+   "o": [
+    "em Python, os blocos de código são delimitados por chaves",
+    "em R, o valor ausente é representado por None",
+    "o primeiro elemento de uma lista em Python tem índice 0, e o de um vetor em R tem índice 1",
+    "o pandas é a biblioteca padrão de gráficos do R",
+    "o primeiro elemento tem índice 1 nas duas linguagens"
+   ],
+   "q": "Sobre as linguagens Python e R, é correto afirmar que:",
+   "s": "NC11-S7",
+   "t": "Python x R"
+  },
+  {
+   "c": 1,
+   "e": "A atomicidade trata a transação como um bloco indivisível: se uma parte falha, tudo é desfeito.",
+   "h": "Ou tudo, ou nada (NC11-S8).",
+   "o": [
+    "escalabilidade",
+    "atomicidade",
+    "durabilidade",
+    "disponibilidade",
+    "redundância"
+   ],
+   "q": "Durante uma transferência, o valor foi debitado de uma conta, mas o sistema caiu antes do crédito na outra. Ao voltar, o banco de dados desfez o débito. A propriedade que garante esse resultado é a:",
+   "s": "NC11-S8",
+   "t": "ACID"
+  },
+  {
+   "c": 3,
+   "e": "Bancos de grafo guardam nós e relacionamentos, e o Neo4j é o exemplo clássico. O MongoDB é de documento.",
+   "h": "Nós e ligações (NC11-S8).",
+   "o": [
+    "documento, como o MongoDB",
+    "chave-valor, como o Redis",
+    "família de colunas, como o Cassandra",
+    "grafo, como o Neo4j",
+    "documento, como o Neo4j"
+   ],
+   "q": "Para investigar redes de empresas ligadas pelos mesmos sócios, em que o mais importante são as conexões entre os elementos, o tipo de banco NoSQL mais adequado e um exemplo dele são:",
+   "s": "NC11-S8",
+   "t": "NoSQL"
+  },
+  {
+   "c": 4,
+   "e": "O lake usa esquema na leitura e aceita qualquer formato. O warehouse guarda dados tratados e históricos, e o data mart é o recorte de um setor da organização.",
+   "h": "Quando a estrutura é definida: ao gravar ou ao ler? (NC11-S8)",
+   "o": [
+    "O data warehouse guarda apenas arquivos brutos, sem nenhum tratamento.",
+    "O data warehouse é voltado às transações do dia a dia, como emitir notas.",
+    "O data lake só aceita dados estruturados em tabelas normalizadas.",
+    "O data mart reúne os dados de todas as organizações de um setor da economia.",
+    "O data lake recebe dados brutos de vários formatos, com a estrutura definida no momento da leitura."
+   ],
+   "q": "Sobre repositórios de dados para análise, assinale a afirmativa correta.",
+   "s": "NC11-S8",
+   "t": "Data Lake x Data Warehouse"
+  },
+  {
+   "c": 4,
+   "e": "A chave estrangeira referencia a chave de outra tabela e mantém a integridade referencial.",
+   "h": "Ela aponta para outra tabela (NC11-S8).",
+   "o": [
+    "visão, que guarda o resultado de uma consulta",
+    "chave simétrica, que protege o conteúdo",
+    "chave primária, que garante a unicidade das notas",
+    "dimensão, que armazena as medidas do negócio",
+    "chave estrangeira, que garante a integridade referencial"
+   ],
+   "q": "Em um banco relacional, a coluna cnpj_empresa da tabela notas aponta para a chave primária da tabela empresas, impedindo que se registre nota de empresa inexistente. Essa coluna é uma:",
+   "s": "NC11-S8",
+   "t": "Chaves"
+  },
+  {
+   "c": 4,
+   "e": "Veracidade trata da confiança no dado. Volume é quantidade, velocidade é ritmo e variedade é diversidade de formatos.",
+   "h": "Pense em verdade (NC11-S9).",
+   "o": [
+    "volume",
+    "velocidade",
+    "virtualização",
+    "variedade",
+    "veracidade"
+   ],
+   "q": "No Big Data, a preocupação em saber se os dados são confiáveis e representam a realidade refere-se ao V de:",
+   "s": "NC11-S9",
+   "t": "Vs do Big Data"
+  },
+  {
+   "c": 4,
+   "e": "Na infraestrutura como serviço (IaaS), o provedor entrega máquina, rede e disco. O sistema operacional e os programas ficam com o cliente.",
+   "h": "O que chegou pronto: a cozinha, a massa ou a pizza? (NC11-S9)",
+   "o": [
+    "PaaS",
+    "DaaS",
+    "BDaaS",
+    "SaaS",
+    "IaaS"
+   ],
+   "q": "Um órgão contratou máquinas virtuais na nuvem, ficando responsável por instalar e manter o sistema operacional e os programas. O modelo de serviço contratado é:",
+   "s": "NC11-S9",
+   "t": "Modelos de serviço em nuvem"
+  },
+  {
+   "c": 1,
+   "e": "O Spark processa em memória. O HDFS guarda arquivos, o YARN gerencia recursos e o Kafka transporta eventos.",
+   "h": "O nome significa faísca (NC11-S9).",
+   "o": [
+    "YARN",
+    "Apache Spark",
+    "MongoDB",
+    "Apache Kafka",
+    "HDFS"
+   ],
+   "q": "A ferramenta de processamento distribuído conhecida por trabalhar principalmente em memória, o que costuma torná-la mais rápida que o MapReduce, é:",
+   "s": "NC11-S9",
+   "t": "Ferramentas de Big Data"
+  },
+  {
+   "c": 1,
+   "e": "O ciclo começa pelo entendimento do negócio e termina na implantação. No meio vêm dados, preparação, modelagem e avaliação.",
+   "h": "Nenhum projeto deveria começar pela coleta (NC11-S10).",
+   "o": [
+    "coleta dos dados e avaliação",
+    "entendimento do negócio e implantação",
+    "preparação dos dados e implantação",
+    "entendimento dos dados e modelagem",
+    "entendimento do negócio e preparação dos dados"
+   ],
+   "q": "Segundo o CRISP-DM, a primeira e a última fases do ciclo são, respectivamente:",
+   "s": "NC11-S10",
+   "t": "CRISP-DM"
+  },
+  {
+   "c": 2,
+   "e": "Sem rótulo, o aprendizado é não supervisionado. Formar grupos parecidos é agrupamento, como faz o k-means.",
+   "h": "Havia resposta certa nos exemplos? (NC11-S11)",
+   "o": [
+    "supervisionado, na tarefa de classificação",
+    "por reforço, na tarefa de associação",
+    "não supervisionado, na tarefa de agrupamento",
+    "supervisionado, na tarefa de regressão",
+    "não supervisionado, na tarefa de regressão"
+   ],
+   "q": "Um algoritmo recebeu dados de contribuintes sem nenhum rótulo e formou, sozinho, cinco grupos de comportamento parecido. Trata-se de aprendizado:",
+   "s": "NC11-S11",
+   "t": "Tipos de aprendizado"
+  },
+  {
+   "c": 4,
+   "e": "Das 50 fraudes que existiam, ele encontrou 40: 40 / 50 = 80%. A precisão seria 40 / 60 = 66,7%.",
+   "h": "Olhe para as fraudes que existiam, não para as que ele apontou (NC11-S11).",
+   "o": [
+    "4%",
+    "60%",
+    "66,7%",
+    "97%",
+    "80%"
+   ],
+   "q": "Um modelo analisou 1.000 declarações, das quais 50 tinham fraude. Ele apontou 60 como fraudulentas e, dessas, 40 realmente eram.\nA revocação (recall) do modelo é de:",
+   "s": "NC11-S11",
+   "t": "Revocação"
+  },
+  {
+   "c": 3,
+   "e": "Com classes desbalanceadas, a acurácia fica alta mesmo sem achar nenhum caso relevante. A revocação da classe irregular é zero.",
+   "h": "Quantas irregulares ele encontrou? (NC11-S11)",
+   "o": [
+    "a precisão para a classe irregular é de 100%",
+    "a revocação para a classe irregular também é de 95%",
+    "o modelo é excelente e pode ser implantado",
+    "a acurácia engana, porque o modelo não identifica nenhuma irregularidade",
+    "há sobreajuste, porque a acurácia passou de 90%"
+   ],
+   "q": "Em uma base com 95% de declarações regulares, um modelo que classifica todas como regulares atinge 95% de acurácia. Sobre esse resultado, é correto afirmar que:",
+   "s": "NC11-S11",
+   "t": "Acurácia e desbalanceamento"
+  },
+  {
+   "c": 0,
+   "e": "A distância grande entre treino e teste é o sinal clássico de overfitting. No subajuste, o resultado é ruim nos dois.",
+   "h": "Muito bem no que já viu, mal no que é novo (NC11-S11).",
+   "o": [
+    "sobreajuste, pois o modelo decorou o treino e generaliza mal",
+    "subajuste, pois o modelo não aprendeu nem o treino",
+    "erro de rotulagem, pois os dois valores deveriam ser iguais",
+    "aprendizado por reforço, pois houve queda de recompensa",
+    "bom ajuste, pois o acerto no treino é alto"
+   ],
+   "q": "Um modelo apresentou 99% de acerto nos dados de treino e 61% nos dados de teste. O quadro sugere:",
+   "s": "NC11-S11",
+   "t": "Sobreajuste"
+  },
+  {
+   "c": 0,
+   "e": "No RAG, o sistema recupera documentos e os coloca no contexto. O ajuste fino altera os parâmetros do modelo.",
+   "h": "O modelo foi treinado de novo ou só recebeu material? (NC11-S12)",
+   "o": [
+    "geração aumentada por recuperação (RAG)",
+    "tokenização",
+    "validação cruzada",
+    "aprendizado por reforço",
+    "ajuste fino (fine-tuning)"
+   ],
+   "q": "Para que um assistente responda com base nas normas atuais do órgão, a equipe configurou o sistema para buscar trechos dos documentos e entregá-los ao modelo junto com a pergunta, sem alterar os parâmetros dele. A técnica descrita é:",
+   "s": "NC11-S12",
+   "t": "RAG"
+  },
+  {
+   "c": 3,
+   "e": "O art. 5º, parágrafo único, diz que competem exclusivamente ao agente público responsável, que deve exercer juízo crítico e independente.",
+   "h": "Releia o parágrafo único do art. 5º (NC11-S13).",
+   "o": [
+    "ao Comitê de Tecnologia e Segurança da Informação",
+    "ao agente público e à solução de IA, em conjunto",
+    "à empresa contratada para fornecer a solução",
+    "exclusivamente ao agente público responsável",
+    "ao curador da solução de IA generativa"
+   ],
+   "q": "Nos termos da Portaria RFB nº 647/2026, a decisão final e a prática de ato administrativo decorrente do uso de solução de IA competem:",
+   "s": "NC11-S13",
+   "t": "Portaria RFB 647/2026: decisão"
+  },
+  {
+   "c": 2,
+   "e": "O art. 16 veda a inserção, salvo se expressamente autorizada. Não é proibição absoluta nem liberação geral.",
+   "h": "A regra tem uma exceção, e ela precisa ser expressa (art. 16, NC11-S13).",
+   "o": [
+    "vedada em qualquer hipótese, sem exceção",
+    "livre para servidores efetivos",
+    "vedada, salvo se expressamente autorizada",
+    "permitida em qualquer ferramenta gratuita",
+    "permitida, desde que o resultado não seja divulgado"
+   ],
+   "q": "Um servidor da Receita quer colar uma planilha com dados pessoais de contribuintes em uma ferramenta de IA. Segundo a Portaria RFB nº 647/2026, a inserção de dados pessoais e de dados sigilosos em soluções de IA é:",
+   "s": "NC11-S13",
+   "t": "Portaria RFB 647/2026: dados"
+  },
+  {
+   "c": 0,
+   "e": "Quem assina usa a própria chave privada, e a conferência usa a chave pública do mesmo autor. Para sigilo, seria a pública do destinatário.",
+   "h": "Só o autor pode assinar, mas qualquer um pode conferir (NC11-S14).",
+   "o": [
+    "a chave privada de Ana e a chave pública de Ana",
+    "a chave pública de Bruno e a chave privada de Bruno",
+    "a chave pública de Ana e a chave privada de Ana",
+    "a chave privada de Bruno e a chave pública de Bruno",
+    "a chave privada de Ana e a chave privada de Bruno"
+   ],
+   "q": "Ana assinou digitalmente um relatório e o enviou a Bruno. Para assinar e para conferir a assinatura, foram usadas, respectivamente:",
+   "s": "NC11-S14",
+   "t": "Assinatura digital"
+  },
+  {
+   "c": 1,
+   "e": "Inventar informação com aparência confiável é alucinação. Distorção sistemática contra um grupo é viés.",
+   "h": "Um erro inventa; o outro pesa sempre contra o mesmo grupo (NC11-S12).",
+   "o": [
+    "injeção de prompt e sobreajuste",
+    "alucinação e viés algorítmico",
+    "alucinação e tokenização",
+    "viés algorítmico e alucinação",
+    "subajuste e injeção de prompt"
+   ],
+   "q": "Um assistente de IA citou, em tom seguro, o número de uma lei que não existe. Em outro caso, um modelo de triagem deu notas de risco sempre maiores a empresas de um mesmo bairro, sem justificativa. As duas situações são exemplos, respectivamente, de:",
+   "s": "NC11-S12",
+   "t": "Limitações dos LLMs"
+  },
+  {
+   "c": 4,
+   "e": "A Cotec decide sobre arquitetura, viabilidade técnica e segurança. O CTSI decide sobre estratégia e riscos éticos. A área de negócio decide sobre valor e risco operacional.",
+   "h": "Um é Coordenação-Geral, o outro é Comitê (art. 7º, NC11-S13).",
+   "o": [
+    "ao CTSI e à Cotec",
+    "ao CTSI e à área de negócio",
+    "à área de negócio e à Cotec",
+    "ao curador e à área de negócio",
+    "à Cotec e ao CTSI"
+   ],
+   "q": "Na matriz de decisão da Portaria RFB nº 647/2026, as decisões tecnológicas e as decisões éticas e estratégicas sobre IA cabem, respectivamente:",
+   "s": "NC11-S13",
+   "t": "Portaria RFB 647/2026: governança"
+  },
+  {
+   "c": 3,
+   "e": "Smishing é o phishing por SMS. Vishing é por voz, e spear phishing é a mensagem feita sob medida para um alvo.",
+   "h": "O nome junta o canal da mensagem com phishing (NC11-S14).",
+   "o": [
+    "spear phishing",
+    "ransomware",
+    "vishing",
+    "smishing",
+    "worm"
+   ],
+   "q": "Um servidor recebeu um SMS que dizia ser do banco e pedia para clicar em um link e atualizar a senha. O golpe aplicado por mensagem de texto é denominado:",
+   "s": "NC11-S14",
+   "t": "Engenharia social"
+  },
+  {
+   "c": 2,
+   "e": "Alteração não autorizada fere a integridade. Vazamento fere a confidencialidade; queda, a disponibilidade.",
+   "h": "O dado não vazou nem saiu do ar. O que mudou? (NC11-S14)",
+   "o": [
+    "escalabilidade",
+    "interoperabilidade",
+    "integridade",
+    "disponibilidade",
+    "confidencialidade"
+   ],
+   "q": "Um funcionário alterou, sem autorização, valores registrados em uma base de arrecadação, que continuou no ar e não foi vazada. O pilar da segurança da informação violado diretamente foi a:",
+   "s": "NC11-S14",
+   "t": "Pilares da segurança"
+  }
+ ],
+ "titulo": "Fluência em Dados e Inteligência Artificial"
+}

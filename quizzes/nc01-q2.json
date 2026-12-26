@@ -1,0 +1,186 @@
+{
+ "criado": "2026-12-25",
+ "questoes": [
+  {
+   "c": 4,
+   "e": "\"Desses grupos\" é uma substituição por nome mais geral. Quem tem hierarquia são as facções, as milícias e as organizações paramilitares.",
+   "h": "Ponha cada alternativa no lugar da expressão: o que tem hierarquia? (NC01-S12)",
+   "o": [
+    "medidas mais rigorosas e punições proporcionais",
+    "integrantes de facções, já condenados",
+    "os autores da Emenda",
+    "as posições de cada integrante na hierarquia",
+    "facções criminosas, milícias e organizações paramilitares"
+   ],
+   "q": "Em \"A Emenda estabelece medidas mais rigorosas contra integrantes de facções criminosas, milícias e organizações paramilitares, com punições proporcionais à posição de cada integrante na hierarquia desses grupos\" (Agência Senado, 03/12/2026), a expressão \"desses grupos\" retoma:",
+   "s": "NC01-S12",
+   "t": "Referente do pronome"
+  },
+  {
+   "c": 0,
+   "e": "O sustento vinha do pirarucu e do peixe-boi, que eram vendidos. \"Vendidos\" e \"de que\" se ligam aos mesmos termos.",
+   "h": "De que eles tiravam o sustento? O nome mais próximo pode não ser o certo (NC01-S12).",
+   "o": [
+    "o pirarucu e o peixe-boi",
+    "a cidade de Alenquer",
+    "ambos, isto é, mãe e filho",
+    "o porto de Alenquer",
+    "a pesca, somente"
+   ],
+   "q": "No trecho \"a pesca do pirarucu e do peixe-boi, vendidos no porto de Alenquer e de que tiravam ambos o sustento\" (Inglês de Sousa, \"O Voluntário\"), o pronome \"que\" retoma:",
+   "s": "NC01-S12",
+   "t": "Referente do relativo"
+  },
+  {
+   "c": 2,
+   "e": "Elipse é a omissão de um termo que o contexto devolve: quem trazia o terreiro varrido era a tapuia Rosa.",
+   "h": "Quem trazia? Veja se alguma palavra desta frase diz isso (NC01-S12).",
+   "o": [
+    "catáfora",
+    "repetição",
+    "elipse",
+    "nominalização",
+    "reformulação"
+   ],
+   "q": "Em \"Trazia o terreiro bem varrido e o porto livre das canaranas\" (Inglês de Sousa, \"O Voluntário\"), o sujeito de \"trazia\" não aparece escrito, mas o contexto permite recuperá-lo. O recurso de coesão usado é a:",
+   "s": "NC01-S12",
+   "t": "Elipse"
+  },
+  {
+   "c": 1,
+   "e": "A ideia introduzida por \"apesar de\" é um obstáculo que não impede o fato principal. Isso é concessão.",
+   "h": "A pobreza seria um obstáculo, mas não impediu (NC01-S12).",
+   "o": [
+    "condição",
+    "concessão",
+    "finalidade",
+    "causa",
+    "conclusão"
+   ],
+   "q": "No trecho \"Apesar da pobreza rústica da casa [...], tinha a tapuia em alguma conta o asseio\" (Inglês de Sousa, \"O Voluntário\"), a expressão \"Apesar da\" estabelece relação de:",
+   "s": "NC01-S12",
+   "t": "Valor do conector"
+  },
+  {
+   "c": 0,
+   "e": "\"Por isso\" também introduz conclusão ou consequência. \"Porque\" inverte causa e efeito, \"porém\" opõe, \"ainda que\" concede e \"ou seja\" só explica.",
+   "h": "\"Portanto\" tira uma conclusão do que veio antes (NC01-S12).",
+   "o": [
+    "A equipe estava cansada, por isso suspendeu a busca.",
+    "A equipe estava cansada, porém suspendeu a busca.",
+    "A equipe estava cansada, ainda que suspendesse a busca.",
+    "A equipe estava cansada, ou seja, suspendeu a busca.",
+    "A equipe estava cansada, porque suspendeu a busca."
+   ],
+   "q": "Na frase \"A equipe estava cansada, portanto suspendeu a busca\", a troca que mantém a relação de sentido e a correção é:",
+   "s": "NC01-S12",
+   "t": "Troca de conector (estilo FGV)"
+  },
+  {
+   "c": 3,
+   "e": "\"Sua sala\" pode ser da diretora ou da professora. Em \"a sua ajuda\", quem ajudou na travessia só pode ser Pedro, já que a viajante agradece a ele.",
+   "h": "Pergunte \"de quem?\" em cada frase que tem possessivo (NC01-S12).",
+   "o": [
+    "Rosa varreu o terreiro e depois limpou o porto.",
+    "O motorista estacionou, e o guarda pediu os documentos.",
+    "Os moradores pediram que a prefeitura limpasse o rio.",
+    "A diretora avisou a professora de que sua sala foi trocada.",
+    "A viajante agradeceu a Pedro a sua ajuda na travessia."
+   ],
+   "q": "Há ambiguidade, porque o pronome pode se referir a mais de um termo, na frase:",
+   "s": "NC01-S12",
+   "t": "Ambiguidade do possessivo"
+  },
+  {
+   "c": 3,
+   "e": "É o pretérito mais-que-perfeito, o passado do passado. O marido deixou a lavoura antes do tempo em que a história se passa.",
+   "h": "O que veio primeiro: o marido deixar a lavoura ou Rosa não poder mais cuidar dela? (NC01-S13)",
+   "o": [
+    "que se repetia no passado",
+    "que ainda vai acontecer",
+    "possível, mas não confirmado",
+    "anterior a outro fato também passado",
+    "que começou no passado e continua"
+   ],
+   "q": "Em \"a pequena lavoura que lhe deixara o marido\" (Inglês de Sousa, \"O Voluntário\"), a forma \"deixara\" indica um fato:",
+   "s": "NC01-S13",
+   "t": "Valor do mais-que-perfeito"
+  },
+  {
+   "c": 2,
+   "e": "\"Tinha deixado\" (ou \"havia deixado\") é o mais-que-perfeito composto. \"Tem deixado\" indica repetição até o presente.",
+   "h": "Procure o tempo composto do mesmo passado anterior (NC01-S13).",
+   "o": [
+    "tem deixado",
+    "deixaria",
+    "tinha deixado",
+    "deixava",
+    "deixará"
+   ],
+   "q": "Mantém o tempo e o sentido de \"deixara\", em \"a pequena lavoura que lhe deixara o marido\" (Inglês de Sousa, \"O Voluntário\"), a forma:",
+   "s": "NC01-S13",
+   "t": "Equivalência de tempo"
+  },
+  {
+   "c": 3,
+   "e": "O imperfeito mostra hábito ou duração; o perfeito apresenta o fato como concluído. As duas formas são corretas, mas o sentido muda.",
+   "h": "Costume ou acontecimento de um dia? (NC01-S13)",
+   "o": [
+    "ficaria incorreta, porque \"trazer\" não tem pretérito perfeito",
+    "passaria a indicar um fato anterior a outro fato passado",
+    "passaria a indicar uma hipótese, e não um fato",
+    "deixaria de indicar um hábito e passaria a indicar um fato único e acabado",
+    "manteria o mesmo sentido, porque os dois tempos são do passado"
+   ],
+   "q": "Se, em \"Trazia o terreiro bem varrido\" (Inglês de Sousa, \"O Voluntário\"), a forma \"Trazia\" fosse trocada por \"Trouxe\", a frase:",
+   "s": "NC01-S13",
+   "t": "Imperfeito x perfeito (estilo FGV)"
+  },
+  {
+   "c": 1,
+   "e": "\"Aumentasse\" (imperfeito do subjuntivo) combina com \"chegaria\" (futuro do pretérito). Com \"aumentar\" (futuro do subjuntivo), seria \"chegará\".",
+   "h": "Imperfeito do subjuntivo pede qual futuro? (NC01-S13)",
+   "o": [
+    "Se o efetivo aumentaria, a patrulha chegaria a todos os bairros.",
+    "Se o efetivo aumentasse, a patrulha chegaria a todos os bairros.",
+    "Se o efetivo aumentar, a patrulha chegaria a todos os bairros.",
+    "Se o efetivo aumentava, a patrulha chegue a todos os bairros.",
+    "Se o efetivo aumentasse, a patrulha chegará a todos os bairros."
+   ],
+   "q": "A combinação dos tempos verbais está de acordo com a norma-padrão em:",
+   "s": "NC01-S13",
+   "t": "Correlação de tempos"
+  },
+  {
+   "c": 3,
+   "e": "O futuro do pretérito, em textos jornalísticos, marca informação não confirmada. \"Fugiu\" daria o fato como certo.",
+   "h": "Não há \"se\" na frase. Por que não escrever \"fugiu\"? (NC01-S13)",
+   "o": [
+    "relata um hábito do grupo no passado",
+    "impõe uma condição para a fuga",
+    "garante que a fuga aconteceu pelo rio",
+    "não confirma a informação, atribuída a outras pessoas",
+    "anuncia uma fuga que ainda vai acontecer"
+   ],
+   "q": "Em \"Segundo testemunhas, o grupo teria fugido pelo rio\", o uso de \"teria fugido\" indica que quem escreve:",
+   "s": "NC01-S13",
+   "t": "Futuro do pretérito em notícia"
+  },
+  {
+   "c": 1,
+   "e": "\"Promulgou\" é pretérito perfeito, então o auxiliar também fica no perfeito: \"foi promulgada\".",
+   "h": "O verbo \"ser\" copia o tempo do verbo ativo (NC01-S13).",
+   "o": [
+    "A Emenda Constitucional 142 será promulgada nesta quinta-feira (3) pelo Congresso Nacional.",
+    "A Emenda Constitucional 142 foi promulgada nesta quinta-feira (3) pelo Congresso Nacional.",
+    "A Emenda Constitucional 142 é promulgada nesta quinta-feira (3) pelo Congresso Nacional.",
+    "A Emenda Constitucional 142 era promulgada nesta quinta-feira (3) pelo Congresso Nacional.",
+    "A Emenda Constitucional 142 fora promulgada nesta quinta-feira (3) pelo Congresso Nacional."
+   ],
+   "q": "A frase \"O Congresso Nacional promulgou nesta quinta-feira (3) a Emenda Constitucional 142\" (Agência Senado, 03/12/2026), passada para a voz passiva com o mesmo tempo verbal, fica:",
+   "s": "NC01-S13",
+   "t": "Voz passiva e tempo"
+  }
+ ],
+ "titulo": "Português: coesão e tempos verbais"
+}
