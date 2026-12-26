@@ -404,7 +404,7 @@ V.inicio = () => {
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${rio ? rioHTML(rio) : `<img class="capa" src="img/capa.jpg" width="1200" height="630" alt="Central de Estudos: quizzes, revisões e caderno de erros para concursos">`}${montarTopo()}${comecarHTML()}${rio ? "" : contaHTML()}${estudoCard()}${mapaCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${rio ? rioHTML(rio) : `<img class="capa" src="img/capa.jpg?v=6" width="1200" height="630" alt="Ganbá, remando até a posse: quizzes, revisões e caderno de erros para concursos">`}${montarTopo()}${comecarHTML()}${rio ? "" : contaHTML()}${estudoCard()}${mapaCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
