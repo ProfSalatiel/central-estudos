@@ -342,7 +342,7 @@ function contaLiga(n) {
   cT = setInterval(() => { if (!document.hidden && !play && view === "inicio") contaMostra(ci + 1); }, TROCA);
 }
 /* ---------- capa: a canoa ----------
-   Quem tem cronograma vê o rio no lugar da imagem de capa, com a contagem das provas por cima. O caminho é o cronograma da pessoa: do começo dele (ou da última prova)
+   Quem tem cronograma vê a canoa no rio, com a contagem das provas por cima; quem não tem vê o texugo no trapiche (VISUAL.espera). O caminho é o cronograma da pessoa: do começo dele (ou da última prova)
    até a próxima prova; sem prova, até o último dia. Cada dia feito anda uma parte do que falta (1 sobre os dias que restavam): dia sem Feito não puxa para trás,
    e o último encosta na outra margem. Metade do dia vale meio passo. */
 let rioX = null;
@@ -458,7 +458,7 @@ V.inicio = () => {
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${rio ? rioHTML(rio) : `<img class="capa" src="img/capa.jpg?v=6" width="1200" height="630" alt="Ganbá, remando até a posse: quizzes, revisões e caderno de erros para concursos">`}${montarTopo()}${comecarHTML()}${rio ? "" : contaHTML()}${estudoCard()}${mapaCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${rio ? "" : contaHTML()}${estudoCard()}${mapaCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>

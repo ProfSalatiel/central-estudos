@@ -221,8 +221,6 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .fb .nao{border-color:var(--badb);color:var(--badb)}.fb .sim{background:#188038;border-color:#188038;color:#fff}
 .fb .btn[aria-pressed=true]{box-shadow:0 0 0 3px var(--blueb)}
 
-/* capa do Início (mesma imagem da prévia do link, ver as metas og: no index.html) */
-.capa{display:block;width:100%;height:auto;aspect-ratio:1200/630;max-height:300px;object-fit:cover;border-radius:16px;margin-bottom:14px}
 /* Início: resto dos prazos, abre e fecha ali mesmo */
 .mais{margin-top:8px}
 .mais summary{list-style:none}
@@ -255,7 +253,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .montop{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:14px;border-radius:16px;background:var(--yel);color:#1F3A5F;text-decoration:none}
 .montop svg{flex:none}.montop span{flex:1}.montop b{display:block;font-size:19px;line-height:1.2}
 .montop small{display:block;margin-top:4px;font-size:14px;line-height:1.35}.montop i{flex:none;font-style:normal;font-size:28px;line-height:1}
-/* capa com a canoa: entra no lugar da imagem quando a pessoa tem cronograma. --x vai de 0 (casa) a 1 (outra margem), calculado em rioDe() no app.js */
+/* capa com a canoa, para quem tem cronograma. --x vai de 0 (casa) a 1 (outra margem), calculado em rioDe() no app.js */
 .palco{position:relative;overflow:hidden;margin-bottom:14px;border-radius:16px;padding:12px 0 100px;background:linear-gradient(#10264400 40%,#5D8DBE66 calc(100% - 72px),#0000 0),linear-gradient(#102644,#1D4270 calc(100% - 72px),#1B3E69 0,#132C4B)}
 .sol{position:absolute;right:19%;bottom:58px;width:54px;height:54px;border-radius:50%;background:#FFC94D;box-shadow:0 0 0 9px #FFC94D22,0 0 34px 12px #FFC94D3D}
 .mata{position:absolute;left:0;right:0;bottom:69px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='46' viewBox='0 0 300 46'%3E%3Cpath d='M38 34q2 -8 0 -17' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M38 17q-7 -5 -11 2M38 17q7 -5 11 2M38 17q-5 -9 -9 -7M38 17q5 -9 9 -7M38 17q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M52 34q-2 -11 0 -22' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M52 12q-7 -5 -11 2M52 12q7 -5 11 2M52 12q-5 -9 -9 -7M52 12q5 -9 9 -7M52 12q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M131 34q1 -7 0 -15' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M131 19q-7 -5 -11 2M131 19q7 -5 11 2M131 19q-5 -9 -9 -7M131 19q5 -9 9 -7M131 19q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M214 34q2 -10 0 -20' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M214 14q-7 -5 -11 2M214 14q7 -5 11 2M214 14q-5 -9 -9 -7M214 14q5 -9 9 -7M214 14q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M229 34q-1 -7 0 -14' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M229 20q-7 -5 -11 2M229 20q7 -5 11 2M229 20q-5 -9 -9 -7M229 20q5 -9 9 -7M229 20q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M278 34q1 -9 0 -18' fill='none' stroke='%230B1D35' stroke-width='1.6'/%3E%3Cpath d='M278 16q-7 -5 -11 2M278 16q7 -5 11 2M278 16q-5 -9 -9 -7M278 16q5 -9 9 -7M278 16q-1 -8 1 -10' fill='none' stroke='%230B1D35' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M0 44V33q9 -7 18 -3q8 -6 18 -1q11 -7 22 0q10 -4 18 1q12 -9 24 -1q9 -4 17 1q13 -7 24 0q9 -5 19 0q12 -8 25 0q10 -4 19 1q11 -7 23 -1q10 -5 19 0q11 -6 22 0q8 -4 17 1q8 -4 15 2V44z' fill='%230B1D35'/%3E%3C/svg%3E") -20px 0 repeat-x}
@@ -327,3 +325,13 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .oe{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.oe button{min-height:44px;padding:6px 13px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;text-align:left;cursor:pointer}
 .palco .oe button{border-color:#8FAECF;background:#0000;color:#fff}.card .olk{color:var(--ink)}
 .objc{display:flex;align-items:center;gap:10px;margin:0 0 12px;overflow-wrap:anywhere}.objc .objf{flex:1;min-width:0}
+/* sem cronograma: texugo no trapiche e canoa vazia (VISUAL.espera). O navegador já para a animação quando a aba não está à vista */
+.palco .conv{display:block;padding-top:4px;min-height:92px;padding-bottom:12px!important}.palco .conv b{display:block;font-size:20px;line-height:1.25;color:#fff;text-wrap:balance}.palco .conv span{display:block;margin-top:6px;font-size:15px;color:#FFC94D;font-weight:600;text-wrap:balance}
+.tx{position:absolute;left:41px;bottom:43px;overflow:visible}.corda{position:absolute;left:63px;bottom:31px}.solta{left:82px!important}.solta .canoa{animation-duration:5s}
+.tx-pq,.tx-pt{transform:scale(.68)}.tx-alm{opacity:0}
+.tx-om,.tx-ct,.tx-pt,.tx-alm{animation:10s ease-in-out -5.500s infinite}.tx-om{animation-name:tx-ombro}.tx-ct{animation-name:tx-cotovelo}.tx-pt{animation-name:tx-mao}.tx-alm{animation-name:tx-palma}.tx-olhos{animation:tx-pisca 5s linear -3.600s infinite}
+@keyframes tx-ombro{0%,70%,99%,100%{transform:none}77%,92%{transform:rotate(-70deg)}}
+@keyframes tx-cotovelo{0%,70%,99%,100%{transform:none}77%,83%,89%{transform:rotate(-110deg)}80%,86%,92%{transform:rotate(-78deg)}}
+@keyframes tx-mao{0%,70%,99%,100%{transform:scale(.68)}77%,92%{transform:none}}
+@keyframes tx-palma{0%,72%,97%,100%{opacity:0}75%,94%{opacity:1}}
+@keyframes tx-pisca{0%,96%,100%{transform:none}97.500%,98.500%{transform:scaleY(.1)}}
