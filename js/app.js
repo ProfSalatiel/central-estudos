@@ -298,18 +298,34 @@ const barras = (rows) => `<div class="bars">${rows.map(r => r.cod ? `<div class=
 
 /* ---------- telas ---------- */
 function prazosFuturos() { return PRZ.filter(p => p && p.data && diasAte(p.data) >= 0).sort((a, b) => a.data < b.data ? -1 : 1); }
+/* o que é da pessoa: os grupos do cronograma dela (concursos marcados, modelo carregado ou dias de prova na data de um concurso).
+   Um dia de prova guardado de um plano anterior (hist) é de prova que já passou: conta, para o TAF e o gabarito dela não sumirem.
+   Devolve null para quem não tem cronograma, para o que foi montado à mão sem nenhuma prova e para o que já terminou sem nada pela frente: aí o Início mostra tudo. */
+function meus() {
+  const C = D.crono, h = hoje(), ds = C ? Object.values(C.dias).filter(d => d && d.data) : []; if (!ds.length) return null;
+  const a = C.auto || {}, ids = new Set([...lista(a.grupos), a.grupo].filter(x => GRUPOS.some(g => g.id === x))), provas = [], pd = ds.filter(d => d.tipo === "prova");
+  for (const g of GRUPOS) if (C.modelo && lista(g.concursos).includes(C.modelo)) ids.add(g.id);
+  for (const d of pd) { const g = !d.meta && GRUPOS.find(x => provaDe(x).data === d.data); if (g) ids.add(g.id); }
+  if (!ids.size && !pd.length) return null;
+  for (const id of ids) { const g = grupoPor(id), cs = CONC.filter(c => lista(g.concursos).includes(c.id)); provas.push(...(cs.length ? cs : [{ id: g.id, nome: g.nome, data: g.data, banca: g.banca || "" }])); }
+  for (const d of pd) if (d.meta) provas.push({ id: "meta", art: "a ", nome: "sua meta", data: d.data, banca: ids.size === 1 ? grupoPor([...ids][0]).nome : "" });
+    else if (!provas.some(p => p.data === d.data)) provas.push({ id: "prova-" + d.data, nome: plano(d.h1 || "").replace(/^prova:?\s*/i, "").slice(0, 60) || "a sua prova", data: d.data });
+  const fut = provas.filter(p => p.data && p.data >= h), prazos = prazosFuturos().filter(p => !p.grupo || ids.has(p.grupo)), fim = ds.map(d => d.data).sort().pop();
+  if (!fut.length && fim >= h) fut.push({ id: "fim", art: "o ", nome: "fim do seu plano", data: fim });
+  return fut.length || prazos.some(p => p.grupo) ? { provas: fut, prazos } : null;
+}
 function linhaPrazo(p) {
   const n = diasAte(p.data);
   return `<div class="item"><div class="grow"><strong>${esc(p.titulo)}</strong><div class="muted">${br(p.data)}</div></div><span class="pill ${n <= 7 ? "bad" : "n"}">${n === 0 ? "hoje" : n === 1 ? "amanhã" : "faltam " + n + " dias"}</span></div>`;
 }
 const V = {};
-/* provas com data pela frente: trocam sozinhas a cada TROCA ms; as bolinhas escolhem à mão */
+/* provas com data pela frente (as da pessoa; sem cronograma, todas): trocam sozinhas a cada TROCA ms; as bolinhas escolhem à mão */
 const TROCA = 5000; let ci = 0, cT = null;
-const provasConta = x => [...CONC, ...lista(x).filter(y => !CONC.some(c => c.data === y.data))].filter(c => c.data && diasAte(c.data) >= 0).sort((a, b) => a.data < b.data ? -1 : 1);
-function contaHTML(x) {
-  const l = provasConta(x); if (!l.length) return "";
+const provasConta = () => (meus() || { provas: CONC }).provas.filter(c => c.data && diasAte(c.data) >= 0).sort((a, b) => a.data < b.data ? -1 : 1);
+function contaHTML() {
+  const l = provasConta(); if (!l.length) return "";
   ci = ci % l.length; contaLiga(l.length);
-  return `<div class="conta"><div class="cw">${l.map((c, k) => { const n = diasAte(c.data); return `<div class="cs ${k === ci ? "on" : ""}" aria-hidden="${k !== ci}"><b>${n || "Hoje"}</b><span>${n === 0 ? "é dia de" : n === 1 ? "dia para" : "dias para"} ${c.meta ? "a " : ""}<strong>${esc(c.nome)}</strong>, ${br(c.data)}${c.banca && c.banca !== "a definir" ? " · " + esc(c.banca) : ""}</span></div>`; }).join("")}</div>
+  return `<div class="conta"><div class="cw">${l.map((c, k) => { const n = diasAte(c.data); return `<div class="cs ${k === ci ? "on" : ""}" aria-hidden="${k !== ci}"><b>${n || "Hoje"}</b><span>${n === 0 ? "é dia de" : n === 1 ? "dia para" : "dias para"} ${c.art || ""}<strong>${esc(c.nome)}</strong>, ${br(c.data)}${c.banca && c.banca !== "a definir" ? " · " + esc(c.banca) : ""}</span></div>`; }).join("")}</div>
   ${l.length > 1 ? `<div class="cd" role="group" aria-label="Escolher a prova">${l.map((c, k) => `<button data-hprova="${k}" aria-pressed="${k === ci}" aria-label="${esc(c.nome)}"><i></i></button>`).join("")}</div>` : ""}</div>`;
 }
 function contaMostra(n) {
@@ -343,12 +359,11 @@ function rioDe() {
   return { x: (i - ini + x) / v.length, n, ok, p, v, feitas: i - ini, hoje: !p.fim && p.d === h };
 }
 function rioHTML(r) {
-  const q = r.v.length, u = r.v[q - 1], dm = d => br(d).slice(0, 5), h = hoje(), a = D.crono.auto || {};
-  const dela = paradas(D.crono).filter(p => p.d >= h).map(p => { const g = GRUPOS.find(x => provaDe(x).data === p.d); return p.meta ? { id: "meta", nome: "sua meta", data: p.d, meta: true, banca: lista(a.grupos).length === 1 ? (GRUPOS.find(x => x.id === a.grupos[0]) || {}).nome || "" : "" } : g ? { id: g.id, nome: g.nome, data: p.d, banca: provaDe(g).banca || "" } : null; }).filter(Boolean); // prova que só está em grupos.json e meta também entram na contagem
-  if (rioX === null) ci = Math.max(0, provasConta(dela).findIndex(c => c.data === r.p.d)); // abre na próxima parada do cronograma dela
+  const q = r.v.length, u = r.v[q - 1], dm = d => br(d).slice(0, 5);
+  if (rioX === null) ci = Math.max(0, provasConta().findIndex(c => c.data === r.p.d)); // abre na próxima parada do cronograma dela
   const esq = r.hoje ? r.p.meta ? "<b>É hoje!</b>" : q > 1 ? "<b>É hoje!</b>" : "<b>É hoje. Boa prova!</b>" : !r.n ? "Sem dias ainda" : `<b>${r.ok}</b> de ${r.n} dia${r.n === 1 ? "" : "s"}${q > 1 ? "" : " de estudo"}`;
   const meio = r.v.slice(0, -1).map((p, k) => ({ n: p.n, d: dm(p.d), ok: k < r.feitas, some: q === 3 && k === (r.feitas === 0 ? 1 : 0) }));
-  return VISUAL.cena(rioX ?? r.x, contaHTML(dela) || `<div class="conta"></div>`, esq, (u.fim ? q > 1 ? "Fim " : "Fim do plano " : u.meta ? "Meta " : (q > 1 ? esc(u.n) : "Prova") + " ") + dm(u.d), meio);
+  return VISUAL.cena(rioX ?? r.x, contaHTML() || `<div class="conta"></div>`, esq, (u.fim ? q > 1 ? "Fim " : "Fim do plano " : u.meta ? "Meta " : (q > 1 ? esc(u.n) : "Prova") + " ") + dm(u.d), meio);
 }
 function rioAnda(r) {
   if (!r) { rioX = null; return; }
@@ -400,7 +415,7 @@ function comecarHTML() {
 V.inicio = () => {
   const rio = rioDe();
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
-  const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos();
+  const venc = D.erros.filter(vencido), rx = raioX(), eu = meus(), pz = eu ? eu.prazos : prazosFuturos();
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
@@ -412,7 +427,7 @@ V.inicio = () => {
    <div class="stat"><b>${venc.length}</b><span>erros para revisar hoje</span></div>
    <div class="stat"><b>${D.tentativas.reduce((a, t) => a + (t.acertosNoChute || 0), 0)}</b><span>acertos no chute</span></div></div>
   <div class="card"><h2>Revisão rápida dos erros</h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
-  ${pz.length ? `<div class="card"><h2>Próximos prazos</h2>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}</div>` : ""}
+  ${pz.length || eu ? `<div class="card"><h2>${eu ? "Seus próximos prazos" : "Próximos prazos"}</h2>${pz.length ? "" : `<p class="muted">Nenhum prazo no seu cronograma por enquanto.</p>`}${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</div>` : ""}
   <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. O número fica vermelho abaixo de 60%. As que têm só 1 ou 2 respostas ficam no fim.</p>${barras(rx.slice(0, 12).map(x => ({ cod: x.s, p: x.p, val: x.p + "%" })))}
    ${rx.length > 12 ? `<details><summary class="muted">Ver todas as ${rx.length} seções</summary>${barras(rx.slice(12).map(x => ({ cod: x.s, p: x.p, val: x.p + "%" })))}</details>` : ""}` : `<p class="muted">Faça um quiz para ver o acerto por seção.</p>`}</div>
   ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { cod: k, nome: nomeMat(k), p, val: p + "%" }; }))}</div>` : ""}`;
@@ -743,7 +758,7 @@ async function aplicaModelo(id) {
   try {
     const m = await jget(/\//.test(c.arquivo) ? c.arquivo : "cronogramas/" + c.arquivo), dias = {};
     for (const d of m.dias || []) if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.data)) dias[d.data] = { ...d };
-    const lidos = [...jaFeito()]; D.crono = { modelo: id, ...comHist(dias), ...(lidos.length ? { auto: { lidos } } : {}) }; diaSel = null; mapaPg = null; salva(); if (view.startsWith("montar")) location.hash = "#inicio"; else render(); aviso("Cronograma carregado. Edite o que quiser na aba Cronograma.");
+    const lidos = [...jaFeito()]; D.crono = { modelo: id, ...comHist(dias), ...(lidos.length ? { auto: { lidos } } : {}) }; diaSel = null; mapaPg = null; rioX = null; salva(); if (view.startsWith("montar")) location.hash = "#inicio"; else render(); aviso("Cronograma carregado. Edite o que quiser na aba Cronograma.");
   } catch (e) { aviso("Não consegui carregar o modelo. Tente de novo."); }
 }
 function vizinhos(dias, id) { let a = "", b = ""; for (const x of dias) { if (x < id) a = x; else if (x > id && !b) b = x; } return [a, b]; }
@@ -917,7 +932,7 @@ function salvaPlano() {
   /* seções que caem, para as revisões: a soma dos concursos; ficha que cai inteira em um deles não tem limite */
   const secoes = {}, tudo = new Set(); for (const s of r.segs) for (const f of s.fs) { if (!f.parcial) tudo.add(f.id); secoes[f.id] = [...new Set([...lista(secoes[f.id]), ...f.secoes.map(x => x.id)])]; } tudo.forEach(id => delete secoes[id]);
   const gs = r.segs.map(s => s.g.id), cargos = {}; for (const s of r.segs) if (cargoDe(s.g)) cargos[s.g.id] = cargoDe(s.g).id;
-  D.crono = { modelo: "auto-" + gs.join("-"), ...comHist(r.dias), auto: { grupo: gs[0], grupos: gs, cargo: cargos[gs[0]] || "", cargos, ...(G.fim ? { meta: G.fim } : {}), dias: [...G.dias], partes: G.p, secoes, lidos: [...jaFeito()] } }; mapaPg = null;
+  D.crono = { modelo: "auto-" + gs.join("-"), ...comHist(r.dias), auto: { grupo: gs[0], grupos: gs, cargo: cargos[gs[0]] || "", cargos, ...(G.fim ? { meta: G.fim } : {}), dias: [...G.dias], partes: G.p, secoes, lidos: [...jaFeito()] } }; mapaPg = null; rioX = null;
   diaSel = null; editDia = null; G = null; salva(); location.hash = r.resumo.inicio === hoje() ? "#inicio" : "#cronograma"; aviso("Cronograma salvo. Você pode editar qualquer dia na aba Cronograma.");
 }
 V.montar = (gid) => {

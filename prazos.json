@@ -1,42 +1,52 @@
 [
  {
   "titulo": "Receita Federal: pedido de isenção da taxa (até)",
-  "data": "2027-01-05"
+  "data": "2027-01-05",
+  "grupo": "receita"
  },
  {
   "titulo": "Inscrição na ANPD (28/12 até)",
-  "data": "2027-01-25"
+  "data": "2027-01-25",
+  "grupo": "anpd"
  },
  {
   "titulo": "Inscrição na Receita Federal (até)",
-  "data": "2027-02-04"
+  "data": "2027-02-04",
+  "grupo": "receita"
  },
  {
   "titulo": "Receita Federal: pagamento da inscrição (até)",
-  "data": "2027-02-05"
+  "data": "2027-02-05",
+  "grupo": "receita"
  },
  {
   "titulo": "Prova: Guarda Municipal de Marituba",
-  "data": "2027-02-14"
+  "data": "2027-02-14",
+  "grupo": "marituba"
  },
  {
   "titulo": "Marituba: gabarito preliminar",
-  "data": "2027-02-15"
+  "data": "2027-02-15",
+  "grupo": "marituba"
  },
  {
   "titulo": "ANPD: pagamento da inscrição (até)",
-  "data": "2027-02-19"
+  "data": "2027-02-19",
+  "grupo": "anpd"
  },
  {
   "titulo": "Marituba: convocação do TAF (conferir se cai no dia 21, junto com a Receita)",
-  "data": "2027-03-11"
+  "data": "2027-03-11",
+  "grupo": "marituba"
  },
  {
   "titulo": "Marituba: TAF",
-  "data": "2027-03-20"
+  "data": "2027-03-20",
+  "grupo": "marituba"
  },
  {
   "titulo": "Prova: Receita Federal (Analista-Tributário)",
-  "data": "2027-03-21"
+  "data": "2027-03-21",
+  "grupo": "receita"
  }
 ]

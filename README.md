@@ -97,7 +97,7 @@ A pessoa pode marcar mais de um concurso. O plano segue a ordem das datas: a pro
 ### Concurso novo, a partir do edital
 
 1. `concursos.json`: `id`, `nome`, `banca`, `data` da prova e `status`.
-2. `prazos.json`: inscrição, pagamento e prova.
+2. `prazos.json`: inscrição, pagamento e prova, cada item com `titulo`, `data` e `grupo` (o id do grupo em `grupos.json`). Quem tem cronograma vê no Início só as provas e os prazos dos concursos dele; prazo sem `grupo` aparece para todos. A aba Prazos mostra tudo.
 3. `grupos.json`: um grupo com `concursos` (o id do passo 1), `materias` (as fichas que servem, com as seções que caem), `falta` (o que o edital cobra e não tem ficha), `simulado` se der para saber a divisão da prova, e `cargos` se mudar por cargo.
 4. Ficha nova: `materiais.json`, `fichas.json` e o quiz em `quizzes/`.
 5. Abra `.../#montar-<id do grupo>` e confira o resumo.
