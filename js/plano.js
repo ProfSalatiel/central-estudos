@@ -126,9 +126,10 @@ function monta(cfg, comRev, R) {
   }
   const semLei = !op.lei && base.some(f => f.un.some(u => u.k === "lei"));
 
-  /* monta a sequência: até 3 matérias ao mesmo tempo (2 com uma parte por dia), sem repetir a matéria no mesmo dia */
+  /* monta a sequência: até 3 matérias ao mesmo tempo (2 com uma parte por dia), sem repetir a matéria no mesmo dia.
+     Ficha em que só faltava a lei seca, quando a lei seca não coube, fica sem nada na fila: não entra na espera, mas segue nas revisões */
   const out = [], revs = (cfg.revs || []).slice(), K = partes > 4 ? 5 : partes > 2 ? 4 : partes > 1 ? 3 : 2, info = new Map(), cont = { ler: 0, quiz: 0, lei: 0, rec: 0, erros: 0, fora: 0, treino: 0, mapas: 0, sim: 0, corr: 0, ultima: 0, rev: 0 };
-  let hojeT = { d: "", l: new Set() }, ativos = [], espera = ent.slice(), desdeErro = 0, houveQuiz = todas.some(f => [...f.feitos].some(x => /-(Q\d*|REC)$/.test(x))), vez = 0;
+  let hojeT = { d: "", l: new Set() }, ativos = [], espera = ent.filter(f => f.fila.length), desdeErro = 0, houveQuiz = todas.some(f => [...f.feitos].some(x => /-(Q\d*|REC)$/.test(x))), vez = 0;
   const vaga = () => { while (idx >= vagas.length) if (!mais()) return null; return pega(idx); };
   const poe = u => { const v = vaga(); if (!v) return false; idx++; cont[u.k]++; out.push({ ...v, u }); if (partes > 2) { if (hojeT.d !== v.d) hojeT = { d: v.d, l: new Set() }; hojeT.l.add(texto(u, v.d).h); }
     if (u.f && ["ler", "lei", "quiz", "rec"].includes(u.k)) { const x = info.get(u.f) || { de: v.d }; x.ate = v.d; info.set(u.f, x);
