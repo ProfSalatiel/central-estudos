@@ -159,11 +159,23 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .gbtn>span{flex:1;min-width:0}.gbtn b{display:block;font-size:17px;line-height:1.25}
 .gbtn small{display:block;font-size:14px;line-height:1.4;color:var(--muted);margin-top:3px}
 .gbtn i{flex:none;font-style:normal;font-size:22px;color:var(--muted)}
-.gbtn.comum{border-color:var(--navy);background:var(--navy);color:#fff}.gbtn.comum small,.gbtn.comum i{color:#C9D9EC}
 .falta{margin:0;padding-left:20px}.falta li{margin:8px 0}
+.card .fh{font-size:15px;margin:16px 0 4px}
+.mat{padding:14px 0}.mat:last-child{padding-bottom:2px}
+.mt{display:flex;align-items:flex-start;gap:8px}.mt .code{flex:none;margin:3px 0 0}.mt strong{flex:1;font-size:17px;line-height:1.35}.mt .pill{margin-left:4px;vertical-align:1px}
+.mat .muted{margin-top:3px}.mat summary.muted,.dob>summary.muted{padding:6px 0}
+.mb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;max-width:460px}
+.mb .btn{text-align:center;padding:4px 2px;min-height:44px;white-space:nowrap}.mb .fx{font-size:13px;letter-spacing:-.01em}
+.mat .btn:not(.main),.saltos .btn{border-color:light-dark(#1F3A5F,#5F86B5)}
+.mat.um{align-items:center}.mat.um .btn{flex:none;min-height:44px}
+@media (max-width:350px){.mb{gap:6px}.mb .btn{font-size:13px}.mb .fx{font-size:12px}}
+.saltos .btn{min-height:44px;flex:1 1 auto;padding:4px 10px}
+.dob{margin-top:10px}.dob>summary,.mat summary,[data-alvo] summary{list-style-position:inside}
+.pgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.pgs .pg,.pgs .pg+.pg{margin:0}
+.pgs b{display:block;font-size:22px;line-height:1.2}.pgs span:not(.pt){font-size:14px;color:var(--muted)}
+.card h2 .qt{font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap;margin-left:4px}
+[data-alvo] h2:focus{outline:none}
 .pg{margin-top:14px}.pg+.pg{margin-top:16px}
-.pg .pl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
-.pg .pl b{font-size:18px;white-space:nowrap}
 .pt{display:block;position:relative;height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}
 .pt u{display:block;height:100%;background:var(--acc);border-radius:8px}
 .pt.g u{background:var(--okb)}

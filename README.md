@@ -68,7 +68,7 @@ Os links das fichas, mapas e lei seca só abrem para os amigos se estiverem comp
 
 Se um arquivo tiver erro de formato, o app avisa na tela Início qual arquivo não carregou.
 
-Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais.
+Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais, com Ficha, Mapa e Quiz sempre na primeira fileira. No `titulo`, o que vem antes de `: ` é o nome da ficha e o resto vira uma linha menor.
 
 ## Cronograma
 
@@ -110,4 +110,5 @@ Nada é enviado para servidor nenhum. Tentativas, caderno de erros, revisões e 
 - `concursos.json`: lista de provas (`id`, `nome`, `banca`, `data`, `status`). A mais próxima aparece na contagem do Início.
 - `grupos.json`: um grupo por concurso. Campos: `nome`, `curto`, `concursos` (ids de `concursos.json`), `prefixos` (ex.: `["MG"]`), `materias` (`[{id, obs, secoes, menos}]`), `falta`, `extras` (prova anterior e cronograma, com `quiz` ou `url`), `nota` e `simulado`.
 - `simulado`: `questoes`, `tempo`, `minq`, `alternativas`, `total`, `minimo`, `blocos` (`[{nome, n, pts, de:[{f:["MG04"], n}]}]`), `pular` (`["NC03-Q:11"]`), `avisos`, `como`, `fonte`. Bloco sem questões fica de fora e o simulado aparece como parcial.
+- Na aba Materiais, a `nota` do grupo fica recolhida em "Regras e prazos desta prova", e de uma `obs` com mais de uma frase só a primeira aparece fechada: ponha nela o que decide.
 - O progresso por concurso e os simulados feitos ficam só no aparelho de cada pessoa.
