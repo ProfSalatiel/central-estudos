@@ -83,7 +83,7 @@ Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no
 
 ### Cronograma automático
 
-O botão **Montar meu cronograma** (endereço direto: `.../#montar`, ou `.../#montar-receita` com um grupo já escolhido) faz quatro perguntas e monta os dias. As opções saem de `grupos.json`: um grupo aparece quando tem pelo menos uma ficha ligada e a prova não passou.
+O botão **Criar cronograma automático** (endereço direto: `.../#montar`, ou `.../#montar-receita` com um grupo já escolhido) faz quatro perguntas e monta os dias. As opções saem de `grupos.json`: um grupo aparece quando tem pelo menos uma ficha ligada e a prova não passou.
 
 - `fichas.json`: um item por ficha, `{"id": "NC03", "n": "Constituição", "secoes": [{"id": "S1", "t": "Direitos individuais e coletivos", "p": 1709}]}`. `p` é o número de palavras da seção, e uma parte do dia leva cerca de 1800. `mapas` (opcional) diz quais seções cada mapa extra cobre: `{"mapa2": ["S7"]}`. Ficha sem item aqui também entra, com as seções que aparecem nos quizzes dela, mas sem os nomes das seções.
 - Para criar o item: baixe a ficha como texto (Arquivo > Fazer download > Texto simples) e rode `python3 ferramentas/secoes.py ficha.txt`. Confira os nomes e cole no `fichas.json`. Refaça quando a ficha ganhar ou perder seção.
