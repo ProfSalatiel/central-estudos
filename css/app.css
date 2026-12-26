@@ -341,3 +341,73 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .nh{display:flex;align-items:center;gap:10px}.nh .btn{flex:none;width:52px;min-height:52px;padding:0;font-size:24px;line-height:1}.nh input{width:76px;min-height:52px;margin:0;text-align:center;font-size:22px;font-weight:700;appearance:textfield;-moz-appearance:textfield}.nh input::-webkit-inner-spin-button,.nh input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.nh span{font-weight:600}
 .dbar{display:block;height:6px;margin:5px 6px 1px;border-radius:3px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden}.dbar i{display:block;height:100%;background:#34A853}
 .hn{font-weight:600;color:var(--muted);font-size:14px}
+
+/* ficha para ler dentro do app (#ficha-mg01, arquivos em fichas/). Cores das caixas = legenda das fichas. Lendo, o topo do app rola junto e a faixa de leitura fica no lugar dele */
+.lendo header{position:relative}.lendo main{padding-top:0}
+.ler{background:var(--yel)!important;color:#1F3A5F!important;border-color:var(--yel)!important}
+.tag{flex:none;display:inline-block;background:var(--yel);color:#1F3A5F;font-weight:700;padding:3px 12px;border-radius:20px}
+.fcapa{position:relative;overflow:hidden;border-radius:18px;padding:16px 16px 132px;margin-bottom:14px;color:#fff;background:linear-gradient(#10264400 40%,#5D8DBE66 calc(100% - 72px),#0000 0),linear-gradient(#102644,#1D4270 calc(100% - 72px),#1B3E69 0,#132C4B)}
+.fcapa>*{position:relative}.fcapa .sol,.fcapa .mata,.fcapa .agua{position:absolute}
+.fcapa h2{font-size:clamp(23px,6.6vw,34px);font-weight:800;line-height:1.14;margin:12px 0 10px;text-wrap:balance}
+.fcapa p{margin:0;color:#D5E2F1;font-size:15px;line-height:1.45}
+.fcapa .tp{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font:700 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#D5E2F1}.fcapa .tp .tag{font-size:14px}
+.fcapa .canoa{position:absolute;right:8%;bottom:20px;width:112px;height:auto}
+.fleg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center;font:700 12px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.lfk{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 11px 4px 9px;background:var(--k);color:var(--kt,#fff);font:700 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.fleg .lfk{font-size:12px;padding:3px 10px 3px 8px}
+.lfk svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.k-ctx{--k:#1967D2;--f:light-dark(#E8F0FE,#16263F);--b:light-dark(#B7D0F8,#2F4E7E)}.k-lei{--k:#FFC94D;--kt:#1F3A5F;--f:light-dark(#FFF8E1,#2E2711);--b:light-dark(#F3DB94,#5E4E1E)}.k-tra{--k:#00767F;--f:light-dark(#E0F7FA,#0F2C31);--b:light-dark(#9FDCE3,#235A62)}
+.k-peg{--k:#C5281C;--f:light-dark(#FDECEA,#371B1B);--b:light-dark(#F3BDB8,#6E3230)}.k-mac{--k:#188038;--f:light-dark(#E6F4EA,#163322);--b:light-dark(#A9D8B8,#2C5D3E)}.k-num{--k:#8E24AA;--f:light-dark(#F3E8FD,#2A1A3A);--b:light-dark(#D9B8EC,#563672)}
+.k-qst{--k:light-dark(#1F3A5F,#4A6E9C);--f:var(--card);--b:var(--line)}
+.lfx{font-size:17px;line-height:1.6}
+.fbx{background:var(--f);border:1.5px solid var(--b);border-radius:16px;padding:14px 15px 15px;margin:0 0 14px}
+.fbx p,.ftx p{margin:10px 0 0;overflow-wrap:break-word}.ftx p:first-child{margin-top:0}
+.lfx .pt1{padding-left:.82em;text-indent:-.82em}.lfx .pn{padding-left:1.2em;text-indent:-1.2em;font-variant-numeric:tabular-nums}.lfx .pc{padding-left:1.18em;text-indent:-1.18em;margin-top:6px}
+.lfx a:not(.btn){color:light-dark(#1557B0,#8AB4F8);font-weight:700}.lfx b{font-weight:700}
+.fbx a.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:16px}
+.ftx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin:0 0 14px}
+.lfs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:30px 0 14px;scroll-margin-top:74px;font-size:clamp(21px,5.8vw,27px);line-height:1.2;color:light-dark(#1F3A5F,#E6ECF3)}
+.lfs::before{content:"";align-self:stretch;height:8px;margin-bottom:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 5q10-6 20 0t20 0' fill='none' stroke='%235D8DBE' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center}
+.lfs span{font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#1F3A5F;color:#FFC94D;border-radius:20px;padding:3px 12px}.lfs:focus{outline:none}
+.lfh{font-size:18px;margin:22px 0 10px;color:light-dark(#1F3A5F,#E6ECF3)}
+.frd{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 6px;overflow-wrap:break-word}
+.lfi{list-style:none;margin:0;padding:0}.lfi li+li{border-top:1px solid var(--line)}
+.lfi button{display:flex;gap:10px;align-items:baseline;width:100%;min-height:48px;padding:11px 4px;border:0;background:none;color:var(--ink);text-align:left;font-size:16px;line-height:1.35}.lfi b{flex:none;min-width:2.1em;font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:light-dark(#1F3A5F,#FFC94D)}
+.fnes{padding:0 15px}.fnes>summary{list-style:none;display:flex;align-items:center;gap:11px;min-height:54px;padding:6px 0}.fnes>summary::-webkit-details-marker{display:none}
+.fnes>summary svg{flex:none;width:16px;height:16px;fill:none;stroke:light-dark(#1F3A5F,#FFC94D);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}.fnes[open]>summary svg{transform:rotate(90deg)}
+.fnes>summary b{flex:1;font:700 18px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:light-dark(#1F3A5F,#E6ECF3)}.fnes>summary span{font-size:14px;color:var(--muted)}.fnes[open]{padding-bottom:6px}.fnes>ul{border-top:1px solid var(--line)}
+/* tabelas: no celular a de lei seca vira pares um embaixo do outro, e a de três ou mais colunas vira um cartão por linha */
+.lft{width:100%;border-collapse:separate;border-spacing:0;margin:0 0 14px;font-size:16px;line-height:1.5}
+.lft td,.lft th{padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:break-word}.lft td{white-space:pre-line}
+.lft.az{border:1.5px solid light-dark(#C6D3E3,#33465F);border-radius:14px;overflow:hidden;background:var(--card)}
+.lft.az th{background:#1F3A5F;color:#fff;font:700 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.lft.az td{border-top:1px solid var(--line)}.lft.az td:first-child{font-weight:700}.lft.az td+td,.lft.az th+th{border-left:1px solid light-dark(#D6DFEA,#2B3A4F)}
+.lft.lei td{background:var(--f);border:1.5px solid var(--b)}.lft.lei th{padding:0 0 8px}
+@media (min-width:640px){.lft.lei{border-spacing:0 8px}.lft.lei td:first-child{width:52%;border-radius:14px 0 0 14px;border-right:0}.lft.lei td:last-child{border-radius:0 14px 14px 0}.lft.lei th+th{padding-left:12px}}
+@media (max-width:639px){
+  .lft.lei thead,.lft.n thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lft.lei,.lft.lei tbody,.lft.lei tr,.lft.lei td,.lft.n,.lft.n tbody,.lft.n tr,.lft.n td{display:block}
+  .lft.lei tr{margin-bottom:12px}.lft.lei td{padding:12px 14px 13px}.lft.lei td:first-child{border-radius:14px 14px 0 0;border-bottom:0}.lft.lei td:last-child{border-radius:0 0 14px 14px}
+  .lft.lei td::before{content:attr(data-l);display:table;margin-bottom:7px;border-radius:20px;padding:2px 10px;background:var(--k);color:var(--kt,#fff);font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .lft.n{border:0;background:none;overflow:visible;border-radius:0}.lft.n tr{border:1.5px solid light-dark(#C6D3E3,#33465F);border-radius:14px;overflow:hidden;background:var(--card);margin-bottom:10px}
+  .lft.n td{border:0!important;padding:8px 14px 0}.lft.n td:last-child{padding-bottom:12px}
+  .lft.n td:first-child{background:#1F3A5F;color:#fff;padding:7px 14px;font:700 15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .lft.n td:first-child::before{content:attr(data-l);margin-right:.4em;color:#BFD4EA;font-weight:600}.lft.n td:first-child[data-l=""]::before{display:none}
+  .lft.c td,.lft.c th{padding:8px 7px}.lft.n td+td::before{content:attr(data-l);display:block;font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--muted)}
+}
+/* erros da seção, dentro da ficha: vermelho = ainda errou; verde = já acertou ao refazer, segue na revisão; erro revisado não aparece */
+.lfe{border:1.5px solid #D93025;border-radius:14px;margin:0 0 14px;background:var(--card)}.lfe.ja{border-color:#188038}
+.lfe>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 14px;font-size:16px;line-height:1.35}.lfe>summary::-webkit-details-marker{display:none}
+.lfe>summary>span:nth-child(2){flex:1}.lfe>summary svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}.lfe[open]>summary svg{transform:rotate(90deg)}
+.le{flex:none;border-radius:20px;padding:3px 11px;background:#C5281C;color:#fff;font:700 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.ja .le,.le.ja{background:#188038}
+.lfe>div{padding:0 14px 14px}.lfe .um1{border-top:1px solid var(--line);padding-top:12px;margin-top:2px}.lfe .um1+.um1{margin-top:14px}.lfe p{margin:0 0 8px;font-size:16px;line-height:1.5}
+.lfi .le{margin-left:auto;font-size:12px;padding:2px 9px;align-self:center}
+.fcont{display:flex;align-items:center;gap:8px;justify-content:space-between;position:absolute;top:100%;left:0;right:0;padding:4px 6px 4px 14px;background:#FFC94D;color:#1F3A5F;font-size:14.5px;font-weight:600;line-height:1.3;box-shadow:0 6px 14px rgba(8,17,31,.22)}.fcont[hidden]{display:none}.fcont button{flex:none;min-height:44px;border:0;background:none;color:#1F3A5F;font-weight:700;font-size:14.5px;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
+/* faixa de leitura: a canoa anda com a rolagem */
+.fbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;margin:0 -14px 14px;padding:7px 12px;background:#132C4B;color:#fff}
+@media (min-width:860px){.fbar{margin:0 0 14px;border-radius:0 0 16px 16px}}
+.fbar>button{flex:none;min-height:42px;border:0;border-radius:11px;background:#FFFFFF21;color:#fff;font-weight:700;font-size:15px;padding:0 13px;display:flex;align-items:center;gap:6px}.fbar>button:focus-visible{outline-color:var(--yel)}
+.fbar[data-ab] #fsecs{background:#fff;color:#1F3A5F}
+.fr1{flex:1;min-width:0}.fr1 span{display:block;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#D5E2F1}
+.fr2{position:relative;height:22px;margin-right:34px;--x:0}.fr2::before,.fr2 i{content:"";position:absolute;left:0;bottom:3px;height:3px;border-radius:3px;background:#4A6E9C}.fr2::before{width:calc(100% + 34px)}.fr2 i{width:calc(var(--x)*100% + 12px);background:var(--yel)}
+.fr2 .canoa{position:absolute;bottom:1px;left:calc(var(--x)*100%);width:34px;height:auto;animation:none}
+#flista{position:absolute;top:calc(100% + 6px);right:12px;left:12px;max-width:480px;margin-left:auto;max-height:min(70vh,520px);overflow-y:auto;background:var(--card);color:var(--ink);border:1px solid light-dark(#D6DFEA,#4A6E9C);border-radius:14px;box-shadow:0 10px 28px rgba(8,17,31,.35);padding:4px 14px}
+#flista[hidden]{display:none}

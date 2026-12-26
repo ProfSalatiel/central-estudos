@@ -6,116 +6,116 @@
  },
  {
   "codigo": "MG01",
-  "ficha": "https://docs.google.com/document/d/168QJQnY-nxktEpDZBs6HgVsR8HiH4ayGThhIRaTdGKg/edit",
+  "ficha": "fichas/mg01.json",
   "leiseca": "https://docs.google.com/document/d/1S2x2X0ELTvGA7oZlprGSm-IClQ1BV4YJf_uMIqUrql8/edit",
-  "mapa": "https://drive.google.com/file/d/1rNvoFomRLyIW1YMVB6ExxxHAul0rUNoU/view",
+  "mapa": "https://drive.google.com/file/d/1hBeX6KO7cUlS5PYJVx0lRpbGdCuunsib/view",
   "titulo": "Estatuto Geral das Guardas Municipais (Lei 13.022/2014)"
  },
  {
   "codigo": "MG02",
-  "ficha": "https://docs.google.com/document/d/1kd2DcenXqsOrsNq55rudhCAIkFuYJClvxtRjPZkI5Rc/edit",
+  "ficha": "fichas/mg02.json",
   "leiseca": "https://docs.google.com/document/d/1NEfMqSkHnb8kQ8CjO3ZmgeUGkb5-c1zFy5AhTMEugcw/edit",
-  "mapa": "https://drive.google.com/file/d/15iLU16JWwFaU-EEagohAZJTB6iZAsGKE/view",
+  "mapa": "https://drive.google.com/file/d/1ytjTb5Y9zqzwUwv5pteERJ0PwZK0C0M7/view",
   "titulo": "RJU dos Servidores de Marituba (Lei 036/1998)"
  },
  {
   "codigo": "MG03",
-  "ficha": "https://docs.google.com/document/d/1RFjpShh2p4pG7d0qwysbeLJjBUGkOPoFFYqUG6kosFU/edit",
+  "ficha": "fichas/mg03.json",
   "leiseca": "https://docs.google.com/document/d/16ynBIlJmhc5hysm4P1LcWWHHciTt3MerVRKJJrB5z18/edit",
   "leiseca2": "https://docs.google.com/document/d/1LAU9jGlBgmJXNoztMvnOV-XbcZJILiDT0rd3huGZGDg/edit",
-  "mapa": "https://drive.google.com/file/d/1k3P4lpyyEJBU8nfDjAvo6YZuiuDDhsGU/view",
+  "mapa": "https://drive.google.com/file/d/1QN67XOCWG8NSqsM4jeybdEkLXtTb9avd/view",
   "titulo": "Guarda de Marituba: criação (Lei 316/2015) e PCCR (Lei 318/2015)"
  },
  {
   "codigo": "MG04",
-  "ficha": "https://docs.google.com/document/d/1CFYjiGNafLjJreG9aZukzg90x62TvuQJ4c5a50FhnEU/edit",
-  "mapa": "https://drive.google.com/file/d/10oEj0VKudd2qMuSILkf9KgHySEt53c_Z/view",
+  "ficha": "fichas/mg04.json",
+  "mapa": "https://drive.google.com/file/d/1batEqblvdq-SY4kgxJLaAxmV2nwcpI7c/view",
   "titulo": "Direito Penal: parte geral, pessoa, patrimônio, dignidade sexual e administração pública"
  },
  {
   "codigo": "MG05",
-  "ficha": "https://docs.google.com/document/d/1j5mzpYkYv0vxPX3BFKclI8Ajl1yG7l49MAPv2I594lk/edit",
-  "mapa": "https://drive.google.com/file/d/1G4yAuX7M9GLIDJ0VzRlQt3awn4Xpq7S5/view",
+  "ficha": "fichas/mg05.json",
+  "mapa": "https://drive.google.com/file/d/1EHMK162Gp-xdOLkwueElICLyIOtP2qRo/view",
   "titulo": "Processo Penal: inquérito, ação penal, provas, prisões e habeas corpus"
  },
  {
   "codigo": "MG06",
-  "ficha": "https://docs.google.com/document/d/1APElTzqiU_nf4oyKzroa04rM3G70vHYm6_eciW2-9bA/edit",
-  "mapa": "https://drive.google.com/file/d/1w02AV9QoX0NCFw_Pl1650PlmGIcUoP0K/view",
+  "ficha": "fichas/mg06.json",
+  "mapa": "https://drive.google.com/file/d/1eDIfDubxbpaueNDX-SIbUp8VQZSOJ2mX/view",
   "titulo": "Leis penais especiais: organização criminosa, lavagem, tortura, anticorrupção e abuso de autoridade"
  },
  {
   "codigo": "MG07",
-  "ficha": "https://docs.google.com/document/d/1w0Iumvn2_LqGkJuWiFvB9b_Iru9Mpg6qxf9_zFajL0Y/edit",
-  "mapa": "https://drive.google.com/file/d/13BJvpcEjhzT-TB0TkzDsanoBT1pNfKAL/view",
+  "ficha": "fichas/mg07.json",
+  "mapa": "https://drive.google.com/file/d/1xWzWO7Q6toJaGnKA1nkIquIDZoNuoN8A/view",
   "titulo": "ECA, Pessoa Idosa e PcD"
  },
  {
   "codigo": "MG08",
-  "ficha": "https://docs.google.com/document/d/1WBHAuH6wj2yV32sLt2E97kNpGFmRmWh2sKLT3NNMKVg/edit",
-  "mapa": "https://drive.google.com/file/d/1MLxP3gWeA4QOl1CKYWlNafu5uEJonrKa/view",
+  "ficha": "fichas/mg08.json",
+  "mapa": "https://drive.google.com/file/d/1yBuneTNKDyu0iTrN5_prpgRfy1sSbUun/view",
   "titulo": "Informática para Marituba"
  },
  {
   "codigo": "NC01",
-  "ficha": "https://docs.google.com/document/d/1zBQ73-ENpCapPzIGLMjSy0aJxG54NKCie5cHv1OIVcw/edit",
-  "mapa": "https://drive.google.com/file/d/1ihu7oemFEZQIi65hCAhFm7cFaaZTs5eb/view",
+  "ficha": "fichas/nc01.json",
+  "mapa": "https://drive.google.com/file/d/1sEo6UGpdHkIanBdRZvvXWZENNZjgRcOI/view",
   "titulo": "Língua Portuguesa: as pegadinhas da banca"
  },
  {
   "codigo": "NC02",
-  "ficha": "https://docs.google.com/document/d/1PfPrPOQs-ieRPSxfww36ckl6QsOnLndFeY0LIQRWbns/edit",
-  "mapa": "https://drive.google.com/file/d/1y8WVWgsDcVayOlZr91dhurShI0Xf8iRz/view",
-  "mapa2": "https://drive.google.com/file/d/1rrqimXYfLxf-fkg8TsH9ly6EyIGKfq5p/view",
-  "mapa3": "https://drive.google.com/file/d/11jUWAUV3kGjD5-A8a7lzprM04oAJttmr/view",
+  "ficha": "fichas/nc02.json",
+  "mapa": "https://drive.google.com/file/d/1V7DY9fCNsClecJjVqMpYqp9K7cmJa2VI/view",
+  "mapa2": "https://drive.google.com/file/d/1p7Blmpz-Nbb-DB-MKAAiB-yWDkHF6flF/view",
+  "mapa3": "https://drive.google.com/file/d/14S8IVcIawmbo9RytTG2svLecBlG_yiNd/view",
   "titulo": "Informática (geral)"
  },
  {
   "codigo": "NC03",
-  "ficha": "https://docs.google.com/document/d/1ormr8ZnKLq8gCYP0uYjWl19EI32uDoICnJdjxU1r8PM/edit",
-  "mapa": "https://drive.google.com/file/d/1N5pP4kfNPwC6yza0h-NPodHwLYh6wCXK/view",
+  "ficha": "fichas/nc03.json",
+  "mapa": "https://drive.google.com/file/d/1t0d7i6EwbCGkqLQ9pVCmue-zMd1CB54K/view",
   "titulo": "Constituição Federal: direitos fundamentais, Municípios, Administração Pública e segurança pública"
  },
  {
   "codigo": "NC04",
-  "ficha": "https://docs.google.com/document/d/1v_pVeV99Bs2169ArJfRAe198EmID4OKVlZ4-Juo1PRE/edit",
-  "mapa": "https://drive.google.com/file/d/1sOAlGMy04SwDH2wNYUALS3Lg2btaTR5c/view",
+  "ficha": "fichas/nc04.json",
+  "mapa": "https://drive.google.com/file/d/1_j1yIyWdfB3SdobtdWylq23K8n8J6hbE/view",
   "titulo": "Direito Administrativo: organização, poderes, atos, agentes, responsabilidade, improbidade e processo"
  },
  {
   "codigo": "NC05",
-  "ficha": "https://docs.google.com/document/d/10HSNcwmXxKfAXwxLsymOEzMfZ-VsSWZwtxaaR1kMDDI/edit",
-  "mapa": "https://drive.google.com/file/d/1dj_eeNUjWTR2YvID_u2bv-0DSFc0cFtn/view",
+  "ficha": "fichas/nc05.json",
+  "mapa": "https://drive.google.com/file/d/1EOt0PsnIW7TxWUHf-xAjMF3dVM5pUdn9/view",
   "titulo": "Os três Poderes: Legislativo, Executivo e Judiciário"
  },
  {
   "codigo": "NC06",
-  "ficha": "https://docs.google.com/document/d/13KXRsJF9Kr2HNkwQ04v6lLsGfAdarxRJKMB97jI_e1Q/edit",
-  "mapa": "https://drive.google.com/file/d/1Z-dg6ZTsFK-Ba3NC6pQO7Cd8TDIF5i-2/view",
+  "ficha": "fichas/nc06.json",
+  "mapa": "https://drive.google.com/file/d/1o81WC8BenN8DndTBXY7ss_UtEsd6U9qO/view",
   "titulo": "Licitações e contratos (Lei 14.133/2021)"
  },
  {
   "codigo": "NC07",
-  "ficha": "https://docs.google.com/document/d/1a4r3fHJSZr0LM3ghsA3tV6HZk30TJsyaKQLVZ5LorfU/edit",
-  "mapa": "https://drive.google.com/file/d/1Iv76zdf3K4gwyCrHgCdjnMB7KbY2YBp7/view",
+  "ficha": "fichas/nc07.json",
+  "mapa": "https://drive.google.com/file/d/1nvK8JgxTK7c_aergxHndcwoR2yWeDYca/view",
   "titulo": "LGPD: Lei Geral de Proteção de Dados Pessoais (Lei 13.709/2018)"
  },
  {
   "codigo": "NC08",
-  "ficha": "https://docs.google.com/document/d/13o6WAbO3Oj1Gp5jvTJoDd9LpUUO62RQ88rWtakpC2lw/edit",
-  "mapa": "https://drive.google.com/file/d/1C1D7PlgXxU1XfxXj-baXmOpRU9RiddC_/view",
+  "ficha": "fichas/nc08.json",
+  "mapa": "https://drive.google.com/file/d/1qpNc2TMu2McjVzKBU-rwilt9TTlEAId6/view",
   "titulo": "Matemática e Raciocínio Lógico"
  },
  {
   "codigo": "NC09",
-  "ficha": "https://docs.google.com/document/d/1DXWXkIENqZaTWQYvVYpTX3YB6-R3uoes1nLeLzVAwRY/edit",
-  "mapa": "https://drive.google.com/file/d/1mMr3AWSvBpcuebEBUG6IyyY3HC-qN38S/view",
+  "ficha": "fichas/nc09.json",
+  "mapa": "https://drive.google.com/file/d/1CyXIHzII-V0kr0ZQa4Dt-_tGE-TTUrjA/view",
   "titulo": "Administração Geral, Administração Pública e Finanças Públicas"
  },
  {
   "codigo": "NC11",
-  "ficha": "https://docs.google.com/document/d/1r9q-WAE6T23d6hzg0kOT1kufynAGeK6EqD0mw8WjqrY/edit",
-  "mapa": "https://drive.google.com/file/d/155VDx5-JhxXX_AgMkB0i92YuFpHyW4p2/view",
+  "ficha": "fichas/nc11.json",
+  "mapa": "https://drive.google.com/file/d/1hmIrvG1IrghT4sTRsoU2AlXoqBFNygnk/view",
   "titulo": "Fluência em Dados e Inteligência Artificial"
  }
 ]

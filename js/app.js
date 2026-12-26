@@ -34,7 +34,7 @@ let semStorage = false;
 const limpaObj = x => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 50).trim() : "";
 const EXOBJ = ["Passar na PM", "Meu primeiro concurso", "Estar em dia quando sair o edital"];
 const MARCOS = { 25: "Já saiu da margem. O rio é seu.", 50: "Metade do rio ficou para trás.", 75: "Já dá para ver a outra margem." };
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {} }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {} }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -46,6 +46,7 @@ function normaliza(d) {
     taf: { metas: { ...METAS0, ...(d.taf?.metas || {}) }, registros: Array.isArray(d.taf?.registros) ? d.taf.registros : [] },
     estudos: Array.isArray(d.estudos) ? d.estudos.filter(e => e && e.id && /^\d{4}-\d{2}-\d{2}$/.test(e.data || "")) : [],
     flash: d.flash && typeof d.flash === "object" && !Array.isArray(d.flash) ? d.flash : {},
+    leituras: d.leituras && typeof d.leituras === "object" && !Array.isArray(d.leituras) ? d.leituras : {},
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
       ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {}, ...(d.crono.auto && typeof d.crono.auto === "object" ? { auto: d.crono.auto } : {}), ...(limpaObj(d.crono.objetivo) ? { objetivo: limpaObj(d.crono.objetivo) } : {}), ...(Array.isArray(d.crono.marcos) ? { marcos: d.crono.marcos.filter(n => MARCOS[n]) } : {}) } : null
   };
@@ -177,6 +178,7 @@ function telaQuestao() {
   h += `</div>`;
   if (!corrigida && !prova() && play.hint && it.h) h += `<div class="box hint"><strong>Dica:</strong> ${esc(it.h)}</div>`;
   if (corrigida) h += `<div class="box ${a === it.c ? "good" : "wrong"}"><strong>${a === it.c ? (play.chute[i] ? "Certo, mas no chute." : "Certo!") : "Errado."}</strong> Resposta: ${letra(i, it.c)}.${it.e ? " " + esc(it.e) : ""}</div>`;
+  if (corrigida && a !== it.c && lerSec(it.s)) h += `<div class="row">${lerSec(it.s)}</div>`;
   h += `<div class="row"><button class="btn chute" data-act="chute" aria-pressed="${play.chute[i]}">${play.chute[i] ? "✓ Chutei" : "Chutei"}</button>`;
   if (prova()) {
     if (i > 0) h += `<button class="btn" data-act="ant">Anterior</button>`;
@@ -256,12 +258,12 @@ function telaResultado() {
   ${play.salvar ? `<p class="muted">${refazer.length || branco ? "Erros, chutes e questões em branco foram para o caderno de erros e entram na revisão de 1, 7 e 30 dias." : "Nenhum erro: nada foi para o caderno."}</p>` : ""}
   ${play.rv ? revFim() : play.modo === "revisao" ? `<p class="muted">${play.rot ? "O que estava no dia e você acertou avança para a próxima revisão. Antes do dia, acertar não muda a data." : "O que você acertou avança para a próxima revisão."} O que errou volta para amanhã.</p>` : ""}
   <div class="row">${refazer.length && play.modo !== "revisao" ? `<button class="btn main" data-act="refazer">Refazer erradas e chutadas (${refazer.length})</button>` : ""}
-   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}${play.sim ? `<a class="btn" href="#materiais-${esc(play.sim.gid)}" data-act="sairlink">Voltar ao concurso</a>` : play.volta ? `<a class="btn main" href="${esc(play.volta[0])}" data-act="sairlink">${esc(play.volta[1])}</a>` : `<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a>`}</div></div>`;
+   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}${play.sim ? `<a class="btn" href="#materiais-${esc(play.sim.gid)}" data-act="sairlink">Voltar ao concurso</a>` : play.yFicha !== undefined ? `<button class="btn main" data-act="sair">Voltar à ficha</button>` : play.volta ? `<a class="btn main" href="${esc(play.volta[0])}" data-act="sairlink">${esc(play.volta[1])}</a>` : `<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a>`}</div></div>`;
   if (play.modo !== "revisao" || play.rv) {
     h += `<div class="card"><h2>Correção completa</h2>${its.map((it, k) => {
       const a = play.ans[k]; if (it.flash) return "";
       return `<details class="item corr"><summary><span class="pill ${ok[k] ? "ok" : "bad"}">${ok[k] ? "certo" : a === null ? "em branco" : "errado"}</span>${play.chute[k] ? ' <span class="pill ch">chute</span>' : ""} <b>${k + 1}.</b> ${play.sim ? `${cod(it.s || it.qid)}` : ""}${esc(it.q.length > 100 ? it.q.slice(0, 100) + "…" : it.q)}</summary>
-      <p style="white-space:pre-line">${esc(it.q)}</p><p class="muted">Marquei: ${esc(txtAlt(k, a))}<br>Certo: ${esc(txtAlt(k, it.c))}</p>${it.e ? `<p>${esc(it.e)}</p>` : ""}</details>`;
+      <p style="white-space:pre-line">${esc(it.q)}</p><p class="muted">Marquei: ${esc(txtAlt(k, a))}<br>Certo: ${esc(txtAlt(k, it.c))}</p>${it.e ? `<p>${esc(it.e)}</p>` : ""}${ok[k] ? "" : `<div class="row">${lerSec(it.s)}</div>`}</details>`;
     }).join("")}</div>`;
   }
   app.innerHTML = h;
@@ -534,7 +536,7 @@ V.erros = () => {
   ${lista.slice(0, 200).map(e => `<details class="item"><summary>${cod(e.codigo)}<strong>${esc(e.assunto || e.quiz)}</strong> <span class="pill ${e.tipo === "acerto no chute" ? "ch" : e.tipo === "em branco" ? "n" : "bad"}">${esc(e.tipo)}</span>${e.vezes > 1 ? ` <span class="pill n">${e.vezes}x</span>` : ""}
    <div class="muted">${br(e.data)} · ${ativo(e) ? "próxima revisão: " + br(proxRev(e)) : "revisão concluída"}</div></summary>
    <p style="white-space:pre-line">${esc(e.enunciado)}</p><p class="muted">Marquei: ${esc(e.marquei)}<br>Certo: ${esc(e.certo)}</p>${e.explicacao ? `<p>${esc(e.explicacao)}</p>` : ""}
-   <div class="row"><button class="btn sm perigo" data-apaga="${esc(e.id)}">Apagar registro</button></div></details>`).join("") || `<p class="muted">Nenhum registro.</p>`}
+   <div class="row">${lerSec(e.codigo)}<button class="btn sm perigo" data-apaga="${esc(e.id)}">Apagar registro</button></div></details>`).join("") || `<p class="muted">Nenhum registro.</p>`}
   ${lista.length > 200 ? `<p class="muted">Mostrando 200 de ${lista.length}. Use a busca.</p>` : ""}</div></div>`;
 };
 V.prazos = () => {
@@ -708,12 +710,12 @@ function matItem(m, obs, st) {
   /* Ficha, Mapa e Quiz sempre na primeira fileira e na mesma ordem; o resto (lei seca, flashcards, segundos mapas e quizzes) vem depois */
   const id = mid(m), mp = bt(/^mapa/, "Mapa"), qz = LISTA.filter(q => base(q.id) === id).map((q, i, a) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${a.length > 1 ? " " + (i + 1) : ""}</a>`);
   const fc = conjuntosDe(id).map((x, i, a) => `<button class="btn sm ${a.length > 1 ? "fx" : ""}" data-fcmat="${esc(x.id)}">Flashcards${a.length > 1 ? " " + (i + 1) : ""}</button>`);
-  const bs = [...bt(/^ficha/, "Ficha"), ...mp.slice(0, 1), ...qz.slice(0, 1), ...mp.slice(1), ...qz.slice(1), ...bt(/^leiseca/, "Lei seca"), ...fc, ...bt(/^cronograma/, "Cronograma")], um = bs.length === 1;
+  const fi = arqFicha(m) ? [`<a class="btn sm" href="${linkFicha(id)}">Ficha</a>`] : bt(/^ficha/, "Ficha");
+  const bs = [...fi, ...mp.slice(0, 1), ...qz.slice(0, 1), ...mp.slice(1), ...qz.slice(1), ...bt(/^leiseca/, "Lei seca"), ...fc, ...bt(/^cronograma/, "Cronograma")], um = bs.length === 1;
   const [, nome, det] = String(m.titulo || "").match(/^([^:]{3,60}):\s+(.+)$/) || [0, m.titulo, ""], [, o1, o2] = String(obs || "").match(/^(.{15,90}?\.)\s+(?=[A-ZÀ-Ý])(.+)$/) || [0, obs, ""];
   return `<div class="item mat ${um ? "um" : ""}"><div class="grow"><div class="mt">${icone(m.codigo)}<div class="grow f-${visual(m.codigo)?.f || "d"}"><span class="cdm">${esc(m.codigo)}</span><strong>${esc(nome)}${st ? ` <span class="pill ${st === "ok" ? "ok" : "ch"}">${st === "ok" ? "✓ estudada" : "em andamento"}</span>` : ""}</strong></div></div>${det ? `<div class="muted">${esc(det[0].toUpperCase() + det.slice(1))}</div>` : ""}${o2 ? `<details ${aberto("obs-" + id)}><summary class="muted">${esc(o1)}</summary><div class="muted">${esc(o2)}</div></details>` : o1 ? `<div class="muted">${esc(o1)}</div>` : ""}${um ? "" : `<div class="mb">${bs.join("")}</div>`}</div>${um ? bs[0] : ""}</div>`;
 }
-const AVISO_MAT = `<div class="aviso"><strong>Atenção:</strong> o botão "Fazer o quiz" que aparece dentro das fichas e dos mapas abre o app pessoal do Salatiel Sousa e não funciona para você. Para treinar, use o botão <b>Quiz</b> ao lado de cada material, aqui no app. Alguns trechos das fichas também falam do plano de estudo dele.</div>`;
-const ROD_MAT = `<p class="muted">Fichas, mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
+const ROD_MAT = `<p class="muted">As fichas abrem aqui mesmo. Mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
 function grupoView(g, todos) {
   const fs = fichasDe(g), comum = todos.find(x => x.tipo === "comum"), ehC = m => comum && temPref(comum, mid(m)), souC = g.tipo === "comum", falta = faltaDe(g), st = progressoDe(g).st;
   const caiEm = m => todos.filter(x => x.tipo !== "comum" && fichasDe(x).some(f => f.m === m)).map(x => x.curto || x.nome).join(", ");
@@ -732,17 +734,17 @@ function grupoView(g, todos) {
 }
 V.materiais = (gid) => {
   const ord = MAT.filter(m => m && m.codigo).sort((a, b) => mid(a) < mid(b) ? -1 : 1);
-  if (!GRUPOS.length) { app.innerHTML = AVISO_MAT + `<div class="card"><h2>Materiais</h2>${ord.map(m => matItem(m, "")).join("") || `<p class="muted">Nenhum material cadastrado.</p>`}</div>` + ROD_MAT; return; }
+  if (!GRUPOS.length) { app.innerHTML = `<div class="card"><h2>Materiais</h2>${ord.map(m => matItem(m, "")).join("") || `<p class="muted">Nenhum material cadastrado.</p>`}</div>` + ROD_MAT; return; }
   const todos = gruposTodos(), g = gid && todos.find(x => x.id === gid);
-  if (g) { app.innerHTML = AVISO_MAT + grupoView(g, todos) + ROD_MAT; return; }
+  if (g) { app.innerHTML = grupoView(g, todos) + ROD_MAT; return; }
   const ligados = new Set(todos.flatMap(x => fichasDe(x).map(f => f.m))), resto = ord.filter(m => !ligados.has(m));
-  app.innerHTML = AVISO_MAT + `<div class="card"><h2>O que você vai estudar?</h2><div class="grupos">${todos.map(x => { const n = fichasDe(x).length, f = faltaDe(x).length, c = provaDe(x), r = n ? progressoDe(x) : null;
+  app.innerHTML = `<div class="card"><h2>O que você vai estudar?</h2><div class="grupos">${todos.map(x => { const n = fichasDe(x).length, f = faltaDe(x).length, c = provaDe(x), r = n ? progressoDe(x) : null;
     return `<a class="gbtn" href="#materiais-${esc(x.id)}"><span><b>${esc(x.nome)}</b><small>${[x.tipo === "comum" ? "Valem para mais de um concurso" : esc([c.data ? br(c.data) : "", c.status || ""].filter(Boolean).join(" · ")), r ? `${r.ok} de ${r.n} estudada${r.n === 1 ? "" : "s"}${r.p === null ? "" : " · " + r.p + "% de acerto"}` : n ? `${n} ficha${n === 1 ? "" : "s"}` : "", f ? `${f === 1 ? "Falta 1 item" : "Faltam " + f + " itens"} do edital sem ficha` : n && x.tipo !== "comum" ? "Todo o edital já tem ficha" : ""].filter(Boolean).join("<br>")}</small>${r ? barraP(Math.round(r.ok / r.n * 100), "Fichas estudadas", r.ok === r.n) : ""}</span><i aria-hidden="true">›</i></a>`; }).join("")}</div></div>
   ${resto.length ? `<div class="card"><h2>Guia e outros</h2>${resto.map(m => matItem(m, "")).join("")}</div>` : ""}${ROD_MAT}`;
 };
 V.backup = () => {
   app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
-  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, revisões R1/R2/R3, tentativas, caderno de erros, flashcards, quizzes em andamento e treinos do TAF.</p>
+  <div class="card"><h2>Baixar backup</h2><p class="muted">Um arquivo .json com seu cronograma, revisões R1/R2/R3, onde você parou nas fichas, tentativas, caderno de erros, flashcards, quizzes em andamento e treinos do TAF.</p>
   <div class="row"><button class="btn main" data-act="baixar">Baixar backup</button></div></div>
   <div class="card"><h2>Restaurar backup</h2><p class="muted">Escolha um arquivo baixado antes. Ele substitui o progresso atual deste aparelho.</p>
   <label for="arq">Arquivo de backup</label><input id="arq" type="file" accept=".json,application/json"></div>
@@ -773,8 +775,14 @@ function linksDe(txt, refs) {
   const t = plano(txt), out = new Map();
   const mat = (c, k, nome) => { const m = MAT.find(x => String(x.codigo).toUpperCase() === c); if (m && url(m[k])) out.set(nome, [m[k], nome, "", true]); };
   const quiz = id => { const q = LISTA.find(x => x.id.toUpperCase() === id.toUpperCase()); if (q) out.set(q.id, ["#quiz-" + q.id.toLowerCase(), q.ordemFixa ? q.titulo.split(" - ")[0] : "Quiz " + q.id, "main ", false]); };
-  for (const [, c, suf] of t.toUpperCase().matchAll(/\b((?:NC|MG|FT)\d+)(?:-([A-Z]\d*))?/g)) {
-    if (!suf || suf[0] === "S") mat(c, "ficha", "Ficha " + c);
+  /* ficha que abre aqui: com seções no texto ("MG02 S5 a S8", "ficha MG02, S5 a S8" ou "MG02-S5"), vai direto à primeira delas, a não ser que a pessoa tenha parado de ler no meio desse trecho */
+  const ler = (c, pos) => {
+    const m = matPor(c); if (!arqFicha(m)) return mat(c, "ficha", "Ficha " + c); if (out.has("Ficha " + c)) return;
+    const x = t.slice(pos).match(/^(?:-|[,:]? +(?:seç(?:ão|ões) )?)S(\d+)[ab]?(?:(?: a |, | e )(?:S|[A-Z]+\d+-S)(\d+))*/i), a = x ? +x[1] : 0, b = x ? +(x[2] || x[1]) : 0, l = D.leituras[c], s = l && !l.fim && /^s\d+$/.test(l.s || "") ? +l.s.slice(1) : 0;
+    out.set("Ficha " + c, [linkFicha(c, a > 1 && !(s >= a && s <= b) ? "s" + a : ""), "Ficha " + c, "", false]);
+  };
+  for (const { 1: c, 2: suf, index } of t.toUpperCase().matchAll(/\b((?:NC|MG|FT)\d+)(?:-([A-Z]\d*))?/g)) {
+    if (!suf || suf[0] === "S") ler(c, index + c.length);
     else if (suf[0] === "M") mat(c, "mapa" + suf.slice(1), "Mapa " + c + (suf.slice(1) ? " " + suf.slice(1) : ""));
     else if (suf[0] === "Q") quiz(c + "-" + suf);
   }
@@ -1233,6 +1241,143 @@ V.revisoes = () => {
    <div class="row"><button class="btn main">Salvar</button></div></form></div>`;
 };
 
+/* ---------- ficha para ler dentro do app ----------
+   Cada ficha é um arquivo à parte (fichas/<código>.json), baixado só quando a pessoa abre. Entra pelo campo `ficha` do materiais.json ("fichas/mg01.json"); link https no lugar abre em outra aba.
+   Formato: {codigo, topo, titulo, meta[], legenda, drive (data da versão), secoes[[id, código, nome]], blocos[]}. Bloco: leg (legenda), h (seção; i = id, x), h2 e h3 (x), p e rod (x),
+   cx (caixa; c = ctx, lei, tra, peg, mac, num ou qst; k = nome; p[]), tb (tabela; c = lei ou az; h[] = cabeçalho; r[][] = linhas). No texto só valem b, i, u, s, sup, sub, mark e <a endereço>; o resto é texto puro.
+   Endereço: #ficha-mg01 abre onde a pessoa parou (ou no começo), #ficha-mg01-s3 abre na seção 3. */
+const arqFicha = m => /^fichas\/[a-z0-9]+\.json$/.test((m && m.ficha) || "") ? m.ficha : "";
+const linkFicha = (c, s) => "#ficha-" + c.toLowerCase() + (s ? "-" + s.toLowerCase() : "");
+const fichaDoHash = h => { const m = h.match(/^ficha-([a-z]+\d+)(?:-(.+))?$/); return m && arqFicha(matPor(m[1].toUpperCase())) ? { c: m[1].toUpperCase(), s: m[2] || "" } : null; };
+const FIC={ctx:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',lei:'<path d="M7 3h10a2 2 0 012 2v16l-3-2-2 2-2-2-2 2-2-2-3 2V5a2 2 0 012-2zM9 8h6M9 12h6"/>',tra:'<path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/>',peg:'<path d="M12 4l9 16H3zM12 10v4M12 17.200v.1"/>',mac:'<path d="M9 18h6M10 21h4M8.500 15c-2-1.500-3-3.200-3-5.500a6.500 6.500 0 0113 0c0 2.300-1 4-3 5.500z"/>',num:'<path d="M5 9h14M4 15h14M10 4L8 20M16 4l-2 16"/>',qst:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>'};
+const fico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${FIC[k]||""}</svg>`;
+let fichaSel = null, fichaAlvo = "", fichaErro = "", fichaQ = 0, fichaIndo = ""; const fichaD = {};
+async function fichaBusca(c) {
+  if (fichaIndo === c) return; fichaIndo = c;
+  try { fichaD[c] = await jget(arqFicha(matPor(c))); } catch (e) { fichaErro = c; }
+  fichaIndo = ""; if (view.startsWith("ficha-") && fichaSel === c && !play) render();
+}
+/* texto da ficha: tudo escapado, menos as marcas permitidas */
+const ftxt = x => esc(x).replace(/&lt;(\/?(?:b|i|u|s|sup|sub|mark))&gt;/g, "<$1>").replace(/&lt;a (\S+?)&gt;([\s\S]*?)&lt;\/a&gt;/g, (_, h, t) => /^#quiz-[\w-]+$/.test(h) ? `<a class="btn main" href="${h}">${t}</a>` : url(h) ? `<a href="${h}" target="_blank" rel="noopener">${t}</a>` : t);
+const fpar=x=>x.split(/(?=☐)/).length>2?x.split(/(?=☐)/).filter(y=>y.trim()).map(y=>`<p class="pc">${ftxt(y.trim())}</p>`).join(""):`<p${/^(<[bi]>)?•/.test(x)?' class="pt1"':/^\d+\. /.test(x)?' class="pn"':""}>${ftxt(x)}</p>`;
+const fcanoa = () => VISUAL.canoa ? VISUAL.canoa.replaceAll("cps", "cpf" + ++fichaQ) : "";
+function fichaHTML(d){
+  const li=l=>`<ul class="lfi">${l.map(([i,c,n])=>`<li><button data-fsec="${esc(i)}"><b>${esc(c?c.split("-")[1]:"•")}</b><span>${esc(n)}</span><i data-li="${esc(c)}"></i></button></li>`).join("")}</ul>`,m=matPor(d.codigo)||{};
+  const CAB={CONTEXTO:"ctx","LEI SECA":"lei","TRADUÇÃO":"tra",PEGADINHA:"peg",MACETE:"mac",PRAZOS:"num"};
+  /* tabela de duas colunas com palavra comprida demais para o celular também vira cartões na tela estreita */
+  const lon=(b,i)=>Math.max(0,...[b.h,...b.r].map(l=>Math.max(...ftxt(l[i]||"").replace(/<[^>]+>|&\w+;/g,"_").split(/[\s-]+/).map(w=>w.replace(/_/g,"").length))));
+  /* tabela de células curtas (números, exemplo de banco de dados) cabe como tabela mesmo no celular */
+  const cur=b=>b.h.length>2&&b.r.every(l=>l.every(x=>ftxt(x).replace(/<[^>]+>/g,"").length<15))&&b.h.reduce((t,_,i)=>t+Math.max(lon(b,i),...b.r.map(l=>ftxt(l[i]||"").replace(/<[^>]+>/g,"").length)),0)*8.6+b.h.length*14<=286;
+  /* tabela dobrada (Atalho, Ação, Atalho, Ação) vira uma só de duas colunas, na mesma ordem de leitura */
+  const tb=b0=>{const b=b0.h.length===4&&b0.h[0]===b0.h[2]&&b0.h[1]===b0.h[3]?{...b0,h:b0.h.slice(0,2),r:b0.r.flatMap(l=>[l.slice(0,2),l.slice(2)]).filter(l=>l.some(x=>x))}:b0;return`<table class="lft ${b.c==="lei"?"lei":"az"+(cur(b)?" c":b.h.length>2||lon(b,0)+lon(b,1)>27?" n":"")}"><thead><tr>${b.h.map((x,i)=>`<th${b.c==="lei"?` class="k-${i?"tra":"lei"}"`:""} scope="col">${b.c==="lei"?`<span class="lfk">${fico(i?"tra":"lei")}${esc(x)}</span>`:esc(x)}</th>`).join("")}</tr></thead><tbody>${b.r.map(l=>`<tr>${l.map((x,i)=>`<td${b.c==="lei"?` class="k-${i?"tra":"lei"}"`:""} data-l="${esc(b.h[i]||"")}">${ftxt(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`};
+  const bl=b=>b.t==="cx"?`<div class="fbx k-${/^\w+$/.test(b.c)?b.c:"qst"}">${b.k?`<span class="lfk">${fico(b.c)}${esc(b.k)}</span>`:""}${b.p.map(fpar).join("")}</div>`
+    :b.t==="tb"?tb(b):b.t==="h"?(()=>{const[c,n]=b.x.includes(" | ")?b.x.split(" | "):["",b.x];return`<h2 class="lfs" data-fs="${esc(b.i)}" tabindex="-1">${c?`<span>${esc(c)}</span>`:""}${esc(n)}</h2>${c?`<div data-fora data-fe="${esc(c)}"></div>`:""}`})()
+    :b.t==="h2"||b.t==="h3"?`<h3 class="lfh">${esc(b.x)}</h3>`:b.t==="rod"?`<p class="frd">${ftxt(b.x)}</p>`
+    :b.t==="leg"?`<div class="fleg"><span>LEGENDA:</span>${[...String(d.legenda||"").matchAll(/[🟦🟨■🟥🟩🟪]\s*([^🟦🟨■🟥🟩🟪]+)/gu)].map(([,x])=>`<span class="lfk k-${CAB[x.trim()]||"qst"}">${fico(CAB[x.trim()])}${esc(x.trim())}</span>`).join("")}</div>`:"";
+  let corpo="",ps="";for(const b of d.blocos){if(b.t==="p"){ps+=fpar(b.x);continue}if(ps){corpo+=`<div class="ftx">${ps}</div>`;ps=""}corpo+=bl(b);
+    if(b.t==="leg")corpo+=`<details class="ftx fnes" data-fora><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.500 1.500L8.500 6l-5 4.500"/></svg><b>Nesta ficha</b><span id="fpartes">${d.secoes.length} partes</span></summary>${li(d.secoes)}</details>`}
+  if(ps)corpo+=`<div class="ftx">${ps}</div>`;
+  const cod=d.codigo,topo=String(d.topo||"").replace(new RegExp("\\s*\\|\\s*"+cod+"$"),""),tit=String(d.titulo||"").replace(new RegExp("^"+cod+"\\s*\\|?\\s*"),""),qz=LISTA.filter(q=>base(q.id)===cod).map(q=>q.id)[0];
+  return`<div class="fbar" data-fora><button id="fvolta" aria-label="Voltar">‹ Voltar</button><div class="fr1"><span id="fonde"></span><div class="fr2" id="frio"><i></i>${fcanoa()}</div></div><button id="fsecs" aria-expanded="false" aria-controls="flista">Seções</button><div id="flista" hidden><ul class="lfi"><li><button data-fsec="topo"><b>↑</b><span>Começo da ficha</span></button></li></ul><hr style="border:0;border-top:1px solid var(--line);margin:0">${li(d.secoes)}</div><div class="fcont" id="fcont" hidden><span></span><button data-fsec="topo">Ir para o começo</button></div></div>
+  <article class="lfx" data-ficha="${esc(cod)}"><div class="fcapa"><div class="sol"></div><div class="mata"></div><div class="agua"></div><div class="tp"><span class="tag">${esc(cod)}</span><span>${esc(topo)}</span></div><h2>${esc(tit)}</h2>${(d.meta||[]).map(x=>`<p>${esc(x)}</p>`).join("")}${fcanoa()}</div>
+  ${corpo}</article>
+  <div class="card" style="margin-top:18px" data-fora><h2>Terminou a leitura?</h2><div class="row rb" style="margin-top:0">${qz?`<a class="btn main" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz ${esc(qz)}</a>`:""}${url(m.mapa)?`<a class="btn" href="${esc(m.mapa)}" target="_blank" rel="noopener">Abrir mapa</a>`:""}</div>${d.drive?`<p class="muted" style="margin:10px 0 0">Ficha atualizada em ${br(d.drive)}.</p>`:""}</div>`;
+}
+function fichaMenu(ab) { const b = app.querySelector(".fbar"); if (!b) return; b.toggleAttribute("data-ab", ab); document.getElementById("flista").hidden = !ab; document.getElementById("fsecs").setAttribute("aria-expanded", ab); }
+/* botão que leva de uma questão errada à seção da ficha: só quando a questão diz a seção e a ficha abre aqui */
+const lerSec = x => { const m = String(x || "").toUpperCase().match(/^([A-Z]+\d+)-(S\d+)$/); return m && arqFicha(matPor(m[1])) ? `<a class="btn ler" href="${linkFicha(m[1], m[2])}">Ler na ficha (${m[2]})</a>` : ""; };
+/* erros da ficha: vêm do caderno deste aparelho. Conta só erro de verdade (acerto no chute fica de fora). Vermelho: ainda não acertou ao refazer. Verde: acertou na última revisão e segue no caderno. Revisão concluída: some.
+   Refazer daqui é treino: não muda data nem fila, porque a resposta está na própria ficha. */
+const erroJa = e => revDe(e).etapa > 0;
+function errosDaSecao(cod) {
+  const m = new Map();
+  for (const e of D.erros) { if (!ativo(e) || String(e.codigo || "").trim().toUpperCase() !== cod || e.tipo === "acerto no chute") continue; const k = chaveErro(e), v = m.get(k); if (!v || (erroJa(v) && !erroJa(e))) m.set(k, e); }
+  return [...m.values()].sort((a, b) => erroJa(a) - erroJa(b) || ((a.data || "") < (b.data || "") ? 1 : -1));
+}
+const SETA = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5L8.5 6l-5 4.5"/></svg>';
+function fichaErros(d) {
+  let com = 0;
+  for (const [, c] of d.secoes) {
+    if (!c) continue;
+    const l = errosDaSecao(c), ja = l.length && l.every(erroJa); if (l.length) com++;
+    for (const x of app.querySelectorAll(`[data-li="${c}"]`)) { x.className = l.length ? "le" + (ja ? " ja" : "") : ""; x.style.fontStyle = "normal"; x.textContent = l.length ? (ja ? "já acertou" : "errou") : ""; }
+    const el = app.querySelector(`[data-fe="${c}"]`); if (!el) continue;
+    el.innerHTML = l.length ? `<details class="lfe ${ja ? "ja" : ""}"><summary><span class="le">${ja ? "Já acertou ao refazer" : "Você errou aqui"}</span><span>${[...new Set(l.map(e => e.assunto).filter(Boolean))].map(esc).join(", ")}</span>${SETA}</summary><div>${l.map(e => `<div class="um1"><p><b>${esc(e.enunciado || e.assunto || "")}</b></p><p>Você marcou: ${esc(e.marquei || "-")}</p>${itemDoErro(e).flash ? `<p>Certo: ${esc(e.certo || "-")}</p>${e.explicacao ? `<p>Por quê: ${esc(e.explicacao)}</p>` : ""}` : `<button class="btn main" data-ferro="${esc(e.id)}">Refazer esta questão</button>`}</div>`).join("")}</div></details>` : "";
+  }
+  const p = document.getElementById("fpartes"); if (p) p.textContent = d.secoes.length + " partes" + (com ? " · " + com + " com erro" : "");
+}
+function fichaRefaz(id) {
+  const e = D.erros.find(x => x.id === id), it = e && itemDoErro(e); if (!it || it.flash) return;
+  const { erroId, ...q } = it, y = scrollY; fichaGuarda(true);
+  abre({ ...sessaoAvulsa("Erro da ficha", "refazer", [q]), yFicha: y });
+}
+/* continuar de onde parou: D.leituras[código] = {s: seção, n: quantos blocos depois do título dela, f: quanto do bloco já passou, em}. Quem chega ao fim recomeça do começo ({fim: true}).
+   Salva ao parar de rolar, no máximo a cada 8 segundos, e ao sair. */
+let aT = null, aEm = 0, aPend = null;
+const lendo = () => view.startsWith("ficha-") && !play;
+const fichaBlocos=()=>[...(app.querySelector("[data-ficha]")?.children||[])].filter(x=>!x.dataset.fe);
+function fichaLugar(){
+  const a=app.querySelector("[data-ficha]");if(!a)return null;if(a.getBoundingClientRect().bottom<innerHeight*1.15)return{fim:true};
+  let sec="",n=0;for(const b of fichaBlocos()){if(b.dataset.fs){sec=b.dataset.fs;n=0}else n++;const r=b.getBoundingClientRect();if(r.bottom>72)return sec?{s:sec,n,f:Math.round(Math.min(1,Math.max(0,(72-r.top)/r.height))*100)/100}:{s:""}}
+  return{fim:true};
+}
+function fichaAnota() {
+  clearTimeout(aT);
+  aT = setTimeout(() => {
+    const l = lendo() && fichaLugar(); if (!l) return; aPend = [fichaSel, l];
+    if (Date.now() - aEm > 8000) fichaGuarda(); else aT = setTimeout(() => fichaGuarda(), 8000 - (Date.now() - aEm));
+  }, 900);
+}
+function fichaGuarda(ja) {
+  clearTimeout(aT);
+  if (ja && lendo() && !fichaAlvo && fichaSel) { const l = fichaLugar(); if (l) aPend = [fichaSel, l]; }
+  if (!aPend) return; const [c, l] = aPend, v = D.leituras[c]; aPend = null;
+  if (!v && !l.s && !l.fim) return;
+  if (v && v.s === l.s && v.n === l.n && v.f === l.f && !!v.fim === !!l.fim) return;
+  aEm = Date.now(); D.leituras[c] = { ...l, em: new Date().toISOString() }; salva();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && lendo()) fichaGuarda(true); });
+addEventListener("pagehide", () => { if (lendo()) fichaGuarda(true); });
+let fcT = null;
+function fichaCont(t) { const e = document.getElementById("fcont"); clearTimeout(fcT); if (!e) return; e.hidden = !t; if (t) { e.firstElementChild.textContent = t; fcT = setTimeout(() => fichaCont(""), 9000); } }
+function fichaRetoma(c) {
+  const l = D.leituras[c]; if (!l || !l.s || l.fim) return;
+  const bs = fichaBlocos(), i = bs.findIndex(b => b.dataset.fs === l.s); if (i < 0) return;
+  let b = bs[i]; for (let k = 1; k <= (+l.n || 0) && bs[i + k] && !bs[i + k].dataset.fs; k++) b = bs[i + k];
+  const r = b.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top + r.height * (+l.f || 0) - (b.dataset.fs ? 74 : 78)) });
+  const s = fichaD[c].secoes.find(y => y[0] === l.s); fichaCont("Você parou aqui" + (s && s[1] ? " (" + s[1].split("-")[1] + ")" : "") + ".");
+}
+let fT = 0;
+function fichaRola() {
+  fT = 0; const r = document.getElementById("frio"), a = app.querySelector("[data-ficha]"); if (!r || !a || !lendo()) return;
+  const c = a.getBoundingClientRect(), tot = c.height - innerHeight + 70; r.style.setProperty("--x", (tot > 0 ? Math.min(1, Math.max(0, -(c.top - 60) / tot)) : 1).toFixed(4));
+  let n = null; for (const h of a.querySelectorAll("[data-fs]")) { if (h.getBoundingClientRect().top < 120) n = h.dataset.fs; else break; }
+  const s = lista(fichaD[fichaSel]?.secoes).find(y => y[0] === n), t = s ? (s[1] ? s[1].split("-")[1] + " · " : "") + s[2] : fichaSel + " · começo", o = document.getElementById("fonde"); if (o.textContent !== t) o.textContent = t;
+}
+addEventListener("scroll", () => { if (lendo()) { if (!fT) fT = requestAnimationFrame(fichaRola); fichaAnota(); } }, { passive: true });
+addEventListener("resize", () => { if (lendo()) fichaRola(); });
+document.addEventListener("pointerdown", e => { if (lendo() && !e.target.closest?.("#flista,#fsecs")) fichaMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && lendo()) fichaMenu(false); });
+function fichaVai(i) {
+  fichaMenu(false); fichaCont("");
+  if (i === "topo") { scrollTo({ top: 0 }); fichaRola(); return true; }
+  const h = [...app.querySelectorAll("[data-fs]")].find(x => x.dataset.fs === i); if (h) { h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
+  fichaRola(); return !!h;
+}
+V.ficha = () => {
+  const c = fichaSel, d = fichaD[c];
+  if (!d) {
+    app.innerHTML = fichaErro === c ? `<div class="card"><h2>A ficha não abriu</h2><p>Confira a conexão e tente de novo.</p><div class="row"><button class="btn main" data-act="fdenovo">Tentar de novo</button><button class="btn" id="fvolta">‹ Voltar</button></div></div>`
+      : `<div class="card" style="margin-top:14px"><button class="btn sm" id="fvolta">‹ Voltar</button><p class="muted" role="status">Abrindo a ficha ${esc(c)}…</p></div>`;
+    if (fichaErro !== c) fichaBusca(c); return;
+  }
+  app.innerHTML = fichaHTML(d); fichaErros(d);
+  document.getElementById("fvolta").textContent = parado ? "‹ Quiz" : "‹ Voltar";
+  const i = fichaAlvo; fichaAlvo = "";
+  if (i === "topo") { scrollTo({ top: 0 }); fichaRetoma(c); } else if (i && !fichaVai(i)) scrollTo({ top: 0 });
+  fichaRola();
+};
+
 /* ---------- navegação ---------- */
 let view = "inicio";
 /* botão Mais do menu: abre por cima da página as abas que não cabem no celular; em tela larga as nove aparecem lado a lado e ele some (css) */
@@ -1247,26 +1392,43 @@ document.addEventListener("pointerdown", e => { if (maisAberto() && !nmais.conta
 document.addEventListener("keydown", e => { if (e.key === "Escape" && maisAberto()) menuMais(false, true); });
 nmais.addEventListener("focusout", e => { if (e.relatedTarget && !nmais.contains(e.relatedTarget)) menuMais(false); });
 function render() {
-  const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
+  document.body.classList.toggle("lendo", lendo());
+  const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("ficha-") ? "materiais" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
   const aq = nmais.querySelector('[aria-current="page"]'); nmais.classList.toggle("aqui", !!aq); document.getElementById("naqui").textContent = aq ? ", aberta agora: " + aq.textContent : "";
   if (play) return play.fc ? telaFc() : play.fim ? telaResultado() : telaQuestao();
   if (view.startsWith("quiz-")) { const q = quizPorHash(view.slice(5)); if (q) return V.quiz(q); view = "quizzes"; }
   if (view.startsWith("materiais-")) return V.materiais(view.slice(10));
   if (view.startsWith("montar")) return V.montar(view.slice(7));
+  if (view.startsWith("ficha-")) return V.ficha();
   (V[view] || V.inicio)();
 }
+/* da ficha, voltar cai no mesmo lugar da tela anterior; quiz aberto espera em `parado` e continua de onde estava. history.state.g conta as telas do app: na primeira, o Voltar da ficha vai para Materiais */
+try { history.scrollRestoration = "manual"; } catch (e) { }
+let parado = null, hashAqui = null, peloMenu = false, telaN = -1; const ondeY = {};
+function numeraTela() { const g = history.state ? history.state.g : -1, v = g < telaN; if (Number.isInteger(g) && g >= 0) { telaN = g; return v; } telaN++; try { history.replaceState({ g: telaN }, ""); } catch (e) { } return false; }
+function voltaFicha() { if (telaN > 0) history.back(); else location.replace("#materiais"); }
 function rota() {
-  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase(), f = fichaDoHash(h), daFicha = view.startsWith("ficha-"), menu = peloMenu, voltou = numeraTela(); peloMenu = false;
+  if (lendo()) fichaGuarda(true);
+  if (f) {
+    if (!daFicha && hashAqui !== null) ondeY[hashAqui] = scrollY;
+    if (play && !play.fc && play.yFicha === undefined) { if (!play.fim) { play.elapsed = tempo(); play.t0 = null; salvaProgresso(); } clearInterval(tick); parado = { h: hashAqui, play }; play = null; }
+    else if (play) encerra();
+    G = null; editDia = null; objEdit = false; view = h; hashAqui = h; fichaSel = f.c; fichaAlvo = f.s || "topo"; fichaErro = "";
+    menuMais(false); return render();
+  }
   if (play) encerra();
+  let y = daFicha && voltou ? ondeY[h] || 0 : 0;
+  if (parado) { const p = parado; parado = null; play = p.play; if (p.h === h && !menu) { if (!play.fim) play.t0 = Date.now(); } else { encerra(); y = 0; } }
   const nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") || h === "montar" || h.startsWith("montar-") ? h : "inicio";
   if (!nv.startsWith("montar")) G = null;
   if (view === "cronograma" && nv !== "cronograma") editDia = null;
-  view = nv; objEdit = false;
-  menuMais(false); render(); scrollTo({ top: 0 });
+  view = nv; hashAqui = h; objEdit = false;
+  menuMais(false); render(); scrollTo({ top: y });
 }
 addEventListener("hashchange", rota);
-nav.addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); rota(); } });
+nav.addEventListener("click", e => { const a = e.target.closest("a"); if (a) peloMenu = true; if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); rota(); } });
 function abre(s) { play = s; render(); scrollTo({ top: 0 }); }
 
 /* ---------- ações ---------- */
@@ -1274,6 +1436,11 @@ app.addEventListener("click", e => {
   const b = e.target.closest("button,a"); if (!b) return;
   const ds = b.dataset;
   if (play && play.fc) return fcClique(b);
+  if (ds.fsec) return void fichaVai(ds.fsec);
+  if (ds.ferro) return fichaRefaz(ds.ferro);
+  if (b.id === "fvolta") return voltaFicha();
+  if (b.id === "fsecs") return fichaMenu(document.getElementById("flista").hidden);
+  if (ds.act === "fdenovo") { fichaErro = ""; return render(); }
   if (ds.salto) {
     const c = app.querySelector(`[data-alvo="${ds.salto}"]`); if (!c) return;
     const d = ds.salto === "falta" && c.querySelector("details"); if (d) d.open = true;
@@ -1331,8 +1498,8 @@ app.addEventListener("click", e => {
   if (ds.act === "fim") { play.confirmar = true; telaQuestao(); return document.querySelector(".aviso")?.scrollIntoView({ block: "center" }); }
   if (ds.act === "volta") { play.confirmar = false; return telaQuestao(); }
   if (ds.act === "confirma") { finaliza(); return scrollTo({ top: 0 }); }
-  if (ds.act === "refazer") { const its = play.items.filter((x, k) => !x.flash && (!play.ok[k] || play.chute[k])).map(x => ({ ...x })); abre(sessaoAvulsa(play.titulo + " (refazendo)", "refazer", its, play.qid)); return; }
-  if (ds.act === "sair") { encerra(); render(); return scrollTo({ top: 0 }); }
+  if (ds.act === "refazer") { const its = play.items.filter((x, k) => !x.flash && (!play.ok[k] || play.chute[k])).map(x => ({ ...x })); abre({ ...sessaoAvulsa(play.titulo + (play.yFicha === undefined ? " (refazendo)" : ""), "refazer", its, play.qid), ...(play.yFicha === undefined ? {} : { yFicha: play.yFicha }) }); return; }
+  if (ds.act === "sair") { const y = play.yFicha || 0; encerra(); render(); return scrollTo({ top: y }); }
 });
 function cliqueObj(x) {
   const [k, v] = x.split("|"), i = document.getElementById("obj_t"); if (!D.crono) return;

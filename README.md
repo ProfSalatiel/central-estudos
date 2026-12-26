@@ -11,6 +11,7 @@ index.html            página única do app
 css/app.css           visual (celular primeiro, tema claro e escuro)
 js/app.js             toda a lógica
 js/plano.js           a conta do cronograma automático (não mexe na tela)
+fichas/               o texto de cada ficha, que abre dentro do app
 fichas.json           nome curto, seções e tamanho de cada ficha, para o cronograma automático
 ferramentas/secoes.py lê o texto de uma ficha e escreve o bloco dela para o fichas.json
 quizzes/index.json    lista dos quizzes
@@ -32,7 +33,7 @@ img/                  ícones e capa.jpg (imagem da prévia do link)
 4. Espere 1 ou 2 minutos. O endereço aparece no topo da mesma página: `https://SEU-USUARIO.github.io/central-estudos/`.
 5. Mande o link para os amigos. No celular, eles podem usar "Adicionar à tela inicial" para abrir como app.
 
-Os links das fichas, mapas e lei seca só abrem para os amigos se estiverem compartilhados no Drive como "Qualquer pessoa com o link: leitor".
+As fichas abrem dentro do app. Os links dos mapas e da lei seca só abrem para os amigos se estiverem compartilhados no Drive como "Qualquer pessoa com o link: leitor".
 
 ## Adicionar um quiz novo
 
@@ -74,6 +75,8 @@ Os links das fichas, mapas e lei seca só abrem para os amigos se estiverem comp
 Se um arquivo tiver erro de formato, o app avisa na tela Início qual arquivo não carregou.
 
 Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `leiseca`, `leiseca2`... e `cronograma`. Cada um vira um botão na aba Materiais, com Ficha, Mapa e Quiz sempre na primeira fileira. No `titulo`, o que vem antes de `: ` é o nome da ficha e o resto vira uma linha menor.
+
+Quando `ficha` é um arquivo do site (`fichas/mg01.json`), ela abre dentro do app, em `.../#ficha-mg01` (continua de onde a pessoa parou) ou `.../#ficha-mg01-s3` (direto na seção 3). O arquivo é baixado só ao abrir. O formato está no comentário "ficha para ler dentro do app" do `js/app.js`. As etiquetas "Você errou aqui", o botão "Ler na ficha" e o lugar da leitura (`leituras`) usam só o progresso daquele aparelho e entram no backup. Ficha nova ou corrigida: trocar o arquivo em `fichas/`. Nada que seja só de uma pessoa entra na ficha.
 
 ## Visual
 

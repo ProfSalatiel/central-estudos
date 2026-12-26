@@ -39,5 +39,5 @@ function festa(t,sub,ms=2200){
   }
   tFesta=setTimeout(()=>{el.innerHTML=""},ms);
 }
-window.VISUAL = { visual, cena, espera, festa };
+window.VISUAL = { visual, cena, espera, festa, canoa: CANOA };
 })();
