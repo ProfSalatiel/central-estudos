@@ -6,7 +6,7 @@ const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "cronograma", "revisoes", "quizzes", "erros", "prazos", "taf", "materiais", "backup"];
+const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "cronograma", "prazos", "taf", "backup"];
 
 const app = document.getElementById("app");
 
@@ -308,13 +308,24 @@ function contaLiga(n) {
   clearInterval(cT); if (n < 2 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   cT = setInterval(() => { if (!document.hidden && !play && view === "inicio") contaMostra(ci + 1); }, TROCA);
 }
+/* só para quem ainda não terminou nenhum quiz: os três primeiros passos, logo abaixo da capa */
+const PASSOS = [
+  ["Escolha o concurso", "Em Materiais, cada concurso mostra as matérias que caem nele.", "#materiais", "Escolher"],
+  ["Leia a ficha", "É o botão Ficha de cada matéria. Sem concurso definido? Comece pelas matérias comuns.", "#materiais-comuns", "Ver fichas"],
+  ["Faça o quiz", "É o botão Quiz, junto da ficha. O que você errar fica guardado para revisar.", "#quizzes", "Ver quizzes"]
+];
+function comecarHTML() {
+  if (D.tentativas.length) return "";
+  return `<div class="card" id="comecar"><h2>Como começar</h2><ol class="passos">${PASSOS.map(([t, x, h, b], k) => `<li><i aria-hidden="true">${k + 1}</i><div class="grow"><strong>${t}</strong><div class="muted">${x}</div></div><a class="btn ${k ? "" : "main "}sm" href="${h}">${b}</a></li>`).join("")}</ol>
+  <p class="muted">Tudo o que você fizer fica salvo só neste aparelho. Ninguém mais vê.</p></div>`;
+}
 V.inicio = () => {
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
   const venc = D.erros.filter(vencido), rx = raioX(), pz = prazosFuturos();
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `<img class="capa" src="img/capa.jpg" width="1200" height="630" alt="Central de Estudos: quizzes, revisões e caderno de erros para concursos">${contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `<img class="capa" src="img/capa.jpg" width="1200" height="630" alt="Central de Estudos: quizzes, revisões e caderno de erros para concursos">${comecarHTML()}${contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
@@ -325,8 +336,7 @@ V.inicio = () => {
   ${pz.length ? `<div class="card"><h2>Próximos prazos</h2>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}</div>` : ""}
   <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. Em vermelho, abaixo de 60%. As que têm só 1 ou 2 respostas ficam no fim.</p>${barras(rx.slice(0, 12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}
    ${rx.length > 12 ? `<details><summary class="muted">Ver todas as ${rx.length} seções</summary>${barras(rx.slice(12).map(x => ({ rot: x.s, p: x.p, val: x.p + "%", cls: x.p < 60 ? "bad" : "" })))}</details>` : ""}` : `<p class="muted">Faça um quiz para ver o acerto por seção.</p>`}</div>
-  ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { rot: nomeMat(k), p, val: p + "%", cls: p < 60 ? "bad" : "" }; }))}</div>` : ""}
-  ${!D.tentativas.length ? `<div class="card"><h2>Como começar</h2><p>Escolha um quiz em <a href="#quizzes">Quizzes</a>. Tudo o que você fizer fica salvo só neste aparelho. Ninguém mais vê.</p></div>` : ""}`;
+  ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { rot: nomeMat(k), p, val: p + "%", cls: p < 60 ? "bad" : "" }; }))}</div>` : ""}`;
 };
 function ultimaTent(id) { return D.tentativas.filter(t => t.quiz === id).sort((a, b) => a.quando < b.quando ? 1 : -1)[0]; }
 function botoesQuiz(q) {
@@ -800,6 +810,21 @@ V.revisoes = () => {
 
 /* ---------- navegação ---------- */
 let view = "inicio";
+/* sombra na ponta do menu enquanto houver aba escondida daquele lado; some quando a pessoa chega ao fim */
+const nav = document.getElementById("nav"), navw = document.getElementById("navw");
+function sombraNav() {
+  navw.classList.toggle("esq", nav.scrollLeft > 4);
+  navw.classList.toggle("dir", nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4);
+}
+/* deixa a aba aberta à vista quando se chega nela por um botão da página */
+function mostraAba() {
+  const a = nav.querySelector('[aria-current="page"]'); if (!a) return;
+  const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect(), f = 40;
+  if (r.left < n.left) nav.scrollLeft -= n.left - r.left + f; else if (r.right > n.right) nav.scrollLeft += r.right - n.right + f;
+  sombraNav();
+}
+nav.addEventListener("scroll", sombraNav, { passive: true });
+addEventListener("resize", sombraNav);
 function render() {
   const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("materiais-") ? "materiais" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
@@ -814,10 +839,10 @@ function rota() {
   const nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") ? h : "inicio";
   if (view === "cronograma" && nv !== "cronograma") editDia = null;
   view = nv;
-  render(); scrollTo({ top: 0 });
+  render(); mostraAba(); scrollTo({ top: 0 });
 }
 addEventListener("hashchange", rota);
-document.getElementById("nav").addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); rota(); } });
+nav.addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); rota(); } });
 function abre(s) { play = s; render(); scrollTo({ top: 0 }); }
 
 /* ---------- ações ---------- */

@@ -37,6 +37,12 @@ nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;color:#C9D9EC;text-decoration:none;padding:10px 12px;min-height:44px;font-weight:700;font-size:15px;border-bottom:3px solid transparent;display:flex;align-items:center}
 nav a[aria-current=page]{color:#fff;border-color:var(--yel)}
+/* sombra na ponta do menu: mostra que há mais abas para o lado (classes esq e dir postas pelo app.js) */
+.navw{position:relative;margin:0 -14px}.navw nav{padding:0 14px}
+.navw::before,.navw::after{content:"";position:absolute;top:0;bottom:0;width:52px;pointer-events:none;opacity:0;transition:opacity .2s}
+.navw::before{left:0;background:linear-gradient(to left,rgba(8,17,31,0),rgba(8,17,31,.7))}
+.navw::after{right:0;background:linear-gradient(to right,rgba(8,17,31,0),rgba(8,17,31,.7))}
+.navw.esq::before,.navw.dir::after{opacity:1}
 
 main{padding:16px 0 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
@@ -195,3 +201,10 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .mais summary{list-style:none}
 .mais summary::-webkit-details-marker{display:none}
 .mais[open] summary{margin-bottom:8px}
+/* Início de quem está começando: três passos com botão */
+.passos{list-style:none;margin:0;padding:0}
+.passos li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.passos li:first-child{border-top:0;padding-top:2px}
+.passos i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#1F3A5F;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.passos .btn{flex:none;min-height:44px}
+.passos+p{margin:6px 0 0}
