@@ -15,7 +15,7 @@ materiais.json        fichas, mapas e lei seca de cada código
 prazos.json           prazos e datas de prova
 cronogramas/          modelos de cronograma que cada pessoa pode usar como ponto de partida
 manifest.webmanifest  permite "Adicionar à tela inicial" no celular
-img/                  ícones
+img/                  ícones e capa.jpg (capa do Início e imagem da prévia do link)
 .nojekyll             faz o GitHub Pages servir os arquivos como estão
 ```
 

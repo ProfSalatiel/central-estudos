@@ -187,3 +187,6 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .fb .btn{min-height:56px;font-size:17px}
 .fb .nao{border-color:var(--badb);color:var(--badb)}.fb .sim{background:#188038;border-color:#188038;color:#fff}
 .fb .btn[aria-pressed=true]{box-shadow:0 0 0 3px var(--blueb)}
+
+/* capa do Início (mesma imagem da prévia do link, ver as metas og: no index.html) */
+.capa{display:block;width:100%;height:auto;aspect-ratio:1200/630;max-height:300px;object-fit:cover;border-radius:16px;margin-bottom:14px}
