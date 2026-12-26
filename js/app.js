@@ -30,6 +30,10 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 /* ---------- dados do aparelho ---------- */
 let semStorage = false;
+/* objetivo que a pessoa escreve para a meta dela (D.crono.objetivo) e recados do texugo no caminho (cada um sai uma vez: D.crono.marcos) */
+const limpaObj = x => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 50).trim() : "";
+const EXOBJ = ["Passar na PM", "Meu primeiro concurso", "Estar em dia quando sair o edital"];
+const MARCOS = { 25: "Já saiu da margem. O rio é seu.", 50: "Metade do rio ficou para trás.", 75: "Já dá para ver a outra margem." };
 function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {} }; }
 function normaliza(d) {
   const v = vazio();
@@ -43,7 +47,7 @@ function normaliza(d) {
     estudos: Array.isArray(d.estudos) ? d.estudos.filter(e => e && e.id && /^\d{4}-\d{2}-\d{2}$/.test(e.data || "")) : [],
     flash: d.flash && typeof d.flash === "object" && !Array.isArray(d.flash) ? d.flash : {},
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
-      ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {}, ...(d.crono.auto && typeof d.crono.auto === "object" ? { auto: d.crono.auto } : {}) } : null
+      ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {}, ...(d.crono.auto && typeof d.crono.auto === "object" ? { auto: d.crono.auto } : {}), ...(limpaObj(d.crono.objetivo) ? { objetivo: limpaObj(d.crono.objetivo) } : {}), ...(Array.isArray(d.crono.marcos) ? { marcos: d.crono.marcos.filter(n => MARCOS[n]) } : {}) } : null
   };
 }
 function carregaLocal() {
@@ -308,7 +312,7 @@ function meus() {
   for (const d of pd) { const g = !d.meta && GRUPOS.find(x => provaDe(x).data === d.data); if (g) ids.add(g.id); }
   if (!ids.size && !pd.length) return null;
   for (const id of ids) { const g = grupoPor(id), cs = CONC.filter(c => lista(g.concursos).includes(c.id)); provas.push(...(cs.length ? cs : [{ id: g.id, nome: g.nome, data: g.data, banca: g.banca || "" }])); }
-  for (const d of pd) if (d.meta) provas.push({ id: "meta", art: "a ", nome: "sua meta", data: d.data, banca: ids.size === 1 ? grupoPor([...ids][0]).nome : "" });
+  for (const d of pd) if (d.meta) provas.push({ id: "meta", art: "a ", nome: "sua meta", ...(C.objetivo ? { art: "", nome: C.objetivo } : {}), data: d.data, banca: ids.size === 1 ? grupoPor([...ids][0]).nome : "" });
     else if (!provas.some(p => p.data === d.data)) provas.push({ id: "prova-" + d.data, nome: plano(d.h1 || "").replace(/^prova:?\s*/i, "").slice(0, 60) || "a sua prova", data: d.data });
   const fut = provas.filter(p => p.data && p.data >= h), prazos = prazosFuturos().filter(p => !p.grupo || ids.has(p.grupo)), fim = ds.map(d => d.data).sort().pop();
   if (!fut.length && fim >= h) fut.push({ id: "fim", art: "o ", nome: "fim do seu plano", data: fim });
@@ -352,23 +356,58 @@ function rioDe() {
   const C = D.crono; if (!C) return null;
   const c = Object.values(C.dias).filter(d => d && d.data).sort((a, b) => a.data < b.data ? -1 : 1), h = hoje(); if (!c.length || h > c[c.length - 1].data) return null;
   const pr = paradas(C); let i = pr.findIndex(p => p.d >= h); if (i < 0) { i = pr.length; pr.push({ d: c[c.length - 1].data, n: "Fim", fim: true }); } // sem prova pela frente: vai até o último dia do plano
-  const p = pr[i], de = i ? pr[i - 1].d : "", l = c.filter(d => d.data > de && (p.fim ? d.data <= p.d : d.data < p.d) && partesDe(d).length && !(d.hist && !C.feitos[d.data])), n = l.length; if (!n && pr.length < 2) return null;
+  const p = pr[i], livre = pr.slice(i).every(x => x.meta || x.fim), de = i ? pr[i - 1].d : "", l = c.filter(d => d.data > de && (p.fim ? d.data <= p.d : d.data < p.d) && partesDe(d).length && !(d.hist && !C.feitos[d.data])), n = l.length; if (!n && pr.length < 2) return null;
   let falta = 1, ok = 0;
   l.forEach((d, k) => { const ps = partesDe(d), f = C.feitos[d.data] || {}, q = ps.filter(x => f[x]).length / ps.length; if (q === 1) ok++; falta *= 1 - q / (n - k); });
-  const x = !p.fim && p.d === h ? 1 : Math.min(1 - falta, n && ok === n ? 1 : .97), ini = Math.max(0, Math.min(i - 1, pr.length - 3)), v = pr.slice(ini, ini + 3);
-  return { x: (i - ini + x) / v.length, n, ok, p, v, feitas: i - ini, hoje: !p.fim && p.d === h };
+  const chegou = !p.fim && p.d === h, po = livre ? portosDe(l, chegou || (n > 0 && ok === n)) : null;
+  if (po) return { x: po.a, px: po.px, n, ok, p, v: [p], livre, portos: po, feitas: 0, hoje: chegou };
+  const x = chegou ? 1 : Math.min(1 - falta, n && ok === n ? 1 : .97), ini = Math.max(0, Math.min(i - 1, pr.length - 3)), v = pr.slice(ini, ini + 3);
+  return { x: (i - ini + x) / v.length, n, ok, p, v, livre, feitas: i - ini, hoje: chegou };
+}
+/* portos: quem não tem prova marcada pela frente ganha uma chegada por matéria, na ordem em que elas terminam no cronograma dela.
+   Matéria concluída = todas as partes dela com Feito. Aparecem até dois portos (o último alcançado e o próximo) e, na outra margem, a meta.
+   a = posição em número de portos (2,4 = passou de dois e está a 40% do terceiro); px leva isso para a tela, que anda junto quando a janela de portos muda.
+   Parte guardada de um plano anterior (hist) sem Feito não conta; matéria que só existe nele vira porto se todas as seções foram lidas. */
+function portosDe(l, fim) {
+  const C = D.crono, ps = [], m = new Map(), feitas = jaFeito(), so = C.auto && C.auto.secoes || {};
+  for (const d of l) for (const k of partesDe(d)) {
+    const ok = !!(C.feitos[d.data] || {})[k]; if (d.hist && !ok) continue;
+    const it = lista(d["i" + k.slice(1)])[0], c = it ? LEIS[it] ? LEIS[it][0] : base(it) : "", x = { d: d.data, ok, c }; ps.push(x); if (!c) continue;
+    const o = m.get(c) || { c, n: nomeF(c), t: 0, ok: 0 }; o.t++; o.ok += ok; o.vivo = o.vivo || !d.hist; o.ate = d.data; m.set(c, o);
+  }
+  const lida = c => secoesDe(c).filter(s => !lista(so[c]).length || so[c].includes(s.id)).every(s => feitas.has(c + "-" + s.id));
+  const v = [...m.values()].filter(o => o.vivo || lida(o.c)).map(o => ({ ...o, feito: o.ok === o.t })).sort((a, b) => b.feito - a.feito || (a.ate < b.ate ? -1 : a.ate > b.ate ? 1 : 0)); if (!v.length) return null;
+  const i = v.filter(o => o.feito).length, n = v.length, prontos = new Set(v.slice(0, i).map(o => o.c)), pend = ps.filter(x => !prontos.has(x.c)), alvo = i < n ? pend.filter(x => x.d <= v[i].ate).length : pend.length;
+  const a = fim ? n + 1 : i + Math.min(.97, alvo ? pend.filter(x => x.ok).length / alvo : 0), ini = Math.max(0, Math.min(i - 1, n - 2)), q = Math.min(2, n), w = fim ? Math.max(0, n - 2) : ini;
+  return { a, i, n, v, ini: w, q, prox: i < n ? v[i] : null, px: y => Math.max(0, Math.min(1, (y - w) / (q + 1))), vis: v.slice(w, w + q) };
+}
+/* sem prova pela frente, o topo da capa mostra o objetivo da pessoa; quem não escreveu vê "a sua meta" e o convite para dar um nome */
+let objEdit = false;
+function objForm() {
+  return `<div class="objf"><label for="obj_t">Qual é o seu objetivo?</label><div class="ol"><input id="obj_t" type="text" maxlength="50" autocomplete="off" value="${esc(D.crono.objetivo || "")}" placeholder="Escreva do seu jeito"><button type="button" class="btn main" data-obj="salva">Salvar</button></div>
+  <div class="oe">${EXOBJ.map(x => `<button type="button" data-obj="ex|${esc(x)}">${esc(x)}</button>`).join("")}</div><button type="button" class="olk" data-obj="sai">Cancelar</button></div>`;
+}
+function metaHTML(r, c) {
+  if (objEdit) return `<div class="conta alvo">${objForm()}</div>`;
+  const o = D.crono.objetivo, n = diasAte(c.data), pt = r.portos, x = pt && pt.prox, resta = x ? x.t - x.ok : 0, fim = c.id === "fim";
+  return `<div class="conta alvo">${o ? `<div class="ot"><h2 class="${o.length > 22 ? "lg2" : ""}">${esc(o)}</h2><button type="button" class="ob" data-obj="edita" aria-label="Mudar o objetivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div><p>${n === 0 ? fim ? "O plano termina <strong>hoje</strong>" : "O dia que você marcou é <strong>hoje</strong>" : `${n === 1 ? "Falta" : "Faltam"} <strong>${n} dia${n === 1 ? "" : "s"}</strong>, até ${br(c.data)}`}</p>`
+    : `<div class="cw"><div class="cs on"><b>${n || "Hoje"}</b><span>${n === 0 ? "é o dia" : n === 1 ? "dia para" : "dias para"} ${n === 0 ? fim ? "do " : "da " : c.art}<strong>${esc(c.nome)}</strong>, ${br(c.data)}</span></div></div>`}
+  ${pt ? `<p>${x ? `Próximo porto: <strong>${esc(x.n)}</strong>, ${resta === 1 ? "falta 1 parte" : "faltam " + resta + " partes"}` : r.ok === r.n ? "Todos os portos visitados" : "Todos os portos visitados. Agora é revisar até a chegada"}</p>` : ""}${o ? "" : `<button type="button" class="olk" data-obj="edita">Escrever o meu objetivo</button>`}</div>`;
 }
 function rioHTML(r) {
   const q = r.v.length, u = r.v[q - 1], dm = d => br(d).slice(0, 5);
   if (rioX === null) ci = Math.max(0, provasConta().findIndex(c => c.data === r.p.d)); // abre na próxima parada do cronograma dela
   const esq = r.hoje ? r.p.meta ? "<b>É hoje!</b>" : q > 1 ? "<b>É hoje!</b>" : "<b>É hoje. Boa prova!</b>" : !r.n ? "Sem dias ainda" : `<b>${r.ok}</b> de ${r.n} dia${r.n === 1 ? "" : "s"}${q > 1 ? "" : " de estudo"}`;
   const meio = r.v.slice(0, -1).map((p, k) => ({ n: p.n, d: dm(p.d), ok: k < r.feitas, some: q === 3 && k === (r.feitas === 0 ? 1 : 0) }));
-  return VISUAL.cena(rioX ?? r.x, contaHTML() || `<div class="conta"></div>`, esq, (u.fim ? q > 1 ? "Fim " : "Fim do plano " : u.meta ? "Meta " : (q > 1 ? esc(u.n) : "Prova") + " ") + dm(u.d), meio);
+  const l = provasConta(), minha = r.livre && l.length === 1 && /^(meta|fim)$/.test(l[0].id) ? l[0] : r.livre && D.crono.objetivo && !meus() ? { id: r.p.fim ? "fim" : "meta", data: r.p.d } : null, pt = r.portos;
+  if (minha) clearInterval(cT);
+  if (pt) return VISUAL.cena(pt.px(rioX ?? r.x), minha ? metaHTML(r, minha) : contaHTML() || `<div class="conta"></div>`, esq, (u.fim ? "Fim do plano " : "Meta ") + dm(u.d), pt.vis.map((o, k) => ({ n: "Porto " + o.n, d: "", ok: o.feito, porto: o.c, prox: o === pt.prox })));
+  return VISUAL.cena(rioX ?? r.x, (minha && metaHTML(r, minha)) || contaHTML() || `<div class="conta"></div>`, esq, (u.fim ? q > 1 ? "Fim " : "Fim do plano " : u.meta ? "Meta " : (q > 1 ? esc(u.n) : "Prova") + " ") + dm(u.d), meio);
 }
 function rioAnda(r) {
   if (!r) { rioX = null; return; }
   const el = document.getElementById("rio"), mudou = el && rioX !== null && rioX !== r.x; rioX = r.x;
-  if (mudou) requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("anda"); el.style.setProperty("--x", r.x); }));
+  if (mudou) requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("anda"); el.style.setProperty("--x", r.px ? r.px(r.x) : r.x); }));
 }
 /* ---------- mapa de constância ----------
    Um quadradinho por dia do cronograma da pessoa, uma coluna por semana. Dia que passou sem Feito fica igual ao que ainda vem: o mapa mostra o que foi feito, não o que faltou.
@@ -751,6 +790,7 @@ function comHist(novos) {
   if (C) for (const [k, d] of Object.entries(C.dias)) { const f = C.feitos[k], m = f && (f.h1 || f.h2); if (!d || !(k < h || m) || (k >= h && dias[k] && dias[k].tipo === "prova")) continue; dias[k] = { ...d, hist: true }; if (m) feitos[k] = f; }
   return { dias, feitos };
 }
+const levaObj = (o = D.crono && D.crono.objetivo) => limpaObj(o) ? { objetivo: limpaObj(o) } : {};
 const temFeito = () => !!D.crono && Object.values(D.crono.feitos).some(f => f && (f.h1 || f.h2));
 async function aplicaModelo(id) {
   const c = CRONOS.find(x => x.id === id); if (!c) return;
@@ -758,7 +798,7 @@ async function aplicaModelo(id) {
   try {
     const m = await jget(/\//.test(c.arquivo) ? c.arquivo : "cronogramas/" + c.arquivo), dias = {};
     for (const d of m.dias || []) if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.data)) dias[d.data] = { ...d };
-    const lidos = [...jaFeito()]; D.crono = { modelo: id, ...comHist(dias), ...(lidos.length ? { auto: { lidos } } : {}) }; diaSel = null; mapaPg = null; rioX = null; salva(); if (view.startsWith("montar")) location.hash = "#inicio"; else render(); aviso("Cronograma carregado. Edite o que quiser na aba Cronograma.");
+    const lidos = [...jaFeito()]; D.crono = { modelo: id, ...comHist(dias), ...(lidos.length ? { auto: { lidos } } : {}), ...levaObj() }; diaSel = null; mapaPg = null; rioX = null; salva(); if (view.startsWith("montar")) location.hash = "#inicio"; else render(); aviso("Cronograma carregado. Edite o que quiser na aba Cronograma.");
   } catch (e) { aviso("Não consegui carregar o modelo. Tente de novo."); }
 }
 function vizinhos(dias, id) { let a = "", b = ""; for (const x of dias) { if (x < id) a = x; else if (x > id && !b) b = x; } return [a, b]; }
@@ -791,7 +831,7 @@ V.cronograma = () => {
   const ed = editDia && editDia !== "novo" && !editDia.startsWith("novo|") ? C.dias[editDia] : null;
   const ult = dias.length ? C.dias[dias[dias.length - 1]] : null;
   const v = ed || { data: editDia && editDia.startsWith("novo|") ? editDia.slice(5) : ult ? addD(ult.data, 1) : h, tipo: "estudo", tema: ult?.tema || "", semana: ult?.semana ?? "" };
-  app.innerHTML = `<div class="card"><h2>Meu cronograma</h2><p class="muted">${dias.length} dia(s) · ${feitas} de ${partes} parte(s) feitas${dias.length ? " · de " + br(dias[0]) + " a " + br(dias[dias.length - 1]) : ""}</p>${temGerador() ? `<div class="row" style="margin:0 0 14px"><a class="btn main" href="#montar" style="width:100%">Criar cronograma automático</a></div>` : ""}
+  app.innerHTML = `<div class="card"><h2>Meu cronograma</h2><p class="muted">${dias.length} dia(s) · ${feitas} de ${partes} parte(s) feitas${dias.length ? " · de " + br(dias[0]) + " a " + br(dias[dias.length - 1]) : ""}</p>${temGerador() ? `<div class="row" style="margin:0 0 14px"><a class="btn main" href="#montar" style="width:100%">Criar cronograma automático</a></div>` : ""}${dias.length && (C.objetivo || Object.values(C.dias).some(d => d.meta) || !Object.values(C.dias).some(d => d.tipo === "prova" && d.data >= h)) ? `<div class="objc">${objEdit ? objForm() : `<span class="grow">${C.objetivo ? `Objetivo: <strong>${esc(C.objetivo)}</strong>` : "Sua meta ainda não tem nome"}</span><button type="button" class="btn sm" data-obj="edita">${C.objetivo ? "Mudar" : "Escrever"}</button>`}</div>` : ""}
   ${grupos.map(g => { const p0 = g.dias[0], np = g.dias.reduce((a, d) => a + partesDe(d).length, 0), nf = g.dias.reduce((a, d) => a + partesDe(d).filter(k => (C.feitos[d.data] || {})[k]).length, 0);
     return `<details class="item" ${g.k === aberta ? "open" : ""}><summary><strong>${semNome(p0)}</strong>${p0.tema ? ": " + esc(p0.tema) : ""} <span class="pill ${np && nf === np ? "ok" : "n"}">${nf}/${np}</span></summary>
     ${g.dias.map(d => { const p = partesDe(d), fe = C.feitos[d.data] || {}; return `<div class="cdia ${d.data === h ? "hj" : ""}"><div class="grow"><b>${DIAS3[parseD(d.data).getDay()]} ${br(d.data).slice(0, 5)}</b> ${d.tipo && d.tipo !== "estudo" ? `<span class="pill ch">${esc(d.tipo)}</span>` : ""} ${p.length ? `<span class="pill ${p.every(k => fe[k]) ? "ok" : "n"}">${p.filter(k => fe[k]).length}/${p.length}</span>` : ""}
@@ -871,7 +911,7 @@ function fichasG(g, mais) {
 function iniciaG(gid) {
   const a = D.crono && D.crono.auto, ok = id => { const g = grupoPor(id); return !!g && podeG(g); };
   const antes = a ? (lista(a.grupos).length ? a.grupos : [a.grupo]).filter(ok) : [], pronta = (GRUPOS.find(g => g.tipo === "comum" && podeG(g)) || GRUPOS.find(podeG) || {}).id;
-  G = { gs: new Set(ok(gid) ? [gid] : antes.length ? antes : pronta ? [pronta] : []), auto: !ok(gid) && !antes.length, cargos: { ...(a && a.cargo ? { [a.grupo]: a.cargo } : {}), ...(a && a.cargos) }, ini: hoje(), fim: a && a.meta > hoje() ? a.meta : "", dias: new Set(a && lista(a.dias).length ? a.dias : [1, 2, 3, 4, 5]), p: a && a.partes === 2 ? 2 : 1, mats: {}, plano: null, erro: "", abre: false };
+  G = { gs: new Set(ok(gid) ? [gid] : antes.length ? antes : pronta ? [pronta] : []), auto: !ok(gid) && !antes.length, cargos: { ...(a && a.cargo ? { [a.grupo]: a.cargo } : {}), ...(a && a.cargos) }, ini: hoje(), fim: a && a.meta > hoje() ? a.meta : "", dias: new Set(a && lista(a.dias).length ? a.dias : [1, 2, 3, 4, 5]), p: a && a.partes === 2 ? 2 : 1, mats: {}, plano: null, erro: "", abre: false, obj: (D.crono && D.crono.objetivo) || "" };
 }
 const nomeFalta = f => f.t.replace(/^Cargo \d+: /, "").replace(/^./, c => c.toUpperCase()) + (/^Complemento/.test(f.t) && f.obs ? ": " + f.obs : "");
 const faltaG = g => faltaDe(g).filter(f => !f.cargo || f.cargo === (cargoDe(g) || {}).id);
@@ -914,6 +954,7 @@ function cliqueMontar(x) {
   if (k === "g") { if (G.auto) { G.gs = new Set([v]); G.auto = false; } else if (!G.gs.delete(v)) G.gs.add(v); G.mats = {}; }
   if (k === "cargo") { const [g, c] = v.split(":"); G.cargos[g] = c; G.mats = {}; }
   if (k === "semfim") G.fim = "";
+  if (k === "obj") G.obj = v;
   if (k === "d") { G.dias.has(+v) ? G.dias.delete(+v) : G.dias.add(+v); }
   if (k === "p") G.p = +v;
   if (k === "volta") { G.plano = null; V.montar(); return scrollTo({ top: 0 }); }
@@ -932,7 +973,7 @@ function salvaPlano() {
   /* seções que caem, para as revisões: a soma dos concursos; ficha que cai inteira em um deles não tem limite */
   const secoes = {}, tudo = new Set(); for (const s of r.segs) for (const f of s.fs) { if (!f.parcial) tudo.add(f.id); secoes[f.id] = [...new Set([...lista(secoes[f.id]), ...f.secoes.map(x => x.id)])]; } tudo.forEach(id => delete secoes[id]);
   const gs = r.segs.map(s => s.g.id), cargos = {}; for (const s of r.segs) if (cargoDe(s.g)) cargos[s.g.id] = cargoDe(s.g).id;
-  D.crono = { modelo: "auto-" + gs.join("-"), ...comHist(r.dias), auto: { grupo: gs[0], grupos: gs, cargo: cargos[gs[0]] || "", cargos, ...(G.fim ? { meta: G.fim } : {}), dias: [...G.dias], partes: G.p, secoes, lidos: [...jaFeito()] } }; mapaPg = null; rioX = null;
+  D.crono = { modelo: "auto-" + gs.join("-"), ...comHist(r.dias), auto: { grupo: gs[0], grupos: gs, cargo: cargos[gs[0]] || "", cargos, ...(G.fim ? { meta: G.fim } : {}), dias: [...G.dias], partes: G.p, secoes, lidos: [...jaFeito()] }, ...levaObj(semData() ? G.obj : undefined) }; mapaPg = null; rioX = null;
   diaSel = null; editDia = null; G = null; salva(); location.hash = r.resumo.inicio === hoje() ? "#inicio" : "#cronograma"; aviso("Cronograma salvo. Você pode editar qualquer dia na aba Cronograma.");
 }
 V.montar = (gid) => {
@@ -952,7 +993,8 @@ V.montar = (gid) => {
   ${gs.filter(g => lista(g.cargos).length).map(g => `<p style="margin:14px 0 6px;font-weight:600">Qual cargo${gs.length > 1 ? " na " + esc(nomeC(g)) : ""}?</p><div class="op" role="group" aria-label="Cargo">${g.cargos.map(c => op("cargo", esc(g.id + ":" + c.id), c.id === cargoDe(g).id, esc(c.t))).join("")}</div>`).join("")}
   <details class="mm" style="margin-top:10px" ${G.abre ? "open" : ""}><summary>Escolher as matérias (${n} de ${fs.length})</summary>${fs.map(f => `<label><input type="checkbox" data-mtmat="${f.id}" ${f.marcada ? "checked" : ""} ${f.resta ? "" : "disabled"}><span>${esc(f.n)}${!f.resta ? ' <span class="pill ok">já estudada</span>' : f.comecou ? ' <span class="pill ch">continua de onde parou</span>' : ""}</span></label>`).join("")}</details>
   <h3><i>2</i>Quando você começa?</h3><input id="mt_ini" type="date" aria-label="Dia do começo" min="${hoje()}" ${pv ? `max="${addD(pv.data, -1)}"` : ""} value="${esc(G.ini)}">
-  ${semData() ? `<label for="mt_fim" style="margin-top:14px">Quer terminar até quando? (opcional)</label><input id="mt_fim" type="date" min="${addD(G.ini || hoje(), 1)}" value="${esc(G.fim)}"><p class="muted" style="margin:6px 0 0">Serve para quem não tem prova marcada. A canoa segue essa data.${G.fim ? ` <button class="btn sm" data-mt="semfim" style="margin-top:6px">Tirar a data</button>` : ""}</p>` : ""}
+  ${semData() ? `<label for="mt_fim" style="margin-top:14px">Quer terminar até quando? (opcional)</label><input id="mt_fim" type="date" min="${addD(G.ini || hoje(), 1)}" value="${esc(G.fim)}"><p class="muted" style="margin:6px 0 0">Serve para quem não tem prova marcada. A canoa segue essa data.${G.fim ? ` <button class="btn sm" data-mt="semfim" style="margin-top:6px">Tirar a data</button>` : ""}</p>
+  <label for="mt_obj" style="margin-top:14px">Qual é o seu objetivo? (opcional)</label><input id="mt_obj" type="text" maxlength="50" autocomplete="off" placeholder="Escreva do seu jeito" value="${esc(G.obj)}"><div class="oe">${EXOBJ.map(x => `<button type="button" data-mt="obj|${esc(x)}">${esc(x)}</button>`).join("")}</div><p class="muted" style="margin:6px 0 0">Ele fica no topo do Início, acima da canoa. Dá para mudar depois.</p>` : ""}
   <h3><i>3</i>Em quais dias você pode estudar?</h3><div class="sem7" role="group" aria-label="Dias da semana">${SEM7.map(d => `<button data-mt="d|${d}" aria-pressed="${G.dias.has(d)}" aria-label="${DIAS[d]}">${DIAS3[d]}</button>`).join("")}</div>
   <h3><i>4</i>Quanto tempo por dia?</h3><div class="op" role="group" aria-label="Tempo por dia">${op("p", 1, G.p === 1, "1 parte, cerca de 1 hora")}${op("p", 2, G.p === 2, "2 partes, cerca de 2 horas")}</div>
   ${G.erro ? `<div class="aviso" id="mt_erro" role="alert" style="margin:16px 0 0">${esc(G.erro)}</div>` : ""}
@@ -995,7 +1037,7 @@ function resumoVarios() {
     ${k ? bl("Já lidas até aqui, não repetem", ja.map(f => cq(f.n, "ja"))) + bl("Entram agora", vivas.map(f => cq(f.n + falta(f)))) : bl("Só desta prova", vivas.filter(f => !depois.has(f.id)).map(f => cq(f.n + falta(f)))) + bl("Servem também para " + (segs.length > 2 ? "as próximas" : esc(nomeC(segs[1].g))), vivas.filter(f => depois.has(f.id)).map(f => cq(f.n + falta(f), "dup"))) + bl("Já estudadas", ja.filter(f => !f.resta).map(f => cq(f.n, "ja")))}
     ${k && b > a && s.solo.cabe && s.resumo.cabe ? `<p style="margin-top:8px"><b>Leitura: ${plural(a, "parte", "partes")} em vez de ${b}.</b></p>` : ""}${avisosG(s, true).map(avisoBox).join("")}</div>`;
   };
-  const linhas = [["Começo", br(resumo.inicio)], ...segs.filter(s => s.pv).map(s => [(s.pv.meta ? "Meta: " : "Prova: ") + nomeC(s.g), br(s.pv.data)]), ...(segs.some(s => !s.pv) ? [["Fim", br(resumo.fim)]] : []), ["Dias de estudo", bons.reduce((a, s) => a + s.dias, 0)], ["Leitura de fichas", plural(t("ler"), "parte", "partes")], ["Quizzes", plural(t("quiz") + t("rec"), "parte", "partes")], ...(t("fora") ? [["Itens sem ficha", plural(t("fora"), "parte", "partes")]] : [])];
+  const linhas = [...(semData() && limpaObj(G.obj) ? [["Objetivo", esc(limpaObj(G.obj))]] : []), ["Começo", br(resumo.inicio)], ...segs.filter(s => s.pv).map(s => [(s.pv.meta ? "Meta: " : "Prova: ") + nomeC(s.g), br(s.pv.data)]), ...(segs.some(s => !s.pv) ? [["Fim", br(resumo.fim)]] : []), ["Dias de estudo", bons.reduce((a, s) => a + s.dias, 0)], ["Leitura de fichas", plural(t("ler"), "parte", "partes")], ["Quizzes", plural(t("quiz") + t("rec"), "parte", "partes")], ...(t("fora") ? [["Itens sem ficha", plural(t("fora"), "parte", "partes")]] : [])];
   app.innerHTML = `<div class="card monta"><h2 style="font-size:22px;margin-bottom:4px">Seu cronograma</h2><div class="muted">${esc(juntaE(segs.map(s => nomeC(s.g))))}</div>
   <div class="sb" style="margin:14px 0">${linhas.map(([a, b]) => `<span>${esc(a)}</span><b>${b}</b>`).join("")}</div>
   ${segs.map(bloco).join("")}
@@ -1005,7 +1047,7 @@ function resumoVarios() {
 function telaResumo() {
   if (G.plano.segs.length > 1) return resumoVarios();
   const s = G.plano.segs[0], g = s.g, pv = s.pv, { dias, resumo: r } = G.plano, c = r.cont, cg = cargoDe(g), avs = avisosG(s);
-  const linhas = [["Começo", br(r.inicio)], [pv ? pv.meta ? "Meta" : "Prova" : "Fim", br(r.fim)], ["Dias de estudo", r.nDias], ["Leitura de fichas", plural(c.ler, "parte", "partes")], ...(c.lei ? [["Lei seca", plural(c.lei, "parte", "partes")]] : []), ["Quizzes", plural(c.quiz + c.rec, "parte", "partes")], ...(c.erros ? [["Caderno de erros", plural(c.erros, "parte", "partes")]] : []), ...(c.fora ? [["Itens sem ficha", plural(c.fora, "parte", "partes")]] : []), ...(c.treino ? [["Treino e releitura", plural(c.treino, "parte", "partes")]] : []), ...(c.sim ? [["Simulados", c.sim]] : []), ["Revisões R1, R2 e R3 previstas", r.nRev]];
+  const linhas = [...(semData() && limpaObj(G.obj) ? [["Objetivo", esc(limpaObj(G.obj))]] : []), ["Começo", br(r.inicio)], [pv ? pv.meta ? "Meta" : "Prova" : "Fim", br(r.fim)], ["Dias de estudo", r.nDias], ["Leitura de fichas", plural(c.ler, "parte", "partes")], ...(c.lei ? [["Lei seca", plural(c.lei, "parte", "partes")]] : []), ["Quizzes", plural(c.quiz + c.rec, "parte", "partes")], ...(c.erros ? [["Caderno de erros", plural(c.erros, "parte", "partes")]] : []), ...(c.fora ? [["Itens sem ficha", plural(c.fora, "parte", "partes")]] : []), ...(c.treino ? [["Treino e releitura", plural(c.treino, "parte", "partes")]] : []), ...(c.sim ? [["Simulados", c.sim]] : []), ["Revisões R1, R2 e R3 previstas", r.nRev]];
   app.innerHTML = `<div class="card monta"><h2 style="font-size:22px;margin-bottom:4px">Seu cronograma</h2><div class="muted">${esc(g.nome)}${cg ? " · " + esc(cg.t) : ""}</div>
   <div class="sb" style="margin:14px 0">${linhas.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join("")}</div>
   ${avs.map(avisoBox).join("")}
@@ -1173,7 +1215,7 @@ function rota() {
   const nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") || h === "montar" || h.startsWith("montar-") ? h : "inicio";
   if (!nv.startsWith("montar")) G = null;
   if (view === "cronograma" && nv !== "cronograma") editDia = null;
-  view = nv;
+  view = nv; objEdit = false;
   menuMais(false); render(); scrollTo({ top: 0 });
 }
 addEventListener("hashchange", rota);
@@ -1209,11 +1251,12 @@ app.addEventListener("click", e => {
   if (ds.act === "baixar") return baixar();
   if (ds.mapa && !play) { mapaPg = +ds.mapa; const f = ds.mapa; render(); (app.querySelector(`[data-mapa="${+f + (b.nextElementSibling ? -1 : 1)}"]:not(:disabled)`) || app.querySelector("[data-mapa]:not(:disabled)"))?.focus({ preventScroll: true }); return; }
   if (ds.dia !== undefined && !play) { if (!ds.dia) return; if (ds.dia === hoje()) mapaPg = null; diaSel = ds.dia === hoje() ? null : ds.dia; const sobe = ds.sobe; render(); const c = sobe && app.querySelector(".dia"); if (c) scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) }); return; }
-  if (ds.feito) { const [id, k] = ds.feito.split("|"); if (!D.crono) return; const f = D.crono.feitos[id] = D.crono.feitos[id] || {}; f[k] = !f[k]; if (!f.h1 && !f.h2) delete D.crono.feitos[id]; salva(); render(); const ps = partesDe(D.crono.dias[id]); if (f[k] && ps.length && ps.every(x => f[x])) VISUAL.festa("Dia fechado!", "Teimoso até a posse"); return; }
+  if (ds.obj) return cliqueObj(ds.obj);
+  if (ds.feito) return marcaFeito(...ds.feito.split("|"));
   if (ds.modelo) return aplicaModelo(ds.modelo);
   if (ds.rev) { const [id, k] = ds.rev.split("|"); const e0 = D.estudos.find(x => x.id === id); if (e0) { e0[k] = !e0[k]; salva(); render(); } return; }
   if (ds.delrev) { if (confirm("Tirar " + ds.delrev + " da revisão espaçada?")) { D.estudos = D.estudos.filter(x => x.id !== ds.delrev); salva(); render(); } return; }
-  if (ds.act === "crono-zero") { D.crono = { modelo: "", dias: {}, feitos: {} }; salva(); editDia = null; if (view === "cronograma") render(); else location.hash = "#cronograma"; return; }
+  if (ds.act === "crono-zero") { D.crono = { modelo: "", dias: {}, feitos: {}, ...levaObj() }; salva(); editDia = null; if (view === "cronograma") render(); else location.hash = "#cronograma"; return; }
   if (ds.cedit) { editDia = ds.cedit; if (view !== "cronograma") location.hash = "#cronograma"; else render(); setTimeout(() => document.getElementById("fcard")?.scrollIntoView({ block: "start" }), 30); return; }
   if (ds.cdel) { if (confirm("Apagar o dia " + br(ds.cdel) + " do cronograma?")) { delete D.crono.dias[ds.cdel]; delete D.crono.feitos[ds.cdel]; if (editDia === ds.cdel) editDia = null; salva(); render(); } return; }
   if (ds.act === "crono-cancela") { editDia = null; return render(); }
@@ -1243,13 +1286,34 @@ app.addEventListener("click", e => {
   if (ds.act === "refazer") { const its = play.items.filter((x, k) => !x.flash && (!play.ok[k] || play.chute[k])).map(x => ({ ...x })); abre(sessaoAvulsa(play.titulo + " (refazendo)", "refazer", its, play.qid)); return; }
   if (ds.act === "sair") { encerra(); render(); return scrollTo({ top: 0 }); }
 });
+function cliqueObj(x) {
+  const [k, v] = x.split("|"), i = document.getElementById("obj_t"); if (!D.crono) return;
+  if (k === "ex") { if (i) { i.value = v; i.focus({ preventScroll: true }); } return; }
+  if (k === "salva") { const o = limpaObj(i && i.value); if (o) D.crono.objetivo = o; else delete D.crono.objetivo; salva(); }
+  objEdit = k === "edita"; const y = scrollY; render(); scrollTo({ top: y }); (document.getElementById("obj_t") || app.querySelector("[data-obj]"))?.focus({ preventScroll: true });
+}
+/* Feito: no fim do dia, a comemoração. Sem prova pela frente, ela também sai quando uma matéria termina (porto) e leva o recado do texugo em 25%, 50% e 75% dos dias */
+function marcaFeito(id, k) {
+  const C = D.crono; if (!C) return;
+  const pc = r => r && r.livre && r.n ? r.ok / r.n * 100 : 0, r0 = rioDe(), f = C.feitos[id] = C.feitos[id] || {};
+  f[k] = !f[k]; if (!f.h1 && !f.h2) delete C.feitos[id];
+  const ps = partesDe(C.dias[id]), dia = f[k] && ps.length && ps.every(x => f[x]), r = rioDe(), ja = lista(C.marcos), m = f[k] ? [75, 50, 25].find(n => pc(r0) < n && pc(r) >= n && pc(r) < 100 && !ja.includes(n)) : 0;
+  const p0 = r0 && r0.portos ? r0.portos.v.filter(o => o.feito).map(o => o.c) : [], porto = f[k] && r && r.portos && r.portos.v.find(o => o.feito && !p0.includes(o.c));
+  if (m) C.marcos = [...new Set([...ja, ...[25, 50, 75].filter(n => n <= m)])];
+  salva(); render(); const rec = m ? `${m}% do caminho` : "";
+  if (porto) VISUAL.festa("Porto: " + porto.n, m ? rec + ". " + MARCOS[m] : dia ? "Teimoso até a posse" : "Matéria concluída", 3200);
+  else if (m) VISUAL.festa(rec, MARCOS[m], 3200);
+  else if (dia) VISUAL.festa("Dia fechado!", "Teimoso até a posse");
+}
 function avanca() {
   if (play.rv) fechaRev(play.i);
   if (play.i + 1 < play.items.length) { play.i++; play.hint = false; salvaProgresso(); telaQuestao(); }
   else finaliza();
   scrollTo({ top: 0 });
 }
+app.addEventListener("keydown", e => { if (e.target.id === "obj_t" && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); cliqueObj(e.key === "Enter" ? "salva" : "sai"); } });
 app.addEventListener("input", e => {
+  if (e.target.id === "mt_obj" && G) G.obj = e.target.value;
   if (e.target.id === "busca") { filtroErro = e.target.value; const pos = e.target.selectionStart; V.erros(); const n = document.getElementById("busca"); n.focus(); n.setSelectionRange(pos, pos); }
 });
 app.addEventListener("change", e => {
