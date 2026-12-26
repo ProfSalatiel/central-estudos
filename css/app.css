@@ -233,3 +233,19 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .passos i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#1F3A5F;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
 .passos .btn{flex:none;min-height:44px}
 .passos+p{margin:6px 0 0}
+/* montar cronograma: quatro perguntas e resumo */
+.monta h3{font-size:17px;margin:22px 0 8px}.monta h3:first-of-type{margin-top:6px}
+.monta h3 i{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--yel);color:#1F3A5F;font-style:normal;font-size:15px}
+.monta .esc{display:grid;gap:8px}
+.monta .esc button{display:block;width:100%;text-align:left;min-height:60px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.monta .esc b{display:block;font-size:16px;line-height:1.25}.monta .esc small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:var(--muted)}
+.monta .esc button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}.monta .esc button[aria-pressed=true] small{color:#C9D9EC}
+.monta .esc button:disabled{opacity:.6;cursor:default}
+.monta .sem7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.monta .sem7 button{min-height:48px;padding:0;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px}
+.monta .sem7 button[aria-pressed=true]{background:var(--navy);border-color:#6F95C4;color:#fff}
+.monta .mm label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:16px;font-weight:400}
+.monta .mm input{flex:none;width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--blueb)}
+.monta summary{list-style-position:inside;min-height:32px}
+.monta .prev{border-top:1px solid var(--line);padding:10px 0;font-size:15px;overflow-wrap:break-word}.monta .prev b{display:block}
+.monta .prev p{margin:4px 0 0}

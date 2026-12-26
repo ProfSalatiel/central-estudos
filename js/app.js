@@ -41,7 +41,7 @@ function normaliza(d) {
     estudos: Array.isArray(d.estudos) ? d.estudos.filter(e => e && e.id && /^\d{4}-\d{2}-\d{2}$/.test(e.data || "")) : [],
     flash: d.flash && typeof d.flash === "object" && !Array.isArray(d.flash) ? d.flash : {},
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
-      ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {} } : null
+      ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {}, ...(d.crono.auto && typeof d.crono.auto === "object" ? { auto: d.crono.auto } : {}) } : null
   };
 }
 function carregaLocal() {
@@ -60,7 +60,7 @@ function aviso(t) {
 }
 
 /* ---------- conteúdo compartilhado (arquivos do site) ---------- */
-let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [], CRONOS = [], GRUPOS = [], CONC = [], FCS = [];
+let QUIZ = {}, LISTA = [], MAT = [], PRZ = [], FALHAS = [], CRONOS = [], GRUPOS = [], CONC = [], FCS = [], FICHAS = [];
 async function jget(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.json(); }
 function validaQuiz(d) {
   if (!d || !Array.isArray(d.questoes)) return null;
@@ -74,6 +74,7 @@ async function carregaConteudo() {
   if (!Array.isArray(MAT)) MAT = []; if (!Array.isArray(PRZ)) PRZ = [];
   CRONOS = await jget("cronogramas/index.json").catch(() => []); if (!Array.isArray(CRONOS)) CRONOS = [];
   [GRUPOS, CONC, FCS] = await Promise.all([jget("grupos.json").catch(() => []), jget("concursos.json").catch(() => []), jget("flashcards.json").catch(() => (FALHAS.push("flashcards.json"), []))]);
+  FICHAS = await jget("fichas.json").catch(() => []); if (!Array.isArray(FICHAS)) FICHAS = [];
   FCS = Array.isArray(FCS) ? FCS.filter(x => x && typeof x.id === "string" && cartoesDe(x).length) : [];
   GRUPOS = Array.isArray(GRUPOS) ? GRUPOS.filter(g => g && typeof g.id === "string" && g.nome) : [];
   CONC = Array.isArray(CONC) ? CONC.filter(c => c && typeof c.id === "string" && c.nome) : [];
@@ -84,7 +85,7 @@ async function carregaConteudo() {
       const d = validaQuiz(await jget(arq));
       if (!d) { FALHAS.push(arq + " (sem questões válidas)"); return; }
       if (d.invalidas) FALHAS.push(arq + " (" + d.invalidas + " questão(ões) com formato inválido foram ignoradas)");
-      QUIZ[x.id] = { ...d, id: x.id, titulo: d.titulo || x.titulo || x.id };
+      QUIZ[x.id] = { ...d, id: x.id, titulo: d.titulo || x.titulo || x.id, desde: x.desde || d.desde || "" };
     } catch (e) { FALHAS.push(arq); }
   }));
   LISTA = Object.values(QUIZ).sort((a, b) => a.id < b.id ? -1 : 1);
@@ -635,14 +636,20 @@ function linksDe(txt, refs) {
     else if (suf[0] === "Q") quiz(c + "-" + suf);
   }
   for (const [l] of t.toUpperCase().matchAll(/LS-\d+/g)) if (LEIS[l]) mat(...LEIS[l], "Lei seca " + l);
-  for (const id of refs || []) quiz(id);
+  for (const id of refs || []) {
+    const [k, a, b] = String(id).split(":");
+    if (k === "sec") out.set(id, `<button class="btn main sm" data-qsec="${esc(a + "|" + b)}">Fazer as questões</button>`);
+    else if (k === "sim") out.set(id, ["#materiais-" + a, "Abrir simulado", "main ", false]);
+    else quiz(id);
+  }
   if (/caderno de erros|quiz de erros|cada erro/i.test(t)) out.set("erros", ["#erros", "Caderno de erros", "", false]);
-  return [...out.values()].map(([h, n, c, ext]) => `<a class="btn ${c}sm" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(n)}</a>`).join("");
+  return [...out.values()].map(v => typeof v === "string" ? v : (([h, n, c, ext]) => `<a class="btn ${c}sm" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(n)}</a>`)(v)).join("");
 }
 function escolhaCrono(titulo) {
-  return `<div class="card dia"><h2>${titulo}</h2><p>Monte seu cronograma dia a dia: o que estudar em cada parte do dia e um botão <b>Feito</b> para marcar. Fica salvo só no seu aparelho.</p>
-  ${CRONOS.length ? `<p class="muted" style="margin-bottom:0">Começar de um modelo pronto (depois você edita o que quiser):</p><div class="row">${CRONOS.map(c => `<button class="btn main" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}</div>` : ""}
-  <div class="row"><button class="btn" data-act="crono-zero">Montar do zero</button></div></div>`;
+  return `<div class="card dia"><h2>${titulo}</h2>${temGerador() ? `<p>Responda quatro perguntas e receba o que estudar em cada dia, com fichas, quizzes e revisões. Serve para um concurso daqui ou para as matérias comuns.</p>
+  <div class="row"><a class="btn main" href="#montar">Montar meu cronograma</a></div>
+  <p class="muted" style="margin:14px 0 0">Outras formas de começar:</p>` : `<p>Monte seu cronograma dia a dia: o que estudar em cada parte do dia e um botão <b>Feito</b> para marcar. Fica salvo só no seu aparelho.</p>`}
+  <div class="row">${CRONOS.map(c => `<button class="btn sm" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}<button class="btn sm" data-act="crono-zero">Montar do zero</button></div></div>`;
 }
 async function aplicaModelo(id) {
   const c = CRONOS.find(x => x.id === id); if (!c) return;
@@ -658,7 +665,7 @@ function estudoCard() {
   const C = D.crono; if (!C) return escolhaCrono("Cronograma de estudos");
   const dias = Object.keys(C.dias).sort(), h = hoje();
   if (!dias.length) return `<div class="card dia"><div class="dtop"><h2>Estudo de hoje</h2></div><p class="muted">Seu cronograma está vazio.</p><div class="row"><a class="btn main sm" href="#cronograma">Montar cronograma</a></div></div>`;
-  if (!diaSel && h > dias[dias.length - 1]) return `<div class="card"><h2>Cronograma</h2><p class="muted">Seu cronograma terminou em ${br(dias[dias.length - 1])}.</p><div class="row"><a class="btn sm" href="#cronograma">Editar cronograma</a></div></div>`;
+  if (!diaSel && h > dias[dias.length - 1]) return `<div class="card"><h2>Cronograma</h2><p class="muted">Seu cronograma terminou em ${br(dias[dias.length - 1])}.</p><div class="row">${temGerador() ? `<a class="btn main sm" href="#montar">Montar outro</a>` : ""}<a class="btn sm" href="#cronograma">Editar cronograma</a></div></div>`;
   let id = diaSel || h; if (id < dias[0]) id = dias[0];
   const d = C.dias[id], f = C.feitos[id] || {}, ehHoje = id === h, nd = DIAS[parseD(id).getDay()];
   const [ant, prox] = vizinhos(dias, id);
@@ -698,9 +705,148 @@ V.cronograma = () => {
   <label for="c_nota">Observação (opcional)</label><input id="c_nota" value="${esc(v.nota || "")}">
   <div class="row"><button class="btn main">${ed ? "Salvar alterações" : "Adicionar dia"}</button>${editDia ? `<button type="button" class="btn" data-act="crono-cancela">Cancelar</button>` : ""}</div></form>
   <p class="muted">Escreva códigos como <b>MG01</b>, <b>NC02-M</b> ou <b>MG01-Q</b> e o app cria os botões da ficha, do mapa e do quiz. Dia sem Parte 2 tem um botão Feito só. Folga e prova não têm o que marcar.</p></div>
-  <div class="card"><h2>Recomeçar</h2>${CRONOS.length ? `<p class="muted">Trocar pelo modelo (apaga o seu cronograma atual):</p><div class="row">${CRONOS.map(c => `<button class="btn sm" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}</div>` : ""}
+  <div class="card"><h2>Recomeçar</h2>${temGerador() ? `<p class="muted">Atrasou ou mudou de plano? Monte outro a partir de hoje. O que você marcou como feito e os quizzes que terminou ficam de fora.</p><div class="row"><a class="btn main sm" href="#montar">Montar outro cronograma</a></div>` : ""}${CRONOS.length ? `<p class="muted" style="margin-top:14px">Trocar pelo modelo (apaga o seu cronograma atual):</p><div class="row">${CRONOS.map(c => `<button class="btn sm" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}</div>` : ""}
   <div class="row"><button class="btn sm perigo" data-act="crono-apaga">Apagar meu cronograma</button></div></div>`;
 };
+
+
+/* ---------- montar cronograma (a conta fica em js/plano.js; seções de cada ficha em fichas.json) ----------
+   As opções saem de grupos.json: concurso novo com fichas ligadas aparece sozinho. #montar-<id do grupo> já abre com ele escolhido. */
+let G = null;
+const SEM7 = [1, 2, 3, 4, 5, 6, 0];
+const temGerador = () => !!(window.PLANO && GRUPOS.length && MAT.length);
+const cargoDe = () => { const g = grupoG(); return g && lista(g.cargos).find(c => c.id === G.cargo); };
+const grupoG = () => GRUPOS.find(g => g.id === G.g);
+const provaG = g => { const c = provaDe(g); return g.tipo !== "comum" && c.data ? { data: c.data, nome: g.nome } : null; };
+const podeG = g => fichasDe(g).length > 0 && !(provaG(g) && diasAte(provaG(g).data) <= 0);
+/* o que a pessoa já estudou: partes com Feito, quizzes terminados e matérias registradas em Revisões */
+function jaFeito() {
+  const out = new Set(lista(D.crono && D.crono.auto && D.crono.auto.lidos)), ler = leituras(), com = new Set();
+  if (D.crono) for (const d of Object.values(D.crono.dias)) for (const k of [1, 2]) if ((D.crono.feitos[d.data] || {})["h" + k]) lista(d["i" + k]).forEach(x => out.add(x));
+  for (const t of D.tentativas) {
+    if (t.recorte && t.materia) { out.add(t.materia + "-REC"); com.add(t.materia); }
+    if (t.simulado || t.revisao || !QUIZ[t.quiz] || QUIZ[t.quiz].ordemFixa) continue;
+    out.add(t.quiz); com.add(base(t.quiz)); for (const s of Object.keys(t.secoes || {})) out.add(s);
+  }
+  for (const m of MAT) { const c = mid(m), l = ler[c]; if (l && l.t && l.f === l.t || (D.estudos.some(e => e.id === c) && !com.has(c))) { secoesDe(c).forEach(s => out.add(c + "-" + s.id)); if (!com.has(c) && D.estudos.some(e => e.id === c)) { LISTA.filter(q => base(q.id) === c).forEach(q => out.add(q.id)); out.add(c + "-REC"); } } }
+  return out;
+}
+/* seções da ficha: fichas.json; sem cadastro, as seções que aparecem nos quizzes dela */
+function secoesDe(c) {
+  const f = FICHAS.find(x => x && x.id === c); if (f && lista(f.secoes).length) return f.secoes;
+  const s = [...new Set(LISTA.filter(q => base(q.id) === c && !q.ordemFixa).flatMap(q => q.questoes.map(x => x.s || "")))].filter(x => /-S\d+$/.test(x)).map(x => x.split("-")[1]).sort((a, b) => a.slice(1) - b.slice(1));
+  return s.length ? s.map(id => ({ id, t: "seção " + id.slice(1), p: 800 })) : [{ id: "S1", t: "ficha inteira", p: 1800 }];
+}
+const nomeF = c => (FICHAS.find(x => x && x.id === c) || {}).n || nomeMat(c).split(/[:(]/)[0].trim();
+function pesosDe(g) {
+  const w = {}; if (g.simulado) for (const b of lista(g.simulado.blocos)) for (const d of lista(b.de)) { const f = lista(d.f).filter(matPor); f.forEach(c => { w[c] = (w[c] || 0) + (d.n ?? b.n) * (b.pts || 1) / f.length; }); }
+  const v = Object.values(w); return c => w[c] ?? (v.length ? v.reduce((a, b) => a + b, 0) / v.length : 1);
+}
+function fichasG() {
+  const g = grupoG(), cg = cargoDe(), feitos = jaFeito(), cai = filtroSec(g), peso = pesosDe(g), h = hoje(), ordem = lista(g.ordem);
+  const l = fichasDe(g).filter(x => !(cg && lista(cg.fora).includes(mid(x.m))));
+  if (ordem.length) l.sort((a, b) => (ordem.indexOf(mid(a.m)) + 1 || 99) - (ordem.indexOf(mid(b.m)) + 1 || 99));
+  return l.map(({ m }) => {
+    const c = mid(m), so = cg && cg.secoes && lista(cg.secoes[c]), dados = FICHAS.find(x => x && x.id === c) || {}, tudo = secoesDe(c);
+    const secoes = tudo.filter(s => cai(c + "-" + s.id) && !(so && so.length && !so.includes(s.id)));
+    const quizzes = LISTA.filter(q => base(q.id) === c && !q.ordemFixa).map(q => { const secs = {}; q.questoes.forEach(x => { const s = String(x.s || "").split("-")[1]; if (s) secs[s] = (secs[s] || 0) + 1; }); return { id: q.id, n: q.questoes.length, secs, desde: q.desde > h ? q.desde : "" }; });
+    const mapas = Object.keys(m).filter(k => /^mapa\d*$/.test(k) && url(m[k])).sort().map(k => ({ cod: c + "-M" + k.slice(4), secs: dados.mapas && dados.mapas[k] || null, desde: m[k + "_desde"] > h ? m[k + "_desde"] : "" }));
+    const leis = Object.keys(LEIS).filter(k => LEIS[k][0] === c && url(m[LEIS[k][1]]));
+    const f = { id: c, n: nomeF(c), titulo: m.titulo, w: peso(c), secoes, parcial: secoes.length < tudo.length, quizzes, mapas, leis, feitos, jaRev: D.estudos.some(e => e.id === c) };
+    const un = PLANO.unidades(f), visto = secoes.filter(s => feitos.has(c + "-" + s.id)).length;
+    f.sabida = !un.length || (visto === secoes.length && !un.some(u => u.k === "ler")); f.resta = un.length; f.comecou = visto > 0 && un.length > 0;
+    f.marcada = G.mats[c] ?? un.length > 0;
+    return f;
+  });
+}
+function iniciaG(gid) {
+  const a = D.crono && D.crono.auto, ok = id => { const g = GRUPOS.find(x => x.id === id); return g && podeG(g) ? id : ""; };
+  G = { g: ok(gid) || ok(a && a.grupo) || ok((GRUPOS.find(g => g.tipo === "comum") || {}).id) || (GRUPOS.find(podeG) || {}).id || "", cargo: a && a.cargo || "", ini: hoje(), dias: new Set(a && lista(a.dias).length ? a.dias : [1, 2, 3, 4, 5]), p: a && a.partes === 2 ? 2 : 1, mats: {}, plano: null, erro: "", abre: false };
+  acertaCargo();
+}
+const acertaCargo = () => { const l = lista(grupoG() && grupoG().cargos); if (!l.some(c => c.id === G.cargo)) G.cargo = l.length ? l[0].id : ""; };
+const nomeFalta = f => f.t.replace(/^Cargo \d+: /, "").replace(/^./, c => c.toUpperCase()) + (/^Complemento/.test(f.t) && f.obs ? ": " + f.obs : "");
+const faltaG = () => faltaDe(grupoG()).filter(f => !f.cargo || f.cargo === G.cargo);
+function calcula(ops) {
+  const g = grupoG(), pv = provaG(g), sims = [];
+  for (const x of lista(g.extras)) if (x.quiz && QUIZ[x.quiz]) sims.push({ t: "Prova anterior", x: x.t + ", no modo prova", ref: x.quiz });
+  if (simDe(g)) { const s = planoSim(g); if (s.n >= 20) sims.push({ t: "Simulado sorteado", x: `${s.n} questões em ${horas(s.n * s.minq)}. Se precisar parar, ele continua de onde você saiu`, ref: "sim:" + g.id }); }
+  const fs = fichasG(), revs = D.estudos.filter(e => fs.some(f => f.id === e.id)).flatMap(e => REV.filter(([k]) => !e[k]).map(([k, n, r]) => ({ n: nomeF(e.id), r, d: addD(e.data, n) }))).filter(r => r.d >= G.ini);
+  return PLANO.gera({ inicio: G.ini, dias: [...G.dias], partes: G.p, prova: pv, fichas: fs, revs, falta: faltaG().map(f => ({ t: nomeFalta(f), vezes: f.vezes })), simulados: sims, ...ops });
+}
+const ERROS_G = {
+  dias: "Marque pelo menos um dia da semana.",
+  vazio: "Você já estudou todas as matérias desta lista. Para rever alguma, marque em Escolher as matérias.",
+  semdia: "Nenhum dos dias que você marcou cai antes da prova. Marque outros dias da semana.",
+  prova: "O começo precisa ser antes do dia da prova."
+};
+function cliqueMontar(x) {
+  if (!G) iniciaG(""); const [k, v] = x.split("|"), y = scrollY; G.erro = "";
+  if (k === "g") { G.g = v; G.mats = {}; acertaCargo(); }
+  if (k === "cargo") { G.cargo = v; G.mats = {}; }
+  if (k === "d") { G.dias.has(+v) ? G.dias.delete(+v) : G.dias.add(+v); }
+  if (k === "p") G.p = +v;
+  if (k === "volta") { G.plano = null; V.montar(); return scrollTo({ top: 0 }); }
+  if (k === "ver") {
+    const pv = provaG(grupoG());
+    G.erro = !/^\d{4}-\d{2}-\d{2}$/.test(G.ini) ? "Escolha o dia em que você vai começar." : G.ini < hoje() ? "Escolha hoje ou um dia depois de hoje." : diasAte(G.ini) > 730 ? "Escolha um começo dentro dos próximos dois anos." : "";
+    if (!G.erro) { const r = calcula(); if (r.erro) G.erro = ERROS_G[r.erro] + (r.erro === "prova" && pv ? " A prova é em " + br(pv.data) + "." : ""); else G.plano = r; }
+    V.montar(); if (G.plano) return scrollTo({ top: 0 }); document.getElementById("mt_erro")?.scrollIntoView({ block: "center" }); return;
+  }
+  if (k === "salvar") return salvaPlano();
+  V.montar(); scrollTo({ top: y });
+}
+function salvaPlano() {
+  const r = G.plano; if (!r) return;
+  if (D.crono && Object.keys(D.crono.dias).length && !confirm("Trocar o seu cronograma atual por este? Os dias e as marcas de Feito do atual serão apagados. Seus quizzes, erros e revisões continuam.")) return;
+  const secoes = {}; for (const f of fichasG()) if (f.parcial) secoes[f.id] = f.secoes.map(s => s.id);
+  D.crono = { modelo: "auto-" + G.g, dias: r.dias, feitos: {}, auto: { grupo: G.g, cargo: G.cargo, dias: [...G.dias], partes: G.p, secoes, lidos: [...jaFeito()] } };
+  diaSel = null; editDia = null; G = null; salva(); location.hash = r.resumo.inicio === hoje() ? "#inicio" : "#cronograma"; aviso("Cronograma salvo. Você pode editar qualquer dia na aba Cronograma.");
+}
+V.montar = (gid) => {
+  if (!temGerador()) { app.innerHTML = escolhaCrono("Monte seu cronograma"); return; }
+  if (!G) iniciaG(gid);
+  if (G.plano) return telaResumo();
+  const ab = document.querySelector(".monta details.mm"); if (ab) G.abre = ab.open;
+  const comum = x => x.tipo === "comum", g = grupoG(), fs = fichasG(), n = fs.filter(f => f.marcada).length, pv = provaG(g);
+  const sub = x => { const c = provaDe(x), q = fichasDe(x).length, f = faltaDe(x).length;
+    return comum(x) ? `Sem prova marcada. ${q} matérias que servem para mais de um concurso` : !q ? "Ainda sem fichas. " + (c.data ? "" : "O edital não saiu") : c.data && diasAte(c.data) <= 0 ? "A prova já passou, em " + br(c.data) : `${c.data ? "Prova em " + br(c.data) : "Sem data de prova"} · ${q} fichas${f ? ` · ${f} ${f === 1 ? "item" : "itens"} do edital sem ficha` : ""}`; };
+  const op = (k, v, on, t) => `<button data-mt="${k}|${v}" aria-pressed="${on}">${t}</button>`;
+  app.innerHTML = `<div class="card monta"><h2 style="font-size:22px">Montar meu cronograma</h2>
+  <h3><i>1</i>O que você vai estudar?</h3><div class="esc" role="group" aria-label="O que estudar">${gruposTodos().filter(x => !x.solto).map(x => `<button data-mt="g|${esc(x.id)}" aria-pressed="${x.id === G.g}" ${podeG(x) ? "" : "disabled"}><b>${esc(x.nome)}</b><small>${esc(sub(x))}</small></button>`).join("")}</div>
+  <p class="muted" style="margin:8px 0 0">Vai fazer outro concurso? Mande o edital para o Salatiel. Depois que ele cadastrar, o concurso aparece aqui.</p>
+  ${lista(g.cargos).length ? `<p style="margin:14px 0 6px;font-weight:600">Qual cargo?</p><div class="op" role="group" aria-label="Cargo">${g.cargos.map(c => op("cargo", esc(c.id), c.id === G.cargo, esc(c.t))).join("")}</div>` : ""}
+  <details class="mm" style="margin-top:10px" ${G.abre ? "open" : ""}><summary>Escolher as matérias (${n} de ${fs.length})</summary>${fs.map(f => `<label><input type="checkbox" data-mtmat="${f.id}" ${f.marcada ? "checked" : ""} ${f.resta ? "" : "disabled"}><span>${esc(f.n)}${!f.resta ? ' <span class="pill ok">já estudada</span>' : f.comecou ? ' <span class="pill ch">continua de onde parou</span>' : ""}</span></label>`).join("")}</details>
+  <h3><i>2</i>Quando você começa?</h3><input id="mt_ini" type="date" aria-label="Dia do começo" min="${hoje()}" ${pv ? `max="${addD(pv.data, -1)}"` : ""} value="${esc(G.ini)}">
+  <h3><i>3</i>Em quais dias você pode estudar?</h3><div class="sem7" role="group" aria-label="Dias da semana">${SEM7.map(d => `<button data-mt="d|${d}" aria-pressed="${G.dias.has(d)}" aria-label="${DIAS[d]}">${DIAS3[d]}</button>`).join("")}</div>
+  <h3><i>4</i>Quanto tempo por dia?</h3><div class="op" role="group" aria-label="Tempo por dia">${op("p", 1, G.p === 1, "1 parte, cerca de 1 hora")}${op("p", 2, G.p === 2, "2 partes, cerca de 2 horas")}</div>
+  ${G.erro ? `<div class="aviso" id="mt_erro" role="alert" style="margin:16px 0 0">${esc(G.erro)}</div>` : ""}
+  <div class="row" style="margin-top:20px"><button class="btn main" data-mt="ver" style="width:100%">Ver o resumo</button></div>
+  <p class="muted" style="margin:8px 0 0">Nada é salvo ainda. Primeiro você confere.</p></div>`;
+};
+const plural = (n, a, b) => n + " " + (n === 1 ? a : b);
+/* o que faria caber tudo: mais uma parte por dia, todos os dias, ou os dois */
+function saida() {
+  const t = [[{ partes: 2 }, "duas partes por dia"], [{ dias: SEM7 }, "todos os dias da semana"], [{ partes: 2, dias: SEM7 }, "duas partes por dia, todos os dias"]].filter(([o]) => !(o.partes && G.p === 2 && !o.dias) && !(o.dias && G.dias.size === 7 && !o.partes));
+  for (const [o, x] of t) { const r = calcula(o); if (!r.erro && r.resumo.cabe) return "Com " + x + ", caberia tudo."; }
+  return "Mesmo com duas partes por dia, todos os dias, não caberia tudo.";
+}
+function telaResumo() {
+  const g = grupoG(), pv = provaG(g), { dias, resumo: r } = G.plano, c = r.cont, falta = faltaG(), cg = cargoDe(), d5 = Object.keys(dias).sort().slice(0, 4);
+  const avs = [];
+  if (r.fora.length) avs.push(`<strong>O tempo não dá para tudo.</strong> Dei prioridade ao que rende mais pontos por hora de estudo. Ficou de fora:<ul class="falta">${r.fora.map(f => `<li><b>${esc(f.n)}</b>${f.tudo ? "" : f.secs ? ": " + esc(f.secs) + (f.quiz ? " e o quiz" : "") : ": o quiz"}${f.desde ? " (só abre em " + br(f.desde) + ")" : ""}</li>`).join("")}</ul>${r.fora.every(f => f.desde) ? "" : saida() + " Se sobrar uma hora, comece pelos mapas do que ficou de fora."}`);
+  else if (r.semErros || r.semLei) avs.push(`<strong>O tempo está justo.</strong> Todas as fichas e quizzes couberam, mas sem ${juntaE([r.semErros ? "as partes semanais de caderno de erros" : "", r.semLei ? "a leitura da lei seca" : ""].filter(Boolean))}.`);
+  if (falta.length) avs.push(`<strong>${plural(falta.length, "item do edital ainda não tem", "itens do edital ainda não têm")} ficha aqui.</strong> Este cronograma sozinho não cobre a prova toda.${c.fora ? ` Separei ${plural(c.fora, "parte", "partes")} para você estudar isso com outro material.` : " Reserve outro tempo para eles."}<details style="margin-top:6px"><summary>Ver a lista</summary><ul class="falta">${falta.map(f => `<li>${esc(nomeFalta(f))}</li>`).join("")}</ul></details>`);
+  const linhas = [["Começo", br(r.inicio)], [pv ? "Prova" : "Fim", br(r.fim)], ["Dias de estudo", r.nDias], ["Leitura de fichas", plural(c.ler, "parte", "partes")], ...(c.lei ? [["Lei seca", plural(c.lei, "parte", "partes")]] : []), ["Quizzes", plural(c.quiz + c.rec, "parte", "partes")], ...(c.erros ? [["Caderno de erros", plural(c.erros, "parte", "partes")]] : []), ...(c.fora ? [["Itens sem ficha", plural(c.fora, "parte", "partes")]] : []), ...(c.treino ? [["Treino e releitura", plural(c.treino, "parte", "partes")]] : []), ...(c.sim ? [["Simulados", c.sim]] : []), ["Revisões R1, R2 e R3 previstas", r.nRev]];
+  app.innerHTML = `<div class="card monta"><h2 style="font-size:22px;margin-bottom:4px">Seu cronograma</h2><div class="muted">${esc(g.nome)}${cg ? " · " + esc(cg.t) : ""}</div>
+  <div class="sb" style="margin:14px 0">${linhas.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join("")}</div>
+  ${avs.map(x => `<div class="box av" style="white-space:normal">${x}</div>`).join("")}
+  <p>${pv ? `${r.cabe && r.fimMateria ? `A matéria nova termina em ${br(r.fimMateria)}.${c.treino ? " Depois vêm treino e releitura." : ""} ` : ""}${r.finais > 1 ? `Os últimos ${r.finais} dias de estudo, a partir de ${br(r.inicioFinal)}, são só de revisão${c.sim ? " e simulado" : ""}.` : "O último dia de estudo fecha com revisão."}` : `As matérias terminam em ${br(r.fimMateria)}, e o plano fecha com uma revisão geral.${r.revDepois ? ` As últimas revisões aparecem em Revisões até ${br(r.revDepois)}.` : ""}`}</p>
+  <h3>Os primeiros dias</h3>${d5.map(d => { const x = dias[d]; return `<div class="prev"><b>${DIAS3[parseD(d).getDay()]}, ${br(d).slice(0, 5)}</b><p>${rico(x.h1)}</p>${x.h2 ? `<p>${rico(x.h2)}</p>` : ""}</div>`; }).join("")}
+  <details style="margin-top:6px"><summary>Ver quando entra cada matéria</summary><div class="sb">${r.ordem.map(o => `<span>${esc(o.n)}</span><b>${br(o.de).slice(0, 5)}${o.ate !== o.de ? " a " + br(o.ate).slice(0, 5) : ""}</b>`).join("")}</div></details>
+  <div class="row" style="margin-top:18px"><button class="btn main" data-mt="salvar">Salvar cronograma</button><button class="btn" data-mt="volta">Mudar respostas</button></div>
+  <p class="muted" style="margin:8px 0 0">${D.crono && Object.keys(D.crono.dias).length ? "Ao salvar, ele entra no lugar do seu cronograma atual. " : ""}Fica só neste aparelho, e você pode mudar qualquer dia depois. Na hora do quiz, use o botão daqui: o que aparece dentro da ficha não abre para você.</p></div>`;
+}
 
 
 /* ---------- revisão espaçada dos assuntos (R1 = 1 dia, R2 = 7, R3 = 30 depois do estudo) ---------- */
@@ -714,8 +860,9 @@ const NREV = 10;
 const mapasDe = c => { const m = matPor(c); return m ? Object.keys(m).filter(k => /^mapa/.test(k) && url(m[k])).sort().map(k => m[k]) : []; };
 const errosDe = c => filaE(D.erros.filter(e => ativo(e) && base(e.codigo) === c)).map(itemDoErro).filter(x => !x.flash);
 function sorteaveis(c) {
+  const auto = D.crono && D.crono.auto && D.crono.auto.secoes && D.crono.auto.secoes[c], cai = it => !Array.isArray(auto) || !auto.length || auto.includes(String(it.s || "").split("-")[1]);
   const ab = new Set(D.erros.filter(ativo).map(chaveErro)), fim = new Set(D.tentativas.map(x => x.quiz)), out = [[], []];
-  for (const q of LISTA) if (!q.ordemFixa) q.questoes.forEach((it, j) => { const k = q.id + ":" + j; if (base(it.s || q.id) === c && !ab.has(k)) out[fim.has(q.id) ? 0 : 1].push({ ...it, qid: q.id, j, _k: k }); });
+  for (const q of LISTA) if (!q.ordemFixa) q.questoes.forEach((it, j) => { const k = q.id + ":" + j; if (base(it.s || q.id) === c && !ab.has(k) && cai(it)) out[fim.has(q.id) ? 0 : 1].push({ ...it, qid: q.id, j, _k: k }); });
   return out;
 }
 const quantasRev = c => Math.min(NREV, errosDe(c).length + sorteaveis(c).flat().length);
@@ -734,6 +881,15 @@ function comecaRev(id) {
   const e = D.estudos.find(x => x.id === id); if (!e) return; const c = base(e.id), its = itensRev(c); if (!its.length) return;
   abre({ ...sessaoAvulsa("Revisão: " + e.titulo, "revisao", its, "REV-" + c), rot: "Quiz de revisão", rv: { id, mat: c, reg: [], novos: 0, v: [] }, volta: voltaDaqui() });
 }
+/* só as questões das seções que caem no concurso do cronograma (quando o quiz inteiro cobra muita coisa de fora). Terminar põe a matéria na revisão espaçada. */
+function comecaSec(c, secs) {
+  const usos = {}, so = secs.map(x => c + "-" + x), pool = [];
+  for (const x of D.tentativas) if (x.revisao) for (const k of lista(x.itens)) usos[k] = (usos[k] || 0) + 1;
+  for (const q of LISTA) if (!q.ordemFixa) q.questoes.forEach((it, j) => { if (so.includes(it.s)) pool.push({ ...it, qid: q.id, j, _k: q.id + ":" + j }); });
+  if (!pool.length) return aviso("Ainda não há questões destas seções.");
+  const n = Math.min(20, pool.length), s = sorteia(pool, n, usos), its = embaralha(s.length).map(i => s[i]).map(x => { const e = D.erros.find(y => ativo(y) && y.quiz === x.qid && y.qn === x.j); return e ? { ...x, erroId: e.id } : x; });
+  abre({ ...sessaoAvulsa("Questões: " + nomeMat(c), "revisao", its, "REV-" + c), rot: "Seções que caem", rv: { id: c, mat: c, reg: [], novos: 0, v: [], rec: true }, volta: view === "cronograma" ? ["#cronograma", "Voltar ao cronograma"] : ["#inicio", "Voltar ao início"] });
+}
 /* ao sair de cada questão: erro do caderno segue as datas dele, e acerto no chute volta amanhã; questão sorteada errada ou chutada entra no caderno */
 function fechaRev(i) {
   const it = play.items[i], a = play.ans[i], rv = play.rv; if (!it || it.flash || a === null || a === undefined || rv.reg[i]) return;
@@ -748,13 +904,14 @@ function fechaRev(i) {
 function salvaRev() {
   if (play.gravado) return; const its = play.items, rv = play.rv, e = D.estudos.find(x => x.id === rv.id), secoes = {};
   its.forEach((it, k) => { fechaRev(k); const s = it.s || it.qid; (secoes[s] = secoes[s] || { a: 0, t: 0 }).t++; if (play.ok[k]) secoes[s].a++; });
+  if (rv.rec && !e) { D.estudos.push({ id: rv.mat, titulo: nomeMat(rv.mat), data: hoje(), r1: false, r2: false, r3: false }); rv.nova = true; }
   rv.v = e ? vencidasDe(e) : []; rv.v.forEach(([k]) => { e[k] = true; });
-  D.tentativas.push({ id: uid(), quiz: play.qid, titulo: play.titulo, modo: "revisao", revisao: true, materia: rv.mat, revs: rv.v.map(x => x[0]), itens: its.map(chaveIt), data: hoje(), quando: new Date().toISOString(), tempo: Math.round(play.elapsed), acertos: play.ok.filter(Boolean).length, total: its.length, chutes: its.filter((_, k) => play.chute[k]).length, acertosNoChute: its.filter((_, k) => play.chute[k] && play.ok[k]).length, secoes });
+  D.tentativas.push({ id: uid(), quiz: play.qid, titulo: play.titulo, modo: "revisao", revisao: true, ...(rv.rec ? { recorte: true } : {}), materia: rv.mat, revs: rv.v.map(x => x[0]), itens: its.map(chaveIt), data: hoje(), quando: new Date().toISOString(), tempo: Math.round(play.elapsed), acertos: play.ok.filter(Boolean).length, total: its.length, chutes: its.filter((_, k) => play.chute[k]).length, acertosNoChute: its.filter((_, k) => play.chute[k] && play.ok[k]).length, secoes });
   play.gravado = true; salva();
 }
 function revFim() {
-  const { v, novos } = play.rv;
-  return (v.length ? `<div class="box good"><strong>${juntaRev(v)} marcada${v.length > 1 ? "s" : ""} como feita${v.length > 1 ? "s" : ""}.</strong></div>` : `<p>Foi um treino extra. Nenhuma revisão desta matéria estava vencida.</p>`) + (novos ? `<p class="muted">${novos === 1 ? "1 questão foi" : novos + " questões foram"} para o caderno de erros.</p>` : "");
+  const { v, novos, nova } = play.rv;
+  return (nova ? `<div class="box good"><strong>A matéria entrou na revisão espaçada.</strong> A primeira revisão é ${br(addD(hoje(), 1)).slice(0, 5)}.</div>` : v.length ? `<div class="box good"><strong>${juntaRev(v)} marcada${v.length > 1 ? "s" : ""} como feita${v.length > 1 ? "s" : ""}.</strong></div>` : `<p>Foi um treino extra. Nenhuma revisão desta matéria estava vencida.</p>`) + (novos ? `<p class="muted">${novos === 1 ? "1 questão foi" : novos + " questões foram"} para o caderno de erros.</p>` : "");
 }
 
 /* ---------- flashcards (flashcards.json; as respostas ficam em D.flash, no aparelho) ----------
@@ -834,18 +991,20 @@ document.addEventListener("pointerdown", e => { if (maisAberto() && !nmais.conta
 document.addEventListener("keydown", e => { if (e.key === "Escape" && maisAberto()) menuMais(false, true); });
 nmais.addEventListener("focusout", e => { if (e.relatedTarget && !nmais.contains(e.relatedTarget)) menuMais(false); });
 function render() {
-  const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("materiais-") ? "materiais" : view;
+  const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
   const aq = nmais.querySelector('[aria-current="page"]'); nmais.classList.toggle("aqui", !!aq); document.getElementById("naqui").textContent = aq ? ", aberta agora: " + aq.textContent : "";
   if (play) return play.fc ? telaFc() : play.fim ? telaResultado() : telaQuestao();
   if (view.startsWith("quiz-")) { const q = quizPorHash(view.slice(5)); if (q) return V.quiz(q); view = "quizzes"; }
   if (view.startsWith("materiais-")) return V.materiais(view.slice(10));
+  if (view.startsWith("montar")) return V.montar(view.slice(7));
   (V[view] || V.inicio)();
 }
 function rota() {
   const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if (play) encerra();
-  const nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") ? h : "inicio";
+  const nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") || h === "montar" || h.startsWith("montar-") ? h : "inicio";
+  if (!nv.startsWith("montar")) G = null;
   if (view === "cronograma" && nv !== "cronograma") editDia = null;
   view = nv;
   menuMais(false); render(); scrollTo({ top: 0 });
@@ -869,6 +1028,8 @@ app.addEventListener("click", e => {
   if (ds.fcmat) { const x = FCS.find(y => y.id === ds.fcmat); if (x) comecaFc([x], x.titulo || nomeMat(x.id)); return; }
   if (ds.fcrev) { const e0 = D.estudos.find(x => x.id === ds.fcrev); if (e0) comecaFc(conjuntosRev(base(e0.id)), e0.titulo, e0.id); return; }
   if (ds.qrev) return comecaRev(ds.qrev);
+  if (ds.qsec) { const [c, x] = ds.qsec.split("|"); return comecaSec(c, x.split(",")); }
+  if (ds.mt) return cliqueMontar(ds.mt);
   if (ds.feitas) { const [id, ks] = ds.feitas.split("|"), e0 = D.estudos.find(x => x.id === id); if (e0) { ks.split(",").forEach(k => { e0[k] = true; }); salva(); render(); } return; }
   if (ds.fz) { const [k, v] = ds.fz.split("|"); fz[k] = k === "n" ? +v : v; const y = scrollY; V.erros(); return scrollTo({ top: y }); }
   if (ds.act === "fazererros") { const its = errosEscolhidos().slice(0, fz.n).map(itemDoErro); if (its.length) abre({ ...sessaoAvulsa("Meus erros", "revisao", its), qid: "ERROS", rot: "Meus erros", volta: ["#erros", "Voltar aos erros"] }); return; }
@@ -925,6 +1086,8 @@ app.addEventListener("input", e => {
 });
 app.addEventListener("change", e => {
   if (e.target.id === "tipo") { filtroTipo = e.target.value; V.erros(); }
+  if (e.target.id === "mt_ini" && G) { G.ini = e.target.value; G.erro = ""; V.montar(); }
+  if (e.target.dataset.mtmat && G) { G.mats[e.target.dataset.mtmat] = e.target.checked; G.erro = ""; V.montar(); }
   if (e.target.id === "fzmat") { fz.m = e.target.value; V.erros(); }
   if (e.target.id === "arq") restaurar(e.target.files[0]);
 });
@@ -954,6 +1117,8 @@ app.addEventListener("submit", e => {
     const d = { ...base_, data, tipo: v("c_tipo"), tema: v("c_tema"), h1: v("c_h1"), h2: v("c_h2"), nota: v("c_nota") };
     if (sem === "") delete d.semana; else d.semana = +sem;
     for (const k of ["tema", "h2", "nota"]) if (!d[k]) delete d[k];
+    for (const n of [1, 2]) if (d["h" + n] !== base_["h" + n]) delete d["i" + n];
+    if (!d.h2) delete d.refs2;
     if (antigo && antigo !== data) { delete C.dias[antigo]; if (C.feitos[antigo]) { C.feitos[data] = C.feitos[antigo]; delete C.feitos[antigo]; } }
     C.dias[data] = d; editDia = null; salva(); render(); aviso(antigo ? "Dia salvo." : "Dia " + br(data) + " adicionado.");
   }

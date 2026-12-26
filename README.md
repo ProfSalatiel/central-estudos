@@ -8,6 +8,9 @@ Site estático de quizzes para concursos. Cada pessoa usa os mesmos quizzes e ma
 index.html            página única do app
 css/app.css           visual (celular primeiro, tema claro e escuro)
 js/app.js             toda a lógica
+js/plano.js           a conta do cronograma automático (não mexe na tela)
+fichas.json           nome curto, seções e tamanho de cada ficha, para o cronograma automático
+ferramentas/secoes.py lê o texto de uma ficha e escreve o bloco dela para o fichas.json
 quizzes/index.json    lista dos quizzes
 quizzes/*.json        um arquivo por quiz
 flashcards.json       cartões de pergunta e resposta por matéria
@@ -73,6 +76,25 @@ Em `materiais.json`, cada item aceita os campos `ficha`, `mapa`, `mapa2`..., `le
 ## Cronograma
 
 Cada pessoa monta o próprio cronograma na aba **Cronograma** (fica salvo só no aparelho dela) e marca **Feito** em cada parte do dia na tela Início. Para começar mais rápido, ela pode carregar um modelo de `cronogramas/` e editar.
+
+### Cronograma automático
+
+O botão **Montar meu cronograma** (endereço direto: `.../#montar`, ou `.../#montar-receita` com um grupo já escolhido) faz quatro perguntas e monta os dias. As opções saem de `grupos.json`: um grupo aparece quando tem pelo menos uma ficha ligada e a prova não passou.
+
+- `fichas.json`: um item por ficha, `{"id": "NC03", "n": "Constituição", "secoes": [{"id": "S1", "t": "Direitos individuais e coletivos", "p": 1709}]}`. `p` é o número de palavras da seção, e uma parte do dia leva cerca de 1800. `mapas` (opcional) diz quais seções cada mapa extra cobre: `{"mapa2": ["S7"]}`. Ficha sem item aqui também entra, com as seções que aparecem nos quizzes dela, mas sem os nomes das seções.
+- Para criar o item: baixe a ficha como texto (Arquivo > Fazer download > Texto simples) e rode `python3 ferramentas/secoes.py ficha.txt`. Confira os nomes e cole no `fichas.json`. Refaça quando a ficha ganhar ou perder seção.
+- Em `grupos.json`: `materias[].secoes` e `menos` dizem o que cai; `simulado.blocos` dá o peso de cada ficha; `falta` vira aviso e partes "Por fora" (`vezes`: 2 ou 3 para o item que pesa mais); `cargos` (opcional) faz a pergunta do cargo: `[{"id": "1", "t": "Cargo 1", "fora": ["NC06"], "secoes": {"NC11": ["S2"]}}]`, e um item de `falta` com `"cargo": "1"` só vale para ele; `ordem` (só nas matérias comuns) é a ordem de entrada.
+- `desde` (AAAA-MM-DD) em um quiz, ou `mapa3_desde` em um material, só entra no plano a partir desse dia.
+
+### Concurso novo, a partir do edital
+
+1. `concursos.json`: `id`, `nome`, `banca`, `data` da prova e `status`.
+2. `prazos.json`: inscrição, pagamento e prova.
+3. `grupos.json`: um grupo com `concursos` (o id do passo 1), `materias` (as fichas que servem, com as seções que caem), `falta` (o que o edital cobra e não tem ficha), `simulado` se der para saber a divisão da prova, e `cargos` se mudar por cargo.
+4. Ficha nova: `materiais.json`, `fichas.json` e o quiz em `quizzes/`.
+5. Abra `.../#montar-<id do grupo>` e confira o resumo.
+
+### Modelos prontos
 
 Para oferecer um modelo novo, crie `cronogramas/nome.json`:
 

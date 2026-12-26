@@ -33,11 +33,13 @@
    {
     "obs": "NC03, cai também na Receita. A Lei 15.352/2026 é só da ANPD",
     "onde": "geral",
-    "t": "Cargo 3: organização do Estado"
+    "t": "Cargo 3: organização do Estado",
+    "cargo": "3"
    },
    {
     "onde": "so",
-    "t": "Cargo 3: metodologia de pesquisa e políticas públicas digitais"
+    "t": "Cargo 3: metodologia de pesquisa e políticas públicas digitais",
+    "cargo": "3"
    },
    {
     "obs": "NC08, cai também na Receita. A fundo no cargo 1; no cargo 3, só correlação, regressão e inferência",
@@ -47,11 +49,13 @@
    {
     "obs": "a NC11 já dá a base",
     "onde": "so",
-    "t": "Cargo 1: programação, ciência de dados e aprendizado de máquina a fundo"
+    "t": "Cargo 1: programação, ciência de dados e aprendizado de máquina a fundo",
+    "cargo": "1"
    },
    {
     "onde": "so",
-    "t": "Cargo 1: Economia e Regulação"
+    "t": "Cargo 1: Economia e Regulação",
+    "cargo": "1"
    }
   ],
   "fonte": "Edital nº 1 ANPD, de 18/12/2026, itens 2, 4, 6 a 9 e 17 e Anexo I, lidos em 25/12/2026",
@@ -182,7 +186,33 @@
    "tempo": "5h, com a discursiva",
    "total": 120
   },
-  "status": "em avaliação"
+  "status": "em avaliação",
+  "cargos": [
+   {
+    "id": "1",
+    "t": "Cargo 1: Dados e Regulação",
+    "fora": [
+     "NC06",
+     "NC09"
+    ]
+   },
+   {
+    "id": "3",
+    "t": "Cargo 3: Qualquer Formação",
+    "fora": [
+     "NC08"
+    ],
+    "secoes": {
+     "NC11": [
+      "S2",
+      "S3",
+      "S4",
+      "S12",
+      "S13"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "comuns",
@@ -191,7 +221,19 @@
   "prefixos": [
    "NC"
   ],
-  "tipo": "comum"
+  "tipo": "comum",
+  "ordem": [
+   "NC01",
+   "NC08",
+   "NC02",
+   "NC03",
+   "NC04",
+   "NC05",
+   "NC06",
+   "NC07",
+   "NC09",
+   "NC11"
+  ]
  },
  {
   "id": "iss-belem",
@@ -423,19 +465,22 @@
     "cod": "FT01",
     "obs": "ficha FT01, pensada também para o ISS. Pode cair na discursiva",
     "onde": "so",
-    "t": "Direito Tributário, parte 1"
+    "t": "Direito Tributário, parte 1",
+    "vezes": 2
    },
    {
     "cod": "FT02",
     "obs": "ficha FT02, pensada também para o ISS. Inclui o Código de Defesa do Contribuinte (LC 225/2026) e o processo fiscal (Decreto 70.235/1972). Pode cair na discursiva",
     "onde": "so",
-    "t": "Direito Tributário, parte 2"
+    "t": "Direito Tributário, parte 2",
+    "vezes": 2
    },
    {
     "cod": "FT03",
     "obs": "ficha FT03, pensada também para o ISS",
     "onde": "so",
-    "t": "Contabilidade Geral"
+    "t": "Contabilidade Geral",
+    "vezes": 2
    },
    {
     "obs": "divide as 20 questões com o Tributário e pode cair na discursiva (item 9.7.2)",
@@ -444,7 +489,8 @@
    },
    {
     "obs": "44 das 80 específicas. O edital pede 40 acertos nas específicas e nenhum zero (item 9.6.12), e as outras matérias somam só 36. Revisão leve não basta para passar",
-    "t": "Legislação Tributária e Legislação Aduaneira"
+    "t": "Legislação Tributária e Legislação Aduaneira",
+    "vezes": 3
    },
    {
     "obs": "interpretação de textos",
