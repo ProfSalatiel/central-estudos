@@ -249,3 +249,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .monta summary{list-style-position:inside;min-height:32px}
 .monta .prev{border-top:1px solid var(--line);padding:10px 0;font-size:15px;overflow-wrap:break-word}.monta .prev b{display:block}
 .monta .prev p{margin:4px 0 0}
+/* destaque do Início: montar cronograma */
+.montop{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:14px;border-radius:16px;background:var(--yel);color:#1F3A5F;text-decoration:none}
+.montop svg{flex:none}.montop span{flex:1}.montop b{display:block;font-size:19px;line-height:1.2}
+.montop small{display:block;margin-top:4px;font-size:14px;line-height:1.35}.montop i{flex:none;font-style:normal;font-size:28px;line-height:1}

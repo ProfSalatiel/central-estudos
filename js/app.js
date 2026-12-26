@@ -326,7 +326,7 @@ V.inicio = () => {
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `<img class="capa" src="img/capa.jpg" width="1200" height="630" alt="Central de Estudos: quizzes, revisões e caderno de erros para concursos">${comecarHTML()}${contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `<img class="capa" src="img/capa.jpg" width="1200" height="630" alt="Central de Estudos: quizzes, revisões e caderno de erros para concursos">${montarTopo()}${comecarHTML()}${contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
@@ -588,7 +588,7 @@ function grupoView(g, todos) {
   const faltaH = [["", falta.filter(f => !onde[f.onde])], ...Object.entries(onde).map(([k, t]) => [t, falta.filter(f => f.onde === k)])].filter(x => x[1].length).map(([t, l]) => (t ? `<h3 class="fh">${t}</h3>` : "") + liF(l)).join("");
   const sim = souC ? "" : simCard(g), salto = (a, t) => `<button class="btn sm" data-salto="${a}">${t}</button>`;
   const saltos = fs.length ? [sim ? salto("simulado", "Simulado") : "", ex ? salto("prova", "Prova e cronograma") : "", falta.length && !souC ? salto("falta", "O que falta (" + falta.length + ")") : ""].filter(Boolean).join("") : "";
-  return `<div class="card"><a class="btn sm" href="#materiais">‹ Todos os concursos</a><h2 style="font-size:22px;margin:14px 0 4px">${esc(g.nome)}</h2><div class="muted">${souC ? "Uma ficha por matéria. O progresso e os erros são os mesmos quando você entra por um concurso." : esc(linhaProva(g))}</div>${g.nota ? fs.length ? `<details class="dob" ${aberto("nota-" + g.id)}><summary><strong>Regras e prazos desta prova</strong></summary><p style="margin:6px 0 0">${rico(g.nota)}</p></details>` : `<p style="margin:10px 0 0">${rico(g.nota)}</p>` : ""}${progressoHTML(g)}${saltos ? `<div class="row saltos">${saltos}</div>` : ""}</div>
+  return `<div class="card"><a class="btn sm" href="#materiais">‹ Todos os concursos</a><h2 style="font-size:22px;margin:14px 0 4px">${esc(g.nome)}</h2><div class="muted">${souC ? "Uma ficha por matéria. O progresso e os erros são os mesmos quando você entra por um concurso." : esc(linhaProva(g))}</div>${g.nota ? fs.length ? `<details class="dob" ${aberto("nota-" + g.id)}><summary><strong>Regras e prazos desta prova</strong></summary><p style="margin:6px 0 0">${rico(g.nota)}</p></details>` : `<p style="margin:10px 0 0">${rico(g.nota)}</p>` : ""}${temGerador() && podeG(g) ? `<div class="row"><a class="btn main" href="#montar-${esc(g.id)}" style="width:100%">Montar cronograma ${souC ? "com estas matérias" : "para esta prova"}</a></div>` : ""}${progressoHTML(g)}${saltos ? `<div class="row saltos">${saltos}</div>` : ""}</div>
   ${souC ? bloco("Todas as matérias", fs) : bloco("Matérias comuns", fs.filter(f => ehC(f.m))) + bloco("Só deste concurso", fs.filter(f => !ehC(f.m)))}
   ${sim}
   ${ex ? `<div class="card" data-alvo="prova"><h2 tabindex="-1">Prova anterior e cronograma</h2>${ex}</div>` : ""}
@@ -657,12 +657,12 @@ async function aplicaModelo(id) {
   try {
     const m = await jget(/\//.test(c.arquivo) ? c.arquivo : "cronogramas/" + c.arquivo), dias = {};
     for (const d of m.dias || []) if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.data)) dias[d.data] = { ...d };
-    D.crono = { modelo: id, dias, feitos: {} }; diaSel = null; salva(); render(); aviso("Cronograma carregado. Edite o que quiser na aba Cronograma.");
+    D.crono = { modelo: id, dias, feitos: {} }; diaSel = null; salva(); if (view.startsWith("montar")) location.hash = "#inicio"; else render(); aviso("Cronograma carregado. Edite o que quiser na aba Cronograma.");
   } catch (e) { aviso("Não consegui carregar o modelo. Tente de novo."); }
 }
 function vizinhos(dias, id) { let a = "", b = ""; for (const x of dias) { if (x < id) a = x; else if (x > id && !b) b = x; } return [a, b]; }
 function estudoCard() {
-  const C = D.crono; if (!C) return escolhaCrono("Cronograma de estudos");
+  const C = D.crono; if (!C) return temGerador() ? "" : escolhaCrono("Cronograma de estudos"); // no Início, o destaque do topo já convida
   const dias = Object.keys(C.dias).sort(), h = hoje();
   if (!dias.length) return `<div class="card dia"><div class="dtop"><h2>Estudo de hoje</h2></div><p class="muted">Seu cronograma está vazio.</p><div class="row"><a class="btn main sm" href="#cronograma">Montar cronograma</a></div></div>`;
   if (!diaSel && h > dias[dias.length - 1]) return `<div class="card"><h2>Cronograma</h2><p class="muted">Seu cronograma terminou em ${br(dias[dias.length - 1])}.</p><div class="row">${temGerador() ? `<a class="btn main sm" href="#montar">Montar outro</a>` : ""}<a class="btn sm" href="#cronograma">Editar cronograma</a></div></div>`;
@@ -690,7 +690,7 @@ V.cronograma = () => {
   const ed = editDia && editDia !== "novo" && !editDia.startsWith("novo|") ? C.dias[editDia] : null;
   const ult = dias.length ? C.dias[dias[dias.length - 1]] : null;
   const v = ed || { data: editDia && editDia.startsWith("novo|") ? editDia.slice(5) : ult ? addD(ult.data, 1) : h, tipo: "estudo", tema: ult?.tema || "", semana: ult?.semana ?? "" };
-  app.innerHTML = `<div class="card"><h2>Meu cronograma</h2><p class="muted">${dias.length} dia(s) · ${feitas} de ${partes} parte(s) feitas${dias.length ? " · de " + br(dias[0]) + " a " + br(dias[dias.length - 1]) : ""}</p>
+  app.innerHTML = `<div class="card"><h2>Meu cronograma</h2><p class="muted">${dias.length} dia(s) · ${feitas} de ${partes} parte(s) feitas${dias.length ? " · de " + br(dias[0]) + " a " + br(dias[dias.length - 1]) : ""}</p>${temGerador() ? `<div class="row" style="margin:0 0 14px"><a class="btn main" href="#montar" style="width:100%">Montar outro cronograma</a></div>` : ""}
   ${grupos.map(g => { const p0 = g.dias[0], np = g.dias.reduce((a, d) => a + partesDe(d).length, 0), nf = g.dias.reduce((a, d) => a + partesDe(d).filter(k => (C.feitos[d.data] || {})[k]).length, 0);
     return `<details class="item" ${g.k === aberta ? "open" : ""}><summary><strong>${semNome(p0)}</strong>${p0.tema ? ": " + esc(p0.tema) : ""} <span class="pill ${np && nf === np ? "ok" : "n"}">${nf}/${np}</span></summary>
     ${g.dias.map(d => { const p = partesDe(d), fe = C.feitos[d.data] || {}; return `<div class="cdia ${d.data === h ? "hj" : ""}"><div class="grow"><b>${DIAS3[parseD(d.data).getDay()]} ${br(d.data).slice(0, 5)}</b> ${d.tipo && d.tipo !== "estudo" ? `<span class="pill ch">${esc(d.tipo)}</span>` : ""} ${p.length ? `<span class="pill ${p.every(k => fe[k]) ? "ok" : "n"}">${p.filter(k => fe[k]).length}/${p.length}</span>` : ""}
@@ -705,7 +705,7 @@ V.cronograma = () => {
   <label for="c_nota">Observação (opcional)</label><input id="c_nota" value="${esc(v.nota || "")}">
   <div class="row"><button class="btn main">${ed ? "Salvar alterações" : "Adicionar dia"}</button>${editDia ? `<button type="button" class="btn" data-act="crono-cancela">Cancelar</button>` : ""}</div></form>
   <p class="muted">Escreva códigos como <b>MG01</b>, <b>NC02-M</b> ou <b>MG01-Q</b> e o app cria os botões da ficha, do mapa e do quiz. Dia sem Parte 2 tem um botão Feito só. Folga e prova não têm o que marcar.</p></div>
-  <div class="card"><h2>Recomeçar</h2>${temGerador() ? `<p class="muted">Atrasou ou mudou de plano? Monte outro a partir de hoje. O que você marcou como feito e os quizzes que terminou ficam de fora.</p><div class="row"><a class="btn main sm" href="#montar">Montar outro cronograma</a></div>` : ""}${CRONOS.length ? `<p class="muted" style="margin-top:14px">Trocar pelo modelo (apaga o seu cronograma atual):</p><div class="row">${CRONOS.map(c => `<button class="btn sm" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}</div>` : ""}
+  <div class="card"><h2>Recomeçar</h2>${temGerador() ? `<p class="muted">Atrasou ou mudou de plano? Toque em Montar outro cronograma, no topo desta página. O que você marcou como feito e os quizzes que terminou ficam de fora.</p>` : ""}${CRONOS.length ? `<p class="muted" style="margin-top:14px">Trocar pelo modelo (apaga o seu cronograma atual):</p><div class="row">${CRONOS.map(c => `<button class="btn sm" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}</div>` : ""}
   <div class="row"><button class="btn sm perigo" data-act="crono-apaga">Apagar meu cronograma</button></div></div>`;
 };
 
@@ -714,6 +714,11 @@ V.cronograma = () => {
    As opções saem de grupos.json: concurso novo com fichas ligadas aparece sozinho. #montar-<id do grupo> já abre com ele escolhido. */
 let G = null;
 const SEM7 = [1, 2, 3, 4, 5, 6, 0];
+/* destaque do Início, logo abaixo da capa, com ou sem cronograma salvo */
+function montarTopo() {
+  if (!temGerador()) return ""; const tem = D.crono && Object.keys(D.crono.dias).length;
+  return `<a class="montop" href="#montar"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8.5 15.5l2.3 2.3 4.7-4.7"/></svg><span><b>${tem ? "Montar outro cronograma" : "Montar meu cronograma"}</b><small>${tem ? "Atrasou ou mudou de prova? Refaça a partir de hoje." : "Responda 4 perguntas e saiba o que estudar em cada dia."}</small></span><i aria-hidden="true">›</i></a>`;
+}
 const temGerador = () => !!(window.PLANO && GRUPOS.length && MAT.length);
 const cargoDe = () => { const g = grupoG(); return g && lista(g.cargos).find(c => c.id === G.cargo); };
 const grupoG = () => GRUPOS.find(g => g.id === G.g);
@@ -822,7 +827,8 @@ V.montar = (gid) => {
   <h3><i>4</i>Quanto tempo por dia?</h3><div class="op" role="group" aria-label="Tempo por dia">${op("p", 1, G.p === 1, "1 parte, cerca de 1 hora")}${op("p", 2, G.p === 2, "2 partes, cerca de 2 horas")}</div>
   ${G.erro ? `<div class="aviso" id="mt_erro" role="alert" style="margin:16px 0 0">${esc(G.erro)}</div>` : ""}
   <div class="row" style="margin-top:20px"><button class="btn main" data-mt="ver" style="width:100%">Ver o resumo</button></div>
-  <p class="muted" style="margin:8px 0 0">Nada é salvo ainda. Primeiro você confere.</p></div>`;
+  <p class="muted" style="margin:8px 0 0">Nada é salvo ainda. Primeiro você confere.</p></div>
+  ${D.crono ? "" : `<div class="card"><h2>Prefere outro jeito?</h2><div class="row">${CRONOS.map(c => `<button class="btn sm" data-modelo="${esc(c.id)}">${esc(c.titulo)}</button>`).join("")}<button class="btn sm" data-act="crono-zero">Montar do zero</button></div></div>`}`;
 };
 const plural = (n, a, b) => n + " " + (n === 1 ? a : b);
 /* o que faria caber tudo: mais uma parte por dia, todos os dias, ou os dois */
