@@ -940,6 +940,22 @@ async function aplicaModelo(id) {
   } catch (e) { aviso("Não consegui carregar o modelo. Tente de novo."); }
 }
 function vizinhos(dias, id) { let a = "", b = ""; for (const x of dias) { if (x < id) a = x; else if (x > id && !b) b = x; } return [a, b]; }
+/* nomes da história (iguais aos da Central, 27/12), só na tela: semana = arco, amanhã = Próximo capítulo, dia da prova = Batalha final. O nome comum vai junto, em letra miúda.
+   O arco sai do campo tema: vale a matéria de ARCOS que aparece primeiro nele; sem nenhuma, "Arco" + número da semana. Nos 7 dias antes de uma prova do cronograma, Arco final. Matéria nova: uma linha aqui. */
+const ARCOS = [[/13\.022/, "da Guarda"], [/\brju\b/, "de Marituba"], [/constitui/, "da Constituição"], [/direito penal/, "Penal"], [/processo penal/, "do Processo Penal"], [/estatutos/, "dos Estatutos"], [/matematica/, "da Matemática"], [/portugues/, "do Português"], [/informatica/, "da Informática"], [/administra/, "da Administração"], [/licita/, "das Licitações"], [/tribut/, "dos Tributos"], [/lgpd|dados/, "dos Dados"], [/revisao/, "da Revisão"]];
+const semAc = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function arcoDe(d) {
+  const pv = D.crono ? Object.values(D.crono.dias).filter(x => x && x.tipo === "prova" && !x.meta && x.data > d.data).map(x => x.data).sort()[0] : null;
+  if (pv && Math.round((parseD(pv) - parseD(d.data)) / 864e5) <= 7) return "Arco final";
+  const t = semAc(d.tema), l = ARCOS.map(([r, n]) => [t.search(r), n]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]);
+  return l[0] ? "Arco " + l[0][1] : d.semana !== undefined && d.semana !== null && d.semana !== "" ? "Arco " + d.semana : "Arco da semana";
+}
+/* o que vem amanhã, em uma linha, embaixo do estudo de hoje */
+function proxCard(h) {
+  const a = addD(h, 1), d = diaDo(a); if (!d) return "";
+  const fim = d.tipo === "prova", t = fim ? "dia da prova" : d.tipo === "folga" ? "folga" : d.tema || "estudo";
+  return `<button type="button" class="prox" data-dia="${esc(a)}" data-sobe="1"><span><b>${fim ? "Batalha final" : "Próximo capítulo"}</b><span class="nc">Amanhã, ${br(a).slice(0, 5)}: ${esc(t)}</span></span><i aria-hidden="true">›</i></button>`;
+}
 function estudoCard() {
   const C = D.crono; if (!C) return temGerador() ? "" : escolhaCrono("Cronograma de estudos"); // no Início, o destaque do topo já convida
   const dias = Object.keys(C.dias).sort(), h = hoje();
@@ -952,12 +968,12 @@ function estudoCard() {
   const ps = partesDe(d);
   const parte = k => { const ok = !!f[k], n = ps.length === 1 ? (d.tipo === "simulado" ? "Simulado" : "Estudo") : nomeHora(d, k);
     return `<div class="parte ${ok ? "feita" : ""}"><h3>${n}${matsNo(d[k]).map(x => icone(x, 1)).join("")}</h3><p>${rico(d[k])}</p><div class="row links">${linksDe(d[k], d["refs" + k.slice(1)])}</div><button class="btn feito ${ok ? "" : "main"}" data-feito="${esc(id)}|${k}" aria-pressed="${ok}">${ok ? "✓ Feito (toque para desfazer)" : "Feito"}</button></div>`; };
-  return `<div class="card dia"><div class="dtop"><h2>${ehHoje ? "Estudo de hoje" : "Estudo de " + nd}</h2><button class="btn seta" data-dia="${esc(ant)}" aria-label="Dia anterior" ${ant ? "" : "disabled"}>‹</button><button class="btn seta" data-dia="${esc(prox)}" aria-label="Próximo dia" ${prox ? "" : "disabled"}>›</button></div>
-  <div class="muted">${nd[0].toUpperCase() + nd.slice(1)}, ${br(id).slice(0, 5)}${d && (d.semana || d.tema) ? " · " + semNome(d) + (d.tema ? ": " + esc(d.tema) : "") : ""}${ehHoje ? "" : ` · <button class="btn sm" data-dia="${h}">Voltar para hoje</button>`}</div>
+  return `<div class="card dia"><div class="dtop"><h2>${d && d.tipo === "prova" ? `Batalha final <span class="nc">${ehHoje ? "é hoje, dia da prova" : "dia da prova"}</span>` : id === addD(h, 1) ? `Próximo capítulo <span class="nc">estudo de amanhã</span>` : ehHoje ? "Estudo de hoje" : "Estudo de " + nd}</h2><button class="btn seta" data-dia="${esc(ant)}" aria-label="Dia anterior" ${ant ? "" : "disabled"}>‹</button><button class="btn seta" data-dia="${esc(prox)}" aria-label="Próximo dia" ${prox ? "" : "disabled"}>›</button></div>
+  <div class="muted">${nd[0].toUpperCase() + nd.slice(1)}, ${br(id).slice(0, 5)}${ehHoje ? "" : ` · <button class="btn sm" data-dia="${h}">Voltar para hoje</button>`}</div>${d && (d.semana || d.tema) ? `<p class="arco"><b>${esc(arcoDe(d))}</b><span class="nc">${semNome(d)}${d.tema ? ": " + esc(d.tema) : ""}</span></p>` : ""}
   <div class="dsem">${sem.map(x => { const p = partesDe(x), g = C.feitos[x.data] || {}; return `<button data-dia="${esc(x.data)}" class="${x.data === h ? "hj" : ""}" aria-pressed="${x.data === id}" aria-label="${DIAS[parseD(x.data).getDay()]}, ${br(x.data).slice(0, 5)}: ${p.length ? p.filter(k => g[k]).length + " de " + p.length + " feito" : x.tipo === "prova" ? "prova" : "folga"}">${DIAS3[parseD(x.data).getDay()]}<b>${br(x.data).slice(0, 2)}</b>${p.length > 3 ? `<span class="dbar"><i style="width:${Math.round(p.filter(k => g[k]).length / p.length * 100)}%"></i></span>` : `<span class="dots">${p.map(k => `<i class="${g[k] ? "on" : ""}"></i>`).join("")}</span>`}</button>`; }).join("")}</div>
   ${!d ? `<p>Nada previsto para este dia.</p>` : ps.length ? `<div class="partes">${ps.map(parte).join("")}</div>${d.nota ? `<p class="muted" style="margin-bottom:0">${rico(d.nota)}</p>` : ""}`
     : `<div class="parte"><p>${rico(d.h1)}</p>${d.nota || d.tipo === "folga" ? `<p class="muted" style="font-size:14px;margin-top:4px">${rico(d.nota || "Nada para marcar neste dia.")}</p>` : ""}</div>`}
-  <div class="row"><button class="btn sm" data-cedit="${d ? esc(id) : "novo|" + esc(id)}">${d ? "Editar este dia" : "Adicionar este dia"}</button><a class="btn sm" href="#cronograma">Ver cronograma</a></div></div>`;
+  <div class="row"><button class="btn sm" data-cedit="${d ? esc(id) : "novo|" + esc(id)}">${d ? "Editar este dia" : "Adicionar este dia"}</button><a class="btn sm" href="#cronograma">Ver cronograma</a></div>${ehHoje ? proxCard(h) : ""}</div>`;
 }
 const campoHora = (n, x) => `<label for="c_h${n}">${n}ª hora${n > 1 ? " (opcional)" : ""}</label><textarea id="c_h${n}" ${n > 1 ? "" : "required "}placeholder="${n % 2 ? "Ex.: Ler a ficha MG04 e o mapa MG04-M" : "Ex.: Fazer o quiz MG04-Q"}">${esc(x || "")}</textarea>`;
 V.cronograma = () => {
