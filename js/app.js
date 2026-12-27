@@ -488,11 +488,11 @@ V.inicio = () => {
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${rio ? "" : contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${animoLinha()}${rio ? "" : contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="card"><h2>Revanche <span class="nc">revisão rápida dos erros</span></h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
   ${pz.length || eu ? `<details class="card rec" data-rec="pz" ${recAberto("pz") ? "open" : ""}><summary><span class="grow"><h2>Prazos e provas</h2><span class="muted">${pz.length ? esc(pz[0].titulo) + ", " + (diasAte(pz[0].data) === 0 ? "hoje" : diasAte(pz[0].data) === 1 ? "amanhã" : "em " + diasAte(pz[0].data) + " dias") : "Nenhum prazo no seu cronograma por enquanto."}</span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</details>` : ""}`;
-  rioAnda(rio);
+  rioAnda(rio); respawnConfere();
 };
 /* ---------- desempenho (igual à Central, 27/12): números, mapa de constância, acerto por matéria e raio-x saíram do Início para esta aba, no Mais ---------- */
 V.desempenho = () => {
@@ -515,6 +515,71 @@ V.desempenho = () => {
 /* setinha de recolher no Início: o aparelho lembra o que ficou aberto (central-estudos:recolhe) */
 const REC = new Set(((() => { try { return localStorage.getItem("central-estudos:recolhe"); } catch (x) { return null; } })() || "").split(",").filter(Boolean)), recAberto = k => REC.has(k);
 document.addEventListener("toggle", e => { const k = e.target.dataset?.rec; if (!k || !e.target.isConnected) return; REC[e.target.open ? "add" : "delete"](k); try { REC.size ? localStorage.setItem("central-estudos:recolhe", [...REC].join(",")) : localStorage.removeItem("central-estudos:recolhe"); } catch (x) {} }, true);
+/* ---------- humor do texugo no Início (igual à Central, 27/12) ----------
+   Desenhos: TXP (partes), TXC (caras), TXS (sinais), texu(). Dia de estudo = qualquer coisa feita neste aparelho: quiz, Feito, revisão, flashcard, erro refeito ou leitura de ficha. Folga do cronograma não conta como parada.
+   Nunca cobra: com 2 ou 3 dias parados ele cochila, com 4 ou mais sente saudade, e na volta comemora (Respawn). Só lê os dados; o Respawn já mostrado fica em central-estudos:respawn. */
+const TXP={
+  olhos:'<circle cx="74" cy="100" r="14.500" fill="#fff"/><circle cx="126" cy="100" r="14.500" fill="#fff"/><circle cx="76" cy="101" r="9.800" fill="#08070A"/><circle cx="124" cy="101" r="9.800" fill="#08070A"/><circle cx="79.500" cy="97" r="3.400" fill="#fff"/><circle cx="127.500" cy="97" r="3.400" fill="#fff"/>',
+  boca:'<path d="M82 125c4 18 32 18 36 0-9 4-27 4-36 0z" fill="#7C2A2A" stroke="#F1E6D2" stroke-width="3" stroke-linejoin="round"/><path d="M91 135c4-5 14-5 18 0-4 4-14 4-18 0z" fill="#F08A7C"/>',
+  riso:'<path d="M84 128c8 8 24 8 32 0" fill="none" stroke="#F1E6D2" stroke-width="4" stroke-linecap="round"/>',
+  nariz:'<path d="M88 110c4-5 20-5 24 0 2 6-6 11-12 11s-14-5-12-11z" fill="#050406"/><path d="M94 110q4-2 8-1" stroke="#9A96A6" stroke-width="2.500" stroke-linecap="round" fill="none"/>',
+  cora:'<ellipse cx="56" cy="119" rx="8" ry="5" fill="#E07A6A" opacity=".55"/><ellipse cx="144" cy="119" rx="8" ry="5" fill="#E07A6A" opacity=".55"/>',
+  chapeu:'<g transform="translate(0 -17)"><path d="M22 72C54 60 84 16 100 4C116 16 146 60 178 72C168 80 158 75 148 80C138 84 128 78 118 82C108 86 96 80 84 83C72 85 62 78 50 81C40 82 30 79 22 72z" fill="#F6BE4B"/><path d="M62 46C84 58 116 58 138 46L150 58C124 72 76 72 50 58z" fill="#D9482B"/><path d="M140 52c12-6 24-2 32 8-12 4-24 2-32-4z" fill="#A8321A"/><path d="M142 55c10 6 14 14 14 26-11-4-17-12-18-22z" fill="#C23C1F"/><circle cx="141" cy="54" r="8" fill="#D9482B"/></g>',
+  faixa:(a,b)=>`<path d="M154 74c14-8 28-4 36 7-13 5-26 4-36-2z" fill="${b}"/><path d="M155 78c11 5 17 15 17 28-13-4-20-13-21-24z" fill="${b}"/><path d="M41 82C58 62 142 62 159 82L157 92C140 74 60 74 43 92z" fill="${a}"/><circle cx="154" cy="78" r="8" fill="${a}"/>`,
+  oculos:'<g fill="none" stroke="#F2F6FB" stroke-width="4.500"><circle cx="74" cy="100" r="20"/><circle cx="126" cy="100" r="20"/><path d="M94 98q6-5 12 0M54 97l-12-4M146 97l12-4" stroke-linecap="round"/></g>',
+  barba:'<path d="M66 128c-2 30 18 54 34 62 16-8 36-32 34-62-10 14-20 6-34 6s-24 8-34-6z" fill="#F2F6FB"/><path d="M84 148c2 12 8 22 16 30M116 148c-2 12-8 22-16 30" fill="none" stroke="#C7D0DB" stroke-width="3" stroke-linecap="round"/>',
+  capa:'<path d="M56 134C28 152 14 204 8 250H192C186 204 172 152 144 134z" fill="#7A3796"/><path d="M56 134C28 152 14 204 8 250M192 250C186 204 172 152 144 134" fill="none" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/>',
+  corpo:'<path d="M74 156C42 172 34 214 44 246h112c10-32 2-74-30-90z" fill="#C7D0DB"/><path d="M76 216v30M124 216v30" stroke="#1B1A20" stroke-width="38" stroke-linecap="round"/><path d="M58 254h32M110 254h32" stroke="#34323B" stroke-width="17" stroke-linecap="round"/><path d="M61 256v5M71 257v5M81 257v5M119 257v5M129 257v5M139 256v5" stroke="#E9DDC4" stroke-width="4.500" stroke-linecap="round"/><path d="M100 138c34 0 48 30 48 62 0 28-18 42-48 42s-48-14-48-42c0-32 14-62 48-62z" fill="#1B1A20"/><path d="M100 166c17 0 25 16 25 34s-9 28-25 28-25-10-25-28 8-34 25-34z" fill="#34323B"/><path d="M60 162c-16 14-22 32-18 50M140 162c16 14 22 32 18 50" fill="none" stroke="#45414F" stroke-width="27" stroke-linecap="round"/><path d="M34 221v7M43 223v7M52 221v7M148 221v7M157 223v7M166 221v7" stroke="#E9DDC4" stroke-width="5" stroke-linecap="round"/>',
+  cabeca:'<circle cx="42" cy="82" r="13" fill="#C7D0DB"/><circle cx="158" cy="82" r="13" fill="#C7D0DB"/><circle cx="43" cy="84" r="7" fill="#1B1A20"/><circle cx="157" cy="84" r="7" fill="#1B1A20"/><path d="M100 46c40 0 60 24 60 52 0 32-26 54-60 54s-60-22-60-54c0-28 20-52 60-52z" fill="#1B1A20"/><path d="M41 90c2-30 26-46 59-46s57 16 59 46c-14-14-34-20-59-20s-45 6-59 20z" fill="#C7D0DB"/><path d="M42 90c14-14 34-20 58-20s44 6 58 20" fill="none" stroke="#F7F9FC" stroke-width="8" stroke-linecap="round"/><ellipse cx="100" cy="124" rx="33" ry="23" fill="#4A4655"/>'
+};
+const TXC={
+  feliz:TXP.olhos+TXP.boca,
+  firme:TXP.olhos+TXP.riso+'<path d="M58 84l30 6M142 84l-30 6" stroke="#1B1A20" stroke-width="8" stroke-linecap="round"/>',
+  sono:'<path d="M61 101c6 8 20 8 26 0M113 101c6 8 20 8 26 0" fill="none" stroke="#E6ECF3" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="131" rx="6" ry="4.500" fill="#7C2A2A"/>',
+  saudade:'<circle cx="74" cy="100" r="15.500" fill="#fff"/><circle cx="126" cy="100" r="15.500" fill="#fff"/><circle cx="75" cy="97" r="11.500" fill="#08070A"/><circle cx="125" cy="97" r="11.500" fill="#08070A"/><circle cx="79" cy="92" r="4.200" fill="#fff"/><circle cx="129" cy="92" r="4.200" fill="#fff"/><circle cx="71" cy="102" r="2.200" fill="#fff"/><circle cx="121" cy="102" r="2.200" fill="#fff"/>'+TXP.riso,
+  festa:'<path d="M60 104c5-12 23-12 28 0M112 104c5-12 23-12 28 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'+TXP.boca
+};
+const TXS={sono:'<g fill="none" stroke="var(--tz,#8E6AA0)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M166 40h15l-15 17h15"/><path d="M184 10h11l-11 13h11"/></g>',saudade:'<path d="M181 40c-6-9-19-3-15 7 2 5 9 9 15 14 6-5 13-9 15-14 4-10-9-16-15-7z" fill="#E4574B"/>'};
+function texu({cara="feliz",usa=["chapeu"],corpo=false,cl=""}={}){
+  const t=k=>usa.includes(k),b=t("barba")?TXP.barba:"";
+  return`<svg class="txg ${cl}" viewBox="${corpo?"-10 -24 220 290":"14 -22 188 188"}" aria-hidden="true">${t("capa")?TXP.capa:""}${TXP.corpo}${TXP.cabeca}${b}${t("barba")?TXC[cara].replace(TXP.boca,TXP.riso):TXC[cara]}${TXP.nariz}${TXP.cora}${t("oculos")?TXP.oculos:""}${t("ouro")?TXP.faixa("#FFC94D","#E79A32"):t("faixa")?TXP.faixa("#D9482B","#A8321A"):""}${t("chapeu")?TXP.chapeu:""}${TXS[cara]||""}</svg>`;
+}
+/* frase embaixo da sequência: vale a do último marco alcançado (texto aprovado por ele) */
+const SEQ = [[1, "Todo protagonista começa do zero."], [2, "O treino começou."], [3, "Seu poder está subindo."], [5, "Modo treino intenso ativado."], [7, "Uma semana inteira. A banca já sentiu."], [15, "Isso já é nível de chefão."], [30, "Um mês sem parar. Lendário."]];
+const VOLTA = 4;
+const diaLoc = x => { const d = new Date(x); return isNaN(d) ? null : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function diasEstudo() {
+  const s = new Set(), i = x => { const d = x && diaLoc(x); if (d) s.add(d); };
+  for (const t of D.tentativas) t.data ? s.add(t.data) : i(t.quando);
+  if (D.crono) for (const [d, f] of Object.entries(D.crono.feitos || {})) if (f && Object.values(f).some(v => v === true)) s.add(d);
+  for (const e of D.estudos) for (const f of Array.isArray(e.feitas) ? e.feitas : []) if (f && f.d) s.add(f.d);
+  for (const m of Object.values(D.flash || {})) for (const r of Object.values(m || {})) i(r && r.em);
+  for (const e of D.erros) i(e.feito_em);
+  for (const l of Object.values(D.leituras || {})) i(l && l.em);
+  return [...s].filter(d => d <= hoje()).sort();
+}
+const diaDo = d => D.crono && Object.values(D.crono.dias).find(x => x && x.data === d);
+function paradoDias(a, b) { let n = Math.round((parseD(b) - parseD(a)) / 864e5); if (D.crono) for (const d of Object.values(D.crono.dias)) if (d && d.tipo === "folga" && d.data > a && d.data < b) n--; return n; }
+function animo() {
+  const h = hoje(), l = diasEstudo(), u = l.at(-1), d = diaDo(h), ps = partesDe(d), f = (D.crono && D.crono.feitos[h]) || {};
+  if (d && d.tipo === "prova") return { c: "firme", t: "Hoje é o dia.", s: "Confie no treino e leia com calma." };
+  if (!u) return { c: "firme", t: "Bora remar?", s: "Comece por uma parte só." };
+  if (u === h) {
+    const ant = l.at(-2); if (ant && paradoDias(ant, h) >= VOLTA) return { c: "festa", t: "Você voltou!", s: "Respawn feito. Bora de novo.", volta: true };
+    let n = 1; for (let i = l.length - 1; i > 0 && paradoDias(l[i - 1], l[i]) <= 1; i--) n++;
+    const seq = n > 1 ? n + " dias seguidos evoluindo" : "1 dia evoluindo", mc = SEQ.filter(x => x[0] <= n).at(-1)[1];
+    return ps.length && ps.every(k => f[k]) ? { c: "festa", t: "Dia fechado!", s: seq + ". " + mc } : { c: "feliz", t: seq + "!", s: mc };
+  }
+  const g = paradoDias(u, h);
+  return g >= VOLTA ? { c: "saudade", t: "Que bom te ver!", s: "Senti saudade. A canoa ficou no mesmo lugar." } : g >= 2 ? { c: "sono", t: "Zzz... opa, oi!", s: "Tirei um cochilo na canoa. É só chamar." } : { c: "firme", t: "Bora remar hoje?", s: d && d.tipo === "folga" ? "Hoje é folga. Se quiser, aproveite para descansar." : d ? "O estudo de hoje está logo abaixo." : "Uma parte já conta." };
+}
+/* só aparece para quem já começou (fez algo ou tem cronograma), para não competir com o Como começar */
+function animoLinha() { if (!D.tentativas.length && !D.crono) return ""; const a = animo(); return `<div class="ani">${texu({ cara: a.c })}<p><b>${a.t}</b><span>${a.s}</span></p></div>`; }
+function respawnConfere() {
+  const h = hoje(); if (play) return; let v = null; try { v = localStorage.getItem("central-estudos:respawn"); } catch (x) { }
+  if (v === h || !animo().volta) return; try { localStorage.setItem("central-estudos:respawn", h); } catch (x) { }
+  setTimeout(() => VISUAL.festa("Respawn!", "Você voltou. Siga de onde parou", 3200), 400);
+}
 function ultimaTent(id) { return D.tentativas.filter(t => t.quiz === id).sort((a, b) => a.quando < b.quando ? 1 : -1)[0]; }
 function botoesQuiz(q) {
   const p = D.progresso[q.id];
