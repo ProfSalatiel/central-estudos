@@ -795,6 +795,34 @@ function simResultado(ok) {
   return `${m.parcial ? `<div class="box av"><strong>Simulado parcial:</strong> ${play.items.length} das ${m.tot} questões da prova. O placar não vale como nota do concurso.</div>` : `<p>Nota pelo edital: <b>${num(x.nota)} de ${num(x.total)}</b>${m.minimo ? ` · mínimo: ${num(m.minimo)}${x.nota >= m.minimo ? "" : ' · <span style="color:var(--badb)">abaixo do mínimo</span>'}` : ""}</p>`}
   <div class="sb">${l.map(b => `<span class="${b.t ? "" : "fora"}">${esc(b.nome)}</span><b class="${b.t ? "" : "fora"}">${b.t ? b.a + " de " + b.t : "ficou de fora"}</b>`).join("")}</div>`;
 }
+/* ---------- quanto eu faria hoje (igual à Central, 27/12; os acertos são os deste aparelho) ----------
+   Estimativa da nota pela divisão da prova (simulado.blocos do grupo) e pelos acertos salvos em tentativas, só nas seções que caem. Só lê dados.
+   Por matéria valem as últimas 40 respostas, puxadas um pouco para o chute quando são poucas (3 respostas de chute somadas). Matéria com menos de 5 respostas conta como chute (1 dividido pelo número de alternativas), e a nota da prova inteira só aparece quando metade dos pontos já foi treinada, para não mostrar um número sem base.
+   O que mais aumenta = a matéria com mais pontos entre o acerto de hoje e a meta de 80% (ou 95%, se todas já passaram da meta). Prova sem número de alternativas (certo ou errado com desconto) fica de fora. */
+const EMIN=5,EULT=40;
+function estima(g,ate){
+  const sim=simDe(g);if(!sim?.alternativas)return null;
+  const ch=1/sim.alternativas,cai=filtroSec(g),mats=new Map(),tent=D.tentativas.filter(t=>!ate||(t.data||"")<ate).sort((a,b)=>(a.quando||a.data||"")<(b.quando||b.data||"")?1:-1);
+  for(const b of lista(sim.blocos)){const de=lista(b.de).filter(p=>lista(p.f).length),l=de.length?de.map(p=>[lista(p.f),p.n??b.n]):[[[null],b.n]];
+    for(const[f,n]of l)for(const c of f){const k=c||"_"+b.nome,m=mats.get(k)||{c,nome:c?nomeMat(c):b.nome,n:0,v:0,a:0,t:0};m.n+=n/f.length;m.v+=n/f.length*(b.pts||0);mats.set(k,m)}}
+  for(const x of tent){const l=x.secoes?Object.entries(x.secoes).filter(([s])=>cai(s)).map(([s,v])=>[base(s),v.a||0,v.t||0]):cai(base(x.quiz))?[[base(x.quiz),x.acertos||0,x.total||0]]:[],soma={};
+    for(const[c,a,t]of l){const y=soma[c]=soma[c]||[0,0];y[0]+=a;y[1]+=t}
+    for(const[c,[a,t]]of Object.entries(soma)){const m=mats.get(c);if(m&&t&&m.t<EULT){const q=Math.min(1,(EULT-m.t)/t);m.a+=a*q;m.t+=t*q}}}
+  const l=[...mats.values()];for(const m of l){m.tem=m.t>=EMIN;m.p=m.tem?(m.a+3*ch)/(m.t+3):ch}
+  const total=l.reduce((s,m)=>s+m.v,0),feito=l.filter(m=>m.tem).reduce((s,m)=>s+m.v,0),nota=l.reduce((s,m)=>s+m.v*m.p,0),alvo=l.some(m=>m.c&&m.p<.8)?.8:.95;
+  const mais=l.filter(m=>m.c&&FICHAS.some(y=>y&&y.id===m.c)).map(m=>({...m,g:Math.max(0,alvo-m.p)*m.v})).filter(m=>m.g>0).sort((a,b)=>b.g-a.g)[0]||null;
+  return{l:l.sort((a,b)=>b.v-a.v),total:sim.total||total,k:(sim.total||total)/(total||1),nota,feito:total?feito/total:0,alvo,mais,min:sim.minimo,ch,n:l.filter(m=>m.tem).length};
+}
+const n1=x=>x.toFixed(1).replace(".",",");
+function estimaCard(g){
+  const x=estima(g),pv=provaDe(g).data;if(!x||pv&&diasAte(pv)<=0)return"";
+  const cheia=x.feito>=.5,nota=x.nota*x.k,m=x.mais,qz=m&&LISTA.filter(q=>base(q.id)===m.c&&(!q.desde||q.desde<=hoje())).map(q=>q.id).sort()[0];
+  return`<div class="card est" id="estima" data-alvo="estima"><h2 tabindex="-1">Quanto eu faria hoje <span class="nc">estimativa</span></h2>
+  ${cheia?`<p class="ent"><b>${n1(nota)}</b> <span>de ${num(x.total)}${x.min?` · mínimo para passar: ${num(x.min)}`:""}</span></p>${barraP(Math.round(nota/x.total*100),"Nota estimada",x.min&&nota>=x.min)}`:`<p style="margin:0">${x.n?`Você já treinou <b>${x.n} de ${x.l.length}</b> matérias desta prova, ${Math.round(x.feito*100)}% dos pontos.`:"Ainda não há questões suficientes desta prova."} A nota aparece quando chegar a 50%.</p>${barraP(Math.round(x.feito*100),"Pontos da prova já treinados")}`}
+  ${m?`<div class="esm"><p><small>O que mais aumenta sua nota agora</small><b>${esc(m.nome)}</b><span>${m.tem?`Você acerta ${Math.round(m.a/m.t*100)}%. Chegando a ${Math.round(x.alvo*100)}%, são`:`Vale ${num(m.v*x.k)} de ${num(x.total)} pontos, e você ainda não treinou. Chegando a ${Math.round(x.alvo*100)}%, são`} cerca de ${n1(m.g*x.k)} ponto${m.g*x.k>=1.95?"s":""} a mais.</span></p><div class="row"><a class="btn main" href="#ficha-${m.c.toLowerCase()}">Ler a ficha</a>${qz?`<a class="btn" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz</a>`:""}</div></div>`:""}
+  <details class="dob" ${aberto("est-"+g.id)}><summary class="muted">Matéria por matéria e como a conta é feita</summary><div class="sb">${x.l.map(m=>`<span class="${m.tem?"":"fora"}">${esc(m.nome)}</span><b class="${m.tem?"":"fora"}">${m.tem?Math.round(m.a/m.t*100)+"% de acerto":m.c?"sem treino":"sem ficha"}</b>`).join("")}</div>
+  <p class="muted">É uma estimativa, não uma previsão. Usa suas últimas ${EULT} respostas de cada matéria e o peso dela na prova. Matéria sem treino conta como chute, ${Math.round(x.ch*100)}% de acerto. No quiz a matéria está fresca, então na prova a nota pode vir menor.</p></details></div>`;
+}
 function simCard(g) {
   if (!simDe(g)) return "";
   const pl = planoSim(g), s = pl.sim, p = D.progresso[simId(g)], fora = pl.blocos.filter(b => b.tem < b.n);
@@ -832,6 +860,7 @@ function grupoView(g, todos) {
   const sim = souC ? "" : simCard(g), salto = (a, t) => `<button class="btn sm" data-salto="${a}">${t}</button>`;
   const saltos = fs.length ? [sim ? salto("simulado", "Simulado") : "", ex ? salto("prova", "Prova anterior") : "", falta.length && !souC ? salto("falta", "O que falta (" + falta.length + ")") : ""].filter(Boolean).join("") : "";
   return `<div class="card"><a class="btn sm" href="#materiais">‹ Todos os concursos</a><h2 style="font-size:22px;margin:14px 0 4px">${esc(g.nome)}</h2><div class="muted">${souC ? "Uma ficha por matéria. O progresso e os erros são os mesmos quando você entra por um concurso." : esc(linhaProva(g))}</div>${g.nota ? fs.length ? `<details class="dob" ${aberto("nota-" + g.id)}><summary><strong>Regras e prazos desta prova</strong></summary><p style="margin:6px 0 0">${rico(g.nota)}</p></details>` : `<p style="margin:10px 0 0">${rico(g.nota)}</p>` : ""}${temGerador() && podeG(g) ? `<div class="row"><a class="btn main" href="#montar-${esc(g.id)}" style="width:100%">Criar cronograma automático</a></div>` : ""}${progressoHTML(g)}${saltos ? `<div class="row saltos">${saltos}</div>` : ""}</div>
+  ${souC ? "" : estimaCard(g)}
   ${souC ? bloco("Todas as matérias", fs) : bloco("Matérias comuns", fs.filter(f => ehC(f.m))) + bloco("Só deste concurso", fs.filter(f => !ehC(f.m)))}
   ${sim}
   ${ex ? `<div class="card" data-alvo="prova"><h2 tabindex="-1">Prova anterior</h2>${ex}</div>` : ""}

@@ -493,3 +493,16 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .arco{margin:4px 0 0;line-height:1.3}
 .arco b{display:block;font:700 16px/1.3 Poppins,sans-serif}
 .prox .nc,.arco .nc{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+/* quanto eu faria hoje, igual à Central */
+.sb{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:8px 0;font-size:15px}
+.sb b{white-space:nowrap;text-align:right}
+.sb .fora{color:var(--muted)}
+.est{scroll-margin-top:12px}
+.ent{margin:0 0 6px;color:var(--muted)}
+.ent b{font:800 38px/1.1 Poppins,sans-serif;color:light-dark(#4C215D,#FFC94D)}
+.esm{margin:14px 0 8px;padding:12px 14px;border-radius:14px;background:light-dark(#FFF6DD,#3A2B14);border:1px solid light-dark(#F0CF7A,#7A5B1E)}
+.esm p{margin:0}
+.esm small,.esm b,.esm span{display:block}
+.esm small{font-size:13px;color:light-dark(#6B4A00,#FFD977);font-weight:700}
+.esm b{font:700 19px/1.3 Poppins,sans-serif;margin:2px 0}
+.esm .row{margin-top:10px}
