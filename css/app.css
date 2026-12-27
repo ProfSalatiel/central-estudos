@@ -57,7 +57,7 @@ nav a[aria-current=page]{color:#fff;border-color:var(--yel)}
 .nmais li a{color:var(--ink);font-size:16px;min-height:48px;padding:0 6px}
 .nmais li a[aria-current=page]{color:var(--ink);box-shadow:inset 4px 0 var(--yel);padding-left:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (min-width:780px){
+@media (min-width:900px){
   nav{justify-content:flex-start;gap:2px}
   .nmais,.nmais ul,.nmais.aberto ul,.nmais li{display:contents}.nmais button{display:none}
   .nmais li a{color:#DFD0E5;font-size:15px;min-height:44px;padding:10px 12px;border-bottom:3px solid transparent}
@@ -473,3 +473,7 @@ background:linear-gradient(light-dark(#FFF0C400,#33153F00) 40%,light-dark(#FFF0C
 .palco .conta b{color:var(--num,var(--yel))}.palco .conta span{color:var(--tinta,#EBE0EF)}.palco .conta strong{color:var(--forte,#fff)}.palco .conta .cd i{background:var(--pt,#B79CC2)}.palco .conta .cd [aria-pressed=true] i{background:var(--acento,var(--yel))}
 .palco .alvo h2,.palco .conv b,.palco .objf label{color:var(--forte,#fff)}.palco .conv span{color:var(--acento,#FFC94D)}.palco .oe button{border-color:var(--pt,#B79CC2);color:var(--forte,#fff)}.palco .rtx{color:var(--rtx,#E7DBEB)}.palco .rtx b{color:#fff}
 .palco :is(a,button):focus-visible{outline-color:var(--foco,#FFC94D)}
+/* setinha de recolher (Prazos e provas no Início), igual à Central */
+.rec>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0;cursor:pointer}.rec>summary::-webkit-details-marker{display:none}.rec>summary h2{margin:0}.rec>summary .grow{flex:1;min-width:0}.rec>summary .muted{display:block;line-height:1.35}.rec>summary svg{flex:none;width:14px;height:10px;transition:transform .2s}.rec[open]>summary svg{transform:rotate(180deg)}.rec[open]>summary{margin-bottom:8px}
+/* nome comum em letra miúda embaixo do nome do jogo (Revanche, Treino), igual à Central */
+h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-serif;color:var(--muted)}

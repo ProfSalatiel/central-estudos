@@ -7,7 +7,7 @@ const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "cronograma", "prazos", "taf", "backup"];
+const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "desempenho", "cronograma", "prazos", "taf", "backup"];
 
 const app = document.getElementById("app");
 /* desenhos (js/visual.js). Se o navegador guardou um index.html antigo, sem esse arquivo, o app funciona sem os desenhos até a próxima visita */
@@ -488,20 +488,33 @@ V.inicio = () => {
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${rio ? "" : contaHTML()}${estudoCard()}${mapaCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${rio ? "" : contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
+  <div class="card"><h2>Revanche <span class="nc">revisão rápida dos erros</span></h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
+  ${pz.length || eu ? `<details class="card rec" data-rec="pz" ${recAberto("pz") ? "open" : ""}><summary><span class="grow"><h2>Prazos e provas</h2><span class="muted">${pz.length ? esc(pz[0].titulo) + ", " + (diasAte(pz[0].data) === 0 ? "hoje" : diasAte(pz[0].data) === 1 ? "amanhã" : "em " + diasAte(pz[0].data) + " dias") : "Nenhum prazo no seu cronograma por enquanto."}</span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</details>` : ""}`;
+  rioAnda(rio);
+};
+/* ---------- desempenho (igual à Central, 27/12): números, mapa de constância, acerto por matéria e raio-x saíram do Início para esta aba, no Mais ---------- */
+V.desempenho = () => {
+  const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
+  const venc = D.erros.filter(vencido), rx = raioX(), eu = meus(), pz = eu ? eu.prazos : prazosFuturos();
+  const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
+  for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
+  const mats = Object.entries(porMat).filter(([, v]) => v.t);
+  app.innerHTML = `${mapaCard()}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
    <div class="stat"><b>${new Set(D.tentativas.map(t => t.lote || t.id)).size}</b><span>quizzes feitos</span></div>
    <div class="stat"><b>${venc.length}</b><span>erros para revisar hoje</span></div>
    <div class="stat"><b>${D.tentativas.reduce((a, t) => a + (t.acertosNoChute || 0), 0)}</b><span>acertos no chute</span></div></div>
-  <div class="card"><h2>Revanche <span class="nc">revisão rápida dos erros</span></h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
-  ${pz.length || eu ? `<div class="card"><h2>${eu ? "Seus próximos prazos" : "Próximos prazos"}</h2>${pz.length ? "" : `<p class="muted">Nenhum prazo no seu cronograma por enquanto.</p>`}${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</div>` : ""}
   ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { cod: k, nome: nomeMat(k) === k ? k : nomeMat(k) + " · " + k, p, val: p + "%" }; }))}</div>` : ""}
   <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. O número fica vermelho abaixo de 60%. As que têm só 1 ou 2 respostas ficam no fim.</p>${barras(rx.slice(0, 12).map(x => ({ cod: x.s, sec: secNome(x.s), p: x.p, val: x.p + "%" })))}
    ${rx.length > 12 ? `<details><summary class="muted">Ver todas as ${rx.length} seções</summary>${barras(rx.slice(12).map(x => ({ cod: x.s, sec: secNome(x.s), p: x.p, val: x.p + "%" })))}</details>` : ""}` : `<p class="muted">Faça um quiz para ver o acerto por seção.</p>`}</div>`;
-  rioAnda(rio);
+
 };
+/* setinha de recolher no Início: o aparelho lembra o que ficou aberto (central-estudos:recolhe) */
+const REC = new Set(((() => { try { return localStorage.getItem("central-estudos:recolhe"); } catch (x) { return null; } })() || "").split(",").filter(Boolean)), recAberto = k => REC.has(k);
+document.addEventListener("toggle", e => { const k = e.target.dataset?.rec; if (!k || !e.target.isConnected) return; REC[e.target.open ? "add" : "delete"](k); try { REC.size ? localStorage.setItem("central-estudos:recolhe", [...REC].join(",")) : localStorage.removeItem("central-estudos:recolhe"); } catch (x) {} }, true);
 function ultimaTent(id) { return D.tentativas.filter(t => t.quiz === id).sort((a, b) => a.quando < b.quando ? 1 : -1)[0]; }
 function botoesQuiz(q) {
   const p = D.progresso[q.id];
@@ -1834,7 +1847,7 @@ app.addEventListener("click", e => {
   if (ds.deltaf) { D.taf.registros = D.taf.registros.filter(x => x.id !== ds.deltaf); salva(); render(); return; }
   if (ds.act === "baixar") return baixar();
   if (ds.mapa && !play) { mapaPg = +ds.mapa; const f = ds.mapa; render(); (app.querySelector(`[data-mapa="${+f + (b.nextElementSibling ? -1 : 1)}"]:not(:disabled)`) || app.querySelector("[data-mapa]:not(:disabled)"))?.focus({ preventScroll: true }); return; }
-  if (ds.dia !== undefined && !play) { if (!ds.dia) return; if (ds.dia === hoje()) mapaPg = null; diaSel = ds.dia === hoje() ? null : ds.dia; const sobe = ds.sobe; render(); const c = sobe && app.querySelector(".dia"); if (c) scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) }); return; }
+  if (ds.dia !== undefined && !play) { if (!ds.dia) return; if (ds.dia === hoje()) mapaPg = null; diaSel = ds.dia === hoje() ? null : ds.dia; const sobe = ds.sobe; if (view === "desempenho") { view = hashAqui = "inicio"; history.replaceState(null, "", "#inicio"); } render(); const c = sobe && app.querySelector(".dia"); if (c) scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) }); return; }
   if (ds.obj) return cliqueObj(ds.obj);
   if (ds.feito) return marcaFeito(...ds.feito.split("|"));
   if (ds.modelo) return aplicaModelo(ds.modelo);
