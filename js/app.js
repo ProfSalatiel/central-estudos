@@ -488,7 +488,7 @@ V.inicio = () => {
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${animoLinha()}${rio ? "" : contaHTML()}${estudoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${animoLinha()}${rio ? "" : contaHTML()}${estudoCard()}${finalCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="card"><h2>Revanche <span class="nc">revisão rápida dos erros</span></h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
   ${pz.length || eu ? `<details class="card rec" data-rec="pz" ${recAberto("pz") ? "open" : ""}><summary><span class="grow"><h2>Prazos e provas</h2><span class="muted">${pz.length ? esc(pz[0].titulo) + ", " + (diasAte(pz[0].data) === 0 ? "hoje" : diasAte(pz[0].data) === 1 ? "amanhã" : "em " + diasAte(pz[0].data) + " dias") : "Nenhum prazo no seu cronograma por enquanto."}</span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</details>` : ""}`;
@@ -579,6 +579,29 @@ function respawnConfere() {
   const h = hoje(); if (play) return; let v = null; try { v = localStorage.getItem("central-estudos:respawn"); } catch (x) { }
   if (v === h || !animo().volta) return; try { localStorage.setItem("central-estudos:respawn", h); } catch (x) { }
   setTimeout(() => VISUAL.festa("Respawn!", "Você voltou. Siga de onde parou", 3200), 400);
+}
+/* ---------- arco final (igual à Central, 27/12) ----------
+   Nos 7 dias antes de cada prova do cronograma da pessoa (grupo com fichas), o Início sugere só mapas, erros e simulado, sem assunto novo. É sugestão: nada fica travado, o cronograma continua mandando e nada é gravado.
+   Mapas: os da prova divididos pelos dias até a antevéspera, da matéria mais fraca (estimativa com o que havia antes da reta final) para a mais firme. Revanche: os erros desta prova que vencem hoje (contam como revisão); sem nenhum, leva ao caderno de erros. Véspera: dia leve, sem simulado. */
+const FDIAS = 7;
+function finalDe(dia) {
+  const C = D.crono; if (!C) return null; const a = C.auto || {}, ids = new Set([...lista(a.grupos), a.grupo]), pd = Object.values(C.dias).filter(d => d && d.tipo === "prova" && !d.meta).map(d => d.data);
+  return GRUPOS.map(g => ({ g, p: provaG(g) })).filter(({ g, p }) => p && !/desist/i.test(provaDe(g).status || "") && (ids.has(g.id) || C.modelo && lista(g.concursos).includes(C.modelo) || pd.includes(p.data)) && dia <= p.data && dia >= addD(p.data, -FDIAS) && fichasDe(g).length).map(({ g, p }) => ({ g, d: p.data })).sort((x, y) => x.d < y.d ? -1 : 1)[0] || null;
+}
+function finalMapas(g, falta) {
+  const x = estima(g, addD(provaDe(g).data, -FDIAS)), pp = c => x?.l.find(m => m.c === c)?.p ?? .25, v = c => x?.l.find(m => m.c === c)?.v || 0;
+  const l = fichasDe(g).map(f => f.m).filter(m => url(m.mapa)).sort((a, b) => pp(mid(a)) - pp(mid(b)) || v(mid(b)) - v(mid(a)) || (mid(a) < mid(b) ? -1 : 1)), ord = new Map(l.map((m, i) => [mid(m), i]));
+  const n = FDIAS - 1, k = FDIAS - falta, q = l.length / n; return k >= n ? [] : l.filter(m => Math.floor(ord.get(mid(m)) / q) === k);
+}
+const finalVenc = g => { const cai = filtroSec(g); return D.erros.filter(e => vencido(e) && cai(String(e.codigo || "").trim().toUpperCase())); };
+function finalCard() {
+  const h = hoje(), x = finalDe(h); if (!x) return ""; const falta = diasAte(x.d); if (falta < 1) return "";
+  const g = x.g, ms = finalMapas(g, falta), ne = finalVenc(g).length, ves = falta === 1, sim = simDe(g) && !ves && planoSim(g).n, pr = sim && D.progresso[simId(g)];
+  return `<div class="card final"><h2>Arco final <span class="nc">reta final: ${ves ? "a prova é amanhã" : "faltam " + falta + " dias para " + esc(g.curto || g.nome)}</span></h2>
+  <p>${ves ? "Dia leve: uma olhada nos erros, separar documento e dormir cedo." : "Agora rende mais firmar o que você já viu: mapas, erros e simulado."}</p>
+  ${ms.length ? `<h3>Mapas de hoje</h3><div class="row">${ms.map(m => `<a class="btn" href="${esc(m.mapa)}" target="_blank" rel="noopener">${esc((FICHAS.find(y => y && y.id === mid(m)) || {}).de ? "Mapa " + FICHAS.find(y => y && y.id === mid(m)).de : nomeMat(mid(m)))}</a>`).join("")}</div>` : ""}
+  <div class="row fdu">${ne ? `<button class="btn ${sim ? "" : "main"}" data-final="${esc(g.id)}">Revanche <small>${ne} erro${ne === 1 ? "" : "s"} para rever</small></button>` : `<a class="btn ${sim ? "" : "main"}" href="#erros">Revanche <small>caderno de erros</small></a>`}${sim ? `<button class="btn main" data-sim="${esc(g.id)}|${pr ? "cont" : "novo"}">Treino <small>${pr ? "continuar o simulado" : "simulado sorteado"}</small></button>` : ""}</div>
+  <p class="muted" style="margin:10px 0 0">É só uma sugestão. Se quiser abrir um assunto novo, as fichas continuam em <a href="#materiais">Materiais</a>.</p></div>`;
 }
 function ultimaTent(id) { return D.tentativas.filter(t => t.quiz === id).sort((a, b) => a.quando < b.quando ? 1 : -1)[0]; }
 function botoesQuiz(q) {
@@ -1952,6 +1975,7 @@ app.addEventListener("click", e => {
   if (ds.play) { const [id, modo] = ds.play.split("|"); const q = QUIZ[id]; if (!q) return; if (D.progresso[id] && !confirm("Você tem este quiz em andamento. Começar de novo e descartar o andamento?")) return; delete D.progresso[id]; abre(novaSessao(q, modo)); salvaProgresso(); return; }
   if (ds.sim) { const [gid, m] = ds.sim.split("|"); return abrirSim(gid, m === "novo"); }
   if (ds.cont) { const q = QUIZ[ds.cont]; if (q) abre(novaSessao(q, "estudo", D.progresso[ds.cont])); return; }
+  if (ds.final) { const g = GRUPOS.find(x => x.id === ds.final), its = g ? finalVenc(g).sort((a, b) => proxRev(a) < proxRev(b) ? -1 : 1).slice(0, 40).map(itemDoErro) : []; if (its.length) abre(sessaoAvulsa("Revanche", "revisao", its)); return; }
   if (ds.act === "revisar") { const its = D.erros.filter(vencido).sort((a, b) => proxRev(a) < proxRev(b) ? -1 : 1).slice(0, 40).map(itemDoErro); if (its.length) abre(sessaoAvulsa("Revisão rápida", "revisao", its)); return; }
   if (ds.apaga) { if (confirm("Apagar este registro do caderno?")) { D.erros = D.erros.filter(x => x.id !== ds.apaga); salva(); render(); } return; }
   if (ds.deltaf) { D.taf.registros = D.taf.registros.filter(x => x.id !== ds.deltaf); salva(); render(); return; }
