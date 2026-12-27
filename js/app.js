@@ -187,7 +187,7 @@ function telaQuestao() {
   if (it.flash) return telaFlash(it, i);
   const a = play.ans[i], corrigida = corrigeNaHora() && a !== null, risc = play.risc[i] || [];
   const alvo = its.length * play.minq * 60;
-  const rot = play.sim ? "Simulado" : play.modo === "revisao" ? play.rot || "Revisão rápida" : play.modo === "refazer" ? "Refazendo" : play.modo === "prova" ? "Modo prova" : "Modo estudo";
+  const rot = play.sim ? "Treino" : play.modo === "revisao" ? play.rot || "Revisão rápida" : play.modo === "refazer" ? "Revanche" : play.modo === "prova" ? "Modo prova" : "Modo estudo";
   const respondidas = play.ans.filter(x => x !== null).length;
   let h = `<div class="card"><div class="qhead"><span>${play.sim ? `<b>${esc(play.sim.blocos[it.b]?.nome || "")}</b>` : `${cod(it.s || it.qid)}${esc(it.t || "")}`}</span>
     <span>${rot} · ${i + 1} de ${its.length}${prova() ? ` · <span class="timer ${tempo() > alvo ? "over" : ""}" id="timer">${mm(tempo())} de ${mm(alvo)}</span>` : ""}</span></div>
@@ -495,7 +495,7 @@ V.inicio = () => {
    <div class="stat"><b>${new Set(D.tentativas.map(t => t.lote || t.id)).size}</b><span>quizzes feitos</span></div>
    <div class="stat"><b>${venc.length}</b><span>erros para revisar hoje</span></div>
    <div class="stat"><b>${D.tentativas.reduce((a, t) => a + (t.acertosNoChute || 0), 0)}</b><span>acertos no chute</span></div></div>
-  <div class="card"><h2>Revisão rápida dos erros</h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
+  <div class="card"><h2>Revanche <span class="nc">revisão rápida dos erros</span></h2>${venc.length ? `<p>${venc.length} erro(s) para revisar hoje.</p><div class="row"><button class="btn main" data-act="revisar">Começar revisão${venc.length > 40 ? " (40 primeiros)" : ""}</button></div>` : `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>`}</div>
   ${pz.length || eu ? `<div class="card"><h2>${eu ? "Seus próximos prazos" : "Próximos prazos"}</h2>${pz.length ? "" : `<p class="muted">Nenhum prazo no seu cronograma por enquanto.</p>`}${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</div>` : ""}
   ${mats.length ? `<div class="card"><h2>Acerto por matéria</h2>${barras(mats.map(([k, v]) => { const p = Math.round(v.a / v.t * 100); return { cod: k, nome: nomeMat(k) === k ? k : nomeMat(k) + " · " + k, p, val: p + "%" }; }))}</div>` : ""}
   <div class="card"><h2>Raio-x por seção</h2>${rx.length ? `<p class="muted">Da seção mais fraca para a mais forte. O número fica vermelho abaixo de 60%. As que têm só 1 ou 2 respostas ficam no fim.</p>${barras(rx.slice(0, 12).map(x => ({ cod: x.s, sec: secNome(x.s), p: x.p, val: x.p + "%" })))}
@@ -723,7 +723,7 @@ function simCard(g) {
   const ult = D.tentativas.filter(t => t.quiz === simId(g)).sort((a, b) => (a.quando || "") < (b.quando || "") ? 1 : -1);
   if (!pl.n) return "";
   const av = [pl.parcial ? `<strong>Simulado parcial.</strong> Ficam de fora, por falta de questões: ${esc(juntaE(fora.map(b => b.nome + " (" + (b.n - b.tem) + ")")))}.` : "", ...lista(s.avisos).map(rico), pl.curtas.length ? `<strong>Formato diferente.</strong> A prova tem ${s.alternativas} alternativas, e as questões da ${esc(juntaE(pl.curtas))} têm uma a menos.` : ""].filter(Boolean);
-  return `<div class="card" id="simulado" data-alvo="simulado"><h2 tabindex="-1">Simulado deste concurso</h2><p style="margin:0">${pl.parcial ? `<strong>${pl.n} questões</strong>, das ${pl.tot} da prova, em ${horas(pl.n * pl.minq)}.` : `<strong>${pl.n} questões em ${horas(pl.n * pl.minq)}</strong>, como na prova.`} Sorteio novo a cada vez, sem correção até o fim.</p>
+  return `<div class="card" id="simulado" data-alvo="simulado"><h2 tabindex="-1">Treino <span class="nc">simulado deste concurso</span></h2><p style="margin:0">${pl.parcial ? `<strong>${pl.n} questões</strong>, das ${pl.tot} da prova, em ${horas(pl.n * pl.minq)}.` : `<strong>${pl.n} questões em ${horas(pl.n * pl.minq)}</strong>, como na prova.`} Sorteio novo a cada vez, sem correção até o fim.</p>
   ${av.map(x => `<div class="box av">${x}</div>`).join("")}
   <div class="row">${p ? `<button class="btn main" data-sim="${esc(g.id)}|cont">Continuar (${respondidas(p)}/${lista(p.itens).length})</button><button class="btn" data-sim="${esc(g.id)}|novo">Sortear outro</button>` : `<button class="btn main" data-sim="${esc(g.id)}|novo">${ult.length ? "Sortear outro simulado" : "Sortear simulado"}</button>`}</div>
   <p class="muted" id="simMsg" role="status" style="margin:4px 0 0"></p>

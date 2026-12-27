@@ -1135,5 +1135,173 @@
   "criado": "2026-12-25",
   "depois": "NC02-Q2",
   "titulo": "Informática: versões antigas"
+ },
+ {
+  "id": "NC03",
+  "cartoes": [
+   {
+    "e": "Art. 5º, XI. A banca troca por ordem judicial \"a qualquer hora\".",
+    "id": "NC03-01",
+    "q": "Em que casos se entra na casa sem o morador deixar?",
+    "r": "A qualquer hora: flagrante, desastre ou socorro\nSó durante o dia: ordem judicial",
+    "s": "NC03-S1",
+    "t": "Casa"
+   },
+   {
+    "e": "Art. 5º, XLII e XLIV. Macete: RAÇÃO. Tortura, tráfico, terrorismo e hediondos são inafiançáveis e sem graça ou anistia, mas prescrevem.",
+    "id": "NC03-02",
+    "q": "Quais são os 2 crimes inafiançáveis e imprescritíveis?",
+    "r": "Racismo e ação de grupos armados",
+    "s": "NC03-S1",
+    "t": "Crimes imprescritíveis"
+   },
+   {
+    "e": "Art. 5º, LXII. No lugar da família, pode ser a pessoa que o preso indicar. O inciso não fala em 24 horas.",
+    "id": "NC03-03",
+    "q": "A quem se comunica a prisão, e em que prazo?",
+    "r": "Ao juiz e à família, imediatamente",
+    "s": "NC03-S1",
+    "t": "Prisão"
+   },
+   {
+    "e": "Art. 5º, XXIV e XXV. Na requisição, a autoridade só usa o bem, em caso de iminente perigo público.",
+    "id": "NC03-04",
+    "q": "Quando se paga a indenização na desapropriação, e quando na requisição?",
+    "r": "Desapropriação: antes, em dinheiro\nRequisição: depois, só se houver dano",
+    "s": "NC03-S1",
+    "t": "Desapropriação e requisição"
+   },
+   {
+    "e": "O mandado de segurança não está na lista. A ação popular é isenta de custas, salvo má-fé (LXXIII).",
+    "id": "NC03-05",
+    "q": "Quais são os 2 remédios constitucionais que o art. 5º, LXXVII, torna gratuitos?",
+    "r": "Habeas corpus e habeas data",
+    "s": "NC03-S1",
+    "t": "Remédios gratuitos"
+   },
+   {
+    "e": "Art. 5º, LXX. A banca troca por 2 anos.",
+    "id": "NC03-06",
+    "q": "Para propor mandado de segurança coletivo, o que se exige do partido e da associação?",
+    "r": "Partido: representação no Congresso Nacional\nAssociação: funcionar há pelo menos 1 ano",
+    "s": "NC03-S1",
+    "t": "MS coletivo"
+   },
+   {
+    "e": "Art. 7º, XIII, com a EC 141/2026. Antes eram 44 horas, e questões antigas ainda trazem esse número.",
+    "id": "NC03-07",
+    "q": "Qual é a duração máxima do trabalho normal na Constituição?",
+    "r": "8 horas por dia e 40 por semana",
+    "s": "NC03-S2",
+    "t": "Jornada"
+   },
+   {
+    "e": "Art. 7º, XXXIII.",
+    "id": "NC03-08",
+    "q": "A partir de que idade se pode trabalhar, e em que condição?",
+    "r": "18 anos: noturno, perigoso ou insalubre\n16 anos: os outros trabalhos\n14 anos: só como aprendiz",
+    "s": "NC03-S2",
+    "t": "Trabalho de menores"
+   },
+   {
+    "e": "Art. 12, § 3º. Macete: MP3.COM. Senador, deputado e ministro do STJ podem ser naturalizados.",
+    "id": "NC03-09",
+    "q": "Quais cargos são privativos de brasileiro nato?",
+    "r": "Presidente e Vice\nPresidente da Câmara e do Senado\nMinistro do STF\nCarreira diplomática\nOficial das Forças Armadas\nMinistro da Defesa",
+    "s": "NC03-S3",
+    "t": "Cargos de nato"
+   },
+   {
+    "e": "Art. 14, § 1º. O analfabeto pode votar, mas não pode ser votado.",
+    "id": "NC03-10",
+    "q": "Para quem o voto é facultativo?",
+    "r": "Analfabetos\nMaiores de 70 anos\nMaiores de 16 e menores de 18",
+    "s": "NC03-S4",
+    "t": "Voto facultativo"
+   },
+   {
+    "e": "Art. 14, § 3º, VI.",
+    "id": "NC03-11",
+    "q": "Quais são as idades mínimas para se eleger?",
+    "r": "35: Presidente, Vice e senador\n30: governador e vice\n21: deputado, prefeito, vice-prefeito e juiz de paz\n18: vereador",
+    "s": "NC03-S4",
+    "t": "Idade mínima"
+   },
+   {
+    "e": "Art. 29. O intervalo é o mínimo. Quem promulga é a própria Câmara, sem sanção do prefeito.",
+    "id": "NC03-12",
+    "q": "Como a Câmara aprova a lei orgânica do Município?",
+    "r": "2 turnos, com 10 dias de intervalo, por 2/3 dos membros",
+    "s": "NC03-S5",
+    "t": "Lei orgânica"
+   },
+   {
+    "e": "Art. 31, § 2º. Já o julgamento do prefeito é no Tribunal de Justiça (art. 29, X).",
+    "id": "NC03-13",
+    "q": "Quantos votos derrubam o parecer do Tribunal de Contas sobre as contas do prefeito?",
+    "r": "2/3 dos membros da Câmara",
+    "s": "NC03-S5",
+    "t": "Contas do prefeito"
+   },
+   {
+    "e": "Art. 37, III. Se o edital der 1 ano, a prorrogação também é de 1 ano.",
+    "id": "NC03-14",
+    "q": "Qual é a validade do concurso público?",
+    "r": "Até 2 anos, prorrogável uma vez por igual período",
+    "s": "NC03-S6",
+    "t": "Validade do concurso"
+   },
+   {
+    "e": "Art. 37, XVI, com a EC 138/2025. Exige horários compatíveis. Antes, o item 2 dizia \"técnico ou científico\".",
+    "id": "NC03-15",
+    "q": "Quais cargos públicos podem ser acumulados?",
+    "r": "1. Dois de professor\n2. Um de professor com outro de qualquer natureza\n3. Dois de profissionais de saúde",
+    "s": "NC03-S6",
+    "t": "Acumulação"
+   },
+   {
+    "e": "Art. 37, § 4º. Macete: SU-PER-IN-RE. É suspensão, não perda nem cassação dos direitos políticos.",
+    "id": "NC03-16",
+    "q": "Quais são as 4 consequências da improbidade na Constituição?",
+    "r": "1. Suspensão dos direitos políticos\n2. Perda da função pública\n3. Indisponibilidade dos bens\n4. Ressarcimento ao erário",
+    "s": "NC03-S6",
+    "t": "Improbidade"
+   },
+   {
+    "e": "Art. 41, § 1º. A avaliação periódica depende de lei complementar. A estabilidade vem após 3 anos de efetivo exercício.",
+    "id": "NC03-17",
+    "q": "Quais são as 3 formas de o servidor estável perder o cargo, pelo art. 41?",
+    "r": "1. Sentença transitada em julgado\n2. Processo administrativo com ampla defesa\n3. Avaliação periódica de desempenho",
+    "s": "NC03-S7",
+    "t": "Perda do cargo"
+   },
+   {
+    "e": "Os Municípios \"poderão\" criar guardas: é faculdade, não dever. A guarda não está na lista de órgãos do caput.",
+    "id": "NC03-18",
+    "q": "Segundo o art. 144, § 8º, o que a guarda municipal protege?",
+    "r": "Bens, serviços e instalações do Município",
+    "s": "NC03-S8",
+    "t": "Guarda municipal"
+   },
+   {
+    "e": "Art. 225, § 4º. Cerrado e Caatinga não estão na lista.",
+    "id": "NC03-19",
+    "q": "Quais são os 5 patrimônios nacionais do art. 225?",
+    "r": "1. Floresta Amazônica\n2. Mata Atlântica\n3. Serra do Mar\n4. Pantanal Mato-Grossense\n5. Zona Costeira",
+    "s": "NC03-S9",
+    "t": "Patrimônio nacional"
+   },
+   {
+    "e": "Art. 230, § 2º. Para o Estatuto da Pessoa Idosa, é idoso quem tem 60 anos ou mais.",
+    "id": "NC03-20",
+    "q": "Para quem a Constituição garante transporte coletivo urbano gratuito?",
+    "r": "Maiores de 65 anos",
+    "s": "NC03-S9",
+    "t": "Transporte do idoso"
+   }
+  ],
+  "conferido": "2026-12-26",
+  "criado": "2026-12-26",
+  "titulo": "Constituição Federal"
  }
 ]
