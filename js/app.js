@@ -2150,7 +2150,17 @@ nbotao.addEventListener("click", () => menuMais(!maisAberto()));
 document.addEventListener("pointerdown", e => { if (maisAberto() && !nmais.contains(e.target)) menuMais(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && maisAberto()) menuMais(false, true); });
 nmais.addEventListener("focusout", e => { if (e.relatedTarget && !nmais.contains(e.relatedTarget)) menuMais(false); });
+/* ---------- ícone da aba pelas fases (aprovado por ele em 30/12): conta os dias estudados no TOTAL, nunca volta para trás.
+   Começo = img/icone.svg; 50 dias = icone-f2.svg; 100 = icone-f3.svg; 200 = icone-f4.svg. O ícone do atalho no celular é o da instalação e não muda. */
+const FASES = [[200, "f4"], [100, "f3"], [50, "f2"]];
+let faseVista = "";
+function iconeFase() {
+  const n = diasEstudo().length, f = (FASES.find(x => n >= x[0]) || [0, ""])[1];
+  if (f === faseVista) return; faseVista = f;
+  const l = document.querySelector('link[rel="icon"]'); if (l) l.href = "img/icone" + (f ? "-" + f : "") + ".svg?v=39";
+}
 function render() {
+  try { iconeFase(); } catch (e) {}
   ouveFim();
   if (!gEl.hidden && !lendo()) gBarra(false);
   document.body.classList.toggle("lendo", lendo()); document.body.classList.toggle("jogando", !!play);
