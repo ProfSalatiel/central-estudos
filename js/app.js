@@ -35,7 +35,7 @@ let semStorage = false;
 const limpaObj = x => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 50).trim() : "";
 const EXOBJ = ["Passar na PM", "Meu primeiro concurso", "Estar em dia quando sair o edital"];
 const MARCOS = { 25: "Já saiu da margem. O rio é seu.", 50: "Metade do rio ficou para trás.", 75: "Já dá para ver a outra margem." };
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [] }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], consigo: {} }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -48,6 +48,7 @@ function normaliza(d) {
     estudos: Array.isArray(d.estudos) ? d.estudos.filter(e => e && e.id && /^\d{4}-\d{2}-\d{2}$/.test(e.data || "")) : [],
     flash: d.flash && typeof d.flash === "object" && !Array.isArray(d.flash) ? d.flash : {},
     leituras: d.leituras && typeof d.leituras === "object" && !Array.isArray(d.leituras) ? d.leituras : {},
+    consigo: d.consigo && typeof d.consigo === "object" && !Array.isArray(d.consigo) ? Object.fromEntries(Object.entries(d.consigo).filter(([k, v]) => /^[A-Z]+\d+$/.test(k) && Array.isArray(v)).map(([k, v]) => [k, v.filter(x => typeof x === "string" && x)]).filter(([, v]) => v.length)) : {},
     missoes: Array.isArray(d.missoes) ? d.missoes.filter(m => m && /^\d{4}-\d{2}-\d{2}$/.test(m.id || "") && Array.isArray(m.alvos)).map(m => ({ ...m, ganhos: m.ganhos && typeof m.ganhos === "object" ? m.ganhos : {} })) : [],
     grifos: Array.isArray(d.grifos) ? d.grifos.filter(g => g && typeof g.id === "string" && /^[\w-]+$/.test(g.id) && typeof g.c === "string" && Array.isArray(g.p) && g.p.length && g.p.every(x => x && typeof x.t === "string" && x.t && Number.isInteger(x.b) && Number.isInteger(x.o) && x.o >= 0)).map(g => ({ ...g, n: typeof g.n === "string" ? g.n : "" })) : [],
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
@@ -1746,6 +1747,14 @@ async function fichaBusca(c) {
 const ftxt = x => esc(x).replace(/&lt;(\/?(?:b|i|u|s|sup|sub|mark))&gt;/g, "<$1>").replace(/&lt;a (\S+?)&gt;([\s\S]*?)&lt;\/a&gt;/g, (_, h, t) => /^#quiz-[\w-]+$/.test(h) ? `<a class="btn main" href="${h}">${t}</a>` : url(h) ? `<a href="${h}" target="_blank" rel="noopener">${t}</a>` : t);
 const fpar=x=>x.split(/(?=☐)/).length>2?x.split(/(?=☐)/).filter(y=>y.trim()).map(y=>`<p class="pc">${ftxt(y.trim())}</p>`).join(""):`<p${/^(<[bi]>)?•/.test(x)?' class="pt1"':/^\d+\. /.test(x)?' class="pn"':""}>${ftxt(x)}</p>`;
 const fcanoa = () => VISUAL.canoa ? VISUAL.canoa.replaceAll("cps", "cpf" + ++fichaQ) : "";
+/* "Consigo explicar sem olhar?": cada item vira uma caixinha que dá para marcar; fica em D.consigo = {código: [textos marcados]}, no aparelho e no backup. A marca vai pelo texto do item, então sobrevive se a ficha mudar de ordem.
+   "Questões para resolver depois desta ficha": a setinha abre e recolhe tudo o que vem embaixo, botão do quiz incluído; o aparelho lembra se ficou fechada (central-estudos:questoes = "fecha"), para todas as fichas. Começa aberta. */
+const ckLe=()=>D.consigo||{};
+const qsFecha=()=>{try{return localStorage.getItem("central-estudos:questoes")==="fecha"}catch(e){return false}};
+const ckTxt=x=>String(x).replace(/<[^>]+>/g,"").replace(/^☐\s*/,"").trim();
+function fConsigo(cod,b){const ok=new Set(ckLe()[cod]||[]),its=b.p.flatMap(x=>x.split(/(?=☐)/)).map(x=>x.trim()).filter(x=>x.replace(/☐/g,"").trim());
+  return`<div class="fbx k-qst fck"><span class="lfk">${fico("qst")}${esc(b.k)}</span>${its.map(x=>{const t=ckTxt(x);return`<p class="pc ck"><label><input type="checkbox" data-ck="${esc(t)}"${ok.has(t)?" checked":""}><span>${ftxt(x.replace(/^☐\s*/,""))}</span></label></p>`}).join("")}</div>`}
+const fQuest=b=>`<details class="fbx k-qst fqs" data-qs${qsFecha()?"":" open"}><summary><span class="lfk">${fico("qst")}${esc(b.k)}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.500 1.500L8.500 6l-5 4.500"/></svg></summary>${b.p.map(fpar).join("")}</details>`;
 const ONDA=`<i class="onda" aria-hidden="true"><svg width="1880" height="12"><path d="M-20 6q10-6 20 0${"t20 0".repeat(95)}"/></svg></i>`;
 let oIO=null;
 function ondas(){
@@ -1776,7 +1785,7 @@ function fichaHTML(d){
   const cur=b=>b.h.length>2&&b.r.every(l=>l.every(x=>ftxt(x).replace(/<[^>]+>/g,"").length<15))&&b.h.reduce((t,_,i)=>t+Math.max(lon(b,i),...b.r.map(l=>ftxt(l[i]||"").replace(/<[^>]+>/g,"").length)),0)*8.6+b.h.length*14<=286;
   /* tabela dobrada (Atalho, Ação, Atalho, Ação) vira uma só de duas colunas, na mesma ordem de leitura */
   const tb=b0=>{const b=b0.h.length===4&&b0.h[0]===b0.h[2]&&b0.h[1]===b0.h[3]?{...b0,h:b0.h.slice(0,2),r:b0.r.flatMap(l=>[l.slice(0,2),l.slice(2)]).filter(l=>l.some(x=>x))}:b0;return`<table class="lft ${b.c==="lei"?"lei":"az"+(cur(b)?" c":b.h.length>2||lon(b,0)+lon(b,1)>27?" n":"")}"><thead><tr>${b.h.map((x,i)=>`<th${b.c==="lei"?` class="k-${i?"tra":"lei"}"`:""} scope="col">${b.c==="lei"?`<span class="lfk">${fico(i?"tra":"lei")}${esc(x)}</span>`:esc(x)}</th>`).join("")}</tr></thead><tbody>${b.r.map(l=>`<tr>${l.map((x,i)=>`<td${b.c==="lei"?` class="k-${i?"tra":"lei"}"`:""} data-l="${esc(b.h[i]||"")}">${ftxt(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`};
-  const bl=b=>b.t==="cx"?`<div class="fbx k-${/^\w+$/.test(b.c)?b.c:"qst"}">${b.k?`<span class="lfk">${fico(b.c)}${esc(b.k)}</span>`:""}${b.p.map(fpar).join("")}</div>`
+  const bl=b=>b.t==="cx"&&/^CONSIGO EXPLICAR/i.test(b.k||"")?fConsigo(d.codigo,b):b.t==="cx"&&/^QUEST(Õ|O)ES PARA RESOLVER/i.test(b.k||"")?fQuest(b):b.t==="cx"?`<div class="fbx k-${/^\w+$/.test(b.c)?b.c:"qst"}">${b.k?`<span class="lfk">${fico(b.c)}${esc(b.k)}</span>`:""}${b.p.map(fpar).join("")}</div>`
     :b.t==="tb"?tb(b):b.t==="h"?(()=>{const[c,n]=b.x.includes(" | ")?b.x.split(" | "):["",b.x];return`<h2 class="lfs" data-fs="${esc(b.i)}" tabindex="-1">${ONDA}${c?`<span>${esc(c)}</span>`:""}${esc(n)}</h2>${c?`<div data-fora data-fe="${esc(c)}"></div>`:""}`})()
     :b.t==="h2"||b.t==="h3"?`<h3 class="lfh">${esc(b.x)}</h3>`:b.t==="rod"?`<p class="frd">${ftxt(b.x)}</p>`
     :b.t==="leg"?`<div class="fleg"><span>LEGENDA:</span>${[...String(d.legenda||"").matchAll(/[🟦🟨■🟥🟩🟪]\s*([^🟦🟨■🟥🟩🟪]+)/gu)].map(([,x])=>`<span class="lfk k-${CAB[x.trim()]||"qst"}">${fico(CAB[x.trim()])}${esc(x.trim())}</span>`).join("")}</div>`:"";
@@ -2238,6 +2247,9 @@ app.addEventListener("input", e => {
   if (e.target.id === "mt_h" && G && /^[1-8]$/.test(e.target.value.trim())) poeHoras(+e.target.value);
   if (e.target.id === "busca") { filtroErro = e.target.value; const pos = e.target.selectionStart; V.erros(); const n = document.getElementById("busca"); n.focus(); n.setSelectionRange(pos, pos); }
 });
+/* caixinhas do "Consigo explicar sem olhar?" e setinha das questões da ficha (ver fConsigo e fQuest) */
+app.addEventListener("change", e => { const c = e.target.dataset?.ck, a = e.target.closest?.("[data-ficha]"); if (c === undefined || !a) return; const f = a.dataset.ficha, l = new Set((D.consigo || {})[f] || []); e.target.checked ? l.add(c) : l.delete(c); D.consigo = { ...(D.consigo || {}) }; if (l.size) D.consigo[f] = [...l]; else delete D.consigo[f]; salva(); });
+app.addEventListener("toggle", e => { if (!e.target.matches?.("[data-qs]") || !e.target.isConnected) return; try { e.target.open ? localStorage.removeItem("central-estudos:questoes") : localStorage.setItem("central-estudos:questoes", "fecha"); } catch (x) { } }, true);
 app.addEventListener("change", e => {
   if (e.target.id === "tipo") { filtroTipo = e.target.value; V.erros(); }
   if (e.target.id === "mt_ini" && G) { G.ini = e.target.value; const f = document.getElementById("mt_fim"); if (f) f.min = G.ini || hoje(); pinta("mt_avf", fimHTML()); }
