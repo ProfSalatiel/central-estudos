@@ -436,8 +436,8 @@ function rioDe() {
   l.forEach((d, k) => { const ps = partesDe(d), f = C.feitos[d.data] || {}, q = ps.filter(x => f[x]).length / ps.length; if (q === 1) ok++; falta *= 1 - q / (n - k); });
   const chegou = !p.fim && p.d === h, po = livre ? portosDe(l, chegou || (n > 0 && ok === n)) : null;
   if (po) return { x: po.a, px: po.px, n, ok, p, v: [p], livre, portos: po, feitas: 0, hoje: chegou };
-  const x = chegou ? 1 : Math.min(1 - falta, n && ok === n ? 1 : .97), ini = Math.max(0, Math.min(i - 1, pr.length - 3)), v = pr.slice(ini, ini + 3);
-  return { x: (i - ini + x) / v.length, n, ok, p, v, livre, feitas: i - ini, hoje: chegou };
+  const x = chegou ? 1 : Math.min(1 - falta, n && ok === n ? 1 : .97), ini = Math.max(0, Math.min(i - 1, pr.length - 3)), v = pr.slice(ini, ini + 3), pl = chegou || p.fim ? null : placaDe(l);
+  return { x: (i - ini + x) / v.length, n, ok, p, v, livre, feitas: i - ini, hoje: chegou, placa: pl && { ...pl, k: ((i - ini + pl.y) / v.length).toFixed(4), kf: ((i - ini + 1) / v.length).toFixed(4) } };
 }
 /* portos: quem não tem prova marcada pela frente ganha uma chegada por matéria, na ordem em que elas terminam no cronograma dela.
    Matéria concluída = todas as partes dela com Feito. Aparecem até dois portos (o último alcançado e o próximo) e, na outra margem, a meta.
@@ -469,6 +469,23 @@ function metaHTML(r, c) {
     : `<div class="cw"><div class="cs on"><b>${n || "Hoje"}</b><span>${n === 0 ? "é o dia" : n === 1 ? "dia para" : "dias para"} ${n === 0 ? fim ? "do " : "da " : c.art}<strong>${esc(c.nome)}</strong>, ${br(c.data)}</span></div></div>`}
   ${pt ? `<p>${x ? `Próximo porto: <strong>${esc(x.n)}</strong>, ${resta === 1 ? "falta 1 hora" : "faltam " + resta + " horas"}` : r.ok === r.n ? "Todos os portos visitados" : "Todos os portos visitados. Agora é revisar até a chegada"}</p>` : ""}${o ? "" : `<button type="button" class="olk" data-obj="edita">Escrever o meu objetivo</button>`}</div>`;
 }
+/* placa da próxima matéria (pedido dele, 27/12: "Juntar os dois", igual à Central): entre a canoa e a próxima bandeira, uma placa com o ícone da matéria que vem pela frente no trecho.
+   Matéria = a do item da parte (i1, i2...) ou, no modelo pronto, o primeiro código no texto (MG01, NC02). A próxima é a primeira, pela ordem do último dia dela no trecho, que ainda tem parte sem Feito e termina hoje ou depois. A placa fica onde ela termina no trecho (fração das partes);
+   depois de desenhar, placaAjusta a põe pelo menos 50 px à frente da canoa e a esconde se ficar a menos de 46 px da bandeira. Quem não tem prova continua com os portos (portosDe). */
+function placaDe(l) {
+  const C = D.crono, h = hoje(), ps = [], m = new Map();
+  for (const d of l) for (const k of partesDe(d)) {
+    const it = lista(d["i" + k.slice(1)])[0] || (String(d[k] || "").match(/\b(?:NC|MG|FT)\d+|LS-\d+/) || [])[0], c = it ? LEIS[it] ? LEIS[it][0] : base(it) : ""; ps.push({ d: d.data, c }); if (!c || !VISUAL.visual(c)) continue;
+    const o = m.get(c) || { c, t: 0, ok: 0 }; o.t++; o.ok += (C.feitos[d.data] || {})[k] ? 1 : 0; o.ate = d.data; m.set(c, o);
+  }
+  const o = [...m.values()].filter(o => o.ok < o.t && o.ate >= h).sort((a, b) => a.ate < b.ate ? -1 : a.ate > b.ate ? 1 : 0)[0]; if (!o || !ps.length) return null;
+  return { c: o.c, n: nomeF(o.c), y: ps.filter(z => z.d <= o.ate).length / ps.length };
+}
+function placaAjusta(x) {
+  const rio = document.getElementById("rio"), el = rio && rio.querySelector(".ilha.placa"); if (!el) return;
+  const R = rio.clientWidth - 210, k = Math.max(+el.dataset.k, x + 50 / R);
+  el.style.setProperty("--k", k.toFixed(4)); el.hidden = R < 60 || (+el.dataset.kf - k) * R < 46; el.nextElementSibling?.classList.contains("sr") && (el.nextElementSibling.hidden = el.hidden);
+}
 function rioHTML(r) {
   const q = r.v.length, u = r.v[q - 1], dm = d => br(d).slice(0, 5);
   if (rioX === null) ci = Math.max(0, provasConta().findIndex(c => c.data === r.p.d)); // abre na próxima parada do cronograma dela
@@ -476,13 +493,15 @@ function rioHTML(r) {
   const meio = r.v.slice(0, -1).map((p, k) => ({ n: p.n, d: dm(p.d), ok: k < r.feitas, some: q === 3 && k === (r.feitas === 0 ? 1 : 0) }));
   const l = provasConta(), minha = r.livre && l.length === 1 && /^(meta|fim)$/.test(l[0].id) ? l[0] : r.livre && D.crono.objetivo && !meus() ? { id: r.p.fim ? "fim" : "meta", data: r.p.d } : null, pt = r.portos;
   if (minha) clearInterval(cT);
-  if (pt) return VISUAL.cena(pt.px(rioX ?? r.x), minha ? metaHTML(r, minha) : contaHTML() || `<div class="conta"></div>`, esq, (u.fim ? "Fim do plano " : "Meta ") + dm(u.d), pt.vis.map((o, k) => ({ n: "Porto " + o.n, d: "", ok: o.feito, porto: o.c, prox: o === pt.prox })));
-  return VISUAL.cena(rioX ?? r.x, (minha && metaHTML(r, minha)) || contaHTML() || `<div class="conta"></div>`, esq, (u.fim ? q > 1 ? "Fim " : "Fim do plano " : u.meta ? "Meta " : (q > 1 ? esc(u.n) : "Prova") + " ") + dm(u.d), meio);
+  const fg = fogo(), ex = { fogo: fg ? VISUAL.fogo(fg.k) : "", f30: !!fg && !fg.brasa && fg.fase === "dourada" };
+  if (pt) return VISUAL.cena(pt.px(rioX ?? r.x), minha ? metaHTML(r, minha) : contaHTML() || `<div class="conta"></div>`, esq, (u.fim ? "Fim do plano " : "Meta ") + dm(u.d), pt.vis.map((o, k) => ({ n: "Porto " + o.n, d: "", ok: o.feito, porto: o.c, prox: o === pt.prox })), ex);
+  return VISUAL.cena(rioX ?? r.x, (minha && metaHTML(r, minha)) || contaHTML() || `<div class="conta"></div>`, esq, (u.fim ? q > 1 ? "Fim " : "Fim do plano " : u.meta ? "Meta " : (q > 1 ? esc(u.n) : "Prova") + " ") + dm(u.d), meio, { ...ex, placa: r.placa });
 }
 function rioAnda(r) {
   if (!r) { rioX = null; return; }
   const el = document.getElementById("rio"), mudou = el && rioX !== null && rioX !== r.x; rioX = r.x;
   if (mudou) requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("anda"); el.style.setProperty("--x", r.px ? r.px(r.x) : r.x); }));
+  placaAjusta(r.px ? r.px(r.x) : r.x);
 }
 /* ---------- mapa de constância ----------
    Um quadradinho por dia do cronograma da pessoa, uma coluna por semana. Dia que passou sem Feito fica igual ao que ainda vem: o mapa mostra o que foi feito, não o que faltou.
@@ -658,18 +677,29 @@ function diasEstudo() {
 }
 const diaDo = d => D.crono && Object.values(D.crono.dias).find(x => x && x.data === d);
 function paradoDias(a, b) { let n = Math.round((parseD(b) - parseD(a)) / 864e5); if (D.crono) for (const d of Object.values(D.crono.dias)) if (d && d.tipo === "folga" && d.data > a && d.data < b) n--; return n; }
+/* ---------- foguinho: a luz da canoa (igual à Central; aprovado por ele em 30/12) ----------
+   Sequência = dias de estudo seguidos (diasEstudo); folga do cronograma não conta como falta (paradoDias). Faltar UM dia não zera: a luz vira brasa e,
+   estudando no dia seguinte, a sequência continua de onde estava (o dia que faltou não soma). Faltar dois dias ou mais apaga, e a volta é o Respawn.
+   Fases: 1 lamparina, 3 lampião, 7 tocha, 15 fogueira na proa, 30 chama de açaí (rio dourado). Hoje ainda sem estudo: a luz de ontem segue acesa. Desenhos no js/visual.js. */
+const FOGO_F = [[30, "dourada"], [15, "fogueira"], [7, "tocha"], [3, "lampiao"], [1, "lamparina"]];
+function fogo() {
+  const h = hoje(), l = diasEstudo(), u = l.at(-1); if (!u) return null;
+  const g = paradoDias(u, h); if (g > 2) return null;
+  let n = 1; for (let i = l.length - 1; i > 0 && paradoDias(l[i - 1], l[i]) <= 2; i--) n++;
+  const fase = FOGO_F.find(x => n >= x[0])[1]; return { n, fase, k: g === 2 ? "brasa" : fase, brasa: g === 2 };
+}
 function animo() {
   const h = hoje(), l = diasEstudo(), u = l.at(-1), d = diaDo(h), ps = partesDe(d), f = (D.crono && D.crono.feitos[h]) || {};
   if (d && d.tipo === "prova") return { c: "firme", t: "Hoje é o dia.", s: "Confie no treino e leia com calma." };
   if (!u) return { c: "firme", t: "Bora remar?", s: "Comece por uma parte só." };
   if (u === h) {
     const ant = l.at(-2); if (ant && paradoDias(ant, h) >= VOLTA) return { c: "festa", t: "Você voltou!", s: "Respawn feito. Bora de novo.", volta: true };
-    let n = 1; for (let i = l.length - 1; i > 0 && paradoDias(l[i - 1], l[i]) <= 1; i--) n++;
-    const seq = n > 1 ? n + " dias seguidos evoluindo" : "1 dia evoluindo", mc = SEQ.filter(x => x[0] <= n).at(-1)[1];
+    let n = 1; for (let i = l.length - 1; i > 0 && paradoDias(l[i - 1], l[i]) <= 2; i--) n++;
+    const fg = fogo(), seq = (fg ? VISUAL.fogoIco(fg.k) : "") + `<em class="fn">${n}</em> ` + (n > 1 ? "dias seguidos evoluindo" : "dia evoluindo"), mc = SEQ.filter(x => x[0] <= n).at(-1)[1];
     return ps.length && ps.every(k => f[k]) ? { c: "festa", t: "Dia fechado!", s: seq + ". " + mc } : { c: "feliz", t: seq + "!", s: mc };
   }
-  const g = paradoDias(u, h);
-  return g >= VOLTA ? { c: "saudade", t: "Que bom te ver!", s: "Senti saudade. A canoa ficou no mesmo lugar." } : g >= 2 ? { c: "sono", t: "Zzz... opa, oi!", s: "Tirei um cochilo na canoa. É só chamar." } : { c: "firme", t: "Bora remar hoje?", s: d && d.tipo === "folga" ? "Hoje é folga. Se quiser, aproveite para descansar." : d ? "O estudo de hoje está logo abaixo." : "Uma parte já conta." };
+  const g = paradoDias(u, h), fg = fogo();
+  return g >= VOLTA ? { c: "saudade", t: "Que bom te ver!", s: "Senti saudade. A canoa ficou no mesmo lugar." } : g >= 2 ? { c: "sono", t: "Zzz... opa, oi!", s: fg && fg.brasa ? `${VISUAL.fogoIco("brasa")}A luz virou brasa. Estude hoje e os <em class="fn">${fg.n}</em> dias voltam.` : "Tirei um cochilo na canoa. É só chamar." } : { c: "firme", t: fg ? `${VISUAL.fogoIco(fg.k)}<em class="fn">${fg.n}</em> ${fg.n > 1 ? "dias seguidos" : "dia"}. Bora remar hoje?` : "Bora remar hoje?", s: d && d.tipo === "folga" ? "Hoje é folga. Se quiser, aproveite para descansar." : fg && d ? "A luz segue acesa. O estudo de hoje está logo abaixo." : d ? "O estudo de hoje está logo abaixo." : "Uma parte já conta." };
 }
 /* só aparece para quem já começou (fez algo ou tem cronograma), para não competir com o Como começar */
 function animoLinha() { if (!D.tentativas.length && !D.crono) return ""; const a = animo(); return `<div class="ani">${texu({ cara: a.c })}<p><b>${a.t}</b><span>${a.s}</span></p></div>`; }
