@@ -1742,11 +1742,13 @@ const fcSobe = () => scrollTo({ top: Math.max(0, app.getBoundingClientRect().top
 function telaFc() {
   const n = play.items.length, i = play.i; if (i >= n) return telaFcFim();
   const c = play.items[i], v = !!play.virou[i], s = play.sabia[i];
-  app.innerHTML = `<div class="card fcw"><div class="qhead"><span>${cod(c.s || base(c._d))}${esc(c.t || "")}</span><span>${i + 1} de ${n}</span></div>${barraP(Math.round(i / n * 100), "Cartões passados")}
-  ${v ? `<div class="fc verso" id="fcard" tabindex="-1"><span class="fp">${esc(c.q)}</span><span class="fr ${c.r.length > 60 ? "longa" : ""}">${esc(c.r)}</span>${c.e ? `<span class="fe">${esc(c.e)}</span>` : ""}</div>
-  <div class="fb"><button class="btn nao" data-fc="0" ${s === undefined ? "" : `aria-pressed="${s === false}"`}>Não sabia</button><button class="btn sim" data-fc="1" ${s === undefined ? "" : `aria-pressed="${s}"`}>Sabia</button></div>`
-    : `<button class="fc" id="fcard" data-fcvira="1"><span class="fp">${esc(c.q)}</span><span class="ft">Responda de cabeça e toque para ver</span></button>`}
-  <div class="row">${i ? `<button class="btn" data-act="fcvolta">Anterior</button>` : ""}<button class="btn" data-act="fcsair">Sair</button></div></div>`;
+  /* só exibição: cada linha da resposta vira um item; "Rótulo: resto" destaca o rótulo. O texto do cartão não muda. */
+  const linhas = String(c.r).split("\n").filter(x => x.trim()).map(x => { const m = x.match(/^([^:]{1,40}):\s+(.+)$/); return `<span class="fl">${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(x)}</span>`; }).join("");
+  app.innerHTML = `<div class="fcw"><div class="card fcd"><div class="fctop"><span class="fcm">${cod(c.s || base(c._d))}<span class="fca">${esc(c.t || "")}</span></span><span class="fcn">${i + 1}<small> de ${n}</small></span></div>${barraP(Math.round(i / n * 100), "Cartões passados")}
+  ${v ? `<div class="fc verso" id="fcard" tabindex="-1"><span class="fq">${esc(c.q)}</span><span class="fr">${linhas}</span>${c.e ? `<span class="fe"><b>Por quê</b>${esc(c.e)}</span>` : ""}</div>
+  <div class="fb"><button class="btn nao" data-fc="0" ${s === undefined ? "" : `aria-pressed="${s === false}"`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Não sabia</button><button class="btn sim" data-fc="1" ${s === undefined ? "" : `aria-pressed="${s}"`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>Sabia</button></div>`
+    : `<button class="fc" id="fcard" data-fcvira="1"><span class="fq">${esc(c.q)}</span><span class="ft"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 0112-4.500M17 4v4h-4M17 11a7 7 0 01-12 4.500M3 16v-4h4"/></svg>Responda de cabeça e toque para virar</span><span class="fctx">${texu({ cara: "feliz" })}</span></button>`}
+  <div class="row">${i ? `<button class="btn" data-act="fcvolta">Anterior</button>` : ""}<button class="btn" data-act="fcsair">Sair</button></div></div></div>`;
   document.getElementById("fcard").focus({ preventScroll: true });
 }
 function telaFcFim() {

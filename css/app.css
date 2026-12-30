@@ -566,3 +566,23 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 
 /* Como ler as fichas (#legenda) */
 .lgl{margin:4px 0 0;padding-left:20px;line-height:1.6}.lgl li+li{margin-top:6px}.lgc p{display:flex;gap:12px;margin:0;padding:9px 0;border-top:1px solid var(--line)}.lgc p:first-child{border-top:0}.lgc b{flex:none;min-width:104px;font-family:ui-monospace,Menlo,monospace;font-size:14px}.lgd .fbx:last-child{margin-bottom:0}
+/* flashcards com moldura dourada (30/12, escolha dele: moldura e botão da versão 2, cores da 3, texugo pequeno no canto). Classe .fcd no cartão de fora. */
+.card.fcd{background:light-dark(#F4EDF7,#22132A)}
+.fcd .fctop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.fcd .fcm{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;min-width:0;color:var(--muted);font-size:14.5px;line-height:1.3}.fcd .fca{min-width:0}
+.fcd .fcn{flex:none;font:700 17px Poppins,sans-serif;color:var(--ink)}.fcd .fcn small{font:500 13px Inter,sans-serif;color:var(--muted)}
+.fcd .fc{position:relative;overflow:hidden;gap:0;min-height:min(330px,47vh);padding:26px 22px;border:3px solid transparent!important;border-radius:20px;color:var(--ink);background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#FFE7A3,#F2B53A 40%,#B9741A 70%,#FFE08A) border-box;box-shadow:0 10px 26px light-dark(#4C215D1F,#00000055);text-align:left}
+.fcd .fc::before{content:"";position:absolute;inset:6px;border:1px solid light-dark(#E9C97A88,#FFC94D33);border-radius:14px;pointer-events:none}
+.fcd .fc:focus,.fcd .fc:focus-visible{outline:none}
+.fcd .fc .fq{display:block;overflow-wrap:break-word;font:700 21px/1.35 Poppins,sans-serif}
+.fcd .fc.verso .fq{font:600 15px/1.45 Inter,sans-serif;color:var(--muted)}
+.fcd .fc .ft{display:block;margin-top:22px;padding-right:44px;font-size:14px;color:var(--muted)}.fcd .fc .ft svg{display:inline-block;vertical-align:-3px;margin-right:6px;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fcd .fc .fr{display:flex;flex-direction:column;margin-top:14px;text-align:left;white-space:normal;font:500 17.5px/1.45 Inter,sans-serif}
+.fcd .fc .fl{display:block;position:relative;padding:9px 0 9px 16px;border-top:1px solid var(--line)}.fcd .fc .fl:first-child{border-top:0}.fcd .fc .fl::before{content:"";position:absolute;left:0;top:calc(9px + .62em);width:7px;height:7px;border-radius:50%;background:#E0A23A}
+.fcd .fc .fl b{font-weight:800;color:light-dark(#4C215D,#F3D58A)}
+.fcd .fc .fe{display:block;margin-top:14px;padding-top:12px;text-align:left;font-size:15px;line-height:1.5;color:var(--muted);border-top:1.5px dashed light-dark(#E2C98F,#5A4262)}.fcd .fc .fe b{display:block;font:700 12px Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;color:light-dark(#9A5A12,#FFC94D)}
+.fcd .fctx{position:absolute;right:14px;bottom:12px;width:40px;height:40px;border-radius:50%;background:light-dark(#F4EDF7,#3A2442);box-shadow:0 0 0 2px #F2B53A}.fcd .fctx .txg{width:40px;height:40px}
+.fcd .fb .btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px}.fcd .fb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fcd .fb .nao{border:2px solid var(--line);color:var(--ink);background:var(--card)}
+.fcd .fb .sim{border:2px solid #FFE7A3;background:linear-gradient(135deg,#FFE08A,#F2B53A 45%,#D98A1F);color:#3A1646;box-shadow:0 4px 12px #E79A3244}
+.fcd .fb .btn[aria-pressed=true]{box-shadow:0 0 0 3px var(--yel)}
