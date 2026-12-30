@@ -7,7 +7,7 @@ const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "desempenho", "cronograma", "prazos", "taf", "backup", "sobre"];
+const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "desempenho", "cronograma", "prazos", "taf", "backup", "sobre", "legenda"];
 
 const app = document.getElementById("app");
 /* desenhos (js/visual.js). Se o navegador guardou um index.html antigo, sem esse arquivo, o app funciona sem os desenhos até a próxima visita */
@@ -1105,7 +1105,7 @@ function matItem(m, obs, st) {
   /* Um botão só para a ficha: o dourado, em cima. Embaixo, Mapa e Quiz primeiro e o resto depois; as fileiras fecham sempre a largura toda (três por fileira; sobrando, duas) */
   const id = mid(m), mp = bt(/^mapa/, "Mapa"), qz = LISTA.filter(q => base(q.id) === id).map((q, i, a) => `<a class="btn main sm" href="#quiz-${esc(q.id.toLowerCase())}">Quiz${a.length > 1 ? " " + (i + 1) : ""}</a>`);
   const fc = conjuntosDe(id).map((x, i, a) => `<button class="btn sm ${a.length > 1 ? "fx" : ""}" data-fcmat="${esc(x.id)}">Flashcards${a.length > 1 ? " " + (i + 1) : ""}</button>`);
-  const fi = arqFicha(m) ? [`<a class="btn sm ler" href="${linkFicha(id)}">${LIVRO}Ler a ficha</a>`] : bt(/^ficha/, "Abrir");
+  const fi = mid(m) === "00" ? [`<a class="btn sm ler" href="#legenda">${LIVRO}Ler aqui</a>`] : arqFicha(m) ? [`<a class="btn sm ler" href="${linkFicha(id)}">${LIVRO}Ler a ficha</a>`] : bt(/^ficha/, "Abrir");
   const re = [...mp.slice(0, 1), ...qz.slice(0, 1), ...mp.slice(1), ...qz.slice(1), ...bt(/^leiseca/, "Lei seca"), ...fc, ...bt(/^cronograma/, "Cronograma")], bs = [...fi, ...fileiras(re)], um = bs.length === 1;
   const [, nome, det] = String(m.titulo || "").match(/^([^:]{3,60}):\s+(.+)$/) || [0, m.titulo, ""], [, o1, o2] = String(obs || "").match(/^(.{15,90}?\.)\s+(?=[A-ZÀ-Ý])(.+)$/) || [0, obs, ""];
   return `<div class="item mat ${um ? "um" : ""}"><div class="grow"><div class="mt">${icone(m.codigo)}<div class="grow f-${visual(m.codigo)?.f || "d"}"><span class="cdm">${m.codigo === "00" ? "Legenda" : esc(m.codigo)}</span><strong>${esc(nome)}${st ? ` <span class="pill ${st === "ok" ? "ok" : "ch"}">${st === "ok" ? "✓ estudada" : "em andamento"}</span>` : ""}</strong></div></div>${det ? `<div class="muted">${esc(det[0].toUpperCase() + det.slice(1))}</div>` : ""}${o2 ? `<details ${aberto("obs-" + id)}><summary class="muted">${esc(o1)}</summary><div class="muted">${esc(o2)}</div></details>` : o1 ? `<div class="muted">${esc(o1)}</div>` : ""}${um ? "" : `<div class="mb">${bs.join("")}</div>`}</div>${um ? bs[0] : ""}</div>`;
@@ -1147,6 +1147,15 @@ V.sobre = () => {
   <div class="card"><h2>Como usar</h2><ol style="margin:4px 0 0;padding-left:20px;line-height:1.6"><li>Crie o cronograma automático no Início.</li><li>Leia a ficha no botão dourado.</li><li>Faça o quiz. O que errar vai para o Caderno de erros.</li><li>Volte todo dia para as Revisões e a Revanche.</li></ol></div>
   <div class="card"><h2>Seus dados</h2><p>Ficam só neste aparelho. Faça backup de vez em quando na aba Backup.</p><h2 style="margin-top:14px">Achou um erro?</h2><p>Use o Avisar erro na questão ou na ficha.</p></div>
   <div class="card"><p class="muted" style="margin:0">Material de estudo independente, sem vínculo com bancas ou órgãos públicos. Confira sempre o edital oficial.</p></div></div>`;
+};
+/* Como ler as fichas (#legenda): no lugar do documento 00 do Drive, sem o que era só dele (calendário, Gran, banco de ilustrações). Pedido dele em 30/12/2026; igual na Central. */
+V.legenda = () => {
+  app.innerHTML = `<div class="card lgd"><a class="btn sm" href="#materiais">‹ Materiais</a><h2 style="font-size:22px;margin:14px 0 4px">Como ler as fichas</h2><p class="muted" style="margin:0">As cores, os rótulos e os códigos que aparecem nas fichas, nos mapas e nos quizzes.</p></div>
+  <div class="card lgd"><h2>Os materiais de cada matéria</h2><ul class="lgl"><li><b>Ficha:</b> o estudo completo, com contexto, explicação e exemplos. Abre aqui mesmo, no botão dourado Ler a ficha.</li><li><b>Mapa:</b> uma página em PDF, para revisar rápido ou imprimir.</li><li><b>Quiz:</b> questões no estilo da banca, cobrindo todas as seções. Dá para parar e continuar depois.</li><li><b>Flashcards:</b> cartões rápidos para lembrar o essencial.</li><li><b>Lei seca grifada:</b> só nas matérias de legislação. É o texto inteiro da lei, grifado nas cores da legenda.</li></ul></div>
+  <div class="card lgd"><h2>A cor mostra o tipo de bloco</h2><p class="muted" style="margin:0 0 12px">Cada bloco da ficha tem uma cor e um rótulo. O rótulo é sempre escrito do mesmo jeito, então dá para entender mesmo com a ficha impressa em preto e branco.</p>
+  ${[["ctx","CONTEXTO","Abre cada seção: o que é, para que serve e onde se encaixa. Também explica os casos difíceis."],["lei","LEI SECA","O texto da lei, igual ao original, entre aspas e em itálico."],["tra","TRADUÇÃO","O mesmo trecho da lei em linguagem simples. Vem sempre junto da lei seca."],["peg","PEGADINHA","Como a banca troca palavras para levar você ao erro."],["mac","MACETE","Um jeito fácil de lembrar, de preferência os macetes que já são conhecidos."],["num","PRAZOS E NÚMEROS","Prazos, idades, quóruns, percentuais e datas de leis."],["qst","QUESTÕES E CHECKLIST","No fim da ficha: as questões para resolver e o Consigo explicar sem olhar?, para você se avaliar."]].map(([c,k,t])=>`<div class="fbx k-${c}"><span class="lfk">${fico(c)}${k}</span><p>${t}</p></div>`).join("")}</div>
+  <div class="card lgd"><h2>Os códigos</h2><div class="lgc">${[["NC02","Ficha das matérias comuns, que caem em vários concursos."],["NC02-S3","Seção 3 da ficha NC02."],["NC02-M","Mapa da ficha NC02."],["NC02-Q","Quiz da ficha NC02."],["MG01","Ficha só da Guarda Municipal de Marituba."],["FT01","Ficha de Fiscal e Tributário."],["LS-13022","Lei seca grifada, pelo número da lei."]].map(([c,t])=>`<p><b>${c}</b><span>${t}</span></p>`).join("")}</div></div>
+  <div class="card lgd"><h2>Como estudar cada matéria</h2><ol class="lgl"><li>Leia a ficha.</li><li>Faça o quiz. O que você errar vai para o Caderno de erros, com o código da seção.</li><li>Revise quando o Ganbá chamar, com o mapa e os erros: as matérias voltam em Revisões e os erros, na Revanche. A data muda conforme o seu acerto.</li></ol></div>`;
 };
 V.backup = () => {
   app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
@@ -2169,7 +2178,7 @@ function render() {
   ouveFim();
   if (!gEl.hidden && !lendo()) gBarra(false);
   document.body.classList.toggle("lendo", lendo()); document.body.classList.toggle("jogando", !!play);
-  const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("ficha-") ? "materiais" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
+  const aba = view === "legenda" ? "materiais" : view.startsWith("quiz-") ? "quizzes" : view.startsWith("ficha-") ? "materiais" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
   document.getElementById("ntaf").hidden = view !== "taf" && !mostraTaf();
   const aq = nmais.querySelector('[aria-current="page"]'); nmais.classList.toggle("aqui", !!aq); document.getElementById("naqui").textContent = aq ? ", aberta agora: " + aq.textContent : "";

@@ -563,3 +563,6 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 
 /* faixa do chapéu ao vento na canoa (30/12) */
 .canoa .fita{transform-box:fill-box;transform-origin:100% 40%;animation:fitav 1.5s ease-in-out infinite alternate}@keyframes fitav{from{transform:rotate(-4deg) scaleX(.96)}to{transform:rotate(5deg) scaleX(1.04)}}@media (prefers-reduced-motion:reduce){.canoa .fita{animation:none}}
+
+/* Como ler as fichas (#legenda) */
+.lgl{margin:4px 0 0;padding-left:20px;line-height:1.6}.lgl li+li{margin-top:6px}.lgc p{display:flex;gap:12px;margin:0;padding:9px 0;border-top:1px solid var(--line)}.lgc p:first-child{border-top:0}.lgc b{flex:none;min-width:104px;font-family:ui-monospace,Menlo,monospace;font-size:14px}.lgd .fbx:last-child{margin-bottom:0}
