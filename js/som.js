@@ -1,6 +1,6 @@
 /* Ganbá - sons, feitos na hora pelo navegador (Web Audio), sem arquivo de áudio.
    Quatro regras: poucos momentos, volume baixo, só depois de um toque da pessoa, e nunca atrapalhar o app (sem suporte ou recusado = silêncio).
-   SOM.toca(nome): carimbo = Feito marcado; acerto = resposta certa quando a correção aparece na hora (no modo prova e no erro, silêncio); tada = dentro de VISUAL.festa; raio = ao começar o Treino relâmpago.
+   SOM.toca(nome): carimbo = Feito marcado; acerto = resposta certa quando a correção aparece na hora (no modo prova e no erro, silêncio); tada = dentro de VISUAL.festa; nivel = nível novo ou conquista (aba Conquistas); raio = ao começar o Treino relâmpago.
    Som novo: uma função em SONS(c = contexto, s = saída, t = quando começa). O botão #bsom liga e desliga; a escolha fica neste aparelho, em central-estudos:som (0 = desligado). */
 (() => {
 "use strict";
@@ -18,6 +18,7 @@ function pulso(c,s,t,{f,v,d,seg=.02}){const m=c.createBiquadFilter();m.type="low
 const SONS={
   carimbo(c,s,t){for(const f of[783.99,987.77])pulso(c,s,t,{f,v:.05,d:.09});for(const f of[659.26,1046.5]){pulso(c,s,t+.12,{f,v:.05,d:.32,seg:.05});tecla(c,s,t+.12,f,.05,.45)}},
   raio(c,s,t){[392,523.25,659.26,880].forEach((f,i)=>pulso(c,s,t+i*.055,{f,v:.045,d:.08}));for(const f of[783.99,1174.66]){pulso(c,s,t+.25,{f,v:.045,d:.34,seg:.05});tecla(c,s,t+.25,f,.05,.5)}},
+  nivel(c,s,t){[[523.25,0,.09],[659.26,.09,.09],[587.33,.18,.09],[783.99,.27,.09],[880,.36,.09]].forEach(([f,q,d])=>{pulso(c,s,t+q,{f,v:.05,d});pulso(c,s,t+q,{f:f/2,v:.03,d})});for(const f of[659.26,987.77,1318.51]){pulso(c,s,t+.48,{f,v:.045,d:.5,seg:.12});tecla(c,s,t+.48,f,.05,.7)}},
   acerto(c,s,t){tecla(c,s,t,659.26,.15,.42);tecla(c,s,t+.1,987.77,.15,.7)},
   tada(c,s,t){
     const m=c.createBiquadFilter();m.type="lowpass";m.Q.value=.4;m.frequency.setValueAtTime(1500,t);m.frequency.linearRampToValueAtTime(2600,t+.3);m.frequency.linearRampToValueAtTime(1100,t+1.7);m.connect(s);

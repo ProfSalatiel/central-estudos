@@ -60,12 +60,12 @@ nav a[aria-current=page]{color:#fff;border-color:var(--yel)}
 .nmais li a[aria-current=page]{color:var(--ink);box-shadow:inset 4px 0 var(--yel);padding-left:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:900px){
-  nav{justify-content:flex-start;gap:2px}
+  nav{justify-content:space-between;gap:0}
   .nmais .nl{display:none}.nmais .ns{display:inline}
   .nmais,.nmais ul,.nmais.aberto ul,.nmais li{display:contents}.nmais button{display:none}
-  nav>a{padding:10px 6px;font-size:14.5px}
-  .nmais li a{flex:none;color:#DFD0E5;font-size:14.5px;min-height:44px;padding:10px 6px;border-bottom:3px solid transparent}
-  .nmais li a[aria-current=page]{color:#fff;border-color:var(--yel);box-shadow:none;padding-left:6px}
+  nav>a{padding:10px 4px;font-size:14px}
+  .nmais li a{flex:none;color:#DFD0E5;font-size:14px;min-height:44px;padding:10px 4px;border-bottom:3px solid transparent}
+  .nmais li a[aria-current=page]{color:#fff;border-color:var(--yel);box-shadow:none;padding-left:4px}
 }
 
 main{padding:16px 0 60px}
@@ -611,3 +611,50 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 @media (prefers-reduced-motion:reduce){.vivo .vpal{transform:scaleY(0)}.vivo .vfa ellipse{opacity:.8}.vivo .vry g{opacity:.8}}
 @keyframes au{from{transform:scale(.96,.91) skewX(-1.2deg)}to{transform:scale(1.02,1.02) skewX(1.2deg)}}
 @keyframes ry{0%,30%,100%{opacity:0}4%{opacity:1}9%{opacity:.55}14%,22%{opacity:1}}
+
+/* ---------- aba Conquistas (igual à Central, 30/12): níveis, medalhas, Teimoso Supremo e Soberano, compartilhar, card do texugo ---------- */
+/* níveis e conquistas: dourado brilhante só no que foi conquistado */
+.med{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:light-dark(#E6DCEA,#3A2443);color:light-dark(#B7A5BF,#6E5479);border:3px solid light-dark(#D5C7DB,#4C3357)}.med svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.med.ok{background:radial-gradient(circle at 34% 28%,#FFF6D2,#FFC94D 45%,#D98A1E);color:#4C215D;border-color:#C97A1C;box-shadow:0 0 0 3px #FFE9A8,0 0 16px #FFC94DAA}
+.meds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px 8px}.meds li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}.meds b{margin-top:7px;font:700 14px/1.25 Poppins,sans-serif}.meds span:not(.med){font-size:13px;line-height:1.35;color:var(--muted)}.meds em{font:700 13px/1.4 Inter,sans-serif;color:var(--ink)}.meds .ok em{color:light-dark(#8A5200,#FFC94D)}
+.perto{min-height:60px;margin:0 0 14px;background:var(--card);border-color:var(--line);border-radius:16px}.prox .med{flex:none}.perto .med{width:42px;height:42px;border-width:2px}.perto .med svg{width:22px;height:22px}.med.tx{overflow:hidden;background:light-dark(#E6D8EE,#6B4A7C)}.perto .med.tx .txg{width:40px;height:40px}
+.trilha{list-style:none;margin:8px 0 12px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}.trilha button{width:100%;padding:4px 0 6px;border:2px solid transparent;border-radius:12px;background:light-dark(#EFE5F4,#6B4A7C);color:var(--ink)}.trilha button[aria-pressed=true]{border-color:light-dark(#4C215D,#FFC94D)}.trilha b{display:block;font-size:clamp(9.5px,2.85vw,12px);line-height:1.6;letter-spacing:-.04em}.trilha span{font-size:12px;color:light-dark(#5B5165,#E4D6EA)}
+.nv{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.nv .txg{flex:none;width:52px;height:52px;border-radius:14px;background:light-dark(#E6D8EE,#6B4A7C)}.nv .grow{flex:1}.nv strong,.nv .muted{display:block;line-height:1.35}.nv .pt{height:8px;margin:6px 0 0}
+.sup{display:flex;align-items:center;gap:16px;background:radial-gradient(120% 140% at 20% 40%,#6A2C82,#2B1034 72%);border-color:#7D5A8C;color:#fff}.sup>div{flex:1}.sup .muted{color:#D9C8E0;margin:0}.sup p{margin:0 0 6px}.sup h2{margin:0 0 6px}.sup .supremo{flex:none;width:118px;height:128px}.sup:not(.ok) .aura path{fill:#A77BBD;opacity:.22}.sup:not(.ok) .supremo>:not(.aura){filter:brightness(0)}.sup:not(.ok) .rs{opacity:.25}.sup.ok{border:2px solid #FFC94D;box-shadow:0 0 22px #FFC94D66}.sup.ok h2{color:#FFD977}.sup .pt{background:#FFFFFF2B}.sup .pt u{background:#FFC94D!important}
+/* movimento: a aura pulsa em três ritmos, os olhos acendem, cada raio brilha uma vez a cada 3 s (nada pisca depressa), pedrinhas e faíscas sobem. Quem pede menos movimento vê tudo parado. */
+.supremo :is(.au,.sc,.so,.ry,.cpv,.fxv,.pz ellipse,.pd path){transform-box:fill-box}.supremo .cpv{transform-origin:50% 0;animation:cpv 1.1s ease-in-out infinite alternate}.au{transform-origin:50% 100%;animation:au 1.3s ease-in-out infinite alternate}.a2{animation-duration:.95s;animation-delay:-.4s}.a3{animation-duration:.7s;animation-delay:-.2s}@keyframes au{from{transform:scale(.96,.91) skewX(-1.2deg)}to{transform:scale(1.02,1.02) skewX(1.2deg)}}
+.sc{transform-origin:50% 100%;animation:sc 1.6s ease-in-out infinite alternate}@keyframes sc{to{transform:translateY(-3px) scale(1.012,1.018)}}.so{transform-origin:50% 50%;animation:so 1.5s ease-in-out infinite alternate}@keyframes so{from{opacity:.86}to{opacity:1;transform:scale(1.07,1.14)}}
+.ry{animation:ry 3s linear var(--d) infinite}@keyframes ry{0%,30%,100%{opacity:0}4%{opacity:1}9%{opacity:.55}14%,22%{opacity:1}}.pz ellipse{animation:pz 1.9s linear var(--d) infinite}@keyframes pz{0%{transform:translateY(46px);opacity:0}25%{opacity:.95}100%{transform:translateY(-70px);opacity:0}}
+.pd path{animation:pd 2.2s ease-in-out var(--d) infinite alternate}@keyframes pd{to{transform:translateY(-22px) rotate(18deg)}}
+.sup:not(.ok) .rs,.sup:not(.ok) .pz,.sup:not(.ok) .pd{display:none}
+/* níveis de corpo inteiro */
+.evi{display:block;background-position:center bottom;background-size:contain;background-repeat:no-repeat}.evc{width:100%;aspect-ratio:316/376}.evb{flex:none;width:52px;height:52px;border-radius:14px;background-color:light-dark(#E6D8EE,#6B4A7C)}.perto .evb{width:40px;height:40px;border-radius:50%}
+.evs{display:flex;flex-direction:column;align-items:center;padding:14px 10px 12px;border-radius:16px;background:radial-gradient(90% 70% at 50% 42%,#C9A2DA,#8E5CA6 60%,#5A256F);color:#fff;text-align:center;overflow:hidden}.evs .evo{width:min(100%,300px);height:auto}.evs p{margin:6px 0 0}.evs b{display:block;font:700 22px/1.2 Poppins,sans-serif;color:#FFE3A3}.evs span{font-size:15px;font-weight:600}
+.evs .evo{transform-origin:50% 100%;animation:evr 2.4s ease-in-out infinite alternate}@keyframes evr{to{transform:scale(1.008,1.018)}}.evo .fxv,.evo .cpv,.evo .blv,.evo .glv{transform-box:fill-box}.evs .fxv{transform-origin:0 60%;animation:fxv 1.4s ease-in-out infinite alternate}@keyframes fxv{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}.evs .cpv{transform-origin:50% 0;animation:cpv 2.2s ease-in-out infinite alternate}@keyframes cpv{from{transform:skewX(-1.5deg)}to{transform:skewX(2.5deg) scaleY(1.02)}}.evs .blv{transform-origin:50% 50%;animation:blv 1.8s ease-in-out infinite alternate}.evs .blv:nth-of-type(2n){animation-delay:-.9s}@keyframes blv{from{transform:scale(.35);opacity:.3}to{transform:none;opacity:1}}.evs .glv{transform-origin:50% 50%;animation:glv 2s ease-in-out infinite alternate}@keyframes glv{from{opacity:.65}to{transform:scale(1.05)}}
+#festa .txg{width:120px;height:120px;margin:0 0 8px;border-radius:28px;background:#C9A8D8}#festa .supremo{width:200px;height:217px;background:none}#festa .evo{width:190px;height:226px;padding:6px;background:radial-gradient(circle at 50% 45%,#C9A2DA,#8E5CA6)}@media (max-width:359px){.sup{gap:10px}.sup .supremo{width:88px}}#festa .med{width:92px;height:92px;margin:4px 0 12px}#festa .med svg{width:50px;height:50px}#festa span.med{font-size:0}
+/* compartilhar em imagem */
+.shb{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 6px;border:0;background:transparent;color:light-dark(#6A2C82,#E0C2EE);font-weight:700;font-size:13px}.shb svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.meds .shb span{font-size:13px;color:inherit}.sup .shb{color:#FFD977;padding-left:0;font-size:15px}
+.nv .shb{flex:none;width:44px}.nv .shb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.semb{width:100%;min-height:58px;margin-bottom:14px}
+#folha{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);overflow-y:auto}#folha::backdrop{background:#1C0F22CC}.fi{padding:16px}.fi h2{font-size:19px;margin:0 0 10px}.fi h2:focus{outline:none}.fi .op button{min-height:44px;padding:4px 8px;font-size:15px}
+.fv{display:grid;place-items:center;margin-top:12px;height:min(54dvh,480px);border-radius:14px;background:var(--bg);color:var(--muted);text-align:center}.fv img{display:block;height:min(54dvh,480px);width:auto;border-radius:12px;-webkit-touch-callout:default}.fi .row .btn{flex:1 1 auto}.fi p.muted{margin:10px 0 0}
+.desperto .flut{animation:flut 3.2s ease-in-out infinite alternate}@keyframes flut{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.desperto :is(.giraA,.giraB){transform-box:fill-box;transform-origin:50% 50%}.desperto .giraA{animation:gira 30s linear infinite}.desperto .giraB{animation:gira 20s linear infinite reverse}@keyframes gira{to{transform:rotate(360deg)}}
+.desperto .bo,.desperto .marca circle,.desperto .cmao>circle{transform-box:fill-box;transform-origin:50% 50%;animation:vhalo 1.4s ease-in-out infinite alternate}
+.desperto .barra{transform-box:fill-box;transform-origin:50% 0;animation:cpv 1.6s ease-in-out infinite alternate}
+.desperto .sobe{transform-box:fill-box;animation:sobe 3.4s linear var(--d) infinite}@keyframes sobe{0%{transform:translateY(40px);opacity:0}20%{opacity:.9}100%{transform:translateY(-160px);opacity:0}}
+.sob{display:flex;align-items:center;gap:16px;background:radial-gradient(120% 140% at 20% 40%,#4C215D,#14061C 72%);border-color:#8E5CA6;color:#fff}.sob>div{flex:1}.sob .muted{color:#E2CCEE;margin:0}.sob p{margin:0 0 6px}.sob h2{margin:0 0 6px;color:#E9C9FF}.sob .desperto{flex:none;width:118px;height:158px}
+.sob:not(.ok) .desperto .sc{filter:brightness(0) drop-shadow(0 0 3px #B45CFF)}.sob:not(.ok) .desperto :is(.mandala,.riscos,.chao){opacity:.3}
+#festa .desperto{width:190px;height:255px;background:none}@media (max-width:359px){.sob{gap:10px}.sob .desperto{width:88px;height:118px}}
+/* card do texugo: prêmio do Teimoso Supremo, no topo do caminho dos níveis */
+.premio{display:flex;align-items:center;gap:14px;margin:6px 0 14px;padding:12px;border-radius:16px;border:1px solid #6B3A80;background:radial-gradient(120% 140% at 20% 40%,#2B1034,#0E0614 75%);color:#fff}
+.premio h3{margin:0 0 4px;font:700 17px/1.25 Poppins,sans-serif;color:#E7C8FF}.premio.ok h3{color:#FFC94D}
+.premio p{margin:0 0 6px;font-size:14.5px;line-height:1.4;color:#E7DBEB}.premio .pf{margin:0;font-weight:700;color:#D9B8EE}
+.pcard{position:relative;flex:none;display:block;width:92px;aspect-ratio:9/16;padding:0;border-radius:12px;overflow:hidden;border:2px solid #4A2A5C;background:#0B0814;cursor:default}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.premio:not(.ok) .pcard img{filter:saturate(0) brightness(.42) contrast(1.6) blur(1.5px)}
+.pcard .plk{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);fill:none;stroke:#E7C8FF;stroke-width:2;stroke-linecap:round}
+.premio.ok .pcard{cursor:pointer;border-color:#FFC94D;box-shadow:0 0 0 2px #FFE9A8,0 0 18px #B45CFF99}
+.pcard .pr{animation:prai 2.8s ease-in-out infinite alternate}
+@keyframes prai{from{opacity:.2}to{opacity:1}}
+.fv .pcard.big{width:auto;height:100%;max-width:100%;border:0;border-radius:12px;box-shadow:0 0 24px #B45CFF66}
+@media (prefers-reduced-motion:reduce){.pcard .pr{animation:none;opacity:1}}

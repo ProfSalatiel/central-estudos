@@ -7,7 +7,7 @@ const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "desempenho", "cronograma", "prazos", "taf", "backup", "sobre", "legenda"];
+const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "desempenho", "conquistas", "cronograma", "prazos", "taf", "backup", "sobre", "legenda"];
 
 const app = document.getElementById("app");
 /* desenhos (js/visual.js). Se o navegador guardou um index.html antigo, sem esse arquivo, o app funciona sem os desenhos até a próxima visita */
@@ -35,7 +35,7 @@ let semStorage = false;
 const limpaObj = x => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 50).trim() : "";
 const EXOBJ = ["Passar na PM", "Meu primeiro concurso", "Estar em dia quando sair o edital"];
 const MARCOS = { 25: "Já saiu da margem. O rio é seu.", 50: "Metade do rio ficou para trás.", 75: "Já dá para ver a outra margem." };
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], consigo: {} }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], consigo: {}, conquistas: [] }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -49,6 +49,7 @@ function normaliza(d) {
     flash: d.flash && typeof d.flash === "object" && !Array.isArray(d.flash) ? d.flash : {},
     leituras: d.leituras && typeof d.leituras === "object" && !Array.isArray(d.leituras) ? d.leituras : {},
     consigo: d.consigo && typeof d.consigo === "object" && !Array.isArray(d.consigo) ? Object.fromEntries(Object.entries(d.consigo).filter(([k, v]) => /^[A-Z]+\d+$/.test(k) && Array.isArray(v)).map(([k, v]) => [k, v.filter(x => typeof x === "string" && x)]).filter(([, v]) => v.length)) : {},
+    conquistas: Array.isArray(d.conquistas) ? d.conquistas.filter(x => x && typeof x.id === "string" && /^[\w-]+$/.test(x.id) && (typeof x.em === "string" || x.em && typeof x.em === "object")) : [],
     missoes: Array.isArray(d.missoes) ? d.missoes.filter(m => m && /^\d{4}-\d{2}-\d{2}$/.test(m.id || "") && Array.isArray(m.alvos)).map(m => ({ ...m, ganhos: m.ganhos && typeof m.ganhos === "object" ? m.ganhos : {} })) : [],
     grifos: Array.isArray(d.grifos) ? d.grifos.filter(g => g && typeof g.id === "string" && /^[\w-]+$/.test(g.id) && typeof g.c === "string" && Array.isArray(g.p) && g.p.length && g.p.every(x => x && typeof x.t === "string" && x.t && Number.isInteger(x.b) && Number.isInteger(x.o) && x.o >= 0)).map(g => ({ ...g, n: typeof g.n === "string" ? g.n : "" })) : [],
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
@@ -563,7 +564,7 @@ V.inicio = () => {
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${animoLinha()}${rio ? "" : contaHTML()}${estudoCard()}${finalCard()}${relBotao()}${missaoCard()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${animoLinha()}${rio ? "" : contaHTML()}${estudoCard()}${finalCard()}${relBotao()}${missaoCard()}${pertoLinha()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="card"><h2>Revanche <span class="nc">revisão rápida dos erros</span></h2>${venc.length ? `<p>${plural(venc.length, "erro", "erros")} para refazer hoje.</p>${revBtn('data-act="revisar"', "Começar a revanche", venc.length > 40 ? "Os 40 primeiros de hoje" : "Hoje você vence " + plural(venc.length, "erro", "erros"))}` : D.erros.filter(ativo).length ? `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>${revBtn('href="#erros"', "Refazer meus erros", "Treinar antes do dia não muda a data")}` : `<p>Aqui você refaz o que errar nos quizzes, até acertar. Ainda não tem nenhum erro.</p>${revBtn('href="#quizzes"', "Fazer um quiz", "Seus erros viram sua revanche")}`}</div>
   ${pz.length || eu ? `<details class="card rec" data-rec="pz" ${recAberto("pz") ? "open" : ""}><summary><span class="grow"><h2>Prazos e provas</h2><span class="muted">${pz.length ? esc(pz[0].titulo) + ", " + (diasAte(pz[0].data) === 0 ? "hoje" : diasAte(pz[0].data) === 1 ? "amanhã" : "em " + diasAte(pz[0].data) + " dias") : "Nenhum prazo no seu cronograma por enquanto."}</span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</details>` : ""}`;
@@ -618,9 +619,9 @@ const revBtn = (at, t, s) => at.startsWith("href") ? `<a class="rvx" ${at}>${ESP
 const LKI = `<svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const cadeado = (X, y, an) => `<g class="lk" transform="translate(${(+X - (an === "middle" ? 8 : an === "end" ? 16 : 0)).toFixed(1)} ${y}) scale(.67)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>`;
 function fichaPers() {
-  const at = atributos(), P = (i, d) => { const a = (i * 60 - 90) * Math.PI / 180; return [160 + d * Math.cos(a), 150 + d * Math.sin(a)].map(x => x.toFixed(1)); }, hex = f => at.map((x, i) => P(i, f(x)).join()).join(" "), R_ = v => 46 + .5 * (v || 0), x = at[atSel], nv = !D.tentativas.length;
-  return `<div class="card fp"><h2>Ficha de personagem</h2><p class="muted" style="margin:2px 0 0">${nv ? "Faça 1 quiz para destravar seus atributos." : "Seis atributos, com o que você fez neste aparelho"}</p>
-  <svg class="fpr" viewBox="-40 0 400 306" role="img" aria-label="${at.map(a => a.n + ": " + (a.v === null ? "poucos dados" : a.v)).join(", ")}">${[96, 71].map(d => `<polygon class="g" points="${hex(() => d)}"/>`).join("")}${at.map((a, i) => `<path class="g" d="M${P(i, 46)}L${P(i, 96)}"/>`).join("")}<polygon class="v" points="${hex(a => R_(a.v))}"/>${texu({ cara: "firme", corpo: true }).replace("<svg ", '<svg x="114" y="94" width="92" height="109" ')}${at.map((a, i) => { const [X, Y] = P(i, 108), an = i % 3 ? i < 3 ? "start" : "end" : "middle", y = +Y + (i === 0 ? -22 : i === 3 ? 14 : -4); return `<text x="${X}" y="${y}" text-anchor="${an}">${a.n}</text>${nv ? cadeado(X, y + 6, an) : `<text class="n" x="${X}" y="${y + 20}" text-anchor="${an}">${a.v === null ? "?" : a.v}</text>`}`; }).join("")}</svg>
+  const at = atributos(), P = (i, d) => { const a = (i * 60 - 90) * Math.PI / 180; return [160 + d * Math.cos(a), 150 + d * Math.sin(a)].map(x => x.toFixed(1)); }, hex = f => at.map((x, i) => P(i, f(x)).join()).join(" "), R_ = v => 46 + .5 * (v || 0), x = at[atSel], nv = !D.tentativas.length, rs = resumo(), su = rs.sup.ok, so = rs.sob.ok, nm = Math.max(1, ...Object.values(rs.niv));
+  return `<div class="card fp"><h2>Ficha de personagem</h2><p class="muted" style="margin:2px 0 0">${nv ? "Faça 1 quiz para destravar seus atributos." : so ? "Título roxo: Teimoso Soberano" : su ? "Título dourado: Teimoso Supremo" : "Seu maior nível: " + NIV[nm].n}</p>
+  <svg class="fpr" viewBox="-40 0 400 306" role="img" aria-label="${at.map(a => a.n + ": " + (a.v === null ? "poucos dados" : a.v)).join(", ")}">${[96, 71].map(d => `<polygon class="g" points="${hex(() => d)}"/>`).join("")}${at.map((a, i) => `<path class="g" d="M${P(i, 46)}L${P(i, 96)}"/>`).join("")}<polygon class="v" points="${hex(a => R_(a.v))}"/>${so ? SOBERANO().replace("<svg ", '<svg x="102" y="64" width="116" height="156" ') : su ? SUPREMO.replace("<svg ", '<svg x="92" y="72" width="116" height="132" ') : evo(nm).replace("-8 0 316 376", ["-8 0 316 376", "48 130 204 243", "40 112 220 262", "24 74 252 300"][nm] || "-8 0 316 376").replace("<svg ", '<svg x="114" y="94" width="92" height="109" ')}${at.map((a, i) => { const [X, Y] = P(i, 108), an = i % 3 ? i < 3 ? "start" : "end" : "middle", y = +Y + (i === 0 ? -22 : i === 3 ? 14 : -4); return `<text x="${X}" y="${y}" text-anchor="${an}">${a.n}</text>${nv ? cadeado(X, y + 6, an) : `<text class="n" x="${X}" y="${y + 20}" text-anchor="${an}">${a.v === null ? "?" : a.v}</text>`}`; }).join("")}</svg>
   <div class="ats">${at.map((a, i) => nv ? `<button type="button" class="trav" disabled><span>${a.n}</span><small>${LKI}travado</small></button>` : `<button type="button" data-at="${i}" aria-pressed="${atSel === i}"><span>${a.n}</span>${a.v === null ? `<small>poucos<br>dados</small><b class="q">?</b>` : `<b>${a.v}</b>`}</button>`).join("")}</div>
   <div aria-live="polite">${x ? `<div class="atd"><strong>${x.n}</strong><p>${x.r}${x.v === null ? " Ainda é pouco para dar nota." : ""}</p><p><b>Para subir:</b> ${x.s}</p></div>` : nv ? `<a class="rvx fpq" href="#quizzes"><span><b>Fazer meu primeiro quiz</b></span></a>` : `<p class="muted" style="margin:10px 0 0">Toque num atributo para ver o número e como subir.</p>`}</div></div>`;
 }
@@ -2166,6 +2167,354 @@ folha.addEventListener("click",ev=>{
   else if(b.dataset.gv){const id=b.dataset.gv,m=app.querySelector(`mark[data-gr="${id}"]`);if(!m)return gAbre(id);folha.close();fPara=performance.now()+700;fichaTopo(true);m.scrollIntoView({block:"center"});m.focus({preventScroll:true});m.classList.add("pisca");setTimeout(()=>m.classList.remove("pisca"),1600)}
 });
 folha.addEventListener("close",()=>{folha.innerHTML=""});
+
+/* ---------- aba Conquistas (igual à Central, 30/12) ----------
+   Dados neste aparelho, em D.conquistas (lista; vai no backup): {id, em} para medalha e título; {id: "nivel-<matéria>", n, em: {<nível>: ISO}} para nível. Uma vez ganha, não se perde.
+   Teimoso Supremo: Lenda em todas as matérias da próxima prova do cronograma da pessoa (proxG). Teimoso Soberano: Lenda em todas as matérias com ficha. */
+const nomeErro=nomeF,diaLocal=v=>iso(new Date(v));
+/* ---------- níveis por matéria e conquistas (aba Conquistas) ----------
+   conquistas/<id>: em (ISO de quando saiu). Níveis: conquistas/nivel-<matéria>: n (2 a 5) e em {<nível>: ISO}. Uma vez ganha, não se perde; nada daqui mexe em outras coleções.
+   Pontos da matéria (pontosDe): 1 por acerto em qualquer quiz, sem contar chute, e o extra dos alvos da missão (acertos até a meta vezes v - 1). Abrir o app não dá ponto.
+   Níveis (NIV): pontos para chegar; para Lenda, também 80% de acerto nas últimas 20 respostas ou mais da matéria. Teimoso Supremo: Lenda em todas as matérias da próxima prova. Teimoso Soberano (roxo, acima dele): Lenda em todas as matérias com ficha (NC, MG e FT).
+   Medalha nova: uma linha em MED: id, ícone (MIC), nome, o que fazer, meta e a conta. sec: true = aparece como ??? até sair. */
+const NIV=[null,{n:"Aprendiz",p:0,f:"Todo mestre já foi filhote."},{n:"Prodígio",p:30,f:"Ganhou a faixa e a confiança."},{n:"Especialista",p:70,f:"Corpo firme e olhar de quem estudou."},{n:"Mestre",p:120,f:"Quimono, barba e calma de sobra."},{n:"Lenda",p:180,f:"Força máxima. A banca que lute."}];
+function pontosDe(){
+  const m={},c=k=>m[k]=m[k]||{p:0,ult:[]};
+  const ts=D.tentativas.filter(t=>t.total).sort((a,b)=>(a.quando||a.data)<(b.quando||b.data)?1:-1);
+  for(const t of ts){
+    const f=t.acertos?Math.max(0,1-(t.acertosNoChute||0)/t.acertos):0,l={};
+    for(const[s,v]of t.secoes&&Object.keys(t.secoes).length?Object.entries(t.secoes):[[t.quiz,{a:t.acertos||0,t:t.total}]]){const k=base(s);if(!/^[A-Z]+\d+$/.test(k))continue;l[k]=l[k]||{a:0,t:0};l[k].a+=(v.a||0)*f;l[k].t+=v.t||0}
+    for(const[k,v]of Object.entries(l)){c(k).p+=v.a;c(k).ult.push(v)}
+  }
+  for(const x of D.missoes)for(const a of missaoAnda(x))if(a.t==="secao")c(base(a.s)).p+=a.n*(a.v-1);
+  for(const x of Object.values(m)){let a=0,t=0;for(const v of x.ult){if(t>=20)break;a+=v.a;t+=v.t}x.pc=t>=20?Math.round(a/t*100):null;x.p=Math.round(x.p)}
+  return m;
+}
+const nivelCru=x=>{let n=1;for(let i=2;i<NIV.length;i++)if(x&&x.p>=NIV[i].p&&(i<5||x.pc>=80))n=i;return n};
+const guardada=id=>D.conquistas.find(x=>x.id===id);
+const nivelDe=(c,pts)=>Math.max(nivelCru(pts[c]),guardada("nivel-"+c)?.n||1);
+/* matérias da próxima prova, na ordem do concurso */
+function matsProva(){
+  const g=proxG();
+  return g?{g,l:fichasDe(g).map(f=>mid(f.m)).filter(id=>LISTA.some(q=>base(q.id)===id))}:{g:null,l:[]};
+}
+const diasFechados=()=>D.crono?Object.values(D.crono.dias).filter(d=>{if(!d||!d.data)return false;const p=partesDe(d),f=D.crono.feitos[d.data]||{};return p.length&&p.every(k=>f[k])}).length:0;
+function maiorSeq(){const l=diasEstudo();let m=l.length?1:0,n=m;for(let i=1;i<l.length;i++){n=paradoDias(l[i-1],l[i])<=1?n+1:1;m=Math.max(m,n)}return m}
+const lotes=f=>new Set(D.tentativas.filter(f).map(t=>t.lote||t.id)).size,horaDe=t=>t.quando?new Date(t.quando).getHours():12;
+const MIC={remo:'<path d="M4 20L15 9"/><path d="M14 10c-1-3 2-7 7-7 0 5-4 8-7 7z"/><path d="M3 15c2 0 2 2 4 2"/>',onda:'<path d="M2 8c3-3 5-3 7 0s4 3 6 0 4-3 7 0"/><path d="M2 14c3-3 5-3 7 0s4 3 6 0 4-3 7 0"/><path d="M2 20c3-3 5-3 7 0s4 3 6 0 4-3 7 0"/>',monte:'<path d="M3 20L10 6l4 7 2-3 5 10z"/>',fogo:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 1-5 1-8z"/>',alvo:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',estrela:'<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>',visto:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5.500-6.500"/>',volta:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/>',mapa:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',raio:'<path d="M13.500 2L4 13.500h6.500L9 22l10-12.500h-6.500z"/>',escudo:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',livro:'<path d="M12 6c-2-1.500-5-2-9-1.500V18c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V4.500C17 4 14 4.500 12 6z"/><path d="M12 6v13.500"/>',coroa:'<path d="M3 18V7l5 4 4-7 4 7 5-4v11z"/>',sol:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 4v4M4.500 9l2 2M19.500 9l-2 2"/>',vira:'<path d="M4 17l6-7 4 4 6-8"/><path d="M15 6h5v5"/>'};
+const MED=[
+  {id:"primeira-remada",i:"remo",t:"Primeira remada",d:"Feche 1 dia do cronograma",m:1,v:diasFechados},
+  {id:"mare-cheia",i:"onda",t:"Maré cheia",d:"Feche 7 dias do cronograma",m:7,v:diasFechados},
+  {id:"rio-acima",i:"monte",t:"Rio acima",d:"Feche 25 dias do cronograma",m:25,v:diasFechados},
+  {id:"embalo",i:"fogo",t:"No embalo",d:"Estude 5 dias seguidos (folga não quebra)",m:5,v:maiorSeq},
+  {id:"cem-certeiras",i:"alvo",t:"Cem certeiras",d:"Acerte 100 questões, sem contar chute",m:100,v:p=>p.tot},
+  {id:"mil-certeiras",i:"estrela",t:"Mil certeiras",d:"Acerte 1.000 questões, sem contar chute",m:1000,v:p=>p.tot},
+  {id:"gabaritou",i:"visto",t:"Gabaritou",d:"Acerte tudo num quiz de 10 ou mais, sem chute",m:1,v:()=>D.tentativas.filter(t=>t.total>=10&&t.acertos===t.total&&!t.acertosNoChute).length},
+  {id:"revanche",i:"volta",t:"Revanche",d:"Vença 30 erros nas três revisões",m:30,v:()=>D.erros.filter(e=>e.tipo!=="acerto no chute"&&revDe(e).etapa>=3).length},
+  {id:"missao-cumprida",i:"mapa",t:"Missão cumprida",d:"Complete 3 missões da semana",m:3,v:()=>D.missoes.filter(x=>x.ganhos?.tudo).length},
+  {id:"tempestade",i:"raio",t:"Tempestade",d:"Faça 5 treinos relâmpago",m:5,v:()=>lotes(t=>t.relampago)},
+  {id:"casca-grossa",i:"escudo",t:"Casca grossa",d:"Faça 5 treinos (simulados)",m:5,v:()=>lotes(t=>t.simulado||t.quiz==="PROVA25-Q")},
+  {id:"estante-cheia",i:"livro",t:"Estante cheia",d:"Leia 5 fichas até o fim",m:5,v:()=>Object.values(D.leituras).filter(l=>l&&l.fim).length},
+  {id:"primeira-lenda",i:"coroa",t:"Primeira lenda",d:"Chegue a Lenda em uma matéria",m:1,v:p=>p.lendas},
+  {id:"respawn",i:"volta",t:"Respawn",d:"Voltou a estudar depois de uma parada",m:1,sec:true,v:()=>{const l=diasEstudo();return l.some((d,i)=>i&&paradoDias(l[i-1],d)>=VOLTA)?1:0}},
+  {id:"antes-do-sol",i:"sol",t:"Antes do sol",d:"Terminou um quiz antes das 6 da manhã",m:1,sec:true,v:()=>D.tentativas.some(t=>{const h=horaDe(t);return h>=3&&h<6})?1:0},
+  {id:"virada",i:"vira",t:"Virada de jogo",d:"Foi de menos de 60% a 90% na mesma matéria",m:1,sec:true,v:()=>D.estudos.some(e=>{const l=lista(e.feitas).filter(f=>f.p!=null);return l.some((f,i)=>f.p<60&&l.slice(i+1).some(g=>g.p>=90))})?1:0}
+];
+/* ---------- texugo de corpo inteiro: a evolução ----------
+   evo(n): níveis 1 a 5, do filhote magrinho à Lenda. O que ele ganha num nível fica nos seguintes: chapéu (depois vai nas costas), faixa (que vira dourada), óculos, barba e quimono, capa.
+   Tudo em formas simples, sem imagem e sem ids, para repetir na página sem conflito. evo(n,true) = só cabeça e ombros. evIm(n,busto) = o mesmo desenho parado, como fundo de um quadrado, para não repetir o SVG inteiro em cada linha. */
+const EVK={b:"#26242E",o:"#0F0E14",m:"#3D3A48",l:"#5A5668",p:"#C7D0DB",ps:"#98A5B5",g:"#F1E6D2"};
+const evN=x=>Math.round(x*10)/10;
+/* membro que afina: de um círculo a outro */
+function evC(x1,y1,r1,x2,y2,r2){
+  const d=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1),b=Math.acos(Math.max(-1,Math.min(1,(r1-r2)/d))),q=(x,y,r,t)=>evN(x+r*Math.cos(t))+" "+evN(y+r*Math.sin(t)),L=b>Math.PI/2?1:0;
+  return`M${q(x1,y1,r1,a+b)}L${q(x2,y2,r2,a+b)}A${r2} ${r2} 0 ${L} 0 ${q(x2,y2,r2,a-b)}L${q(x1,y1,r1,a-b)}A${r1} ${r1} 0 ${1-L} 0 ${q(x1,y1,r1,a+b)}z`;
+}
+const evP=(d,f,s=2.5,c=EVK.o)=>`<path d="${d}" fill="${f}"${s?` stroke="${c}" stroke-width="${s}" stroke-linejoin="round"`:""}/>`;
+const evL=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+/* braço ou perna: pontos [x,y,r]; k = músculo (0 a 1), com luz do lado de cima à esquerda */
+function evM(a,b,c,k=0,f=EVK.b){
+  if(!k){const u=evC(...b,...c),v=evC(...a,...b);return evP(u,f,5)+evP(v,f,5)+evP(u,f,0)+evP(v,f,0)}
+  const pt=(u,v,t)=>[u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t],m=pt(a,b,.45),n=pt(b,c,.35);let s=evP(evC(...b,...c),f)+(k?`<ellipse cx="${evN(n[0])}" cy="${evN(n[1])}" rx="${evN(b[2]*(1+.22*k))}" ry="${evN(b[2]*(1+.5*k))}" transform="rotate(${evN(Math.atan2(c[1]-b[1],c[0]-b[0])*57.3-90)} ${evN(n[0])} ${evN(n[1])})" fill="${f}" stroke="${EVK.o}" stroke-width="2.5"/>`+evP(evC(b[0],b[1],b[2]-1.2,c[0],c[1],c[2]-1.2),f,0):"");
+  s+=evP(evC(...a,...b),f)+(k?`<ellipse cx="${evN(m[0])}" cy="${evN(m[1])}" rx="${evN(a[2]*(1+.16*k))}" ry="${evN(a[2]*(1.05+.4*k))}" transform="rotate(${evN(Math.atan2(b[1]-a[1],b[0]-a[0])*57.3-90)} ${evN(m[0])} ${evN(m[1])})" fill="${f}" stroke="${EVK.o}" stroke-width="2.5"/>`+evP(evC(a[0],a[1],a[2]-1.2,b[0],b[1],b[2]-1.2),f,0):"");
+  if(k){const h=(u,v,r)=>{const q=Math.atan2(v[1]-u[1],v[0]-u[0]),z=Math.cos(q)>0||Math.abs(Math.cos(q))<.2&&u[0]<150?-1:1,w=pt(u,v,.22),y=pt(u,v,.66),ox=-Math.sin(q)*r*.5*z*(Math.sin(q)>0?-1:1),oy=Math.cos(q)*r*.5*z*(Math.sin(q)>0?-1:1);return evL(`M${evN(w[0]+ox)} ${evN(w[1]+oy)}L${evN(y[0]+ox)} ${evN(y[1]+oy)}`,EVK.l,evN(r*.32))};s+=h(a,b,a[2])+h(b,c,b[2])}
+  return s;
+}
+/* mão fechada com garras; pé */
+const evF=(x,y,r,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${evN(r/10)/1})"><path d="M-10-4c0-6 4-8 10-8s10 2 10 8v6c0 6-4 9-10 9s-10-3-10-9z" fill="${EVK.m}" stroke="${EVK.o}" stroke-width="2"/><path d="M-5 1v6M0 1v7M5 1v6" stroke="${EVK.o}" stroke-width="1.6" stroke-linecap="round"/><path d="M-7.500 8v4M-2.500 9.500v4M2.500 9.500v4M7.500 8v4" stroke="${EVK.g}" stroke-width="2.200" stroke-linecap="round"/></g>`;
+const evFoot=(x,y,r,d)=>`<g transform="translate(${x} ${y}) scale(${d*r/10} ${r/10})"><path d="M-7-9c5-3 12-1 16 4 4 4 3 9-2 9H-8c-4 0-5-9 1-13z" fill="${EVK.m}" stroke="${EVK.o}" stroke-width="2"/><path d="M-1 0v5M4 0v5M9 1v4" stroke="${EVK.g}" stroke-width="2.200" stroke-linecap="round"/></g>`;
+function evT(sy,sh,wy,w,hy,h,nk,f=EVK.b){const c=150;return evP(`M${c-nk} ${sy-16}C${c-sh*.55} ${sy-14} ${c-sh} ${sy-12} ${c-sh} ${sy+8}C${c-sh} ${sy+30} ${c-w-5} ${wy-22} ${c-w} ${wy}C${c-w-1} ${wy+8} ${c-h} ${hy-10} ${c-h} ${hy}Q${c} ${hy+h*.5} ${c+h} ${hy}C${c+h} ${hy-10} ${c+w+1} ${wy+8} ${c+w} ${wy}C${c+w+5} ${wy-22} ${c+sh} ${sy+30} ${c+sh} ${sy+8}C${c+sh} ${sy-12} ${c+sh*.55} ${sy-14} ${c+nk} ${sy-16}z`,f)}
+/* peito e abdômen */
+function evPeito(sy,sh,wy,w,n){
+  const c=150,q=(s)=>`M${c+s*2} ${sy+7}C${c+s*sh*.35} ${sy} ${c+s*sh*.74} ${sy+3} ${c+s*sh*.78} ${sy+19}C${c+s*sh*.74} ${sy+38} ${c+s*sh*.28} ${sy+43} ${c+s*2} ${sy+36}z`;
+  let s=evP(q(-1),EVK.m,2)+evP(q(1),EVK.m,2)+evL(`M${c-sh*.62} ${sy+13}C${c-sh*.5} ${sy+7} ${c-sh*.3} ${sy+7} ${c-sh*.18} ${sy+10}M${c+sh*.22} ${sy+10}C${c+sh*.32} ${sy+7} ${c+sh*.5} ${sy+7} ${c+sh*.6} ${sy+12}`,EVK.l,3.5);
+  const y0=sy+47,h=(wy+14-y0)/n;for(let i=0;i<n;i++)for(const d of[-1,1])s+=`<rect x="${evN(d<0?c-w*.52:c+1.5)}" y="${evN(y0+i*h)}" width="${evN(w*.52-1.5)}" height="${evN(h-2.5)}" rx="4.500" fill="${EVK.m}"/>`;
+  return s;
+}
+/* ombro com o manto prateado */
+const evO=(x,y,rx,ry,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="${rx}" ry="${ry}" fill="${EVK.p}" stroke="${EVK.o}" stroke-width="2.500"/><path d="M${-rx*.9} ${ry*.3}A${rx} ${ry} 0 0 0 ${rx*.9} ${ry*.3}Q0 ${ry*.55} ${-rx*.9} ${ry*.3}z" fill="${EVK.ps}"/><path d="M${-rx*.55} ${-ry*.45}Q0 ${-ry*.95} ${rx*.5} ${-ry*.5}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
+/* chapéu visto por trás do ombro */
+const evHat=(x,y,s,a)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><ellipse rx="60" ry="54" fill="#E2A336" stroke="${EVK.o}" stroke-width="2.600"/><ellipse rx="49" ry="44" fill="#F6BE4B"/><ellipse rx="33" ry="29" fill="none" stroke="#D9482B" stroke-width="8"/><path d="M-60-4l22 2M-42-38l16 14M0-54v20M42-38L26-24M60-4l-22 2" stroke="#C98A2A" stroke-width="2.500" stroke-linecap="round"/></g>`;
+/* cabeça: mesma do texugo de frente (TXP), com as peças do nível */
+function evH(x,y,s,r,cara,usa){
+  const t=k=>usa.includes(k),olho=cara==="kid"?TXC.saudade.replace(TXP.riso,TXP.boca):cara==="ousado"?TXP.olhos+'<path d="M58 80l30 7M142 84l-30 5" stroke="#1B1A20" stroke-width="9" stroke-linecap="round"/><path d="M84 128c10 7 24 6 34-4" fill="none" stroke="#F1E6D2" stroke-width="4" stroke-linecap="round"/>':cara==="calmo"?TXC.firme:TXP.olhos+'<path d="M54 80l36 11M146 80l-36 11" stroke="#1B1A20" stroke-width="10" stroke-linecap="round"/>'+TXP.riso;
+  return`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-100 -98)">${TXP.cabeca}${t("barba")?EVBARBA+'<ellipse cx="100" cy="122" rx="30" ry="20" fill="#4A4655"/>':""}${olho}${TXP.nariz}${cara==="kid"?TXP.cora:""}${t("oculos")?EVOC:""}${t("ouro")?EVFX("#FFC94D","#E79A32","#FFE9A8"):t("faixa")?EVFX("#D9482B","#A8321A","#F0765A"):""}${t("chapeu")?`<g transform="translate(100 62) scale(1.26) translate(-100 -60)">${TXP.chapeu}</g>`:""}</g>`;
+}
+const EVFX=(a,b,c)=>`<g class="fxv"><path d="M154 76c20-14 40-8 58-20-4 20-24 30-52 30z" fill="${b}"/><path d="M156 80c20 0 34 10 50 6-8 16-32 18-50 4z" fill="${a}"/></g><path d="M41 82C58 60 142 60 159 82L157 94C140 75 60 75 43 94z" fill="${a}"/><path d="M52 76C72 64 118 63 138 71" fill="none" stroke="${c}" stroke-width="3.500" stroke-linecap="round"/><circle cx="155" cy="79" r="8.500" fill="${a}"/>`;
+const EVOC='<g fill="none" stroke="#F2F6FB" stroke-width="5"><circle cx="74" cy="101" r="19.500" fill="#BFE3FF" fill-opacity=".14"/><circle cx="126" cy="101" r="19.500" fill="#BFE3FF" fill-opacity=".14"/><path d="M95 99q5-5 10 0M53 98l-11-5M147 98l11-5" stroke-linecap="round"/></g><path d="M62 96l9-9M114 96l9-9" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>';
+const EVBARBA='<path d="M47 112c0 24 7 46 21 64 6 8 14 6 18 14 4 8 8 14 14 22 6-8 10-14 14-22 4-8 12-6 18-14 14-18 21-40 21-64-6 14-14 22-24 26q-29 10-58 0c-10-4-18-12-24-26z" fill="#F2F6FB" stroke="#98A5B5" stroke-width="3" stroke-linejoin="round"/><path d="M66 146c2 16 9 28 20 37M134 146c-2 16-9 28-20 37M100 154v40" fill="none" stroke="#C7D0DB" stroke-width="4" stroke-linecap="round"/>';
+const EVCAPA=`<g class="cpv"><path d="M84 146C40 176 30 250 8 330C40 322 52 344 86 338C110 350 140 344 160 350C196 344 214 356 240 342C262 344 274 326 298 330C282 280 270 180 214 146z" fill="#6A2C82" stroke="${EVK.o}" stroke-width="3" stroke-linejoin="round"/><path d="M60 196C48 240 44 290 34 322M250 196C258 240 262 290 272 322M100 230C92 270 92 310 88 334M206 230C212 270 214 310 238 338" fill="none" stroke="#4C1F5E" stroke-width="7" stroke-linecap="round"/><path d="M8 330C40 322 52 344 86 338C110 350 140 344 160 350C196 344 214 356 240 342C262 344 274 326 298 330" fill="none" stroke="#FFC94D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>`;
+const EVBR=(l,c="#FFE9A8")=>l.map(([x,y,s])=>`<path class="blv" d="M${x} ${y-s}Q${x+s*.14} ${y-s*.14} ${x+s} ${y}Q${x+s*.14} ${y+s*.14} ${x} ${y+s}Q${x-s*.14} ${y+s*.14} ${x-s} ${y}Q${x-s*.14} ${y-s*.14} ${x} ${y-s}z" fill="${c}"/>`).join("");
+const EVO=[null,
+  ()=>`${evM([140,336,9],[136,348,8],[135,356,7])}${evM([160,336,9],[164,348,8],[165,356,7])}${evFoot(132,361,8,-1)}${evFoot(168,361,8,1)}${evM([134,300,7],[116,318,6],[110,336,5.5])}${evF(109,340,7,8)}${evT(300,21,326,17,342,19,12)}<ellipse cx="150" cy="326" rx="12" ry="14" fill="${EVK.m}"/>${evH(150,240,.8,-4,"kid",["chapeu"])}${evM([166,300,7],[198,286,6],[208,248,5.5])}${evF(209,240,7.500,190)}`,
+  ()=>`${evHat(196,212,.62,14)}${evM([137,286,15],[127,318,12],[126,350,9.5],.35)}${evM([163,286,15],[173,318,12],[174,350,9.5],.35)}${evFoot(122,360,11,-1)}${evFoot(178,360,11,1)}${evT(222,38,268,25,292,28,13)}${evPeito(222,38,268,25,2)}${evM([115,226,11],[86,254,9],[116,274,8],.35)}${evM([185,226,11],[214,254,9],[184,274,8],.35)}${evF(119,276,9,-60)}${evF(181,276,9,60)}${evO(116,219,13,10,-28)}${evO(184,219,13,10,28)}${evH(150,168,.74,2,"ousado",["faixa"])}`,
+  ()=>`${evHat(212,176,.74,14)}${evM([133,272,21],[120,314,17],[118,348,13],.6)}${evM([167,272,21],[180,314,17],[182,348,13],.6)}${evFoot(112,359,14,-1)}${evFoot(188,359,14,1)}${evT(188,58,246,34,280,38,17)}${evPeito(188,58,246,34,3)}${evM([98,198,19],[88,238,15],[164,240,13],.6)}${evF(172,240,12,-80)}${evM([202,198,19],[212,238,15],[134,222,13],.6)}${evF(126,220,12,82)}${evO(98,184,21,15,-24)}${evO(202,184,21,15,24)}${evH(150,132,.74,0,"calmo",["faixa","oculos"])}`,
+  ()=>`${evHat(224,150,.82,14)}${(()=>{const K="#7A3796",D="#4C1F5E";return`${evM([122,268,29],[100,314,24],[94,342,19],0,"#EDE7F1")}${evM([178,268,29],[200,314,24],[206,342,19],0,"#EDE7F1")}${evL("M112 290L98 326M188 290L202 326","#C3B5CC",4)}${evFoot(86,359,16,-1)}${evFoot(214,359,16,1)}${evT(164,72,232,44,274,50,20,K)}<path d="M120 148L160 240L150 262L104 196z" fill="${D}" opacity=".35"/>${evPeito(166,40,205,26,1)}<path d="M112 150L146 250L160 250L128 148zM188 150L142 262L128 254L172 148z" fill="#FFE3A3" stroke="${EVK.o}" stroke-width="2.500" stroke-linejoin="round"/><path d="M102 252Q150 266 198 252L199 270Q150 284 101 270z" fill="#1B1A20" stroke="${EVK.o}" stroke-width="2.500"/><path d="M146 262l-14 44 13 4 9-40 12 34 12-6-18-38z" fill="#1B1A20" stroke="#3D3A48" stroke-width="2.500" stroke-linejoin="round"/>${evM([84,176,25],[62,216,20],[90,250,16],.75)}${evF(96,254,15,-50)}${evP(evC(84,174,28,66,206,25),K)}${evL("M46 214Q62 232 86 222","#FFE3A3",6)}${evM([216,176,25],[246,206,20],[248,160,16],.75)}<g transform="translate(249 142) rotate(8) scale(1.500)"><path d="M-9-4v-11M-3-6v-13M3-6v-13M9-4v-11" stroke="${EVK.o}" stroke-width="7.500" stroke-linecap="round"/><path d="M-9-4v-11M-3-6v-13M3-6v-13M9-4v-11" stroke="${EVK.m}" stroke-width="5" stroke-linecap="round"/><path d="M-12-4h24v7c0 7-5 10-12 10s-12-3-12-10z" fill="${EVK.m}" stroke="${EVK.o}" stroke-width="1.700"/><path d="M-6 0q6-4 12 0 1 6-6 7-7-1-6-7z" fill="#E7A48C"/></g>${evP(evC(216,174,28,236,196,25),K)}${evL("M222 218Q246 224 258 204","#FFE3A3",6)}`})()}${evH(150,112,.76,0,"calmo",["faixa","oculos","barba"])}`,
+  ()=>`<g class="glv">${[150,134,118,102,86,70].map(r=>`<circle cx="150" cy="176" r="${r}" fill="#FFD977" opacity=".1"/>`).join("")}</g>${EVCAPA}${evHat(226,122,.86,14)}${evM([120,262,33],[96,310,27],[88,340,21],0,"#EDE7F1")}${evM([180,262,33],[204,310,27],[212,340,21],0,"#EDE7F1")}${evL("M110 288L92 326M190 288L208 326","#C3B5CC",4.500)}${evFoot(78,358,18,-1)}${evFoot(222,358,18,1)}${evT(148,92,222,50,268,55,24)}${evPeito(150,92,222,50,3)}${[1,-1].map(d=>`<g transform="translate(150 0) scale(${d} 1)"><path d="M34 134C60 134 84 138 92 158C92 186 66 206 56 226L58 254L34 258C44 220 40 170 22 136z" fill="#7A3796" stroke="${EVK.o}" stroke-width="2.800" stroke-linejoin="round"/><path d="M22 136C42 172 46 220 34 258L46 256C58 216 54 168 38 134z" fill="#FFC94D" stroke="${EVK.o}" stroke-width="2.200" stroke-linejoin="round"/></g>`).join("")}<path d="M94 246Q150 264 206 246L208 268Q150 286 92 268z" fill="#FFC94D" stroke="${EVK.o}" stroke-width="2.800"/><path d="M144 262l-16 50 15 4 10-44 14 38 13-7-20-42z" fill="#E79A32" stroke="${EVK.o}" stroke-width="2.500" stroke-linejoin="round"/>${evM([66,162,32],[38,212,26],[52,262,21],1)}${evM([234,162,32],[262,212,26],[248,262,21],1)}${evF(54,274,20,6)}${evF(246,274,20,-6)}${evO(68,146,35,24,-22)}${evO(232,146,35,24,22)}<path d="M84 132Q150 176 216 132" fill="none" stroke="#FFC94D" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="133" r="9" fill="#FFC94D" stroke="${EVK.o}" stroke-width="2.500"/><circle cx="216" cy="133" r="9" fill="#FFC94D" stroke="${EVK.o}" stroke-width="2.500"/>${evH(150,92,.78,0,"forte",["ouro","oculos","barba"])}${EVBR([[30,96,13],[272,70,16],[18,214,9],[286,196,10],[60,40,9]])}`
+];
+const EVB=[null,"76 118 158 158","92 104 116 116","84 66 132 132","78 40 144 144","74 16 152 152"];
+/* Teimoso Supremo: o corpo da Lenda, ainda maior, em posição de carregar energia, com a aura, os raios e o rosto que já eram dele */
+/* AURA já vem do texugo vivo, mais abaixo no arquivo */
+const SUPREMO=`<svg class="txg supremo" viewBox="-98 -176 496 562" aria-hidden="true"><g class="aura" transform="translate(-10 -53) scale(1.6)"><g class="au a1"><path d="${AURA}" fill="#F0A02C" opacity=".55"/></g><g class="au a2"><path d="${AURA}" fill="#FFC94D" opacity=".75" transform="translate(12 20) scale(.88)"/></g><g class="au a3"><path d="${AURA}" fill="#FFF0B8" opacity=".85" transform="translate(24 40) scale(.76)"/></g></g><g class="pz" transform="translate(-10 -53) scale(1.6)">${[[-26,150,5],[8,60,4],[46,20,5],[112,-20,4],[158,24,5],[200,70,4],[226,158,5],[20,214,4],[186,220,4]].map(([x,y,r],i)=>`<ellipse class="p${i%3}" style="--d:${-i*.37}s" cx="${x}" cy="${y}" rx="${r*.55}" ry="${r*1.7}" fill="#FFF6D2"/>`).join("")}</g><g class="sc"><g transform="translate(150 366) scale(1.14) translate(-150 -366)"><g transform="translate(150 366) scale(1.16 1.1) translate(-150 -350)">${EVCAPA}</g>${evHat(240,112,.92,14)}${evM([114,262,38],[82,308,32],[68,340,25],0,"#EDE7F1")}${evM([186,262,38],[218,308,32],[232,340,25],0,"#EDE7F1")}${evL("M100 286L74 326M200 286L226 326","#C3B5CC",5)}${evFoot(56,358,21,-1)}${evFoot(244,358,21,1)}${evT(146,106,222,56,268,62,28)}${evPeito(148,106,222,56,3)}${[1,-1].map(d=>`<g transform="translate(150 0) scale(${d*1.14} 1)"><path d="M34 132C60 132 84 136 92 156C92 186 66 206 56 226L58 254L34 258C44 220 40 170 22 134z" fill="#7A3796" stroke="${EVK.o}" stroke-width="2.800" stroke-linejoin="round"/><path d="M22 134C42 172 46 220 34 258L46 256C58 216 54 168 38 132z" fill="#FFC94D" stroke="${EVK.o}" stroke-width="2.200" stroke-linejoin="round"/></g>`).join("")}<path d="M86 246Q150 266 214 246L216 269Q150 289 84 269z" fill="#FFC94D" stroke="${EVK.o}" stroke-width="2.800"/><path d="M143 264l-18 56 17 4 10-48 16 42 14-8-22-46z" fill="#E79A32" stroke="${EVK.o}" stroke-width="2.500" stroke-linejoin="round"/>${[1,-1].map(d=>`<g transform="translate(150 0) scale(${d} 1)">${evM([-98,160,39],[-152,206,32],[-108,254,24],1)}<path d="M-134 222L-102 250" stroke="${EVK.o}" stroke-width="0"/>${evF(-98,262,24,-42)}${evO(-100,138,43,30,-22)}<path d="M-138 148Q-100 172-64 142" fill="none" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/></g>`).join("")}<path d="M76 130Q150 180 224 130" fill="none" stroke="#FFC94D" stroke-width="7.500" stroke-linecap="round"/><circle cx="76" cy="130" r="10" fill="#FFC94D" stroke="${EVK.o}" stroke-width="2.500"/><circle cx="224" cy="130" r="10" fill="#FFC94D" stroke="${EVK.o}" stroke-width="2.500"/><g transform="translate(150 78) scale(.97) translate(-100 -98)">${TXP.cabeca}<path d="M50 92C40 60 60 44 100 44s60 16 50 48" fill="none" stroke="#FFE9A8" stroke-width="4" opacity=".9"/><g class="so"><circle cx="74" cy="102" r="19" fill="#FFC94D" opacity=".45"/><circle cx="126" cy="102" r="19" fill="#FFC94D" opacity=".45"/><circle cx="74" cy="102" r="14" fill="#FFD977"/><circle cx="126" cy="102" r="14" fill="#FFD977"/><circle cx="74" cy="102" r="7.500" fill="#FFFBEB"/><circle cx="126" cy="102" r="7.500" fill="#FFFBEB"/></g><path d="M54 82l34 12M146 82l-34 12" stroke="#1B1A20" stroke-width="10" stroke-linecap="round"/><path d="M80 128c10 7 30 7 40 0-2 12-10 16-20 16s-18-4-20-16z" fill="#F6EDDB" stroke="#2B2932" stroke-width="2.500" stroke-linejoin="round"/><path d="M90 131v11M100 132.500v11.500M110 131v11" stroke="#2B2932" stroke-width="2"/>${TXP.nariz}<path d="M156 72c16-16 30-14 42-26-2 18-16 32-40 34z" fill="#E79A32"/><path d="M158 78c14-2 28 4 38 0-8 14-24 16-38 8z" fill="#C97A1C"/><path d="M41 82C58 62 142 62 159 82L157 92C140 74 60 74 43 92z" fill="#FFC94D"/><circle cx="155" cy="78" r="8" fill="#FFC94D"/></g></g></g><g class="rs" transform="translate(-10 -53) scale(1.6)" fill="none" stroke-linejoin="round" stroke-linecap="round">${["M-22 40L2 66L-10 72L14 104","M222 34L200 62L212 70L188 100","M-26 190L-4 176L-8 200L16 190","M228 196L206 180L210 206L186 196"].map((d,i)=>`<g class="ry" style="--d:${[0,-.9,-1.7,-2.3][i]}s"><path d="${d}" stroke="#FFC94D" stroke-width="8" opacity=".55"/><path d="${d}" stroke="#FFFBEB" stroke-width="3.500"/></g>`).join("")}</g><g class="pd" transform="translate(-10 -53) scale(1.6)">${[[-34,250,7],[-6,266,5],[206,264,6],[238,244,8]].map(([x,y,r],i)=>`<path style="--d:${-i*.6}s" d="M${x-r} ${y}l${r*.5} ${-r*.8} ${r} ${r*.1} ${r*.5} ${r*.8} ${-r*.8} ${r*.6} ${-r} ${-r*.2}z" fill="#8A6A98" stroke="#0F0E14" stroke-width="2" stroke-linejoin="round"/>`).join("")}</g></svg>`;
+const evo=(n,busto,cl="")=>`<svg class="txg evo n${n} ${cl}" viewBox="${busto?EVB[n]:"-8 0 316 376"}" aria-hidden="true">${EVO[n]()}</svg>`;
+let evCss=false;
+function evIm(n,busto){
+  if(!evCss){evCss=true;const e=document.createElement("style");e.textContent=[1,2,3,4,5].flatMap(k=>[0,1].map(b=>`.ev${b?"b":"c"}${k}{background-image:url("data:image/svg+xml,${encodeURIComponent(evo(k,!!b).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))}")}`)).join("");document.head.append(e)}
+  return`<i class="evi ${busto?"evb evb":"evc evc"}${n}" aria-hidden="true"></i>`;
+}
+const FRASE="Seu novo hobby é ser aprovado em concursos";
+
+function marajoara(x1,x2,y,h,cor){ // faixa de grafismo: gregas em degrau
+  let d="";const p=h*1.6;for(let x=x1;x<x2-p;x+=p)d+=`M${x} ${y+h}v${-h}h${p*.5}v${h*.5}h${-p*.25}`;return`<path d="${d}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="miter"/>`;
+}
+const D2={o:"#0F0E14",pelo:"#26242E",pelo2:"#3D3A48",acai:"#2E1038",acai2:"#4C215D",acai3:"#6B2A7A",lil:"#AE62E8",lil2:"#DFB3FF",luz:"#F4DEFF",ouro:"#FFC94D",ouro2:"#E79A32",garra:"#F1E6D2",calca:"#E9DDF2",calca2:"#C9B8D8"};
+const fN=v=>Math.round(v*10)/10;
+function pataAberta(x,y,s,rot,uid){ // palma virada para a frente, quatro dedos e garras longas
+  const dedos=[[-13,-15,-22],[-5,-20,-7],[5,-20,7],[13,-15,22]].map(([dx,dy,a])=>`<g transform="translate(${dx} ${dy}) rotate(${a})"><path d="M-4 2V-8a4 4 0 0 1 8 0V2z" fill="${D2.pelo2}" stroke="${D2.o}" stroke-width="1.8"/><path d="M-2.5-11C-2-18 1-22 4-24C3-18 2.500-14 2-11z" fill="${D2.garra}" stroke="${D2.o}" stroke-width="1.2" stroke-linejoin="round"/></g>`).join("");
+  return`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-18-12C-18-2-14 12 0 13C14 12 18-2 18-12C10-16-10-16-18-12z" fill="${D2.pelo2}" stroke="${D2.o}" stroke-width="2.200"/>${dedos}<ellipse cx="0" cy="-1" rx="8" ry="6" fill="#4A4655"/><path d="M-22-6C-30-10-32-16-28-22C-24-16-20-14-16-12" fill="${D2.pelo2}" stroke="${D2.o}" stroke-width="1.8"/></g>`;
+}
+/* Forma desperta, quinta versão (30/12 16h56): círculos girando no próprio centro (círculo invisível do tamanho do anel), sem estrela:
+   símbolo de anéis, raios e grafismo marajoara; ombreiras douradas; olhos de luz roxa forte; pernas e pés no traço do Teimoso Supremo
+   (calça clara, faixas no tornozelo, evFoot); capuz mais redondo, com dobras e sombra no rosto. */
+function simbolo(r,cor,cor2,n=12){ // anéis + raios + pontos, centrado em 0 0 (sem estrela)
+  const f=fN;let raios="",pontos="";for(let i=0;i<n;i++){const a=i/n*Math.PI*2,c=Math.cos(a),s=Math.sin(a);raios+=`M${f(c*r*.42)} ${f(s*r*.42)}L${f(c*r*.78)} ${f(s*r*.78)}`;pontos+=`<circle cx="${f(c*r*.88)}" cy="${f(s*r*.88)}" r="${f(r*.035)}" fill="${cor2}"/>`}
+  let arcos="";for(let i=0;i<4;i++){const a0=i*Math.PI/2+.25,a1=a0+Math.PI/2-.5,p=(a,rr)=>`${f(Math.cos(a)*rr)} ${f(Math.sin(a)*rr)}`;arcos+=`M${p(a0,r*.62)}A${f(r*.62)} ${f(r*.62)} 0 0 1 ${p(a1,r*.62)}`}
+  return`<circle r="${r}" fill="none" stroke="none"/><circle r="${r}" fill="none" stroke="${cor}" stroke-width="${f(r*.025+1)}"/><circle r="${f(r*.94)}" fill="none" stroke="${cor}" stroke-width="1.400"/><circle r="${f(r*.38)}" fill="none" stroke="${cor}" stroke-width="${f(r*.02+1)}"/><path d="${raios}" stroke="${cor}" stroke-width="${f(r*.012+1)}" stroke-linecap="round"/><path d="${arcos}" fill="none" stroke="${cor2}" stroke-width="${f(r*.016+1)}" stroke-linecap="round"/>${pontos}`;
+}
+function gregaC(r,n,cor){ // grafismo marajoara centrado em 0 0
+  const f=fN;let d="";for(let i=0;i<n;i++){const a=i/n*Math.PI*2,p=(rr,da)=>`${f(rr*Math.cos(a+da))} ${f(rr*Math.sin(a+da))}`;d+=`M${p(r-5,0)}L${p(r+5,0)}L${p(r+5,.05)}L${p(r,.05)}L${p(r,.09)}`}
+  return`<path d="${d}" fill="none" stroke="${cor}" stroke-width="2"/>`;
+}
+function runasC(r,n,cor){const f=fN;let s="";for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=f(r*Math.cos(a)),y=f(r*Math.sin(a)),k=i%3,rot=f(a*57.3+90);s+=`<g transform="translate(${x} ${y}) rotate(${rot})">${k===0?'<path d="M-4-5h8v10h-8z" fill="none" stroke-width="2"/>':k===1?'<path d="M0-6L5 0L0 6L-5 0z"/>':'<circle r="2.600"/>'}</g>`}return`<g fill="${cor}" stroke="${cor}">${s}</g>`}
+function mandala5(uid){
+  return`<g class="mandala"><circle cx="150" cy="150" r="215" fill="url(#${uid}fundo)"/>
+  <g transform="translate(150 150)"><g class="giraA"><circle r="200" fill="none" stroke="none"/><circle r="196" fill="none" stroke="${D2.ouro}" stroke-width="3.500"/><circle r="182" fill="none" stroke="${D2.ouro}" stroke-width="1.600"/>${gregaC(189,56,D2.ouro)}</g>
+  <g class="giraB"><circle r="200" fill="none" stroke="none"/><circle r="160" fill="none" stroke="${D2.lil2}" stroke-width="2.400" stroke-dasharray="26 8 6 8"/>${runasC(148,24,D2.lil2)}<g opacity=".85">${simbolo(134,D2.lil2,D2.ouro,16)}</g></g></g></g>`;
+}
+function capuz5(uid){
+  // capuz redondo, caindo sobre os ombros, com a ponta tombando para trás, dobras e sombra no rosto
+  const atras=`<path d="M4 168C-2 96 26 28 86 4C104-4 124-2 138 10C178 36 202 98 196 168z" fill="#1F0A28" stroke="${D2.o}" stroke-width="3" stroke-linejoin="round"/>`;
+  const frente=`<path d="M14 160C10 96 38 40 92 16C110 8 128 10 142 22C176 50 192 104 186 160L166 156C170 108 150 66 120 54C108 50 92 50 80 54C50 66 30 108 34 156z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M138 10C152 4 168 6 180 16C172 18 160 22 150 28z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="2.600" stroke-linejoin="round"/>
+  <path d="M34 156C30 108 50 66 80 54C92 50 108 50 120 54C150 66 170 108 166 156" fill="none" stroke="${D2.ouro}" stroke-width="4.500" stroke-linecap="round"/>
+  <path d="M54 46C66 36 80 30 94 28M152 60C166 80 176 104 178 132M30 110C28 90 34 70 44 56" fill="none" stroke="${D2.acai3}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 136C40 100 58 72 84 62M160 136C160 100 142 72 116 62" fill="none" stroke="#1F0A28" stroke-width="6" stroke-linecap="round" opacity=".7"/>`;
+  return{atras,frente};
+}
+function cabeca5(uid){
+  const c=capuz5(uid);
+  const cab=TXP.cabeca.replace('<path d="M41 90c2-30 26-46 59-46s57 16 59 46c-14-14-34-20-59-20s-45 6-59 20z" fill="#C7D0DB"/>',`<path d="M41 90c2-30 26-46 59-46s57 16 59 46c-14-14-34-20-59-20s-45 6-59 20z" fill="url(#${uid}j)"/>`);
+  const olhos=`<g class="so"><ellipse cx="74" cy="101" rx="24" ry="20" fill="#9B3BFF" opacity=".6" filter="url(#${uid}b)"/><ellipse cx="126" cy="101" rx="24" ry="20" fill="#9B3BFF" opacity=".6" filter="url(#${uid}b)"/><ellipse cx="74" cy="101" rx="15" ry="12" fill="#B45CFF"/><ellipse cx="126" cy="101" rx="15" ry="12" fill="#B45CFF"/><ellipse cx="74" cy="101" rx="9" ry="7" fill="#E2B8FF"/><ellipse cx="126" cy="101" rx="9" ry="7" fill="#E2B8FF"/><ellipse cx="74" cy="100" rx="4" ry="3" fill="#FFFFFF"/><ellipse cx="126" cy="100" rx="4" ry="3" fill="#FFFFFF"/></g><path d="M58 90q16-6 32 2M142 90q-16-6-32 2" fill="none" stroke="#1B1A20" stroke-width="8" stroke-linecap="round"/>`;
+  const marcas=`<path d="M60 116l6 9 6-9M128 116l6 9 6-9" fill="none" stroke="#C98BFF" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"/>`;
+  return`${c.atras}${cab}${c.frente}${olhos}${marcas}<path d="M86 128c8 7 20 7 28 0" fill="none" stroke="#F1E6D2" stroke-width="4" stroke-linecap="round"/>${TXP.nariz}`;
+}
+function ombroOuro(x,y,rx,ry,a){return`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="${rx}" ry="${ry}" fill="${D2.ouro}" stroke="${D2.o}" stroke-width="2.600"/><path d="M${-rx*.9} ${ry*.3}A${rx} ${ry} 0 0 0 ${rx*.9} ${ry*.3}Q0 ${ry*.55} ${-rx*.9} ${ry*.3}z" fill="${D2.ouro2}"/><path d="M${-rx*.55} ${-ry*.45}Q0 ${-ry*.95} ${rx*.5} ${-ry*.5}" fill="none" stroke="#FFF0B8" stroke-width="3" stroke-linecap="round"/><path d="M${-rx*.6} ${ry*.05}H${rx*.6}" stroke="${D2.acai2}" stroke-width="3" stroke-linecap="round"/></g>`}
+function desperto5(uid="d5"){
+  const defs=`<defs><radialGradient id="${uid}fundo"><stop offset="0" stop-color="#8E3FD0" stop-opacity=".55"/><stop offset=".6" stop-color="#561C93" stop-opacity=".35"/><stop offset="1" stop-color="#3A0F6A" stop-opacity="0"/></radialGradient><linearGradient id="${uid}col" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${D2.luz}" stop-opacity=".9"/><stop offset=".5" stop-color="${D2.lil}" stop-opacity=".35"/><stop offset="1" stop-color="${D2.lil}" stop-opacity="0"/></linearGradient><linearGradient id="${uid}j" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="20"><stop offset="0" stop-color="#E3D2F5"/><stop offset="1" stop-color="#B57AE6"/></linearGradient><filter id="${uid}g" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#C27CF5" flood-opacity=".9"/></filter><filter id="${uid}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter><radialGradient id="${uid}m"><stop offset="0" stop-color="${D2.luz}" stop-opacity=".95"/><stop offset="1" stop-color="${D2.lil}" stop-opacity="0"/></radialGradient></defs>`;
+  const coluna=`<path d="M92 460L118 -120H182L208 460z" fill="url(#${uid}col)" opacity=".5" filter="url(#${uid}b)"/>`;
+  const riscos=`<g class="riscos">${[[30,6],[62,10],[96,4],[204,8],[238,12],[270,6],[16,14],[284,9]].map(([x,l],i)=>`<path class="sobe" style="--d:${-i*.55}s" d="M${x} 420v-${30+l*4}" stroke="${i%2?D2.lil2:D2.luz}" stroke-width="${i%3?2:3}" stroke-linecap="round" opacity=".8"/>`).join("")}</g>`;
+  const chao=`<g class="chao" transform="translate(150 462) scale(1 .28)"><circle r="160" fill="${D2.lil}" opacity=".3" filter="url(#${uid}b)"/><g class="giraA">${simbolo(150,D2.ouro,D2.lil2,12)}</g></g>`;
+  const casaco=`<path class="barra" d="M74 182C54 230 46 330 28 430C48 420 62 442 86 434C106 446 126 438 134 428L166 428C174 438 194 446 214 434C238 442 252 420 272 430C254 330 246 230 226 182z" fill="${D2.acai}" stroke="${D2.o}" stroke-width="3" stroke-linejoin="round"/><path d="M28 430C48 420 62 442 86 434C106 446 126 438 134 428M166 428C174 438 194 446 214 434C238 442 252 420 272 430" fill="none" stroke="${D2.ouro}" stroke-width="4.500" stroke-linecap="round"/><path d="M74 182C60 230 54 320 44 412M226 182C240 230 246 320 256 412" fill="none" stroke="${D2.acai3}" stroke-width="8" stroke-linecap="round"/>`;
+  // pernas no traço do Supremo: calça clara grossa, faixas no tornozelo, pés evFoot apontando um pouco para baixo (flutuando)
+  const P="#EDE7F1";
+  const pernas=`${evM([126,298,34],[112,352,28],[114,398,21],0,P)}${evM([174,298,34],[188,352,28],[186,398,21],0,P)}${evL("M114 318L104 352M186 318L196 352M122 368L118 392M178 368L182 392","#C3B5CC",4.500)}<path d="M94 392h40l2 12H92zM166 392h40l2 12h-44z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="2.400" stroke-linejoin="round"/><g transform="translate(112 418) rotate(18)">${evFoot(0,0,20,-1)}</g><g transform="translate(188 418) rotate(-18)">${evFoot(0,0,20,1)}</g>`;
+  const tronco=`${evT(176,96,246,50,288,56,24)}${evPeito(178,96,246,50,3)}`;
+  const lapelas=`<path d="M92 172C80 200 82 250 96 294L118 296C110 250 112 206 124 180zM208 172C220 200 218 250 204 294L182 296C190 250 188 206 176 180z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="2.800" stroke-linejoin="round"/><path d="M118 296C110 250 112 206 124 180M182 296C190 250 188 206 176 180" fill="none" stroke="${D2.ouro}" stroke-width="4" stroke-linecap="round"/>`;
+  const faixa=`<path d="M100 274Q150 290 200 274L201 298Q150 314 99 298z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="2.600"/>${marajoara(106,196,282,8,D2.ouro)}<path d="M160 294l8 44 12-4-6-40zM166 296l20 32 9-7-16-28z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="2.300" stroke-linejoin="round"/>`;
+  const marca=`<g class="marca"><circle cx="150" cy="222" r="24" fill="url(#${uid}m)"/><path d="M156 204l-16 20h12l-8 18 18-22h-12z" fill="${D2.luz}" stroke="${D2.lil}" stroke-width="2" stroke-linejoin="round"/></g>`;
+  const braE=`${evM([82,196,30],[54,248,24],[98,252,17],.75)}<path d="M66 250l26-6 4 14-26 6z" fill="${D2.ouro}" stroke="${D2.o}" stroke-width="2.400" stroke-linejoin="round"/>`;
+  const braD=`${evM([218,196,30],[252,238,24],[268,210,17],.75)}<path d="M250 226l16-14 10 10-16 14z" fill="${D2.ouro}" stroke="${D2.o}" stroke-width="2.400" stroke-linejoin="round"/>`;
+  const ombros=`${ombroOuro(84,184,32,22,-26)}${ombroOuro(216,184,32,22,26)}`;
+  const circuloMao=`<g class="cmao"><circle cx="114" cy="222" r="42" fill="url(#${uid}m)" opacity=".55"/><g transform="translate(114 222)"><g class="giraB">${simbolo(36,D2.ouro,D2.lil2,8)}</g></g></g>`;
+  const faiscas=`<g class="arcos" fill="none" stroke-linecap="round" stroke-linejoin="round">${["M290 190l14-10-2 10 14-6","M294 208l18 2-8 6 16 4","M286 172l6-16 4 9 8-12"].map((p,i)=>`<g class="ry" style="--d:${-i*.6}s"><path d="${p}" stroke="#A158E0" stroke-width="7" opacity=".85"/><path d="${p}" stroke="#FFFFFF" stroke-width="2.400"/></g>`).join("")}</g><circle class="bo" cx="282" cy="200" r="16" fill="${D2.lil}" opacity=".5" filter="url(#${uid}b)"/>`;
+  const gola=`<path d="M100 178C88 156 92 136 104 124C110 140 120 152 134 160L150 156L166 160C180 152 190 140 196 124C208 136 212 156 200 178C184 172 116 172 100 178z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="3" stroke-linejoin="round"/><path d="M104 124C110 140 120 152 134 160L150 156L166 160C180 152 190 140 196 124" fill="none" stroke="${D2.ouro}" stroke-width="3.500" stroke-linejoin="round"/>`;
+  const cabeca=`<g transform="translate(150 112) scale(.82) translate(-100 -98)">${cabeca5(uid)}</g>`;
+  const corpo=`<g filter="url(#${uid}g)">${casaco}${pernas}${tronco}${lapelas}${faixa}${braE}${pataAberta(112,244,1.1,-8,uid)}${braD}${pataAberta(278,204,1.1,70,uid)}${ombros}${gola}${cabeca}</g>`;
+  return`<svg class="txg supremo desperto" viewBox="-70 -90 440 590" aria-hidden="true">${defs}${mandala5(uid)}${coluna}${riscos}${chao}<g class="sc flut">${corpo}${marca}${circuloMao}${faiscas}</g></svg>`;
+}
+/* Forma desperta, sexta versão (30/12 17h04): ombreiras de placas que acompanham o ombro, capuz com a ponta presa no próprio contorno,
+   braçadeiras alinhadas com o antebraço. O resto igual à quinta versão. */
+function ombreira(x,y,a,d){ // d = 1 esquerda, -1 direita (espelho); três placas em leque, a de cima maior
+  const pl=(w,h,dy,f,f2)=>`<path d="M${-w} ${dy}C${-w} ${dy-h} ${w} ${dy-h} ${w} ${dy}C${w*.6} ${dy+h*.32} ${-w*.6} ${dy+h*.32} ${-w} ${dy}z" fill="${f}" stroke="${D2.o}" stroke-width="2.500" stroke-linejoin="round"/><path d="M${-w*.82} ${dy+1}C${-w*.5} ${dy+h*.22} ${w*.5} ${dy+h*.22} ${w*.82} ${dy+1}" fill="none" stroke="${f2}" stroke-width="2.600" stroke-linecap="round"/>`;
+  return`<g transform="translate(${x} ${y}) rotate(${a}) scale(${d} 1)">${pl(26,20,30,D2.ouro2,"#C97A1C")}${pl(30,26,16,D2.ouro,D2.ouro2)}${pl(34,34,0,D2.ouro,D2.ouro2)}<path d="M-22-10C-10-20 10-20 22-10" fill="none" stroke="#FFF0B8" stroke-width="3" stroke-linecap="round"/><path d="M-12-4h6v-4h6v4h6" fill="none" stroke="${D2.acai2}" stroke-width="2.200"/></g>`;
+}
+function bracadeira(cx,cy,ang,r){ // faixa no antebraço, perpendicular ao braço, com duas linhas e uma pedra lilás
+  return`<g transform="translate(${cx} ${cy}) rotate(${ang})"><rect x="-8" y="${-r-3}" width="16" height="${2*r+6}" rx="4" fill="${D2.ouro}" stroke="${D2.o}" stroke-width="2.400"/><path d="M-3 ${-r}V${r}M3 ${-r}V${r}" stroke="${D2.ouro2}" stroke-width="1.800"/><circle r="4" fill="${D2.lil}" stroke="${D2.o}" stroke-width="1.600"/><circle cx="-1.2" cy="-1.2" r="1.300" fill="#fff"/></g>`;
+}
+function desperto6(uid="d6"){
+  let s=desperto5(uid);
+  // ombreiras novas
+  s=s.replace(ombroOuro(84,184,32,22,-26)+ombroOuro(216,184,32,22,26),ombreira(80,186,-28,1)+ombreira(220,186,28,-1));
+  // braçadeiras: troca as duas faixas tortas por faixas alinhadas
+  s=s.replace(`<path d="M66 250l26-6 4 14-26 6z" fill="${D2.ouro}" stroke="${D2.o}" stroke-width="2.400" stroke-linejoin="round"/>`,bracadeira(84,251,Math.atan2(252-248,98-54)*57.3,20));
+  s=s.replace(`<path d="M250 226l16-14 10 10-16 14z" fill="${D2.ouro}" stroke="${D2.o}" stroke-width="2.400" stroke-linejoin="round"/>`,bracadeira(263,219,Math.atan2(210-238,268-252)*57.3,20));
+  // capuz: tira a ponta solta e faz o contorno de trás terminar numa dobra presa
+  s=s.replace(`<path d="M138 10C152 4 168 6 180 16C172 18 160 22 150 28z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="2.600" stroke-linejoin="round"/>`,`<path d="M120 12C134 14 146 22 152 34" fill="none" stroke="${D2.acai3}" stroke-width="4" stroke-linecap="round"/>`);
+  s=s.replace(`<path d="M4 168C-2 96 26 28 86 4C104-4 124-2 138 10C178 36 202 98 196 168z" fill="#1F0A28"`,`<path d="M4 168C-2 96 26 30 84 6C100 0 118 0 132 8C176 34 202 98 196 168z" fill="#1F0A28"`);
+  s=s.replace(`<path d="M14 160C10 96 38 40 92 16C110 8 128 10 142 22C176 50 192 104 186 160L166 156`,`<path d="M14 160C10 96 38 40 90 16C106 10 124 10 140 20C176 46 192 104 186 160L166 156`);
+  return s;
+}
+/* Teimoso Soberano (30/12, nome e desenho escolhidos por ele): acima do Teimoso Supremo; Lenda em todas as matérias com ficha (NC, MG e FT). Cada desenho ganha ids próprios. */
+const FRASE_SOB="O edital inteiro é seu";let sobN=0;const SOBERANO=()=>desperto6("sb"+(++sobN));
+const fichasTodas=()=>[...new Set(MAT.map(mid).filter(id=>/^(NC|MG|FT)\d\d$/.test(id)))];
+
+/* o texugo do Teimoso Supremo: desenho nosso, com aura e raios. Com menos movimento no aparelho, tudo parado. */
+
+function resumo(){
+  const pts=pontosDe(),mp=matsProva(),niv={};for(const c of new Set([...mp.l,...Object.keys(pts)]))if(MAT.some(m=>mid(m)===c))niv[c]=nivelDe(c,pts);
+  const p={tot:Math.round(D.tentativas.reduce((a,t)=>a+Math.max(0,(t.acertos||0)-(t.acertosNoChute||0)),0)),lendas:Object.values(niv).filter(n=>n===5).length};
+  const med=MED.map(m=>{const g=guardada(m.id),v=Math.min(m.m,m.v(p));return{...m,v:g?m.m:v,ok:!!g||v>=m.m,em:g?.em}});
+  const sv=mp.l.filter(c=>niv[c]===5).length,sg=guardada("teimoso-supremo");
+  const ft=fichasTodas(),bv=ft.filter(c=>nivelDe(c,pts)===5).length,bg=guardada("teimoso-soberano");
+  return{pts,mp,niv,med,sup:{v:sv,m:mp.l.length,ok:!!sg||mp.l.length>0&&sv===mp.l.length,em:sg?.em},sob:{v:bv,m:ft.length,ok:!!bg||ft.length>0&&bv===ft.length,em:bg?.em}};
+}
+let conT=null;
+/* grava o que acabou de sair e comemora uma vez, com o maior feito na frente; no meio de um quiz, espera acabar */
+function conqConfere(){
+  clearTimeout(conT);conT=setTimeout(()=>{
+    if(play&&!play.fim)return;
+    const r=resumo(),em=new Date().toISOString(),pri=!D.conquistas.length,nv=[],gr=[];
+    const poe=(id,d,f)=>{gr.push([id,d]);nv.push(f)};
+    if(r.sob.ok&&!r.sob.em)poe("teimoso-soberano",{em},{o:10,t:"Teimoso Soberano!",s:FRASE_SOB,a:SOBERANO()});
+    if(r.sup.ok&&!r.sup.em)poe("teimoso-supremo",{em},{o:9,t:"Teimoso Supremo!",s:FRASE,a:SUPREMO});
+    for(const[c,n]of Object.entries(r.niv)){const g=guardada("nivel-"+c);if(n>1&&n>(g?.n||1))poe("nivel-"+c,{n,em:{...g?.em,[n]:em}},{o:n,t:NIV[n].n+"!",s:"Novo nível em "+nomeF(c),a:evo(n)})}
+    for(const m of r.med)if(m.ok&&!m.em)poe(m.id,{em},{o:1.5,t:m.t,s:m.d,a:medalha(m,true)});
+    if(!gr.length)return;nv.sort((a,b)=>b.o-a.o);
+    if(pri&&nv.length>1)VISUAL.festa(nv.length+" conquistas!","Pelo que você já estudou. Veja em Mais, Conquistas",2200,{a:medalha(MED[4],true),som:"nivel"});
+    else VISUAL.festa(nv[0].t,nv[0].s+(nv.length>1?` (e mais ${nv.length-1})`:""),2200,{a:nv[0].a,som:"nivel"});
+    for(const[id,d]of gr)D.conquistas=D.conquistas.filter(x=>x.id!==id).concat({id,...d});salva();
+  },700);
+}
+const medalha=(m,ok)=>`<span class="med ${ok?"ok":""}" aria-hidden="true"><svg viewBox="0 0 24 24">${m.sec&&!ok?'<path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.1"/>':MIC[m.i]}</svg></span>`;
+/* a conquista mais perto de sair: a de maior parte já feita */
+function maisPerto(r){
+  const l=r.med.filter(m=>!m.ok&&!m.sec&&m.v).map(m=>({k:m.v/m.m,t:m.t,s:`${m.v} de ${m.m}`,m}));
+  for(const c of r.mp.l){const n=r.niv[c],p=r.pts[c]?.p||0;if(n<5&&p&&p<NIV[n+1].p)l.push({k:p/NIV[n+1].p,t:NIV[n+1].n+" em "+nomeF(c),s:`${p} de ${NIV[n+1].p} pontos`,n:n+1})}
+  return l.sort((a,b)=>b.k-a.k)[0];
+}
+function pertoLinha(){
+  const x=maisPerto(resumo());if(!x)return"";
+  return`<button type="button" class="prox perto" data-conq="1">${x.m?medalha(x.m):`<span class="med tx" aria-hidden="true">${evIm(x.n,true)}</span>`}<span><b>${esc(x.t)}</b><span class="nc">Conquista mais perto: ${x.s}</span></span><i aria-hidden="true">›</i></button>`;
+}
+/* palco da evolução: mostra grande o nível tocado; de saída, o mais alto que a pessoa já tem */
+let evSel=0;
+const evN0=r=>evSel||Math.max(1,...Object.values(r.niv)),evPalco=n=>`${evo(n)}<p><b>${NIV[n].n}</b><span>${NIV[n].f}</span></p>`;
+V.conquistas=()=>{
+  const r=resumo(),s=r.sup,ok=r.med.filter(m=>m.ok).length,out=Object.keys(r.niv).filter(c=>!r.mp.l.includes(c)).sort();
+  const lin=c=>{const n=r.niv[c],p=r.pts[c]||{p:0},px=NIV[n+1],de=NIV[n].p,pc=px?Math.max(0,Math.min(100,Math.round((p.p-de)/(px.p-de)*100))):100;
+    return`<div class="nv">${evIm(n,true)}<div class="grow"><strong>${esc(nomeF(c))}</strong><span class="muted">${NIV[n].n}${px?p.p>=px.p&&n===4?`: falta chegar a 80% de acerto (agora ${p.pc??0}%)`:`, ${p.p} de ${px.p} pontos para ${px.n}`:""}</span>${px?barraP(pc,"Caminho até "+px.n):""}</div>${n>1?botSh("nivel-"+c,NIV[n].n+" em "+nomeF(c)):""}</div>`};
+  const cel=m=>`<li class="${m.ok?"ok":""}">${medalha(m,m.ok)}<b>${m.sec&&!m.ok?"???":esc(m.t)}</b><span>${m.sec&&!m.ok?"Secreta: continue estudando":esc(m.d)}</span>${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>${m.sec||MIC[m.i]?botSh(m.id,m.t):""}`:m.sec?"":`<em>${m.v.toLocaleString("pt-BR")} de ${m.m.toLocaleString("pt-BR")}</em>`}</li>`;
+  const b=r.sob;app.innerHTML=`<div class="card sob ${b.ok?"ok":""}">${SOBERANO()}<div><h2>Teimoso Soberano</h2><p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Chegue a Lenda em todas as matérias com ficha."}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}`:b.m?`${barraP(Math.round(b.v/b.m*100),"Matérias com ficha no nível Lenda")}<p class="muted">${b.v} de ${b.m} matérias com ficha</p>`:""}</div></div>
+  <div class="card sup ${s.ok?"ok":""}">${SUPREMO}<div><h2>Teimoso Supremo</h2><p>${s.ok?FRASE+".":"O título dourado. Chegue a Lenda em todas as matérias da sua próxima prova do cronograma."}</p>${s.ok?`<p class="muted">${s.em?"Desde "+br(diaLocal(s.em)):""}</p>${botSh("teimoso-supremo","Teimoso Supremo")}`:s.m?`${barraP(Math.round(s.v/s.m*100),"Matérias no nível Lenda")}<p class="muted">${s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}</p>`:""}</div></div>
+  <button type="button" class="btn main duo semb" data-sh="semana">Compartilhar minha semana <small>imagem pronta para status e stories</small></button>
+  <div class="card"><h2>Medalhas <span class="nc">${ok} de ${r.med.length}</span></h2><ul class="meds">${r.med.slice().sort((a,b)=>b.ok-a.ok).map(cel).join("")}</ul></div>
+  <div class="card"><h2>Nível por matéria</h2>${premioHTML(s,s.m?`Falta: Lenda em ${s.m-s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}`:"Falta: criar o cronograma com a sua prova, no Início")}<div class="evs" id="evs">${evPalco(evN0(r))}</div><ol class="trilha">${NIV.slice(1).map((x,i)=>`<li><button type="button" id="b_ev${i+1}" data-ev="${i+1}" aria-pressed="${evN0(r)===i+1}">${evIm(i+1)}<b>${x.n}</b><span>${i?x.p+" pts":"início"}</span></button></li>`).join("")}</ol><p class="muted">Cada acerto vale 1 ponto, sem contar chute. Na missão da semana, vale 2 ou 3. Lenda pede também 80% de acerto nas últimas respostas. Nível ganho não se perde.</p>${r.mp.l.map(lin).join("")}${out.length?`<details class="dob" ${abertos.has("nvout")?"open":""} data-ab="nvout"><summary class="muted">Matérias de outras provas (${out.length})</summary>${out.map(lin).join("")}</details>`:""}</div>`;
+};
+/* ---------- compartilhar em imagem ----------
+   Desenha na hora uma imagem em pé (1080x1920) da semana ou de uma conquista, para status e stories. Nada é enviado: a imagem fica no aparelho até a pessoa tocar em Compartilhar ou Salvar.
+   Só entra coisa boa e nada pessoal: dias estudados, questões feitas e conquistas. Nunca notas, nome da pessoa nem a prova que ela vai fazer (no nível entra só o nome da matéria, sem a cidade).
+   O compartilhar do celular pode ser barrado dentro do Claude; aí o botão some e fica o Salvar (capacidade downloads), e segurar o dedo na imagem também salva. */
+/* o que a pessoa fez, para a imagem (em MED está como pedido) */
+const MEDF={"primeira-remada":"1 dia de estudo fechado","mare-cheia":"7 dias de estudo fechados","rio-acima":"25 dias de estudo fechados",embalo:"5 dias seguidos de estudo","cem-certeiras":"100 questões certas","mil-certeiras":"1.000 questões certas",gabaritou:"Um quiz inteiro sem errar",revanche:"30 questões difíceis vencidas","missao-cumprida":"3 missões da semana completas",tempestade:"5 treinos relâmpago","casca-grossa":"5 simulados feitos","estante-cheia":"5 fichas lidas até o fim","primeira-lenda":"Nível Lenda em uma matéria",respawn:"De volta aos estudos","antes-do-sol":"Um quiz antes das 6 da manhã",virada:"Chegou a 90% em uma matéria difícil"};
+const IW=1080,IH=1920;
+const svgImg=(s,wd,ht,css="")=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error("svg"));i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s.replace(/<svg /,`<svg xmlns="http://www.w3.org/2000/svg" `).replace(/ (width|height)="[\d.]+"(?=[^>]*aria-hidden)/g,"").replace(/<svg ([^>]*)>/,`<svg $1 width="${wd}" height="${ht}">${css?`<style>${css}</style>`:""}`))});
+function semanaDados(ini){
+  const fim=addD(ini,6),ds=diasEstudo().filter(d=>d>=ini&&d<=fim),q=D.tentativas.filter(t=>t.data>=ini&&t.data<=fim).reduce((n,t)=>n+(t.total||0),0);
+  const c=D.conquistas.reduce((n,x)=>n+(x.id.startsWith("nivel-")?Object.values(x.em||{}):[x.em]).filter(v=>typeof v==="string"&&diaLocal(v)>=ini&&diaLocal(v)<=fim).length,0);
+  return{ini,fim,ds,q,c};
+}
+async function pintaBase(){
+  await Promise.all(['800 100px Poppins','700 60px Poppins','600 40px Inter'].map(f=>document.fonts.load(f,"Ganbá 0123").catch(()=>{})));
+  const cv=document.createElement("canvas");cv.width=IW;cv.height=IH;const x=cv.getContext("2d"),g=x.createLinearGradient(0,0,0,IH);g.addColorStop(0,"#2B1034");g.addColorStop(.5,"#5A256F");g.addColorStop(.8,"#8A3F7C");g.addColorStop(1,"#2B1034");x.fillStyle=g;x.fillRect(0,0,IW,IH);
+  /* brilho e sol baixo, mata, rio e canoa no pé */
+  const b=x.createRadialGradient(IW*.74,1530,40,IW*.74,1530,520);b.addColorStop(0,"#FFC94DAA");b.addColorStop(1,"#FFC94D00");x.fillStyle=b;x.fillRect(0,900,IW,760);x.fillStyle="#FFC94D";x.beginPath();x.arc(IW*.74,1560,112,0,7);x.fill();
+  x.fillStyle="#1F0A28";x.beginPath();x.moveTo(0,1640);for(let i=0;i<=18;i++)x.quadraticCurveTo(i*60+30,1540-(i%3)*16,(i+1)*60,1602-(i%2)*14);x.lineTo(IW,1660);x.lineTo(0,1660);x.fill();
+  const r=x.createLinearGradient(0,1640,0,IH);r.addColorStop(0,"#6B2F78");r.addColorStop(1,"#240C2D");x.fillStyle=r;x.fillRect(0,1640,IW,280);x.fillStyle="#FFC94DCC";[[1664,190],[1692,140],[1722,170],[1754,90]].forEach(([y,l])=>{x.beginPath();x.roundRect(IW*.74-l/2,y,l,7,4);x.fill()});
+  x.drawImage(await svgImg(VISUAL.canoa,418,253),70,1540,418,253);
+  const m=document.querySelector(".marca"),l=document.querySelector(".lema svg");
+  if(m){const k=e=>{const v=e.viewBox.baseVal;return v.width/v.height},hm=150,wm=hm*k(m);x.drawImage(await svgImg(m.outerHTML,wm,hm,"path{fill:#fff}path+path{fill:#FFC94D}"),(IW-wm)/2,130,wm,hm);if(l){const wl=wm*.985,hl=wl/k(l);x.drawImage(await svgImg(l.outerHTML,wl,hl,"path{fill:#FFC94D}"),(IW-wl)/2,300,wl,hl)}}
+  x.textAlign="center";x.textBaseline="alphabetic";return{cv,x};
+}
+/* texto centralizado que quebra em linhas e encolhe se não couber; devolve o y de baixo */
+function escreve(x,t,y,f,tam,cor,max=900,ln=2){
+  let l;for(;;tam-=4){x.font=f.replace("#",tam);l=[""];for(const p of t.split(" ")){const n=(l.at(-1)+" "+p).trim();if(x.measureText(n).width>max&&l.at(-1))l.push(p);else l[l.length-1]=n}if(l.length<=ln&&l.every(s=>x.measureText(s).width<=max)||tam<28)break}
+  x.fillStyle=cor;for(const s of l){x.fillText(s,IW/2,y);y+=tam*1.22}return y;
+}
+async function imagemSemana(ini){
+  const d=semanaDados(ini),{cv,x}=await pintaBase(),n=d.ds.length;
+  escreve(x,"Minha semana",560,"700 #px Poppins",64,"#fff");escreve(x,br5(d.ini)+" a "+br5(d.fim),626,"600 #px Inter",40,"#E7DBEB");
+  x.font="800 330px Poppins";x.fillStyle="#FFC94D";x.fillText(n,IW/2,940);escreve(x,n===1?"dia de estudo":"dias de estudo",1015,"700 #px Poppins",62,"#fff");
+  ["S","T","Q","Q","S","S","D"].forEach((c,i)=>{const cx=150+i*130,on=d.ds.includes(addD(ini,i));x.beginPath();x.arc(cx,1130,50,0,7);x.fillStyle=on?"#FFC94D":"#FFFFFF1F";x.fill();if(on){x.strokeStyle="#4C215D";x.lineWidth=11;x.lineCap=x.lineJoin="round";x.beginPath();x.moveTo(cx-20,1132);x.lineTo(cx-5,1148);x.lineTo(cx+22,1114);x.stroke()}x.font="700 34px Poppins";x.fillStyle="#E7DBEB";x.fillText(c,cx,1226)});
+  const l=[[d.q,d.q===1?"questão feita":"questões feitas"],[d.c,d.c===1?"conquista":"conquistas"]].filter(a=>a[0]);
+  l.forEach(([v,t],i)=>{const cx=l.length===1?IW/2:IW*(i?.72:.28);x.font="800 92px Poppins";x.fillStyle="#fff";x.fillText(v.toLocaleString("pt-BR"),cx,1370);x.font="600 38px Inter";x.fillStyle="#E7DBEB";x.fillText(t,cx,1424)});
+  return cv;
+}
+async function imagemConquista(k){
+  const{cv,x}=await pintaBase(),aura=c=>{const g=x.createRadialGradient(IW/2,780,60,IW/2,780,430);g.addColorStop(0,c);g.addColorStop(1,"#FFC94D00");x.fillStyle=g;x.fillRect(0,350,IW,860)};aura("#FFC94D66");let t,s,sob;
+  if(k==="teimoso-soberano"){aura("#B45CFF66");x.drawImage(await svgImg(SOBERANO(),540,724),270,440,540,724);t="Teimoso Soberano";s=FRASE_SOB;sob="Título roxo"}
+  else if(k==="teimoso-supremo"){x.drawImage(await svgImg(SUPREMO,690,750),195,420,690,750);t="Teimoso Supremo";s=FRASE;sob="Título dourado"}
+  else if(k.startsWith("nivel-")){const c=k.slice(6),n=resumo().niv[c]||1;x.drawImage(await svgImg(evo(n),580,690),250,465,580,690);t=NIV[n].n;s="em "+(deF(c)||nomeF(c)).replace(/^d[aeo]s? /,"").replace(/ de Marituba$/,"");sob="Novo nível"}
+  else{const m=MED.find(y=>y.id===k);if(!m)throw Error("conquista");const g=x.createRadialGradient(470,700,20,540,780,250);g.addColorStop(0,"#FFF6D2");g.addColorStop(.5,"#FFC94D");g.addColorStop(1,"#D98A1E");x.fillStyle="#FFE9A8";x.beginPath();x.arc(540,800,262,0,7);x.fill();x.fillStyle="#C97A1C";x.beginPath();x.arc(540,800,250,0,7);x.fill();x.fillStyle=g;x.beginPath();x.arc(540,800,234,0,7);x.fill();
+    x.drawImage(await svgImg(`<svg viewBox="0 0 24 24" fill="none" stroke="#4C215D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MIC[m.i]}</svg>`,270,270),405,665,270,270);t=m.t;s=MEDF[k]||m.d;sob="Conquista desbloqueada"}
+  escreve(x,sob,1210,"600 #px Inter",40,"#E7DBEB");const y=escreve(x,t,1306,"800 #px Poppins",96,"#FFC94D",960,1);escreve(x,s,y-8,"600 #px Inter",44,"#fff",860,2);return cv;
+}
+let shF=null,shAlvo=null,shN=0;
+async function abreImagem(k){
+  const card=k==="card-texugo";if(card&&!resumo().sup.ok)return;shAlvo=k;const n=++shN,sem=k.startsWith("semana"),ini=sem?k.slice(7)||semHoje():"",ant=addD(semHoje(),-7),nome=sem?"ganba-semana-"+ini+".png":card?"ganba-card-do-texugo.png":"ganba-"+k+".png";shF=null;
+  folha.innerHTML=`<div class="fi"><h2 id="ftit" tabindex="-1">${sem?"Sua semana em imagem":card?"Seu card do texugo":"Sua conquista em imagem"}</h2>${sem?`<div class="op" role="group" aria-label="Qual semana"><button type="button" data-sh="semana-${semHoje()}" aria-pressed="${ini===semHoje()}">Esta semana</button><button type="button" data-sh="semana-${ant}" aria-pressed="${ini===ant}">Semana passada</button></div>`:""}<div class="fv" id="fprev">${card?`<div class="pcard big"><img src="${CARD_B}" alt="${CARD_ALT}"><img class="pr" src="${CARD_R}" alt=""></div>`:"<span>Desenhando…</span>"}</div><p class="msg" id="fmsg" role="status"></p><div class="row"><button type="button" class="btn main" id="fcomp" hidden>Compartilhar</button><button type="button" class="btn main" id="fsalv" disabled>${card?"Salvar como wallpaper":"Salvar imagem"}</button><button type="button" class="btn" id="ffecha">Fechar</button></div><p class="muted">${card?"Imagem em pé, do tamanho da tela do celular, para usar de fundo.":"Sem erros, notas nem dados seus. Só sai daqui se você compartilhar ou salvar."}</p></div>`;
+  if(!folha.open)folha.showModal();document.getElementById("ftit").focus({preventScroll:true});
+  try{
+    const cv=await(sem?imagemSemana(ini):card?imagemCard():imagemConquista(k)),bl=await new Promise(r=>cv.toBlob(r,"image/png"));if(n!==shN||!folha.open)return;if(!bl)throw 0;
+    shF=new File([bl],nome,{type:"image/png"});const im=new Image();im.alt=sem?"Imagem da semana: "+semanaDados(ini).ds.length+" dias de estudo":"Imagem da conquista";im.src=cv.toDataURL("image/png");if(!card)document.getElementById("fprev").replaceChildren(im);
+    let pode=false;try{pode=!!navigator.canShare?.({files:[shF]})&&!shNao}catch(e){}document.getElementById("fcomp").hidden=!pode;const sv=document.getElementById("fsalv");sv.disabled=false;sv.classList.toggle("main",!pode);
+  }catch(e){if(n===shN&&folha.open)document.getElementById("fprev").innerHTML="<span>Não deu para desenhar a imagem neste aparelho.</span>"}
+}
+let shNao=false;
+folha.addEventListener("click",async ev=>{
+  if(ev.target===folha)return;const b=ev.target.closest("button"),m=document.getElementById("fmsg");if(!b)return;
+  if(b.id==="ffecha")return;if(b.dataset.sh)return abreImagem(b.dataset.sh);if(!shF)return;
+  if(b.id==="fcomp"){try{await navigator.share({files:[shF]});m.textContent="Pronto."}catch(e){if(e?.name==="AbortError")return;shNao=true;b.hidden=true;document.getElementById("fsalv").classList.add("main");m.textContent="Aqui o celular não abriu o compartilhar. Salve a imagem e poste pela galeria."}return}
+  if(b.id==="fsalv"){try{const a=document.createElement("a"),u=URL.createObjectURL(shF);a.href=u;a.download=shF.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);m.textContent="Imagem salva. Procure na pasta de downloads ou na galeria."}catch(e){m.textContent="Não salvou por aqui. Tire um print da imagem."}}
+});
+folha.addEventListener("close",()=>{shN++;shF=null});
+const SETA_SH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4M5 12v7h14v-7"/></svg>',botSh=(k,t)=>`<button type="button" class="shb" data-sh="${esc(k)}" aria-label="Compartilhar ${esc(t)}">${SETA_SH}<span>Compartilhar</span></button>`;
+
+/* ---------- card do texugo: prêmio do Teimoso Supremo (30/12, aprovado por ele) ----------
+   Fica no topo do caminho dos níveis, em sombra, com cadeado e o que falta. Quem vira Teimoso Supremo vê o card revelado, com os raios piscando devagar, e pode salvar como wallpaper (1080x1920) ou compartilhar.
+   Duas camadas em img/: card-base (o card sem o anel de raios) e card-raios (só os raios, fundo transparente); as -m têm metade do tamanho, para a tela. O wallpaper junta as duas grandes no canvas. Com menos movimento no aparelho, os raios ficam parados e acesos. */
+const CARD_B="img/card-base-m.webp",CARD_R="img/card-raios-m.webp";
+const CARD_ALT="Card do texugo: o filhote em silhueta na frente e a forma final de raio roxo atrás";
+function premioHTML(s,falta){
+  const cad='<svg class="plk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  return s.ok?`<div class="premio ok"><button type="button" class="pcard" data-premio="1" aria-label="Abrir o card do texugo"><img src="${CARD_B}" alt="" decoding="async"><img class="pr" src="${CARD_R}" alt="" decoding="async"></button><div><h3>Card do texugo</h3><p>Seu prêmio de Teimoso Supremo.</p><button type="button" class="btn main sm" data-premio="1">Ver o card</button></div></div>`
+  :`<div class="premio"><div class="pcard"><img src="${CARD_B}" alt="" decoding="async">${cad}</div><div><h3>No topo: o card do texugo</h3><p>Prêmio do Teimoso Supremo. Fica em sombra até você chegar lá.</p><p class="pf">${falta}</p></div></div>`;
+}
+const carrega=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error("img"));i.src=src});
+async function imagemCard(){
+  const[b,r]=await Promise.all([carrega("img/card-base.webp"),carrega("img/card-raios.webp")]);
+  const cv=document.createElement("canvas");cv.width=IW;cv.height=IH;const x=cv.getContext("2d");x.drawImage(b,0,0,IW,IH);x.drawImage(r,0,0,IW,IH);return cv;
+}
+
 app.addEventListener("click",e=>{const m=e.target.closest("mark.gr");if(m&&!e.target.closest("a,button")&&getSelection()?.isCollapsed!==false)gAbre(m.dataset.gr);else if(e.target.closest("[data-gl]")){fichaMenu(false);gLista()}});
 app.addEventListener("keydown",e=>{const m=e.target.closest?.("mark.gr");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gAbre(m.dataset.gr)}});
 V.ficha = () => {
@@ -2206,6 +2555,7 @@ function iconeFase() {
 }
 function render() {
   try { iconeFase(); } catch (e) {}
+  try { conqConfere(); } catch (e) {}
   ouveFim();
   if (!gEl.hidden && !lendo()) gBarra(false);
   document.body.classList.toggle("lendo", lendo()); document.body.classList.toggle("jogando", !!play);
@@ -2274,6 +2624,10 @@ app.addEventListener("click", e => {
   if (ds.qsec) { const [c, x] = ds.qsec.split("|"); return comecaSec(c, x.split(",")); }
   if (ds.mt) return cliqueMontar(ds.mt);
   if (ds.rdia) return comecaRevDia();
+  if (ds.conq) { location.hash = "#conquistas"; return; }
+  if (ds.ev && !play) { evSel = +ds.ev; const e = document.getElementById("evs"); if (e) e.innerHTML = evPalco(evSel); app.querySelectorAll("[data-ev]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
+  if (ds.sh && !play) return void abreImagem(ds.sh);
+  if (ds.premio && !play) return void abreImagem("card-texugo");
   if (ds.at !== undefined && !play) { atSel = atSel === +ds.at ? null : +ds.at; const y = scrollY; render(); scrollTo({ top: y }); app.querySelector(`[data-at="${ds.at}"]`)?.focus({ preventScroll: true }); return; }
   if (ds.sk && !play) { skSel = skSel === ds.sk ? null : ds.sk; const y = scrollY; render(); scrollTo({ top: y }); app.querySelector(`[data-sk="${ds.sk}"]`)?.focus({ preventScroll: true }); return; }
   if (ds.est && !play) { location.hash = "#materiais-" + ds.est; setTimeout(() => { const c = document.getElementById("estima"); if (c) { scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) }); c.querySelector("h2")?.focus({ preventScroll: true }); } }, 60); return; }
