@@ -2737,6 +2737,478 @@
   "titulo": "Os três Poderes"
  },
  {
+  "id": "NC06",
+  "cartoes": [
+   {
+    "e": "Art. 1º, § 1º. A ressalva: os crimes em licitações, que foram para o Código Penal, valem também para as estatais.",
+    "id": "NC06-01",
+    "q": "A Lei 14.133 vale para empresa pública e sociedade de economia mista?",
+    "r": "Não. Elas seguem a Lei 13.303/2016",
+    "s": "NC06-S1",
+    "t": "Estatais"
+   },
+   {
+    "e": "Art. 6º, LVI e LVII. Superfaturamento é medir a mais, entregar pior ou aditivo que desequilibra.",
+    "id": "NC06-02",
+    "q": "Qual é a diferença entre sobrepreço e superfaturamento?",
+    "r": "Sobrepreço: preço alto demais no orçamento ou no contrato\nSuperfaturamento: dano já causado na execução",
+    "s": "NC06-S1",
+    "t": "Sobrepreço x superfaturamento"
+   },
+   {
+    "e": "Art. 8º. A comissão de contratação, de no mínimo 3 membros, pode substituí-lo em bens ou serviços especiais.",
+    "id": "NC06-03",
+    "q": "Quem pode ser agente de contratação, e como se chama no pregão?",
+    "r": "Servidor efetivo ou empregado do quadro permanente\nNo pregão: pregoeiro",
+    "s": "NC06-S1",
+    "t": "Agente de contratação"
+   },
+   {
+    "e": "Art. 17. Macete: PreDiPro JuHa ReHo. Julga antes e habilita depois. A inversão pode, motivada e prevista no edital.",
+    "id": "NC06-04",
+    "q": "Quais são as 7 fases da licitação, na ordem?",
+    "r": "Preparatória, divulgação, propostas e lances, julgamento, habilitação, recursal, homologação",
+    "s": "NC06-S2",
+    "t": "Fases"
+   },
+   {
+    "e": "Art. 17, § 2º.",
+    "id": "NC06-05",
+    "q": "A licitação deve ser presencial ou eletrônica?",
+    "r": "Eletrônica, de preferência. A presencial pode, se motivada, com ata e gravação em áudio e vídeo",
+    "s": "NC06-S2",
+    "t": "Forma"
+   },
+   {
+    "e": "Art. 24. No julgamento por maior desconto, o preço estimado precisa constar do edital.",
+    "id": "NC06-06",
+    "q": "O orçamento da licitação pode ficar em sigilo?",
+    "r": "Pode, se justificado, mas nunca contra os órgãos de controle",
+    "s": "NC06-S2",
+    "t": "Orçamento sigiloso"
+   },
+   {
+    "e": "Art. 28. Macete: CCLPD. Tomada de preços e convite não existem mais. O que define a modalidade é o objeto, não o valor.",
+    "id": "NC06-07",
+    "q": "Quais são as 5 modalidades da Lei 14.133?",
+    "r": "Concorrência, concurso, leilão, pregão e diálogo competitivo",
+    "s": "NC06-S3",
+    "t": "Modalidades"
+   },
+   {
+    "e": "Art. 29, parágrafo único. Pregão é para bens e serviços comuns, com menor preço ou maior desconto.",
+    "id": "NC06-08",
+    "q": "Cabe pregão para serviço de engenharia?",
+    "r": "Só para o serviço comum de engenharia, como a manutenção de um prédio. Obra nunca",
+    "s": "NC06-S3",
+    "t": "Pregão e engenharia"
+   },
+   {
+    "e": "Art. 32. Inovação ou adaptação do que existe. Interesse em no mínimo 25 dias úteis; propostas em no mínimo 60 dias úteis.",
+    "id": "NC06-09",
+    "q": "Quando se usa o diálogo competitivo?",
+    "r": "Quando o órgão tem o problema, mas não sabe descrever a solução",
+    "s": "NC06-S3",
+    "t": "Diálogo competitivo"
+   },
+   {
+    "e": "Art. 31, § 4º. Homologa depois dos lances, dos recursos e do pagamento. Conduz leiloeiro oficial ou servidor designado.",
+    "id": "NC06-10",
+    "q": "O leilão tem fase de habilitação?",
+    "r": "Não. Nem exige registro cadastral prévio",
+    "s": "NC06-S3",
+    "t": "Leilão"
+   },
+   {
+    "e": "Art. 36, § 2º. Critério é como se escolhe o vencedor. Menor preço é critério; pregão é modalidade.",
+    "id": "NC06-11",
+    "q": "Na técnica e preço, quanto a técnica pode pesar no máximo?",
+    "r": "70%",
+    "s": "NC06-S4",
+    "t": "Técnica e preço"
+   },
+   {
+    "e": "Art. 55. Técnica e preço ou melhor técnica: 35. Contratação integrada: 60. Sempre dias úteis.",
+    "id": "NC06-12",
+    "q": "Prazos mínimos de proposta no menor preço: bens, serviço comum e serviço especial?",
+    "r": "Bens: 8 dias úteis\nServiço comum: 10\nServiço especial: 25",
+    "s": "NC06-S4",
+    "t": "Prazos de proposta"
+   },
+   {
+    "e": "Art. 59, § 4º. Abaixo de 85%, pede garantia adicional (§ 5º).",
+    "id": "NC06-13",
+    "q": "Na obra e serviço de engenharia, abaixo de quanto a proposta é inexequível?",
+    "r": "Abaixo de 75% do valor orçado",
+    "s": "NC06-S4",
+    "t": "Inexequível"
+   },
+   {
+    "e": "Arts. 74 e 75. A dispensa tem lista fechada; a inexigibilidade, lista de exemplos.",
+    "id": "NC06-14",
+    "q": "Qual é a diferença entre dispensa e inexigibilidade?",
+    "r": "Dispensa: dava para disputar, mas a lei deixa não licitar\nInexigibilidade: a disputa é inviável",
+    "s": "NC06-S5",
+    "t": "Dispensa x inexigibilidade"
+   },
+   {
+    "e": "Art. 75, III. Deserta: ninguém apareceu. Fracassada: nenhuma proposta válida ou preços acima do mercado.",
+    "id": "NC06-15",
+    "q": "Licitação deserta ou fracassada permite dispensa em que condição?",
+    "r": "Feita há menos de 1 ano, mantidas todas as condições",
+    "s": "NC06-S5",
+    "t": "Deserta e fracassada"
+   },
+   {
+    "e": "Art. 75, VIII. ADI 6890: a empresa pode participar da licitação seguinte. Emergência fabricada ainda permite contratar, com apuração de quem causou.",
+    "id": "NC06-16",
+    "q": "Na dispensa por emergência, qual é o prazo e o que é proibido?",
+    "r": "Parcelas concluídas em até 1 ano\nProibido prorrogar e recontratar a mesma empresa",
+    "s": "NC06-S5",
+    "t": "Emergência"
+   },
+   {
+    "e": "Art. 75, § 1º. Impede o fracionamento. Os limites são corrigidos todo 1º de janeiro; confira o valor do ano antes da prova.",
+    "id": "NC06-17",
+    "q": "Na dispensa por valor, o que se soma para ver se passou do limite?",
+    "r": "O gasto da unidade no exercício com objetos da mesma natureza",
+    "s": "NC06-S5",
+    "t": "Dispensa por valor"
+   },
+   {
+    "e": "Macete: exclusivo, artista, notório, credenciado e imóvel. Publicidade e divulgação não entram no serviço técnico.",
+    "id": "NC06-18",
+    "q": "Quais são os 5 casos do art. 74?",
+    "r": "Fornecedor exclusivo, artista, serviço técnico de notória especialização, credenciamento e imóvel singular",
+    "s": "NC06-S6",
+    "t": "Inexigibilidade"
+   },
+   {
+    "e": "Art. 63, III. Vale mesmo com inversão de fases. É proibido exigir faturamento mínimo anterior.",
+    "id": "NC06-19",
+    "q": "De quem e quando se pede a regularidade fiscal?",
+    "r": "Só do mais bem classificado, depois do julgamento, em qualquer caso",
+    "s": "NC06-S7",
+    "t": "Regularidade fiscal"
+   },
+   {
+    "e": "Art. 71. Nos dois casos, os interessados são ouvidos antes (§ 3º).",
+    "id": "NC06-20",
+    "q": "Qual é a diferença entre revogar e anular a licitação?",
+    "r": "Revogar: conveniência e oportunidade, por fato superveniente\nAnular: ilegalidade insanável",
+    "s": "NC06-S7",
+    "t": "Revogar x anular"
+   },
+   {
+    "e": "Arts. 164 e 165. No julgamento e na habilitação, a intenção de recorrer é declarada na hora.",
+    "id": "NC06-21",
+    "q": "Prazos: impugnar o edital e recorrer do julgamento?",
+    "r": "Impugnar: até 3 dias úteis antes da abertura\nRecorrer: 3 dias úteis",
+    "s": "NC06-S7",
+    "t": "Impugnação e recurso"
+   },
+   {
+    "e": "Arts. 84 e 86. A ata obriga o fornecedor, mas não obriga a Administração a comprar.",
+    "id": "NC06-22",
+    "q": "Quanto vale a ata de registro de preços, e quanto o carona pode pegar?",
+    "r": "1 ano, prorrogável por mais 1\nCarona: até 50% por órgão; o dobro no total",
+    "s": "NC06-S8",
+    "t": "Ata de registro de preços"
+   },
+   {
+    "e": "Art. 95, § 2º. O teto é corrigido todo ano (na lei, R$ 10 mil).",
+    "id": "NC06-23",
+    "q": "O contrato verbal é válido?",
+    "r": "Em regra é nulo. Só vale em pequena compra de pronto pagamento",
+    "s": "NC06-S9",
+    "t": "Contrato verbal"
+   },
+   {
+    "e": "Arts. 96 a 99. Caução, seguro-garantia, fiança bancária ou título de capitalização.",
+    "id": "NC06-24",
+    "q": "Quais são os limites da garantia do contrato, e quem escolhe a modalidade?",
+    "r": "Até 5%; até 10% com complexidade; até 30% em obra de grande vulto\nQuem escolhe: o contratado",
+    "s": "NC06-S9",
+    "t": "Garantia"
+   },
+   {
+    "e": "Arts. 106 e 107. Monopólio de serviço público: prazo indeterminado (art. 109).",
+    "id": "NC06-25",
+    "q": "Qual é o prazo dos contratos contínuos?",
+    "r": "Até 5 anos, prorrogável até 10 no total",
+    "s": "NC06-S9",
+    "t": "Duração"
+   },
+   {
+    "e": "Art. 125. O preço e as cláusulas econômicas só mudam com a concordância do contratado (art. 104, § 1º).",
+    "id": "NC06-26",
+    "q": "Até quanto a Administração pode acrescer ou suprimir sozinha?",
+    "r": "Até 25%\nReforma de edifício ou equipamento: acréscimo até 50%",
+    "s": "NC06-S10",
+    "t": "Alteração unilateral"
+   },
+   {
+    "e": "Art. 121. Macete: solidária é da Seguridade; subsidiária, \"o trabalhador vem depois\".",
+    "id": "NC06-27",
+    "q": "Quando a Administração responde pelos encargos do contratado?",
+    "r": "Só em serviço com mão de obra exclusiva e falha na fiscalização\nPrevidenciário: solidária\nTrabalhista: subsidiária",
+    "s": "NC06-S10",
+    "t": "Encargos"
+   },
+   {
+    "e": "Art. 156. Multa: de 0,5% a 30%, somável a qualquer outra. Prescrição: 5 anos.",
+    "id": "NC06-28",
+    "q": "Qual é o alcance e o prazo do impedimento e da inidoneidade?",
+    "r": "Impedimento: só o ente que aplicou, até 3 anos\nInidoneidade: todos os entes, de 3 a 6 anos",
+    "s": "NC06-S11",
+    "t": "Impedimento x inidoneidade"
+   },
+   {
+    "e": "Art. 169. O controle interno aparece duas vezes: o do órgão é 2ª linha; o central, como a CGU, é 3ª.",
+    "id": "NC06-29",
+    "q": "Quem fica em cada uma das 3 linhas de defesa?",
+    "r": "1ª: servidores e governança do órgão\n2ª: jurídico e controle interno do órgão\n3ª: órgão central de controle interno e tribunal de contas",
+    "s": "NC06-S11",
+    "t": "Linhas de defesa"
+   },
+   {
+    "e": "Art. 46. Na integrada, a Administração só faz o anteprojeto.",
+    "id": "NC06-30",
+    "q": "Na contratação integrada e na semi-integrada, que projetos o contratado faz?",
+    "r": "Integrada: o básico e o executivo\nSemi-integrada: só o executivo",
+    "s": "NC06-S12",
+    "t": "Integrada x semi"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Licitações e contratos (Lei 14.133)"
+ },
+ {
+  "id": "NC07",
+  "cartoes": [
+   {
+    "e": "Art. 1º. Protege a pessoa natural. Dado de empresa não é dado pessoal. Desde a EC 115/2022, é direito fundamental (art. 5º, LXXIX).",
+    "id": "NC07-01",
+    "q": "A LGPD vale para dados em papel?",
+    "r": "Vale. A lei diz \"inclusive nos meios digitais\", não \"somente\"",
+    "s": "NC07-S1",
+    "t": "Papel"
+   },
+   {
+    "e": "Livre iniciativa também é fundamento. Finalidade, necessidade e transparência são princípios (art. 6º). A banca mistura as listas.",
+    "id": "NC07-02",
+    "q": "Autodeterminação informativa é fundamento ou princípio da LGPD?",
+    "r": "Fundamento (art. 2º)",
+    "s": "NC07-S1",
+    "t": "Fundamento x princípio"
+   },
+   {
+    "e": "Art. 3º. Basta uma: tratar no Brasil, mirar pessoas aqui ou coletar aqui. Sede e servidor não importam.",
+    "id": "NC07-03",
+    "q": "A LGPD alcança empresa de fora sem escritório no Brasil?",
+    "r": "Sim, se oferece serviço ou trata dados de pessoas que estão no Brasil",
+    "s": "NC07-S1",
+    "t": "Empresa estrangeira"
+   },
+   {
+    "e": "Art. 4º. No acadêmico, ainda valem as hipóteses dos arts. 7º e 11. Quem vende pela internet tem fim econômico.",
+    "id": "NC07-04",
+    "q": "Em que casos a LGPD não se aplica?",
+    "r": "Uso particular e não econômico, jornalístico, artístico, acadêmico, segurança pública e defesa, dados só de passagem",
+    "s": "NC07-S1",
+    "t": "Onde não vale"
+   },
+   {
+    "e": "Art. 5º, II. CPF, endereço, renda, dado bancário e crédito NÃO são sensíveis. É a pegadinha número 1.",
+    "id": "NC07-05",
+    "q": "Quais dados são sensíveis?",
+    "r": "Raça ou etnia, religião, opinião política, sindicato, saúde, vida sexual, genético e biométrico",
+    "s": "NC07-S2",
+    "t": "Dado sensível"
+   },
+   {
+    "e": "Arts. 12 e 13, § 4º. O anonimizado volta a ser pessoal se o processo puder ser revertido com esforço razoável.",
+    "id": "NC07-06",
+    "q": "Qual é a diferença entre dado anonimizado e pseudonimizado?",
+    "r": "Anonimizado: não dá para voltar e não é dado pessoal\nPseudonimizado: volta com informação guardada à parte e é dado pessoal",
+    "s": "NC07-S2",
+    "t": "Anonimizado x pseudonimizado"
+   },
+   {
+    "e": "Art. 5º. Controlador decide; operador executa. O servidor que digita age pelo órgão, não é operador.",
+    "id": "NC07-07",
+    "q": "Hospital contrata empresa para guardar prontuários. Quem é titular, controlador e operador?",
+    "r": "Titular: o paciente\nControlador: o hospital\nOperador: a empresa",
+    "s": "NC07-S2",
+    "t": "Quem é quem"
+   },
+   {
+    "e": "Art. 5º, IX. O encarregado é o canal entre controlador, titulares e ANPD.",
+    "id": "NC07-08",
+    "q": "O encarregado é agente de tratamento?",
+    "r": "Não. Agentes são só o controlador e o operador",
+    "s": "NC07-S2",
+    "t": "Agentes de tratamento"
+   },
+   {
+    "e": "Art. 6º, I a III. \"Propósito\" é finalidade; \"compatibilidade\", adequação; \"mínimo\", necessidade.",
+    "id": "NC07-09",
+    "q": "Qual pergunta resume finalidade, adequação e necessidade?",
+    "r": "Finalidade: para quê?\nAdequação: combina?\nNecessidade: quanto?",
+    "s": "NC07-S3",
+    "t": "Finalidade, adequação, necessidade"
+   },
+   {
+    "e": "Art. 6º, VII e VIII. A lei proíbe a discriminação ilícita ou abusiva, não toda distinção.",
+    "id": "NC07-10",
+    "q": "Qual é a diferença entre os princípios da segurança e da prevenção?",
+    "r": "Segurança: proteger contra acesso não autorizado e acidente\nPrevenção: evitar o dano antes que aconteça",
+    "s": "NC07-S3",
+    "t": "Segurança x prevenção"
+   },
+   {
+    "e": "A Receita trata a declaração por obrigação legal, sem consentimento. Tutela da saúde vale exclusivamente para profissional ou serviço de saúde.",
+    "id": "NC07-11",
+    "q": "O consentimento é a regra, e as outras hipóteses são exceção?",
+    "r": "Não. Não há hierarquia: é só uma das 10 hipóteses do art. 7º",
+    "s": "NC07-S4",
+    "t": "Consentimento"
+   },
+   {
+    "e": "Art. 8º, § 5º. A revogação é a qualquer momento, gratuita e facilitada. O consentimento não precisa ser por escrito; se for, em cláusula destacada.",
+    "id": "NC07-12",
+    "q": "Revogado o consentimento, o que foi feito antes vira ilegal?",
+    "r": "Não. Os tratamentos anteriores continuam válidos",
+    "s": "NC07-S4",
+    "t": "Revogação"
+   },
+   {
+    "e": "Art. 8º, § 2º. Autorização genérica é nula (§ 4º).",
+    "id": "NC07-13",
+    "q": "De quem é o ônus de provar o consentimento?",
+    "r": "Do controlador",
+    "s": "NC07-S4",
+    "t": "Prova do consentimento"
+   },
+   {
+    "e": "Art. 11. Contrato deixa de ser hipótese própria. Aparece só no sensível: prevenção à fraude na identificação eletrônica.",
+    "id": "NC07-14",
+    "q": "Que hipóteses do dado comum não existem para o dado sensível?",
+    "r": "Interesse legítimo e proteção do crédito",
+    "s": "NC07-S5",
+    "t": "Hipóteses no sensível"
+   },
+   {
+    "e": "Art. 14, § 1º. Segundo a ANPD (Enunciado 1/2023), as outras hipóteses também servem, se prevalecer o melhor interesse.",
+    "id": "NC07-15",
+    "q": "Quem consente no tratamento de dados de criança?",
+    "r": "Pelo menos um dos pais ou o responsável legal, de forma específica e em destaque",
+    "s": "NC07-S5",
+    "t": "Criança"
+   },
+   {
+    "e": "Art. 19. No Poder Público, os prazos seguem a legislação própria, como a LAI (art. 23, § 3º).",
+    "id": "NC07-16",
+    "q": "Em quanto tempo o controlador responde ao pedido de acesso?",
+    "r": "Simplificado: imediatamente\nCompleto: em até 15 dias",
+    "s": "NC07-S6",
+    "t": "Prazo de acesso"
+   },
+   {
+    "e": "Art. 20. Só vale para decisão tomada unicamente por máquina.",
+    "id": "NC07-17",
+    "q": "A LGPD garante revisão por pessoa natural da decisão automatizada?",
+    "r": "Não. Garante a revisão, mas o trecho da pessoa natural saiu e o § 3º foi vetado",
+    "s": "NC07-S6",
+    "t": "Decisão automatizada"
+   },
+   {
+    "e": "Art. 16, I. A eliminação pedida pelo titular vale para dados tratados com consentimento (art. 18, VI).",
+    "id": "NC07-18",
+    "q": "O contribuinte pode exigir que a Receita apague a declaração?",
+    "r": "Não. A guarda é obrigação legal e não se baseia em consentimento",
+    "s": "NC07-S6",
+    "t": "Eliminação"
+   },
+   {
+    "e": "Art. 41 e Res. CD/ANPD 18/2024. Pode ser pessoa natural ou jurídica. Não responde pela conformidade perante a ANPD.",
+    "id": "NC07-19",
+    "q": "Quem deve indicar o encarregado, e precisa de certificação?",
+    "r": "O controlador. Para o operador, é facultativo\nNão precisa de certificação nem formação específica",
+    "s": "NC07-S7",
+    "t": "Encarregado"
+   },
+   {
+    "e": "Art. 43. Quem prova é o agente. O operador que descumpre a lei responde solidariamente.",
+    "id": "NC07-20",
+    "q": "Em que 3 casos o agente de tratamento não responde pelo dano?",
+    "r": "Não fez o tratamento\nFez sem violar a lei\nCulpa exclusiva do titular ou de terceiro",
+    "s": "NC07-S7",
+    "t": "Excludentes"
+   },
+   {
+    "e": "Art. 48. A lei diz só \"prazo razoável\". Comunica quando há risco ou dano relevante. Registro de incidentes: 5 anos.",
+    "id": "NC07-21",
+    "q": "Quem comunica o incidente de segurança, a quem, e em que prazo?",
+    "r": "O controlador, à ANPD e ao titular\n3 dias úteis, pela Resolução 15/2024",
+    "s": "NC07-S8",
+    "t": "Incidente"
+   },
+   {
+    "e": "Art. 34. A transferência só vale nos casos do art. 33: país adequado, garantias do controlador, consentimento específico e outros.",
+    "id": "NC07-22",
+    "q": "Quem avalia se outro país protege bem os dados?",
+    "r": "A ANPD",
+    "s": "NC07-S8",
+    "t": "Transferência internacional"
+   },
+   {
+    "e": "Art. 24. Cartórios seguem o regime do Poder Público (art. 23, § 4º).",
+    "id": "NC07-23",
+    "q": "Que regime da LGPD segue a estatal que concorre no mercado?",
+    "r": "O das empresas privadas\nExecutando política pública: o do Poder Público",
+    "s": "NC07-S9",
+    "t": "Estatal"
+   },
+   {
+    "e": "Art. 26, § 1º. Os contratos e convênios são comunicados à ANPD.",
+    "id": "NC07-24",
+    "q": "O Poder Público pode passar dados das suas bases para empresa privada?",
+    "r": "Em regra, não. Há exceções, como previsão legal, contrato ou convênio e dados públicos",
+    "s": "NC07-S9",
+    "t": "Poder Público e empresa privada"
+   },
+   {
+    "e": "Art. 52, II. Órgão público não leva multa simples nem diária (§ 3º). O dinheiro vai para o Fundo de Direitos Difusos.",
+    "id": "NC07-25",
+    "q": "Qual é o teto da multa simples da LGPD?",
+    "r": "2% do faturamento no Brasil, limitada a R$ 50 milhões por infração",
+    "s": "NC07-S10",
+    "t": "Multa"
+   },
+   {
+    "e": "Art. 52, § 6º. A advertência (inciso I) não basta. Suspensão: até 6 meses, prorrogável por igual período.",
+    "id": "NC07-26",
+    "q": "Para suspender o banco de dados, o que a ANPD precisa ter aplicado antes?",
+    "r": "Ao menos uma das sanções II a VI: multas, publicização, bloqueio ou eliminação",
+    "s": "NC07-S10",
+    "t": "Suspensão"
+   },
+   {
+    "e": "Art. 55-A, pela Lei 15.352/2026. Conselho Diretor: 5 diretores, mandato de 4 anos, com aprovação do Senado.",
+    "id": "NC07-27",
+    "q": "O que é a ANPD na lei?",
+    "r": "Agência Nacional de Proteção de Dados: autarquia de natureza especial, vinculada ao Ministério da Justiça",
+    "s": "NC07-S10",
+    "t": "ANPD"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "LGPD (Lei 13.709)"
+ },
+ {
   "id": "NC08",
   "cartoes": [
    {
@@ -2951,5 +3423,613 @@
   "conferido": "2026-12-30",
   "criado": "2026-12-30",
   "titulo": "Matemática"
+ },
+ {
+  "id": "NC09",
+  "cartoes": [
+   {
+    "e": "Macete: Taylor de baixo para cima; Fayol de cima para baixo. A contingencial diz que tudo depende da situação.",
+    "id": "NC09-01",
+    "q": "Qual é a ênfase de Taylor, Fayol, Weber e Mayo?",
+    "r": "Taylor: tarefa\nFayol: estrutura\nWeber: regras (burocracia)\nMayo: pessoas",
+    "s": "NC09-S1",
+    "t": "Ênfase das teorias"
+   },
+   {
+    "e": "Taylor defendia a supervisão funcional, com vários supervisores especialistas. A estrutura matricial fere a unidade de comando.",
+    "id": "NC09-02",
+    "q": "Unidade de comando é de quem?",
+    "r": "Fayol: um chefe por pessoa",
+    "s": "NC09-S1",
+    "t": "Unidade de comando"
+   },
+   {
+    "e": "Papelada, apego à regra e lentidão são disfunções da burocracia.",
+    "id": "NC09-03",
+    "q": "Para Weber, burocracia é defeito?",
+    "r": "Não. É o modelo racional, de regras, mérito e impessoalidade",
+    "s": "NC09-S1",
+    "t": "Burocracia"
+   },
+   {
+    "e": "Estratégico fica com a alta direção; tático, com a gerência; operacional, com a supervisão.",
+    "id": "NC09-04",
+    "q": "Qual é o prazo e o alcance do planejamento estratégico, tático e operacional?",
+    "r": "Estratégico: longo, a organização toda\nTático: médio, cada departamento\nOperacional: curto, cada tarefa",
+    "s": "NC09-S2",
+    "t": "Níveis do planejamento"
+   },
+   {
+    "e": "A PESTEL olha só o externo: política, economia, social, tecnologia, ecologia e legal.",
+    "id": "NC09-05",
+    "q": "Na SWOT, o que é interno e o que é externo?",
+    "r": "Interno: forças e fraquezas\nExterno: oportunidades e ameaças",
+    "s": "NC09-S2",
+    "t": "SWOT"
+   },
+   {
+    "e": "Ciclos curtos, em geral trimestrais. O BSC tem 4 perspectivas: financeira, clientes, processos internos, aprendizado e crescimento.",
+    "id": "NC09-06",
+    "q": "No OKR, o que é qualitativo e o que é quantitativo?",
+    "r": "Objetivo: qualitativo\nResultado-chave: quantitativo",
+    "s": "NC09-S2",
+    "t": "OKR"
+   },
+   {
+    "e": "Motivam: reconhecimento, crescimento e o próprio trabalho. O contrário de satisfação é não satisfação.",
+    "id": "NC09-07",
+    "q": "Para Herzberg, aumentar o salário motiva?",
+    "r": "Não. Salário é fator higiênico: tira a insatisfação, mas não motiva",
+    "s": "NC09-S3",
+    "t": "Herzberg"
+   },
+   {
+    "e": "Multiplicam-se: se um for zero, não há motivação.",
+    "id": "NC09-08",
+    "q": "Quais são os 3 fatores da motivação em Vroom?",
+    "r": "Expectativa (consigo?)\nInstrumentalidade (terei recompensa?)\nValência (quero a recompensa?)",
+    "s": "NC09-S3",
+    "t": "Vroom"
+   },
+   {
+    "e": "Os pressupostos são os mais difíceis de mudar. Clima é a percepção do momento e muda mais rápido.",
+    "id": "NC09-09",
+    "q": "Quais são as 3 camadas da cultura em Schein?",
+    "r": "Artefatos, valores declarados e pressupostos básicos",
+    "s": "NC09-S3",
+    "t": "Cultura"
+   },
+   {
+    "e": "Macete: meio, meta e efeito.",
+    "id": "NC09-10",
+    "q": "O que medem eficiência, eficácia e efetividade?",
+    "r": "Eficiência: uso dos meios\nEficácia: cumprir a meta\nEfetividade: mudar a realidade",
+    "s": "NC09-S4",
+    "t": "Os três E"
+   },
+   {
+    "e": "Resultado é a mudança no público: os alunos passaram a ler melhor. Impacto é a mudança ampla e de longo prazo.",
+    "id": "NC09-11",
+    "q": "\"Entregamos 500 tablets\" é produto ou resultado?",
+    "r": "Produto (output)",
+    "s": "NC09-S4",
+    "t": "Produto x resultado"
+   },
+   {
+    "e": "Na BPMN: círculo é evento, retângulo é atividade e losango é gateway (decisão).",
+    "id": "NC09-12",
+    "q": "Qual é a diferença entre BPM e BPMN?",
+    "r": "BPM: a gestão de processos\nBPMN: a notação para desenhar",
+    "s": "NC09-S5",
+    "t": "BPM x BPMN"
+   },
+   {
+    "e": "Serve para tarefa repetitiva e com muito volume. Decidir caso ambíguo é papel da inteligência artificial.",
+    "id": "NC09-13",
+    "q": "O que é RPA, e ele decide caso ambíguo?",
+    "r": "Software que imita o que a pessoa faz na tela\nNão: segue regra clara",
+    "s": "NC09-S5",
+    "t": "RPA"
+   },
+   {
+    "e": "PDCA: planejar, fazer, checar, agir. Kaizen é melhoria aos poucos; reengenharia é recomeçar do zero.",
+    "id": "NC09-14",
+    "q": "Para que servem Ishikawa, Pareto e 5W2H?",
+    "r": "Ishikawa: achar as causas\nPareto: poucas causas geram a maior parte (80/20)\n5W2H: plano de ação",
+    "s": "NC09-S5",
+    "t": "Ferramentas da qualidade"
+   },
+   {
+    "e": "Implantar um sistema é projeto; usar o sistema todo dia é processo.",
+    "id": "NC09-15",
+    "q": "Qual é a diferença entre projeto e processo?",
+    "r": "Projeto: temporário, entrega algo único\nProcesso: contínuo e repetido",
+    "s": "NC09-S6",
+    "t": "Projeto x processo"
+   },
+   {
+    "e": "Atraso nele atrasa o projeto todo. A EAP decompõe o trabalho em entregas, não em datas.",
+    "id": "NC09-16",
+    "q": "O que é o caminho crítico do projeto?",
+    "r": "A sequência mais longa de atividades: define o menor prazo possível",
+    "s": "NC09-S6",
+    "t": "Caminho crítico"
+   },
+   {
+    "e": "Risco é o efeito da incerteza nos objetivos (ISO 31000). Se já aconteceu, é problema.",
+    "id": "NC09-17",
+    "q": "Qual é a diferença entre risco inerente e residual?",
+    "r": "Inerente: antes de qualquer controle\nResidual: o que sobra depois",
+    "s": "NC09-S7",
+    "t": "Inerente x residual"
+   },
+   {
+    "e": "Transferir, com seguro ou terceirização, não tira a responsabilidade do órgão. Risco zero não existe.",
+    "id": "NC09-18",
+    "q": "Quais são as 4 formas de tratar o risco?",
+    "r": "Evitar, mitigar, compartilhar (transferir) e aceitar",
+    "s": "NC09-S7",
+    "t": "Tratamento do risco"
+   },
+   {
+    "e": "Preventivo age antes; detectivo descobre; corretivo conserta.",
+    "id": "NC09-19",
+    "q": "Senha, conciliação bancária e restaurar backup são que tipo de controle?",
+    "r": "Senha: preventivo\nConciliação: detectivo\nBackup restaurado: corretivo",
+    "s": "NC09-S7",
+    "t": "Tipos de controle"
+   },
+   {
+    "e": "O DL 200/1967 foi o primeiro ensaio gerencial. O gerencial manteve o concurso e o mérito.",
+    "id": "NC09-20",
+    "q": "Quando começam o modelo burocrático e o gerencial no Brasil?",
+    "r": "Burocrático: anos 1930, Vargas, DASP em 1938\nGerencial: 1995, Plano Diretor, Bresser-Pereira",
+    "s": "NC09-S8",
+    "t": "Modelos no Brasil"
+   },
+   {
+    "e": "Patrimonialista: público e privado misturados, quase sem controle.",
+    "id": "NC09-21",
+    "q": "Como cada modelo faz o controle?",
+    "r": "Burocrático: dos processos, antes\nGerencial: dos resultados, depois",
+    "s": "NC09-S8",
+    "t": "Controle"
+   },
+   {
+    "e": "Art. 3º. Eficiência, legalidade e publicidade não estão na lista.",
+    "id": "NC09-22",
+    "q": "Quais são os 6 princípios da governança do Decreto 9.203?",
+    "r": "Capacidade de resposta, integridade, confiabilidade, melhoria regulatória, prestação de contas e transparência",
+    "s": "NC09-S9",
+    "t": "Princípios da governança"
+   },
+   {
+    "e": "Decreto 9.203, art. 2º, I. Macete: governança ADM; gestão PEC (planejar, executar, controlar).",
+    "id": "NC09-23",
+    "q": "Quais são os 3 mecanismos e os 3 verbos da governança?",
+    "r": "Liderança, estratégia e controle\nAvaliar, direcionar e monitorar",
+    "s": "NC09-S9",
+    "t": "Mecanismos"
+   },
+   {
+    "e": "Se a questão não citar a societal, a imprensa costuma ir na vertical.",
+    "id": "NC09-24",
+    "q": "Quais são os 3 tipos de accountability?",
+    "r": "Vertical: o povo cobra (eleição)\nHorizontal: um órgão cobra outro (TCU, CGU)\nSocietal: a sociedade organizada (imprensa, ONGs)",
+    "s": "NC09-S9",
+    "t": "Accountability"
+   },
+   {
+    "e": "Ela vale para a União. O atendimento presencial continua. A Lei de Linguagem Simples (15.263/2025) vale para todos os entes.",
+    "id": "NC09-25",
+    "q": "A Lei 14.129 vale automaticamente para o Município?",
+    "r": "Não. Só se ele adotar por ato próprio",
+    "s": "NC09-S10",
+    "t": "Governo Digital"
+   },
+   {
+    "e": "Entrar na agenda não é decidir. O burocrata de nível de rua (Lipsky) é o modelo de baixo para cima.",
+    "id": "NC09-26",
+    "q": "Quais são as fases do ciclo de políticas públicas?",
+    "r": "Problema, agenda, formulação, decisão, implementação, avaliação e extinção",
+    "s": "NC09-S11",
+    "t": "Ciclo"
+   },
+   {
+    "e": "Kingdon: problema, solução e política abrem a janela de oportunidade.",
+    "id": "NC09-27",
+    "q": "Quando se faz a avaliação ex ante, in itinere e ex post?",
+    "r": "Ex ante: antes\nIn itinere: durante\nEx post: depois",
+    "s": "NC09-S11",
+    "t": "Avaliação"
+   },
+   {
+    "e": "Iluminação pública é alocativa; Bolsa Família, distributiva; mexer nos juros, estabilizadora.",
+    "id": "NC09-28",
+    "q": "Quais são as 3 funções do governo, segundo Musgrave?",
+    "r": "Alocativa: oferece o bem\nDistributiva: divide a renda\nEstabilizadora: segura preço e emprego",
+    "s": "NC09-S12",
+    "t": "Musgrave"
+   },
+   {
+    "e": "Farol e defesa nacional. Saúde e educação são bens meritórios, não públicos puros. O peixe no rio é recurso comum.",
+    "id": "NC09-29",
+    "q": "O que define o bem público puro?",
+    "r": "Não rival e não excludente",
+    "s": "NC09-S12",
+    "t": "Bem público"
+   },
+   {
+    "e": "Lei 4.320, art. 3º, parágrafo único. Operação de crédito comum é receita orçamentária de capital.",
+    "id": "NC09-30",
+    "q": "Operação de crédito por antecipação de receita (ARO) é receita orçamentária?",
+    "r": "Não. É ingresso extraorçamentário",
+    "s": "NC09-S13",
+    "t": "ARO"
+   },
+   {
+    "e": "Juros recebidos são receita corrente. Receita: previsão, lançamento, arrecadação e recolhimento.",
+    "id": "NC09-31",
+    "q": "Amortização de empréstimos é receita ou despesa?",
+    "r": "Receita de capital: alguém paga ao governo\nAmortização da dívida: despesa de capital",
+    "s": "NC09-S13",
+    "t": "Amortização"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Administração e finanças públicas"
+ },
+ {
+  "id": "NC11",
+  "cartoes": [
+   {
+    "e": "Alguns autores põem um quarto degrau: sabedoria, decidir bem com o conhecimento.",
+    "id": "NC11-01",
+    "q": "Qual é a diferença entre dado, informação e conhecimento?",
+    "r": "Dado: o registro bruto (39)\nInformação: o dado com contexto (39 graus de febre)\nConhecimento: usar para agir (pede médico)",
+    "s": "NC11-S1",
+    "t": "Dado, informação, conhecimento"
+   },
+   {
+    "e": "O semiestruturado tem marcação que organiza, mas sem tabela rígida.",
+    "id": "NC11-02",
+    "q": "Tabela, JSON e foto são que tipo de dado?",
+    "r": "Tabela: estruturado\nJSON ou XML (a NF-e): semiestruturado\nFoto, áudio, texto livre: não estruturado",
+    "s": "NC11-S1",
+    "t": "Tipos de dado"
+   },
+   {
+    "e": "CEP e CNPJ também. Escolaridade é ordinal; quantidade de notas é discreto; valor em reais é contínuo.",
+    "id": "NC11-03",
+    "q": "CPF é atributo quantitativo?",
+    "r": "Não. É qualitativo nominal: ninguém tira média de CPF",
+    "s": "NC11-S1",
+    "t": "CPF"
+   },
+   {
+    "e": "Os dois levam dados da origem até o repositório de análise. Muda só a ordem.",
+    "id": "NC11-04",
+    "q": "Qual é a diferença entre ETL e ELT?",
+    "r": "ETL: transforma antes de carregar (Data Warehouse)\nELT: carrega bruto e transforma lá dentro (Data Lake, nuvem)",
+    "s": "NC11-S1",
+    "t": "ETL x ELT"
+   },
+   {
+    "e": "Macete: De-Di-Pre-Pre. Prescrever é o que o médico faz: manda fazer.",
+    "id": "NC11-05",
+    "q": "Que pergunta responde cada tipo de analytics?",
+    "r": "Descritiva: o que aconteceu?\nDiagnóstica: por quê?\nPreditiva: o que deve acontecer?\nPrescritiva: o que fazer?",
+    "s": "NC11-S2",
+    "t": "Tipos de analytics"
+   },
+   {
+    "e": "Sorvete e afogamentos sobem juntos por causa do calor. A correlação vai de -1 a +1; perto de -1 também é forte.",
+    "id": "NC11-06",
+    "q": "Forte correlação prova que uma variável causa a outra?",
+    "r": "Não. Correlação não é causalidade",
+    "s": "NC11-S2",
+    "t": "Correlação"
+   },
+   {
+    "e": "Histograma tem barras encostadas e faixas de número contínuo; o de barras compara categorias. Boxplot mostra quartis e valores fora da curva.",
+    "id": "NC11-07",
+    "q": "Que gráfico usar para evolução no tempo, distribuição e relação entre duas variáveis?",
+    "r": "Evolução: linhas\nDistribuição: histograma\nRelação: dispersão",
+    "s": "NC11-S3",
+    "t": "Gráficos"
+   },
+   {
+    "e": "O Fabric é SaaS. O Power BI é só a carga de visualização. O OneLake não é banco relacional.",
+    "id": "NC11-08",
+    "q": "O que é o OneLake no Microsoft Fabric?",
+    "r": "O data lake lógico único da organização, que todas as cargas de trabalho leem sem copiar",
+    "s": "NC11-S3",
+    "t": "Microsoft Fabric"
+   },
+   {
+    "e": "Pandas não é biblioteca de gráfico: manipula tabelas. Seaborn é feita sobre o Matplotlib.",
+    "id": "NC11-09",
+    "q": "De que linguagem são ggplot2, D3.js e Matplotlib?",
+    "r": "ggplot2: R\nD3.js: JavaScript\nMatplotlib: Python",
+    "s": "NC11-S3",
+    "t": "Bibliotecas"
+   },
+   {
+    "e": "O curador (steward) cuida no dia a dia da qualidade e dos metadados.",
+    "id": "NC11-10",
+    "q": "Quem é o dono do dado e quem é o custodiante?",
+    "r": "Dono: o gestor da área de negócio, que decide acesso e regras\nCustodiante: em geral a TI, que guarda e protege",
+    "s": "NC11-S4",
+    "t": "Dono x custodiante"
+   },
+   {
+    "e": "Validade = respeita o formato. Acurácia = corresponde à realidade. É a troca preferida das bancas.",
+    "id": "NC11-11",
+    "q": "CPF com 11 dígitos que passa no cálculo, mas é de outra pessoa: qual dimensão falha?",
+    "r": "Acurácia. Ele é válido, mas não é acurado",
+    "s": "NC11-S4",
+    "t": "Válido x acurado"
+   },
+   {
+    "e": "Equilibra padrão e agilidade; é a base do data mesh. Na centralizada, uma equipe só define tudo.",
+    "id": "NC11-12",
+    "q": "Como funciona a governança de dados federada?",
+    "r": "Um núcleo central define regras mínimas e cada área aplica no seu domínio",
+    "s": "NC11-S4",
+    "t": "Governança federada"
+   },
+   {
+    "e": "Decreto 13.201/2026, art. 20. Ele revogou o Decreto 10.046/2019. Entre órgãos federais, compartilhar dispensa convênio.",
+    "id": "NC11-13",
+    "q": "O encarregado da LGPD pode acumular o papel de executivo de dados?",
+    "r": "Não. Nem o de curador corporativo ou curador de dados",
+    "s": "NC11-S4",
+    "t": "Decreto 13.201"
+   },
+   {
+    "e": "\"O commit envia ao servidor\" está errado. git fetch baixa sem misturar. Git não é GitHub.",
+    "id": "NC11-14",
+    "q": "Commit, push e pull: o que cada um faz?",
+    "r": "Commit: grava no repositório local\nPush: envia ao remoto\nPull: baixa e integra",
+    "s": "NC11-S5",
+    "t": "Git"
+   },
+   {
+    "e": "O Git é distribuído: cada pessoa tem o histórico completo. O SVN é centralizado.",
+    "id": "NC11-15",
+    "q": "Como o git revert desfaz um commit?",
+    "r": "Cria outro commit que desfaz, sem apagar o histórico",
+    "s": "NC11-S5",
+    "t": "git revert"
+   },
+   {
+    "e": "DELETE sem WHERE apaga todas as linhas. TRUNCATE e DROP são DDL; DELETE é DML.",
+    "id": "NC11-16",
+    "q": "Qual é a diferença entre DELETE, TRUNCATE e DROP?",
+    "r": "DELETE: apaga linhas, aceita WHERE\nTRUNCATE: esvazia a tabela toda\nDROP: apaga a tabela com a estrutura",
+    "s": "NC11-S6",
+    "t": "DELETE, TRUNCATE, DROP"
+   },
+   {
+    "e": "WHERE filtra linhas antes de agrupar. Ordem do banco: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.",
+    "id": "NC11-17",
+    "q": "Onde se filtra SUM(valor) > 1000: no WHERE ou no HAVING?",
+    "r": "No HAVING, que filtra grupos depois do GROUP BY",
+    "s": "NC11-S6",
+    "t": "WHERE x HAVING"
+   },
+   {
+    "e": "AVG também ignora o NULL. NULL não é zero nem espaço vazio.",
+    "id": "NC11-18",
+    "q": "Como se testa NULL, e o COUNT(coluna) conta o NULL?",
+    "r": "Com IS NULL (= NULL não funciona)\nCOUNT(coluna) ignora o NULL; COUNT(*) conta",
+    "s": "NC11-S6",
+    "t": "NULL"
+   },
+   {
+    "e": "CROSS JOIN combina tudo com tudo (3 × 4 = 12). UNION tira repetidas; UNION ALL mantém.",
+    "id": "NC11-19",
+    "q": "O que trazem INNER JOIN e LEFT JOIN?",
+    "r": "INNER: só as linhas com par nas duas\nLEFT: todas da esquerda, com NULL onde falta par",
+    "s": "NC11-S6",
+    "t": "JOIN"
+   },
+   {
+    "e": "DML: INSERT, UPDATE, DELETE. DQL: SELECT. REVOKE tira a permissão; ROLLBACK desfaz.",
+    "id": "NC11-20",
+    "q": "GRANT, COMMIT e CREATE são de que grupo do SQL?",
+    "r": "GRANT: DCL\nCOMMIT: TCL\nCREATE: DDL",
+    "s": "NC11-S6",
+    "t": "Grupos de comandos"
+   },
+   {
+    "e": "Pegadinha mais comum. Em v = [10, 20, 30, 40], v[1:3] é [20, 30]: o fim não entra.",
+    "id": "NC11-21",
+    "q": "Em que posição começa o índice no Python e no R?",
+    "r": "Python: 0\nR: 1",
+    "s": "NC11-S7",
+    "t": "Índice"
+   },
+   {
+    "e": "7 / 2 = 3.5 e 2 ** 3 = 8. Lista [ ] é mutável; tupla ( ) é imutável.",
+    "id": "NC11-22",
+    "q": "Em Python, quanto dão 7 // 2 e 7 % 2?",
+    "r": "7 // 2 = 3 (divisão inteira)\n7 % 2 = 1 (resto)",
+    "s": "NC11-S7",
+    "t": "Operadores"
+   },
+   {
+    "e": "Relacionamento N:N vira tabela associativa no meio. Índice acelera a busca e deixa a gravação mais lenta.",
+    "id": "NC11-23",
+    "q": "O que fazem a chave primária e a estrangeira?",
+    "r": "Primária: identifica a linha, única e sem NULL\nEstrangeira: aponta para outra tabela (integridade referencial)",
+    "s": "NC11-S8",
+    "t": "Chaves"
+   },
+   {
+    "e": "CEP e cidade na mesma tabela de clientes fere a 3FN.",
+    "id": "NC11-24",
+    "q": "O que cada forma normal proíbe?",
+    "r": "1FN: lista dentro da célula\n2FN: depender de parte da chave composta\n3FN: depender de atributo que não é chave",
+    "s": "NC11-S8",
+    "t": "Formas normais"
+   },
+   {
+    "e": "Atomicidade: ou tudo acontece, ou nada. Muitos NoSQL seguem o BASE, com consistência eventual.",
+    "id": "NC11-25",
+    "q": "O que significa ACID?",
+    "r": "Atomicidade, Consistência, Isolamento, Durabilidade",
+    "s": "NC11-S8",
+    "t": "ACID"
+   },
+   {
+    "e": "\"NoSQL substitui o relacional\" e \"não permite transação\" são exageros errados.",
+    "id": "NC11-26",
+    "q": "De que tipo são Redis, MongoDB, Cassandra e Neo4j?",
+    "r": "Redis: chave-valor\nMongoDB: documento\nCassandra: família de colunas\nNeo4j: grafo",
+    "s": "NC11-S8",
+    "t": "NoSQL"
+   },
+   {
+    "e": "Data mart é pedaço do warehouse para um setor. Data mesh não é repositório. Lake sem governança vira pântano.",
+    "id": "NC11-27",
+    "q": "Quando se define a estrutura no data warehouse e no data lake?",
+    "r": "Warehouse: antes de gravar (schema on write)\nLake: na hora de ler (schema on read)",
+    "s": "NC11-S8",
+    "t": "Lake x warehouse"
+   },
+   {
+    "e": "Hadoop: HDFS, YARN e MapReduce. Spark processa em memória. Kafka transporta eventos em tempo real.",
+    "id": "NC11-28",
+    "q": "Quais são os 5 V do Big Data, e quais são os 3 clássicos?",
+    "r": "Volume, velocidade, variedade, veracidade e valor\nClássicos: os 3 primeiros",
+    "s": "NC11-S9",
+    "t": "Os 5 V"
+   },
+   {
+    "e": "Macete da pizza: alugo a cozinha, recebo a massa, peço a pizza. NIST: 5 características, 3 serviços, 4 implantações.",
+    "id": "NC11-29",
+    "q": "O que você recebe em IaaS, PaaS e SaaS?",
+    "r": "IaaS: a infraestrutura (máquina virtual)\nPaaS: a plataforma para desenvolver\nSaaS: o programa pronto",
+    "s": "NC11-S9",
+    "t": "IaaS, PaaS, SaaS"
+   },
+   {
+    "e": "Nuvem híbrida combina implantações (pública e privada). Dois provedores públicos é multicloud.",
+    "id": "NC11-30",
+    "q": "Qual é a diferença entre escalabilidade e elasticidade?",
+    "r": "Escalabilidade: capacidade de crescer\nElasticidade: aumentar e diminuir conforme a demanda",
+    "s": "NC11-S9",
+    "t": "Elasticidade"
+   },
+   {
+    "e": "Começa sempre pelo negócio. Não é linha reta: dá para voltar. A preparação costuma tomar mais tempo.",
+    "id": "NC11-31",
+    "q": "Quais são as 6 fases do CRISP-DM?",
+    "r": "Negócio, dados, preparação, modelagem, avaliação e implantação",
+    "s": "NC11-S10",
+    "t": "CRISP-DM"
+   },
+   {
+    "e": "Regressão logística é de classificação. k-NN é supervisionado; k-means, não supervisionado.",
+    "id": "NC11-32",
+    "q": "Qual é a diferença entre aprendizado supervisionado e não supervisionado?",
+    "r": "Supervisionado: exemplos com rótulo (classificação, regressão)\nNão supervisionado: sem rótulo, descobre a estrutura (agrupamento)",
+    "s": "NC11-S11",
+    "t": "Tipos de aprendizado"
+   },
+   {
+    "e": "Subajuste: mal nos dois. Vazamento de dados: resultado bom demais porque o treino viu o que não devia.",
+    "id": "NC11-33",
+    "q": "Muito bem no treino e mal no teste: que problema é esse?",
+    "r": "Sobreajuste (overfitting): o modelo decorou",
+    "s": "NC11-S11",
+    "t": "Sobreajuste"
+   },
+   {
+    "e": "Acurácia engana com classes desbalanceadas. Se deixar escapar é grave, olhe a revocação.",
+    "id": "NC11-34",
+    "q": "O que medem precisão e revocação?",
+    "r": "Precisão: do que apontou como positivo, quanto era\nRevocação: dos positivos que existiam, quantos pegou",
+    "s": "NC11-S11",
+    "t": "Precisão x revocação"
+   },
+   {
+    "e": "O LLM calcula o próximo token provável, por isso sempre há chance de erro.",
+    "id": "NC11-35",
+    "q": "Qual é a diferença entre alucinação e viés algorítmico?",
+    "r": "Alucinação: resposta falsa que parece confiável\nViés: erro sistemático contra o mesmo grupo",
+    "s": "NC11-S12",
+    "t": "Alucinação x viés"
+   },
+   {
+    "e": "RAG reduz a alucinação, não elimina. Few-shot não é treinamento: vale só naquela conversa.",
+    "id": "NC11-36",
+    "q": "Qual é a diferença entre RAG e fine-tuning?",
+    "r": "RAG: busca documentos e entrega ao modelo, sem alterá-lo\nFine-tuning: treina mais e muda os parâmetros",
+    "s": "NC11-S12",
+    "t": "RAG x fine-tuning"
+   },
+   {
+    "e": "Tokenização quebra o texto em pedaços. Temperatura baixa deixa a resposta mais previsível.",
+    "id": "NC11-37",
+    "q": "Qual é a diferença entre stemming e lematização?",
+    "r": "Stemming: corta até um radical (correndo → corr)\nLematização: leva à forma do dicionário (fui → ir)",
+    "s": "NC11-S12",
+    "t": "Stemming x lematização"
+   },
+   {
+    "e": "Arts. 4º e 5º. Inserir dados pessoais ou sigilosos em IA é vedado, salvo autorização expressa (art. 16).",
+    "id": "NC11-38",
+    "q": "Pela Portaria RFB 647/2026, a IA pode substituir a decisão do servidor?",
+    "r": "Não. Ela apoia; a decisão final é exclusiva do agente público",
+    "s": "NC11-S13",
+    "t": "Portaria 647"
+   },
+   {
+    "e": "Portaria 647, arts. 7º a 10. O curador de IA generativa é da área de negócio, não da TI.",
+    "id": "NC11-39",
+    "q": "Na Receita, o que fazem o CTSI e a Cotec na IA?",
+    "r": "CTSI: ética e estratégia, aprova os casos de uso\nCotec: a parte técnica e o catálogo",
+    "s": "NC11-S13",
+    "t": "CTSI x Cotec"
+   },
+   {
+    "e": "Macete: CIDA. O não repúdio vem com a autenticidade, na assinatura digital.",
+    "id": "NC11-40",
+    "q": "Quais são os pilares da segurança da informação?",
+    "r": "Confidencialidade, integridade, disponibilidade e autenticidade",
+    "s": "NC11-S14",
+    "t": "Pilares"
+   },
+   {
+    "e": "Senha + código no celular é MFA. Fatores: algo que sei, que tenho ou que sou.",
+    "id": "NC11-41",
+    "q": "Senha + pergunta secreta é autenticação em múltiplos fatores?",
+    "r": "Não. As duas são \"algo que sei\"",
+    "s": "NC11-S14",
+    "t": "MFA"
+   },
+   {
+    "e": "Lei 12.527, art. 24, § 1º. A ultrassecreta é prorrogável uma vez. Sigilo fiscal tem regra própria.",
+    "id": "NC11-42",
+    "q": "Quais são os prazos máximos de sigilo na LAI?",
+    "r": "Ultrassecreta: 25 anos\nSecreta: 15\nReservada: 5",
+    "s": "NC11-S14",
+    "t": "Prazos da LAI"
+   },
+   {
+    "e": "Para mandar em segredo, cifra-se com a chave pública do destinatário; ele abre com a privada.",
+    "id": "NC11-43",
+    "q": "Qual é a diferença entre criptografia simétrica, assimétrica e hash?",
+    "r": "Simétrica: uma chave só (AES)\nAssimétrica: par pública e privada (RSA)\nHash: sem chave, mão única (SHA-256)",
+    "s": "NC11-S14",
+    "t": "Criptografia"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Dados e inteligência artificial"
  }
 ]
