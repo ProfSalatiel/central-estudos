@@ -586,3 +586,28 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .fcd .fb .nao{border:2px solid var(--line);color:var(--ink);background:var(--card)}
 .fcd .fb .sim{border:2px solid #FFE7A3;background:linear-gradient(135deg,#FFE08A,#F2B53A 45%,#D98A1F);color:#3A1646;box-shadow:0 4px 12px #E79A3244}
 .fcd .fb .btn[aria-pressed=true]{box-shadow:0 0 0 3px var(--yel)}
+
+/* texugo vivo do Início (igual à Central, 30/12) */
+.ani .vivo.v4,.ani .vivo.v5{background:radial-gradient(circle at 50% 45%,#FFF1C2,#F3D27E 45%,light-dark(#E6D8EE,#6B4A7C) 80%);box-shadow:inset 0 0 0 2.5px #F0B43A}.ani .vivo.v6{background:radial-gradient(circle at 50% 45%,#7A3592,#3A1646 80%);box-shadow:inset 0 0 0 3px #FFC94D,0 0 16px #FFC94D99}
+.vivo :is(.vcorpo,.vcp,.vpal,.vbr,.vbr2 path,.vst g,.vfa ellipse,.vau,.vhalo){transform-box:fill-box}
+.vivo .vcorpo{transform-origin:50% 100%;animation:vresp 3.6s ease-in-out infinite alternate}
+.vivo .vcp{transform-origin:50% 100%;animation:vcp 2.8s ease-in-out infinite alternate}
+.vivo .vpal{transform-origin:50% 0;transform:scaleY(0);animation:vpis 4.6s infinite}
+.vivo .vbr{transform-origin:50% 50%;animation:vbr 1.8s ease-in-out infinite alternate}.vivo .vbr2 path{transform-origin:50% 50%;animation:vst 2s ease-in-out infinite}.vivo .vbr2 path+path{animation-delay:-1s}
+.vivo .vst g{transform-origin:50% 50%;animation:vst 2.4s ease-in-out var(--d) infinite}
+.vivo .vfa ellipse{animation:vfa 2.2s linear var(--d) infinite;opacity:0}
+.vivo .vhalo{transform-origin:50% 50%;animation:vhalo 3s ease-in-out infinite alternate}
+.vivo .vau{transform-origin:50% 100%;animation:au 1.3s ease-in-out infinite alternate}.vivo .a2{animation-duration:.95s;animation-delay:-.4s}.vivo .a3{animation-duration:.7s;animation-delay:-.2s}
+.vivo .vry g{animation:ry 3s linear var(--d) infinite}
+.vivo .vso{animation:vso 1.5s ease-in-out infinite alternate}
+@keyframes vresp{from{transform:translateY(1.5px) rotate(-1.6deg)}to{transform:translateY(-2.5px) rotate(1.6deg)}}
+@keyframes vcp{from{transform:rotate(-2.5deg)}to{transform:rotate(2deg)}}
+@keyframes vpis{0%,91%,100%{transform:scaleY(0)}94.5%,96%{transform:scaleY(1)}}
+@keyframes vbr{from{transform:scale(.85)}to{transform:scale(1.12)}}
+@keyframes vst{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}
+@keyframes vfa{0%{transform:translateY(10px);opacity:0}25%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
+@keyframes vhalo{from{opacity:.65;transform:scale(.94)}to{opacity:1;transform:scale(1.04)}}
+@keyframes vso{from{opacity:.85}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.vivo .vpal{transform:scaleY(0)}.vivo .vfa ellipse{opacity:.8}.vivo .vry g{opacity:.8}}
+@keyframes au{from{transform:scale(.96,.91) skewX(-1.2deg)}to{transform:scale(1.02,1.02) skewX(1.2deg)}}
+@keyframes ry{0%,30%,100%{opacity:0}4%{opacity:1}9%{opacity:.55}14%,22%{opacity:1}}

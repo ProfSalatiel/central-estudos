@@ -677,8 +677,37 @@ function texu({cara="feliz",usa=["chapeu"],corpo=false,cl=""}={}){
   const t=k=>usa.includes(k),b=t("barba")?TXP.barba:"";
   return`<svg class="txg ${cl}" viewBox="${corpo?"-10 -24 220 290":"14 -22 188 188"}" aria-hidden="true">${t("capa")?TXP.capa:""}${TXP.corpo}${TXP.cabeca}${b}${t("barba")?TXC[cara].replace(TXP.boca,TXP.riso):TXC[cara]}${TXP.nariz}${TXP.cora}${t("oculos")?TXP.oculos:""}${t("ouro")?TXP.faixa("#FFC94D","#E79A32"):t("faixa")?TXP.faixa("#D9482B","#A8321A"):""}${t("chapeu")?TXP.chapeu:""}${TXS[cara]||""}</svg>`;
 }
+/* texugo vivo (igual à Central, 30/12): pisca, respira e evolui com os dias seguidos; olhos dos 100 dias = A (escolha dele) */
+const AURA="M100 262C30 262-34 220-30 140C-28 112-40 90-46 58C-26 76-16 84-8 88C-12 50 0 20-8-16C16 6 26 22 34 38C44 4 66-20 72-64C88-38 100-26 104-4C116-28 122-40 130-60C136-20 158 4 166 38C176 20 190 6 210-14C202 22 214 52 208 88C218 82 230 74 246 56C240 90 228 112 230 140C234 220 170 262 100 262Z";
+/* ---------- texugo vivo do Início: pisca, respira e evolui com os dias seguidos ----------
+   Estágios (mesmos marcos do foguinho, mais o dos 100): 1 pisca e respira; 3 olhos brilhando; 7 bochechas coradas e estrelinhas;
+   15 luz suave atrás; 30 faíscas douradas subindo; 100 aura dourada, olhos dourados e raios. Os itens acumulam.
+   Sono e saudade não evoluem (a sequência parou). Com menos movimento no aparelho, fica parado, mas com os itens do estágio. */
+const VIVO_M=[[100,6],[30,5],[15,4],[7,3],[3,2],[1,1]];
+const vivoEst=n=>(VIVO_M.find(x=>n>=x[0])||[0,1])[1];
+const ESTRELA=(x,y,r,c="#FFF6D2")=>`<path d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}z" fill="${c}"/>`;
+function texuVivo({cara="feliz",n=0,cl="",olho100="A"}={}){
+  const e=cara==="sono"||cara==="saudade"?1:vivoEst(n),olhosOuro=e>=6&&(cara==="feliz"||cara==="festa"||cara==="firme");
+  let atras="",frente="",olhoExtra="";
+  if(e>=4)atras+=`<circle class="vhalo" cx="100" cy="90" r="96" fill="url(#vh${e})"/>`;
+  if(e>=6)atras+=`<g transform="translate(100 82) scale(.62) translate(-100 -112)"><g class="vau a1"><path d="${AURA}" fill="#F0A02C" opacity=".55"/></g><g class="vau a2"><path d="${AURA}" fill="#FFC94D" opacity=".7" transform="translate(12 20) scale(.88)"/></g><g class="vau a3"><path d="${AURA}" fill="#FFF0B8" opacity=".8" transform="translate(24 40) scale(.76)"/></g></g>`;
+  if(e>=2&&cara!=="sono"&&!olhosOuro)olhoExtra+=`<circle cx="70" cy="106" r="3" fill="#fff"/><circle cx="118" cy="106" r="3" fill="#fff"/><g class="vbr"><circle cx="80" cy="96" r="5.200" fill="#fff"/><circle cx="128" cy="96" r="5.200" fill="#fff"/></g><g class="vbr2">${ESTRELA(94,80,7,"#fff")}${ESTRELA(146,80,7,"#fff")}</g>`;
+  if(e>=3)frente+=`<ellipse cx="54" cy="120" rx="11" ry="6.5" fill="#F08A7C" opacity=".75"/><ellipse cx="146" cy="120" rx="11" ry="6.5" fill="#F08A7C" opacity=".75"/>`
+    +`<g class="vst">${[[30,20,12,0],[186,10,10,-.7],[192,124,11,-1.4],[24,134,9,-2.1]].map(([x,y,r,d])=>`<g style="--d:${d}s"><g stroke="#E79A32" stroke-width="2.200" stroke-linejoin="round">${ESTRELA(x,y,r,"#FFD54F")}</g></g>`).join("")}</g>`;
+  if(e>=5)frente+=`<g class="vfa">${[[30,150,4.5],[44,166,3.6],[168,160,3.8],[184,146,4.5],[22,120,3.4],[18,90,3.6],[196,80,3.6],[192,112,3]].map(([x,y,r],i)=>`<ellipse style="--d:${-i*.4}s" cx="${x}" cy="${y}" rx="${r*.7}" ry="${r*1.7}" fill="${i%2?"#FFC94D":"#F0A02C"}" stroke="#FFF6D2" stroke-width="1.200"/>`).join("")}</g>`;
+  if(e>=6)frente+=`<g class="vry" fill="none" stroke-linejoin="round" stroke-linecap="round">${["M22 36L40 60L30 65L46 92","M188 30L170 56L180 61L164 88","M18 110L36 100L33 120L50 112","M192 114L174 102L177 122L160 114"].map((d,i)=>`<g style="--d:${[0,-.9,-1.7,-2.3][i]}s"><path d="${d}" stroke="#F0A02C" stroke-width="9" opacity=".75"/><path d="${d}" stroke="#FFFBEB" stroke-width="3.6"/></g>`).join("")}</g>`;
+  const OLHO100={
+    A:'<g class="vso"><circle cx="74" cy="100" r="19" fill="#FFC94D" opacity=".45"/><circle cx="126" cy="100" r="19" fill="#FFC94D" opacity=".45"/><circle cx="74" cy="100" r="14.500" fill="#fff"/><circle cx="126" cy="100" r="14.500" fill="#fff"/><circle cx="76" cy="101" r="10" fill="#E79A32"/><circle cx="124" cy="101" r="10" fill="#E79A32"/><circle cx="76" cy="101" r="6" fill="#08070A"/><circle cx="124" cy="101" r="6" fill="#08070A"/><circle cx="79.500" cy="97" r="3.600" fill="#fff"/><circle cx="127.500" cy="97" r="3.600" fill="#fff"/><circle cx="71" cy="105" r="2" fill="#FFE9A8"/><circle cx="119" cy="105" r="2" fill="#FFE9A8"/></g>',
+    B:'<g class="vso"><circle cx="74" cy="100" r="19" fill="#FFC94D" opacity=".45"/><circle cx="126" cy="100" r="19" fill="#FFC94D" opacity=".45"/><circle cx="74" cy="100" r="14" fill="#FFD977"/><circle cx="126" cy="100" r="14" fill="#FFD977"/><circle cx="74" cy="100" r="7.500" fill="#FFFBEB"/><circle cx="126" cy="100" r="7.500" fill="#FFFBEB"/></g>',
+    C:'<g class="vso"><circle cx="74" cy="100" r="18" fill="#FFC94D" opacity=".4"/><circle cx="126" cy="100" r="18" fill="#FFC94D" opacity=".4"/><circle cx="74" cy="100" r="14.500" fill="#fff"/><circle cx="126" cy="100" r="14.500" fill="#fff"/><circle cx="76" cy="101" r="9.800" fill="#08070A"/><circle cx="124" cy="101" r="9.800" fill="#08070A"/>'+ESTRELA(78,99,7.5,"#FFD54F")+ESTRELA(126,99,7.5,"#FFD54F")+'<circle cx="71" cy="106" r="2.200" fill="#fff"/><circle cx="119" cy="106" r="2.200" fill="#fff"/></g>'};
+  const oc=olhosOuro?OLHO100[olho100]:"";
+  const face=olhosOuro?TXC[cara].replace(TXP.olhos,oc):TXC[cara];
+  const pisca=cara==="sono"?"":`<g class="vpal"><ellipse cx="74" cy="100" rx="17.500" ry="17" fill="#1B1A20"/><ellipse cx="126" cy="100" rx="17.500" ry="17" fill="#1B1A20"/><path d="M60 108q14 7 28 0M112 108q14 7 28 0" fill="none" stroke="#9A96A6" stroke-width="3.500" stroke-linecap="round"/></g>`;
+  const grad=e>=4?`<defs><radialGradient id="vh${e}"><stop offset="0" stop-color="${e>=6?"#FFE08A":"#FFD54F"}" stop-opacity="${e>=6?".8":".85"}"/><stop offset=".55" stop-color="#FFC94D" stop-opacity=".35"/><stop offset="1" stop-color="#FFC94D" stop-opacity="0"/></radialGradient></defs>`:"";
+  return`<svg class="txg vivo v${e} ${cl}" viewBox="14 -22 188 188" aria-hidden="true">${grad}${atras}<g class="vcorpo">${TXP.cabeca}<g class="vrosto">${face}${olhoExtra}${pisca}</g>${TXP.nariz}${TXP.cora}<g class="vcp">${TXP.chapeu}</g>${TXS[cara]||""}</g>${frente}</svg>`;
+}
 /* frase embaixo da sequência: vale a do último marco alcançado (texto aprovado por ele) */
-const SEQ = [[1, "Todo protagonista começa do zero."], [2, "O treino começou."], [3, "Seu poder está subindo."], [5, "Modo treino intenso ativado."], [7, "Uma semana inteira. A banca já sentiu."], [15, "Isso já é nível de chefão."], [30, "Um mês sem parar. Lendário."]];
+const SEQ = [[1, "Todo protagonista começa do zero."], [2, "O treino começou."], [3, "Seu poder está subindo."], [5, "Modo treino intenso ativado."], [7, "Uma semana inteira. A banca já sentiu."], [15, "Isso já é nível de chefão."], [30, "Um mês sem parar. Lendário."], [100, "Cem dias seguidos. Aura de aprovado."]];
 const VOLTA = 4;
 const diaLoc = x => { const d = new Date(x); return isNaN(d) ? null : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function diasEstudo() {
@@ -712,13 +741,13 @@ function animo() {
     const ant = l.at(-2); if (ant && paradoDias(ant, h) >= VOLTA) return { c: "festa", t: "Você voltou!", s: "Respawn feito. Bora de novo.", volta: true };
     let n = 1; for (let i = l.length - 1; i > 0 && paradoDias(l[i - 1], l[i]) <= 2; i--) n++;
     const fg = fogo(), seq = (fg ? VISUAL.fogoIco(fg.k) : "") + `<em class="fn">${n}</em> ` + (n > 1 ? "dias seguidos evoluindo" : "dia evoluindo"), mc = SEQ.filter(x => x[0] <= n).at(-1)[1];
-    return ps.length && ps.every(k => f[k]) ? { c: "festa", t: "Dia fechado!", s: seq + ". " + mc } : { c: "feliz", t: seq + "!", s: mc };
+    return ps.length && ps.every(k => f[k]) ? { c: "festa", t: "Dia fechado!", s: seq + ". " + mc, n } : { c: "feliz", t: seq + "!", s: mc, n };
   }
   const g = paradoDias(u, h), fg = fogo();
-  return g >= VOLTA ? { c: "saudade", t: "Que bom te ver!", s: "Senti saudade. A canoa ficou no mesmo lugar." } : g >= 2 ? { c: "sono", t: "Zzz... opa, oi!", s: fg && fg.brasa ? `${VISUAL.fogoIco("brasa")}A luz virou brasa. Estude hoje e os <em class="fn">${fg.n}</em> dias voltam.` : "Tirei um cochilo na canoa. É só chamar." } : { c: "firme", t: fg ? `${VISUAL.fogoIco(fg.k)}<em class="fn">${fg.n}</em> ${fg.n > 1 ? "dias seguidos" : "dia"}. Bora remar hoje?` : "Bora remar hoje?", s: d && d.tipo === "folga" ? "Hoje é folga. Se quiser, aproveite para descansar." : fg && d ? "A luz segue acesa. O estudo de hoje está logo abaixo." : d ? "O estudo de hoje está logo abaixo." : "Uma parte já conta." };
+  return g >= VOLTA ? { c: "saudade", t: "Que bom te ver!", s: "Senti saudade. A canoa ficou no mesmo lugar." } : g >= 2 ? { c: "sono", t: "Zzz... opa, oi!", s: fg && fg.brasa ? `${VISUAL.fogoIco("brasa")}A luz virou brasa. Estude hoje e os <em class="fn">${fg.n}</em> dias voltam.` : "Tirei um cochilo na canoa. É só chamar." } : { c: "firme", n: fg && !fg.brasa ? fg.n : 0, t: fg ? `${VISUAL.fogoIco(fg.k)}<em class="fn">${fg.n}</em> ${fg.n > 1 ? "dias seguidos" : "dia"}. Bora remar hoje?` : "Bora remar hoje?", s: d && d.tipo === "folga" ? "Hoje é folga. Se quiser, aproveite para descansar." : fg && d ? "A luz segue acesa. O estudo de hoje está logo abaixo." : d ? "O estudo de hoje está logo abaixo." : "Uma parte já conta." };
 }
 /* só aparece para quem já começou (fez algo ou tem cronograma), para não competir com o Como começar */
-function animoLinha() { if (!D.tentativas.length && !D.crono) return ""; const a = animo(); return `<div class="ani">${texu({ cara: a.c })}<p><b>${a.t}</b><span>${a.s}</span></p></div>`; }
+function animoLinha() { if (!D.tentativas.length && !D.crono) return ""; const a = animo(); return `<div class="ani">${texuVivo({ cara: a.c, n: a.n || 0 })}<p><b>${a.t}</b><span>${a.s}</span></p></div>`; }
 function respawnConfere() {
   const h = hoje(); if (play) return; let v = null; try { v = localStorage.getItem("central-estudos:respawn"); } catch (x) { }
   if (v === h || !animo().volta) return; try { localStorage.setItem("central-estudos:respawn", h); } catch (x) { }
