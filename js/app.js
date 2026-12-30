@@ -7,7 +7,7 @@ const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "desempenho", "cronograma", "prazos", "taf", "backup"];
+const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "desempenho", "cronograma", "prazos", "taf", "backup", "sobre"];
 
 const app = document.getElementById("app");
 /* desenhos (js/visual.js). Se o navegador guardou um index.html antigo, sem esse arquivo, o app funciona sem os desenhos até a próxima visita */
@@ -380,6 +380,17 @@ function prazosFuturos() { return PRZ.filter(p => p && p.data && diasAte(p.data)
 /* o que é da pessoa: os grupos do cronograma dela (concursos marcados, modelo carregado ou dias de prova na data de um concurso).
    Um dia de prova guardado de um plano anterior (hist) é de prova que já passou: conta, para o TAF e o gabarito dela não sumirem.
    Devolve null para quem não tem cronograma, para o que foi montado à mão sem nenhuma prova e para o que já terminou sem nada pela frente: aí o Início mostra tudo. */
+/* TAF: só aparece no menu Mais para quem tem no cronograma um concurso com TAF (grupo com um concurso de id terminado em -taf, hoje Marituba)
+   ou já registrou treino; a página do concurso com TAF tem o botão Treino do TAF. O endereço #taf continua valendo para todos. */
+const temTaf = g => lista(g && g.concursos).some(c => /-taf$/i.test(c));
+function gruposDoCrono() {
+  const C = D.crono, ds = C ? Object.values(C.dias || {}).filter(d => d && d.data) : [], a = (C && C.auto) || {}, ids = new Set([...lista(a.grupos), a.grupo].filter(x => GRUPOS.some(g => g.id === x)));
+  if (!ds.length) return ids;
+  for (const g of GRUPOS) if (C.modelo && lista(g.concursos).includes(C.modelo)) ids.add(g.id);
+  for (const d of ds.filter(d => d.tipo === "prova")) { const g = !d.meta && GRUPOS.find(x => provaDe(x).data === d.data); if (g) ids.add(g.id); }
+  return ids;
+}
+const mostraTaf = () => D.taf.registros.length > 0 || [...gruposDoCrono()].some(id => temTaf(GRUPOS.find(g => g.id === id)));
 function meus() {
   const C = D.crono, h = hoje(), ds = C ? Object.values(C.dias).filter(d => d && d.data) : []; if (!ds.length) return null;
   const a = C.auto || {}, ids = new Set([...lista(a.grupos), a.grupo].filter(x => GRUPOS.some(g => g.id === x))), provas = [], pd = ds.filter(d => d.tipo === "prova");
@@ -825,8 +836,20 @@ function linhaQuiz(q) {
    <div class="muted">${q.questoes.length} questões · ${q.questoes[0].o.length} alternativas${q.ordemFixa ? " · ordem fixa (prova real)" : ""}${u ? " · última: " + u.acertos + "/" + u.total + " em " + br(u.data) : ""}</div>
    <div class="row" style="margin-top:6px">${botoesQuiz(q)}</div></div></div>`;
 }
+/* Quizzes separados como em Materiais: matérias comuns no grupo comum; cada concurso com só as fichas dele; o que não cai em nenhum vai para Outros. Setinhas fechadas; o app lembra as abertas (data-ab). */
+function quizGrupos() {
+  const todos = gruposTodos(), comum = todos.find(x => x.tipo === "comum"), usados = new Set(), blocos = [];
+  const doC = comum ? new Set(fichasDe(comum).map(f => mid(f.m))) : new Set();
+  for (const g of todos) {
+    const ids = new Set(fichasDe(g).map(f => mid(f.m)).filter(id => g.tipo === "comum" || !doC.has(id)));
+    const ex = new Set(lista(g.extras).map(x => x && x.quiz).filter(Boolean)), qs = LISTA.filter(q => !usados.has(q.id) && (ids.has(base(q.id)) || ex.has(q.id))); qs.forEach(q => usados.add(q.id));
+    if (qs.length) blocos.push([g.tipo === "comum" ? "Matérias comuns" : g.nome, "qg-" + g.id, qs]);
+  }
+  const resto = LISTA.filter(q => !usados.has(q.id)); if (resto.length) blocos.push(["Outros", "qg-outros", resto]);
+  return blocos.map(([t, k, qs]) => `<details class="qg" ${aberto(k)}><summary><strong>${esc(t)}</strong> <span class="muted">· ${qs.length} ${qs.length === 1 ? "quiz" : "quizzes"}</span></summary>${qs.map(linhaQuiz).join("")}</details>`).join("");
+}
 V.quizzes = () => {
-  app.innerHTML = `<div class="card"><h2>Quizzes</h2>${LISTA.length ? LISTA.map(linhaQuiz).join("") : `<p class="muted">Nenhum quiz encontrado.</p>`}</div>
+  app.innerHTML = `<div class="card"><h2>Quizzes</h2>${LISTA.length ? `<p class="muted qmodo"><b>Modo estudo:</b> dica e correção na hora. <b>Modo prova:</b> com cronômetro, correção no fim.</p>` + quizGrupos() : `<p class="muted">Nenhum quiz encontrado.</p>`}</div>
   <div class="card"><h2>Como funciona</h2><p class="muted"><b>Modo estudo:</b> dica opcional e correção logo após cada resposta.<br><b>Modo prova:</b> sem dica e sem correção até o fim, com cronômetro e tempo-alvo.<br>Nos dois: alternativas embaralhadas a cada tentativa, ✕ para riscar alternativa, botão Chutei e progresso salvo a cada resposta.</p></div>`;
 };
 V.quiz = (q) => {
@@ -1080,7 +1103,7 @@ function matItem(m, obs, st) {
   const fi = arqFicha(m) ? [`<a class="btn sm ler" href="${linkFicha(id)}">${LIVRO}Ler a ficha</a>`] : bt(/^ficha/, "Abrir");
   const re = [...mp.slice(0, 1), ...qz.slice(0, 1), ...mp.slice(1), ...qz.slice(1), ...bt(/^leiseca/, "Lei seca"), ...fc, ...bt(/^cronograma/, "Cronograma")], bs = [...fi, ...fileiras(re)], um = bs.length === 1;
   const [, nome, det] = String(m.titulo || "").match(/^([^:]{3,60}):\s+(.+)$/) || [0, m.titulo, ""], [, o1, o2] = String(obs || "").match(/^(.{15,90}?\.)\s+(?=[A-ZÀ-Ý])(.+)$/) || [0, obs, ""];
-  return `<div class="item mat ${um ? "um" : ""}"><div class="grow"><div class="mt">${icone(m.codigo)}<div class="grow f-${visual(m.codigo)?.f || "d"}"><span class="cdm">${esc(m.codigo)}</span><strong>${esc(nome)}${st ? ` <span class="pill ${st === "ok" ? "ok" : "ch"}">${st === "ok" ? "✓ estudada" : "em andamento"}</span>` : ""}</strong></div></div>${det ? `<div class="muted">${esc(det[0].toUpperCase() + det.slice(1))}</div>` : ""}${o2 ? `<details ${aberto("obs-" + id)}><summary class="muted">${esc(o1)}</summary><div class="muted">${esc(o2)}</div></details>` : o1 ? `<div class="muted">${esc(o1)}</div>` : ""}${um ? "" : `<div class="mb">${bs.join("")}</div>`}</div>${um ? bs[0] : ""}</div>`;
+  return `<div class="item mat ${um ? "um" : ""}"><div class="grow"><div class="mt">${icone(m.codigo)}<div class="grow f-${visual(m.codigo)?.f || "d"}"><span class="cdm">${m.codigo === "00" ? "Legenda" : esc(m.codigo)}</span><strong>${esc(nome)}${st ? ` <span class="pill ${st === "ok" ? "ok" : "ch"}">${st === "ok" ? "✓ estudada" : "em andamento"}</span>` : ""}</strong></div></div>${det ? `<div class="muted">${esc(det[0].toUpperCase() + det.slice(1))}</div>` : ""}${o2 ? `<details ${aberto("obs-" + id)}><summary class="muted">${esc(o1)}</summary><div class="muted">${esc(o2)}</div></details>` : o1 ? `<div class="muted">${esc(o1)}</div>` : ""}${um ? "" : `<div class="mb">${bs.join("")}</div>`}</div>${um ? bs[0] : ""}</div>`;
 }
 const ROD_MAT = `<p class="muted">As fichas abrem aqui mesmo, no botão dourado. Mapas e lei seca abrem no Google Drive, em outra aba.</p>`;
 function grupoView(g, todos) {
@@ -1091,7 +1114,7 @@ function grupoView(g, todos) {
   const onde = { geral: "Vão entrar em fichas gerais", so: "Fichas só deste concurso" }, liF = l => `<ul class="falta">${l.map(f => `<li><strong>${esc(f.t)}</strong>${f.obs ? `<div class="muted">${esc(f.obs[0].toUpperCase() + f.obs.slice(1))}</div>` : ""}</li>`).join("")}</ul>`;
   const faltaH = [["", falta.filter(f => !onde[f.onde])], ...Object.entries(onde).map(([k, t]) => [t, falta.filter(f => f.onde === k)])].filter(x => x[1].length).map(([t, l]) => (t ? `<h3 class="fh">${t}</h3>` : "") + liF(l)).join("");
   const sim = souC ? "" : simCard(g), salto = (a, t) => `<button class="btn sm" data-salto="${a}">${t}</button>`;
-  const saltos = fs.length ? [sim ? salto("simulado", "Simulado") : "", ex ? salto("prova", "Prova anterior") : "", falta.length && !souC ? salto("falta", "O que falta (" + falta.length + ")") : ""].filter(Boolean).join("") : "";
+  const saltos = fs.length ? [sim ? salto("simulado", "Simulado") : "", ex ? salto("prova", "Prova anterior") : "", falta.length && !souC ? salto("falta", "O que falta (" + falta.length + ")") : "", temTaf(g) ? `<a class="btn sm" href="#taf">Treino do TAF</a>` : ""].filter(Boolean).join("") : "";
   return `<div class="card"><a class="btn sm" href="#materiais">‹ Todos os concursos</a><h2 style="font-size:22px;margin:14px 0 4px">${esc(g.nome)}</h2><div class="muted">${souC ? "Uma ficha por matéria. O progresso e os erros são os mesmos quando você entra por um concurso." : esc(linhaProva(g))}</div>${g.nota ? fs.length ? `<details class="dob" ${aberto("nota-" + g.id)}><summary><strong>Regras e prazos desta prova</strong></summary><p style="margin:6px 0 0">${rico(g.nota)}</p></details>` : `<p style="margin:10px 0 0">${rico(g.nota)}</p>` : ""}${temGerador() && podeG(g) ? `<div class="row"><a class="btn main" href="#montar-${esc(g.id)}" style="width:100%">Criar cronograma automático</a></div>` : ""}${progressoHTML(g)}${saltos ? `<div class="row saltos">${saltos}</div>` : ""}</div>
   ${souC ? "" : estimaCard(g)}
   ${souC ? bloco("Todas as matérias", fs) : bloco("Matérias comuns", fs.filter(f => ehC(f.m))) + bloco("Só deste concurso", fs.filter(f => !ehC(f.m)))}
@@ -1108,7 +1131,17 @@ V.materiais = (gid) => {
   const ligados = new Set(todos.flatMap(x => fichasDe(x).map(f => f.m))), resto = ord.filter(m => !ligados.has(m));
   app.innerHTML = `<div class="card"><h2>O que você vai estudar?</h2><div class="grupos">${todos.map(x => { const n = fichasDe(x).length, f = faltaDe(x).length, c = provaDe(x), r = n ? progressoDe(x) : null;
     return `<a class="gbtn" href="#materiais-${esc(x.id)}"><span><b>${esc(x.nome)}</b><small>${[x.tipo === "comum" ? "Valem para mais de um concurso" : esc([c.data ? br(c.data) : "", c.status || ""].filter(Boolean).join(" · ")), r ? `${r.ok} de ${r.n} estudada${r.n === 1 ? "" : "s"}${r.p === null ? "" : " · " + r.p + "% de acerto"}` : n ? `${n} ficha${n === 1 ? "" : "s"}` : "", f ? `${f === 1 ? "Falta 1 item" : "Faltam " + f + " itens"} do edital sem ficha` : n && x.tipo !== "comum" ? "Todo o edital já tem ficha" : ""].filter(Boolean).join("<br>")}</small>${r ? barraP(Math.round(r.ok / r.n * 100), "Fichas estudadas", r.ok === r.n) : ""}</span><i aria-hidden="true">›</i></a>`; }).join("")}</div></div>
-  ${resto.length ? `<div class="card"><h2>Guia e outros</h2>${resto.map(m => matItem(m, "")).join("")}</div>` : ""}${ROD_MAT}`;
+  ${resto.length ? `<div class="card"><h2>Guia das fichas</h2>${resto.map(m => matItem(m, "")).join("")}</div>` : ""}${ROD_MAT}`;
+};
+/* aba Sobre (no fim do Mais): o que é, objetivo, quem fez, como usar e dados. Texto aprovado por ele em 30/12/2026; mudar só com o sim dele. */
+V.sobre = () => {
+  app.innerHTML = `<div class="sobre"><div class="card" style="text-align:center"><img src="img/icone.svg" width="72" height="72" alt="" style="border-radius:16px"><h2 style="margin:10px 0 2px">Sobre o Ganbá</h2><p class="muted" style="margin:0">Remando até a posse</p></div>
+  <div class="card"><h2>O que é</h2><p>O Ganbá reúne fichas, mapas, quizzes, revisões espaçadas e caderno de erros para concursos, com matérias comuns que valem para vários editais.</p></div>
+  <div class="card"><h2>Objetivo</h2><p>Ajudar quem estuda sozinho a saber o que estudar em cada dia, revisar na hora certa e chegar à prova sabendo onde ainda erra.</p></div>
+  <div class="card"><h2>Quem fez</h2><p>O Ganbá foi criado pelo professor <b>Salatiel Sousa</b>, graduado em Letras - Língua Portuguesa pela Universidade Federal do Pará (UFPA) e especialista em Metodologia do Ensino da Língua Portuguesa pela Faculdade Famart.</p><p>Professor de Língua Portuguesa da rede pública no Pará, ele junta a experiência de sala de aula com o estudo para concursos para fazer um material claro, direto e pensado para quem estuda sozinho.</p></div>
+  <div class="card"><h2>Como usar</h2><ol style="margin:4px 0 0;padding-left:20px;line-height:1.6"><li>Crie o cronograma automático no Início.</li><li>Leia a ficha no botão dourado.</li><li>Faça o quiz. O que errar vai para o Caderno de erros.</li><li>Volte todo dia para as Revisões e a Revanche.</li></ol></div>
+  <div class="card"><h2>Seus dados</h2><p>Ficam só neste aparelho. Faça backup de vez em quando na aba Backup.</p><h2 style="margin-top:14px">Achou um erro?</h2><p>Use o Avisar erro na questão ou na ficha.</p></div>
+  <div class="card"><p class="muted" style="margin:0">Material de estudo independente, sem vínculo com bancas ou órgãos públicos. Confira sempre o edital oficial.</p></div></div>`;
 };
 V.backup = () => {
   app.innerHTML = `<div class="aviso"><strong>Importante:</strong> seu progresso fica salvo só neste navegador, neste aparelho. Se você limpar os dados do navegador, usar aba anônima ou trocar de celular, perde tudo. Baixe um backup de vez em quando.</div>
@@ -1748,13 +1781,13 @@ function memLinha(e, dia) {
 V.revisoes = () => {
   const p = planoRev(), hj = new Set(p.hoje.map(x => x.e.id)), dias = Object.fromEntries(p.resto.map(x => [x.e.id, x.dia])), h = hoje();
   const l = D.estudos.map(e => ({ e, p: proxDe(e).passou ? 2 : hj.has(e.id) ? 0 : 1, m: memoria(e).v })).sort((a, b) => a.p - b.p || a.m - b.m).map(x => x.e);
-  app.innerHTML = `${revisoesCard(true)}<div class="card"><h2>${l.length ? "Memória por matéria" : "Revisão espaçada"}</h2>${l.length ? `<p class="muted" style="margin:0 0 6px">É uma estimativa, pelo seu acerto e pelos dias desde a última revisão. Toque na matéria para abrir mapa, flashcards e quiz.</p>${l.map(e => memLinha(e, dias[e.id])).join("")}` : `<p class="muted">Nenhum assunto ainda. Quando você termina um quiz, a matéria entra aqui sozinha e volta no dia seguinte.</p>`}
+  app.innerHTML = `${revisoesCard(true)}<div class="card"><h2>${l.length ? "Memória por matéria" : "Revisão espaçada"}</h2><p class="muted rlinha">Aqui voltam as <b>matérias</b> que você estudou. Os <b>erros</b> voltam na Revanche, no Início e no Caderno de erros.</p>${l.length ? `<p class="muted" style="margin:0 0 6px">É uma estimativa, pelo seu acerto e pelos dias desde a última revisão. Toque na matéria para abrir mapa, flashcards e quiz.</p>${l.map(e => memLinha(e, dias[e.id])).join("")}` : `<p class="muted">Nenhum assunto ainda. Quando você termina um quiz, a matéria entra aqui sozinha e volta no dia seguinte.</p>`}
   <details class="dob" ${aberto("rcomo")}><summary class="muted">Como a data é escolhida</summary><p class="muted">A primeira revisão é no dia seguinte ao estudo. Depois, o quiz de revisão decide, sem contar acerto no chute:</p><ul class="muted"><li><b>90% ou mais:</b> demora mais para voltar (11 dias, depois 35).</li><li><b>De 80% a 89%:</b> ritmo normal (7 dias, depois 23).</li><li><b>De 60% a 79%:</b> volta um pouco antes.</li><li><b>Menos de 60%:</b> volta no dia seguinte.</li></ul><p class="muted">Se a matéria cai em uma prova do seu cronograma, nenhuma revisão passa da prova, e ela volta uma última vez na semana antes. Se também cair em outra prova sua, continua até lá.</p></details></div>
-  <div class="card"><h2>Registrar assunto estudado</h2><form id="frev"><div class="f2">
+  <div class="card"><details class="dob" style="margin-top:0" ${aberto("rmao")}><summary><strong>Registrar à mão um assunto estudado</strong></summary><form id="frev" style="margin-top:12px"><div class="f2">
    <div><label for="r_cod">Código</label><input id="r_cod" placeholder="Ex.: NC03" required></div>
    <div><label for="r_data">Data do estudo</label><input id="r_data" type="date" value="${h}" required></div></div>
    <label for="r_tit">Assunto</label><input id="r_tit" placeholder="Em branco: usa o título do material">
-   <div class="row"><button class="btn main">Salvar</button></div></form></div>`;
+   <div class="row"><button class="btn main">Salvar</button></div></form></details></div>`;
 };
 
 /* ---------- ficha para ler dentro do app ----------
@@ -2123,6 +2156,7 @@ function render() {
   document.body.classList.toggle("lendo", lendo()); document.body.classList.toggle("jogando", !!play);
   const aba = view.startsWith("quiz-") ? "quizzes" : view.startsWith("ficha-") ? "materiais" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
+  document.getElementById("ntaf").hidden = view !== "taf" && !mostraTaf();
   const aq = nmais.querySelector('[aria-current="page"]'); nmais.classList.toggle("aqui", !!aq); document.getElementById("naqui").textContent = aq ? ", aberta agora: " + aq.textContent : "";
   if (play) return play.fc ? telaFc() : play.fim ? telaResultado() : telaQuestao();
   if (view.startsWith("quiz-")) { const q = quizPorHash(view.slice(5)); if (q) return V.quiz(q); view = "quizzes"; }
