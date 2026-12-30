@@ -272,7 +272,7 @@ function finaliza() {
   const nq = its.filter(x => !x.flash).length, na = its.filter((x, k) => !x.flash && play.ok[k]).length;
   const meta = (play.salvar || play.rv) && nq && na >= Math.ceil(nq * .8);
   if (meta) VISUAL.festa("Meta batida!", na + " de " + nq + " certas");
-  missaoConfere(meta ? 3400 : 500);
+  missaoConfere(500);
 }
 function telaResultado() {
   const its = play.items, ok = play.ok, n = ok.filter(Boolean).length, tot = its.length;
