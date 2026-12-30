@@ -504,6 +504,838 @@
   "titulo": "Guarda de Marituba (Leis 316 e 318/2015)"
  },
  {
+  "id": "MG04",
+  "cartoes": [
+   {
+    "e": "Art. 1º da Lei de Introdução ao Código Penal. A tentativa de contravenção não é punível (art. 4º da Lei das Contravenções).",
+    "id": "MG04-01",
+    "q": "Pela pena, como se separa crime de contravenção?",
+    "r": "Crime: reclusão ou detenção\nContravenção: prisão simples ou multa",
+    "s": "MG04-S1",
+    "t": "Crime x contravenção"
+   },
+   {
+    "e": "Teoria tripartida. Macete IMPOEX. A punibilidade fica fora do conceito: é a consequência.",
+    "id": "MG04-02",
+    "q": "Quais são os 3 elementos do crime, e o que forma a culpabilidade?",
+    "r": "Fato típico, ilícito e culpável\nCulpabilidade: imputabilidade, potencial consciência da ilicitude e exigibilidade de conduta diversa",
+    "s": "MG04-S1",
+    "t": "Elementos do crime"
+   },
+   {
+    "e": "Arts. 4º e 6º. Macete LUTA: Lugar = Ubiquidade, Tempo = Atividade.",
+    "id": "MG04-03",
+    "q": "Que teoria vale para o tempo do crime, e qual para o lugar?",
+    "r": "Tempo: atividade (momento da ação)\nLugar: ubiquidade (ação ou resultado)",
+    "s": "MG04-S1",
+    "t": "Tempo e lugar"
+   },
+   {
+    "e": "Art. 18. Crime culposo só existe quando a lei prevê: não há furto culposo.",
+    "id": "MG04-04",
+    "q": "Nos dois o agente previu o resultado. O que separa dolo eventual de culpa consciente?",
+    "r": "Dolo eventual: aceita que aconteça\nCulpa consciente: acredita que não vai acontecer",
+    "s": "MG04-S2",
+    "t": "Dolo eventual x culpa consciente"
+   },
+   {
+    "e": "Art. 16. A banca troca recebimento por oferecimento e aplica ao roubo, que tem violência.",
+    "id": "MG04-05",
+    "q": "Quais são os requisitos do arrependimento posterior, e qual é o efeito?",
+    "r": "Crime sem violência ou grave ameaça à pessoa\nReparar ou devolver, por vontade própria, até o recebimento da denúncia ou queixa\nPena menos 1/3 a 2/3",
+    "s": "MG04-S2",
+    "t": "Arrependimento posterior"
+   },
+   {
+    "e": "Art. 17. Flagrante preparado é crime impossível (Súmula 145 do STF). Câmera na loja, sozinha, não torna o furto impossível (Súmula 567 do STJ).",
+    "id": "MG04-06",
+    "q": "Quando a tentativa não é punida por ser crime impossível?",
+    "r": "Ineficácia absoluta do meio ou absoluta impropriedade do objeto",
+    "s": "MG04-S2",
+    "t": "Crime impossível"
+   },
+   {
+    "e": "Arts. 24 e 25. \"Iminente\" só aparece na legítima defesa. Quem tem dever legal de enfrentar o perigo não alega estado de necessidade.",
+    "id": "MG04-07",
+    "q": "Que palavra de tempo separa estado de necessidade de legítima defesa?",
+    "r": "Estado de necessidade: perigo atual\nLegítima defesa: agressão atual ou iminente",
+    "s": "MG04-S2",
+    "t": "Estado de necessidade x legítima defesa"
+   },
+   {
+    "e": "Arts. 20 e 21. Evitáveis: o de tipo deixa a culpa, se houver crime culposo; o de proibição reduz a pena de 1/6 a 1/3.",
+    "id": "MG04-08",
+    "q": "Qual é o efeito do erro de tipo e do erro de proibição, quando inevitáveis?",
+    "r": "Erro de tipo: exclui dolo e culpa, não há crime\nErro de proibição: isenta de pena",
+    "s": "MG04-S3",
+    "t": "Erro de tipo x de proibição"
+   },
+   {
+    "e": "Art. 28. A voluntária ou culposa não exclui a imputabilidade. Se a acidental só diminuiu a capacidade, a pena cai de 1/3 a 2/3.",
+    "id": "MG04-09",
+    "q": "Que embriaguez isenta de pena?",
+    "r": "Só a completa, por caso fortuito ou força maior",
+    "s": "MG04-S3",
+    "t": "Embriaguez"
+   },
+   {
+    "e": "Art. 22. Se a ordem é claramente ilegal, os dois respondem. A regra vale só na hierarquia pública.",
+    "id": "MG04-10",
+    "q": "Na coação moral irresistível e na ordem não manifestamente ilegal de superior, quem responde?",
+    "r": "Só o autor da coação ou da ordem",
+    "s": "MG04-S3",
+    "t": "Coação e obediência"
+   },
+   {
+    "e": "Teoria monista. Participação de menor importância: pena menos 1/6 a 1/3 (§ 1º). Não precisa de combinação prévia.",
+    "id": "MG04-11",
+    "q": "Pela regra do art. 29, por que crime responde quem concorre para ele?",
+    "r": "Pelo mesmo crime, na medida de sua culpabilidade",
+    "s": "MG04-S4",
+    "t": "Concurso de pessoas"
+   },
+   {
+    "e": "Art. 29, § 2º.",
+    "id": "MG04-12",
+    "q": "Combinou um furto e o comparsa matou o morador. Por qual pena responde quem só queria o furto?",
+    "r": "Pela do furto\nAumentada até metade, se a morte era previsível",
+    "s": "MG04-S4",
+    "t": "Cooperação dolosamente distinta"
+   },
+   {
+    "e": "Art. 121. Privilegiado: pena menos 1/6 a 1/3. Feminicídio é crime autônomo (art. 121-A): 20 a 40 anos.",
+    "id": "MG04-13",
+    "q": "Quais são as penas do homicídio simples, qualificado e culposo?",
+    "r": "Simples: reclusão, 6 a 20 anos\nQualificado: reclusão, 12 a 30 anos\nCulposo: detenção, 1 a 3 anos",
+    "s": "MG04-S5",
+    "t": "Homicídio"
+   },
+   {
+    "e": "Vale também por causa da função e contra cônjuge, companheiro ou parente consanguíneo até o 3º grau, por essa condição. As guardas estão no art. 144, § 8º, da Constituição.",
+    "id": "MG04-14",
+    "q": "Que crime comete quem mata um guarda municipal em serviço?",
+    "r": "Homicídio qualificado (art. 121, § 2º, VII)",
+    "s": "MG04-S5",
+    "t": "Guarda como vítima"
+   },
+   {
+    "e": "Art. 129, §§ 1º e 2º. Macetes PIDA (grave) e PEIDA (gravíssima). Incapacidade por mais de 30 dias é grave; permanente para o trabalho, gravíssima.",
+    "id": "MG04-15",
+    "q": "Debilidade permanente, perda de membro, aceleração de parto, aborto: lesão grave ou gravíssima?",
+    "r": "Grave: debilidade permanente e aceleração de parto\nGravíssima: perda ou inutilização e aborto",
+    "s": "MG04-S5",
+    "t": "Lesão grave x gravíssima"
+   },
+   {
+    "e": "Arts. 138 a 140. Imputar contravenção é difamação. A retratação antes da sentença isenta na calúnia e na difamação, não na injúria.",
+    "id": "MG04-16",
+    "q": "O que separa calúnia, difamação e injúria?",
+    "r": "Calúnia: fato falso definido como crime\nDifamação: fato ofensivo à reputação\nInjúria: xingamento, qualidade negativa",
+    "s": "MG04-S5",
+    "t": "Honra"
+   },
+   {
+    "e": "Arts. 155, 157 e 158. Sem a colaboração da vítima, a extorsão não dá certo. Sequestro relâmpago para sacar ou fazer Pix é extorsão (art. 158, § 3º).",
+    "id": "MG04-17",
+    "q": "O que separa furto, roubo e extorsão?",
+    "r": "Furto: subtrai sem violência nem ameaça\nRoubo: subtrai com violência ou grave ameaça\nExtorsão: obriga a vítima a fazer algo",
+    "s": "MG04-S6",
+    "t": "Furto x roubo x extorsão"
+   },
+   {
+    "e": "Art. 155, com a Lei 15.397/2026. Questão antiga traz 1 a 4 anos e aumento de 1/3. O furto qualificado por concurso de pessoas pede 2, não 3.",
+    "id": "MG04-18",
+    "q": "Quais são hoje as penas do furto simples, noturno e qualificado?",
+    "r": "Simples: 1 a 6 anos, e multa\nRepouso noturno: aumento de metade\nQualificado: 2 a 8 anos, e multa",
+    "s": "MG04-S6",
+    "t": "Penas do furto"
+   },
+   {
+    "e": "Art. 157, §§ 2º, 2º-A e 2º-B. Roubo simples hoje: 6 a 10 anos, e multa. Latrocínio: 24 a 30 anos.",
+    "id": "MG04-19",
+    "q": "No roubo, quanto a pena aumenta com faca, com arma de fogo e com arma de uso restrito?",
+    "r": "Faca: 1/3 até metade\nArma de fogo: 2/3\nUso restrito ou proibido: dobro",
+    "s": "MG04-S6",
+    "t": "Aumentos do roubo"
+   },
+   {
+    "e": "Arts. 171 e 155, § 4º, II. Exemplo de furto: finge ser técnico, entra e leva o notebook escondido.",
+    "id": "MG04-20",
+    "q": "No golpe, como saber se é estelionato ou furto mediante fraude?",
+    "r": "Estelionato: a própria vítima, enganada, entrega\nFurto mediante fraude: a fraude distrai a vítima, e o agente subtrai",
+    "s": "MG04-S6",
+    "t": "Estelionato x furto mediante fraude"
+   },
+   {
+    "e": "Art. 217-A. Pena: 10 a 18 anos, e multa. No dia em que faz 14 anos, já não é vulnerável pela idade.",
+    "id": "MG04-21",
+    "q": "Quem é vulnerável no art. 217-A, e o consentimento muda o crime?",
+    "r": "Menor de 14 anos, ou quem não tem discernimento ou não pode resistir\nO consentimento não muda nada",
+    "s": "MG04-S7",
+    "t": "Estupro de vulnerável"
+   },
+   {
+    "e": "Arts. 215-A e 216-A. Com violência ou grave ameaça, vira estupro.",
+    "id": "MG04-22",
+    "q": "O que separa importunação sexual de assédio sexual?",
+    "r": "Importunação: ato libidinoso sem anuência, sem violência nem ameaça\nAssédio: constranger valendo-se de superior hierárquico ou ascendência no trabalho",
+    "s": "MG04-S7",
+    "t": "Importunação x assédio"
+   },
+   {
+    "e": "Arts. 316 e 317. Quem paga porque foi exigido é vítima da concussão e não comete corrupção ativa.",
+    "id": "MG04-23",
+    "q": "Que verbo separa concussão de corrupção passiva?",
+    "r": "Concussão: exigir\nCorrupção passiva: solicitar, receber ou aceitar promessa",
+    "s": "MG04-S8",
+    "t": "Concussão x corrupção passiva"
+   },
+   {
+    "e": "Arts. 319 e 317, § 2º. Na corrupção privilegiada, ele cede sem levar vantagem.",
+    "id": "MG04-24",
+    "q": "O que separa prevaricação de corrupção passiva privilegiada?",
+    "r": "Prevaricação: age por interesse ou sentimento pessoal, sem ninguém pedir\nPrivilegiada: cede a pedido ou influência de outra pessoa",
+    "s": "MG04-S8",
+    "t": "Prevaricação"
+   },
+   {
+    "e": "Arts. 329 a 331. Xingar o guarda por mensagem, longe dele, é injúria com aumento de 1/3.",
+    "id": "MG04-25",
+    "q": "O que separa resistência, desobediência e desacato?",
+    "r": "Resistência: violência ou ameaça contra o ato legal\nDesobediência: não cumprir ordem legal, sem violência\nDesacato: humilhar o funcionário na função",
+    "s": "MG04-S8",
+    "t": "Resistência, desobediência e desacato"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Direito Penal"
+ },
+ {
+  "id": "MG05",
+  "cartoes": [
+   {
+    "e": "Art. 17. O MP avisa vítima, investigado e polícia, e a vítima tem 30 dias para pedir revisão. Segundo o STF, o MP também submete ao juiz.",
+    "id": "MG05-01",
+    "q": "O delegado pode mandar arquivar o inquérito?",
+    "r": "Não. Pelo art. 28, quem decide arquivar é o Ministério Público",
+    "s": "MG05-S1",
+    "t": "Arquivar o inquérito"
+   },
+   {
+    "e": "Art. 10. Com preso, o juiz das garantias pode prorrogar uma única vez, por até 15 dias (art. 3º-B, § 2º).",
+    "id": "MG05-02",
+    "q": "Em quantos dias termina o inquérito com o indiciado preso, e com ele solto?",
+    "r": "Preso: 10 dias\nSolto: 30 dias",
+    "s": "MG05-S1",
+    "t": "Prazo do inquérito"
+   },
+   {
+    "e": "Art. 5º, II. Negado o requerimento, cabe recurso ao chefe de Polícia (§ 2º), e não ao juiz.",
+    "id": "MG05-03",
+    "q": "Qual é a diferença entre requisição e requerimento para abrir inquérito?",
+    "r": "Requisição: ordem do juiz ou do MP\nRequerimento: pedido da vítima, que o delegado pode negar",
+    "s": "MG05-S1",
+    "t": "Requisição x requerimento"
+   },
+   {
+    "e": "Art. 38 e § 2º (Lei 15.438/2026). Não conta da data do crime. Questão antiga diz sempre 6 meses.",
+    "id": "MG05-04",
+    "q": "Qual é o prazo para a vítima oferecer queixa ou representação, e de quando ele conta?",
+    "r": "6 meses, do dia em que souber quem é o autor\nViolência doméstica contra a mulher: 12 meses",
+    "s": "MG05-S2",
+    "t": "Decadência"
+   },
+   {
+    "e": "Art. 25. A banca troca por recebimento. Na Lei Maria da Penha, a retratação é perante o juiz, antes do recebimento (art. 16).",
+    "id": "MG05-05",
+    "q": "Até quando a vítima pode se retratar da representação?",
+    "r": "Até o oferecimento da denúncia",
+    "s": "MG05-S2",
+    "t": "Retratação"
+   },
+   {
+    "e": "Art. 46. Se o MP perde o prazo, cabe a ação privada subsidiária da pública (art. 29).",
+    "id": "MG05-06",
+    "q": "Qual é o prazo do MP para oferecer denúncia?",
+    "r": "Réu preso: 5 dias\nRéu solto ou afiançado: 15 dias",
+    "s": "MG05-S2",
+    "t": "Prazo da denúncia"
+   },
+   {
+    "e": "Arts. 49 a 59. O silêncio do querelado vale como aceitação do perdão.",
+    "id": "MG05-07",
+    "q": "Na ação privada, o que separa a renúncia do perdão?",
+    "r": "Renúncia: antes da queixa, não depende do outro\nPerdão: depois da queixa, o querelado precisa aceitar",
+    "s": "MG05-S2",
+    "t": "Renúncia x perdão"
+   },
+   {
+    "e": "Art. 70. Sem saber o lugar, vale o domicílio do réu (art. 72). Estelionato por transferência ou cheque sem fundos: domicílio da vítima (§ 4º).",
+    "id": "MG05-08",
+    "q": "Qual é o foro do crime consumado, e qual o do tentado?",
+    "r": "Consumado: lugar da consumação\nTentado: lugar do último ato de execução",
+    "s": "MG05-S3",
+    "t": "Lugar da infração"
+   },
+   {
+    "e": "Art. 74, § 1º. Latrocínio é crime contra o patrimônio. Na lesão seguida de morte, a morte não foi dolosa.",
+    "id": "MG05-09",
+    "q": "Latrocínio, lesão seguida de morte e homicídio culposo vão a Júri?",
+    "r": "Não. O Júri julga só os crimes dolosos contra a vida",
+    "s": "MG05-S3",
+    "t": "Júri"
+   },
+   {
+    "e": "Arts. 158 e 167. O juiz não fica preso ao laudo: pode aceitá-lo ou rejeitá-lo (art. 182).",
+    "id": "MG05-10",
+    "q": "Se o crime deixou vestígios, a confissão substitui o exame de corpo de delito?",
+    "r": "Não. Se os vestígios sumiram, quem supre é a prova testemunhal",
+    "s": "MG05-S4",
+    "t": "Corpo de delito"
+   },
+   {
+    "e": "Art. 159 e § 1º. O curso na área específica é preferencial. Laudo em até 10 dias (art. 160).",
+    "id": "MG05-11",
+    "q": "Quantos peritos fazem o exame, e com que formação?",
+    "r": "1 perito oficial, com curso superior\nSem oficial: 2 pessoas idôneas, com curso superior",
+    "s": "MG05-S4",
+    "t": "Peritos"
+   },
+   {
+    "e": "Art. 158-A, §§ 1º e 2º. O guarda está incluído. A banca diz que começa na coleta.",
+    "id": "MG05-12",
+    "q": "Onde começa a cadeia de custódia, e quem responde pelo vestígio que reconhece?",
+    "r": "Começa na preservação do local ou no procedimento que detecta o vestígio\nResponde: o agente público que o reconheceu",
+    "s": "MG05-S4",
+    "t": "Início da cadeia de custódia"
+   },
+   {
+    "e": "Art. 158-B: reconhecimento, isolamento, fixação, coleta, acondicionamento, transporte, recebimento, processamento, armazenamento, descarte.",
+    "id": "MG05-13",
+    "q": "Na cadeia de custódia, o que vem primeiro: fixação ou coleta?",
+    "r": "Fixação: primeiro descreve o vestígio como foi encontrado, depois coleta",
+    "s": "MG05-S4",
+    "t": "Fixação x coleta"
+   },
+   {
+    "e": "Art. 301. Flagrante facultativo x obrigatório. A troca de \"poderá\" por \"deverá\" é a mais cobrada.",
+    "id": "MG05-14",
+    "q": "Quem pode e quem deve prender em flagrante?",
+    "r": "Qualquer do povo: pode\nAutoridades policiais e seus agentes: devem",
+    "s": "MG05-S5",
+    "t": "Quem prende em flagrante"
+   },
+   {
+    "e": "Art. 302, III e IV. Está cometendo ou acaba de cometer (I e II) é o flagrante próprio.",
+    "id": "MG05-15",
+    "q": "O que separa o flagrante impróprio do presumido?",
+    "r": "Impróprio: perseguido, logo após\nPresumido: encontrado, logo depois, com objetos do crime",
+    "s": "MG05-S5",
+    "t": "Impróprio x presumido"
+   },
+   {
+    "e": "Arts. 306, § 2º, e 310. Na audiência, o juiz relaxa a prisão ilegal, converte em preventiva ou concede liberdade provisória.",
+    "id": "MG05-16",
+    "q": "Depois do flagrante, em quanto tempo vêm a nota de culpa e a audiência de custódia?",
+    "r": "24 horas",
+    "s": "MG05-S5",
+    "t": "Depois do flagrante"
+   },
+   {
+    "e": "Súmula 145 do STF: no flagrante preparado, não há crime.",
+    "id": "MG05-17",
+    "q": "O flagrante esperado e o preparado são válidos?",
+    "r": "Esperado: sim, a polícia só aguarda\nPreparado: não, a polícia provoca e impede a consumação",
+    "s": "MG05-S5",
+    "t": "Esperado x preparado"
+   },
+   {
+    "e": "Art. 312. A banca inverte: \"indício do crime e prova da autoria\" está errado.",
+    "id": "MG05-18",
+    "q": "Para a preventiva, o que precisa haver sobre o crime e sobre o autor?",
+    "r": "Prova da existência do crime\nIndício suficiente de autoria\nPerigo gerado pela liberdade",
+    "s": "MG05-S6",
+    "t": "Requisitos da preventiva"
+   },
+   {
+    "e": "Arts. 311 e 316. O juiz revisa a necessidade da preventiva a cada 90 dias (art. 316, parágrafo único).",
+    "id": "MG05-19",
+    "q": "O juiz pode decretar a preventiva de ofício? E revogar?",
+    "r": "Decretar de ofício: não\nRevogar de ofício: sim",
+    "s": "MG05-S6",
+    "t": "Preventiva de ofício"
+   },
+   {
+    "e": "Arts. 28-A, 313, I, e 322. O número é o mesmo; a palavra muda tudo.",
+    "id": "MG05-20",
+    "q": "Como aparecem os 4 anos no ANPP, na preventiva e na fiança pelo delegado?",
+    "r": "ANPP: pena mínima inferior a 4\nPreventiva: máxima superior a 4\nFiança pelo delegado: máxima não superior a 4",
+    "s": "MG05-S6",
+    "t": "O número 4"
+   },
+   {
+    "e": "Art. 318. Também a gestante, em qualquer mês, e quem é imprescindível aos cuidados de menor de 6 anos.",
+    "id": "MG05-21",
+    "q": "Quem pode trocar a preventiva pela domiciliar, por idade e por filho?",
+    "r": "Maior de 80 anos\nMulher com filho de até 12 anos incompletos\nHomem, só se for o único responsável",
+    "s": "MG05-S6",
+    "t": "Domiciliar"
+   },
+   {
+    "e": "Lei 7.960, art. 2º, e Lei 8.072, art. 2º, § 4º. O dia da prisão entra na conta.",
+    "id": "MG05-22",
+    "q": "Qual é o prazo da prisão temporária?",
+    "r": "Crimes comuns da lista: 5 + 5 dias\nHediondos, tortura, tráfico e terrorismo: 30 + 30 dias",
+    "s": "MG05-S7",
+    "t": "Prazo da temporária"
+   },
+   {
+    "e": "Lei 7.960, art. 1º, III. Furto, estelionato e receptação não estão na lista. Só o juiz decreta, nunca de ofício.",
+    "id": "MG05-23",
+    "q": "Cabe temporária no furto? E durante o processo?",
+    "r": "Não e não. Só para crimes da lista, e só no inquérito",
+    "s": "MG05-S7",
+    "t": "Quando cabe a temporária"
+   },
+   {
+    "e": "Art. 514. A notificação vem antes do recebimento; a citação, depois (art. 517). A Súmula 330 do STJ dispensa a resposta se houver inquérito.",
+    "id": "MG05-24",
+    "q": "No crime afiançável de funcionário público, o que o juiz faz antes de receber a denúncia?",
+    "r": "Notifica o acusado para responder por escrito em 15 dias",
+    "s": "MG05-S8",
+    "t": "Resposta preliminar"
+   },
+   {
+    "e": "Art. 654. Precisa de assinatura: HC anônimo não vale. É gratuito e não tem prazo.",
+    "id": "MG05-25",
+    "q": "Quem pode impetrar habeas corpus, e é preciso advogado?",
+    "r": "Qualquer pessoa, em seu favor ou de outro, e o MP\nNão precisa de advogado",
+    "s": "MG05-S9",
+    "t": "Quem impetra HC"
+   },
+   {
+    "e": "Art. 660, § 4º. O preventivo serve para quem está na iminência de sofrer coação ilegal.",
+    "id": "MG05-26",
+    "q": "No HC preventivo e no liberatório, o que o juiz expede?",
+    "r": "Preventivo: salvo-conduto\nLiberatório: alvará de soltura",
+    "s": "MG05-S9",
+    "t": "Salvo-conduto"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Processo Penal"
+ },
+ {
+  "id": "MG06",
+  "cartoes": [
+   {
+    "e": "A facção ultraviolenta da Lei 15.358/2026 também pede 3. Se a questão citar a Lei 12.850, a resposta é 4.",
+    "id": "MG06-01",
+    "q": "Quantas pessoas formam organização criminosa, e quantas formam associação criminosa?",
+    "r": "Organização criminosa (Lei 12.850): 4 ou mais\nAssociação criminosa (CP, art. 288): 3 ou mais",
+    "s": "MG06-S1",
+    "t": "Quantas pessoas"
+   },
+   {
+    "e": "Ela pune a pessoa jurídica com sanções administrativas e civis, de forma objetiva.",
+    "id": "MG06-02",
+    "q": "Das cinco leis da ficha, qual não cria crime?",
+    "r": "A Lei 12.846/2013 (Anticorrupção)",
+    "s": "MG06-S1",
+    "t": "A lei que não cria crime"
+   },
+   {
+    "e": "Lei 12.850, art. 1º, § 1º. A banca diz \"iguais ou superiores\" e \"vantagem econômica\". A lei diz superiores e vantagem de qualquer natureza.",
+    "id": "MG06-03",
+    "q": "A organização criminosa precisa visar que tipo de infração?",
+    "r": "Infrações com pena máxima superior a 4 anos, ou de caráter transnacional",
+    "s": "MG06-S2",
+    "t": "Que crimes o grupo visa"
+   },
+   {
+    "e": "Art. 2º. As penas dos outros crimes praticados se somam. Com arma de fogo, aumenta até a metade (§ 2º).",
+    "id": "MG06-04",
+    "q": "Quais são os 4 verbos do crime de organização criminosa, e qual é a pena?",
+    "r": "Promover, constituir, financiar ou integrar\nReclusão de 3 a 8 anos, e multa",
+    "s": "MG06-S2",
+    "t": "Verbos e pena"
+   },
+   {
+    "e": "Art. 2º, § 5º. Condenado em definitivo, perde o cargo e fica 8 anos impedido, contados depois de cumprir a pena (§ 6º).",
+    "id": "MG06-05",
+    "q": "Servidor com indícios de integrar organização criminosa pode ser afastado? Perde o salário?",
+    "r": "O juiz pode afastá-lo cautelarmente\nSem prejuízo da remuneração",
+    "s": "MG06-S2",
+    "t": "Servidor no grupo"
+   },
+   {
+    "e": "Arts. 8º e 10. Macete: Ação Controlada = juiz Comunicado. Infiltração: até 6 meses, renováveis.",
+    "id": "MG06-06",
+    "q": "Na ação controlada e na infiltração, o juiz autoriza ou só é comunicado?",
+    "r": "Ação controlada: comunicado previamente\nInfiltração: autoriza, de forma circunstanciada, motivada e sigilosa",
+    "s": "MG06-S3",
+    "t": "Ação controlada x infiltração"
+   },
+   {
+    "e": "Art. 4º e § 5º. O juiz não participa da negociação: só homologa, em 48 horas.",
+    "id": "MG06-07",
+    "q": "Até quanto cai a pena na colaboração premiada, antes e depois da sentença?",
+    "r": "Antes: até 2/3, ou perdão judicial, ou pena restritiva\nDepois: até a metade",
+    "s": "MG06-S3",
+    "t": "Prêmio da colaboração"
+   },
+   {
+    "e": "Art. 4º, § 16.",
+    "id": "MG06-08",
+    "q": "Só a palavra do colaborador basta para prender, receber a denúncia ou condenar?",
+    "r": "Não. Precisa de outra prova que confirme",
+    "s": "MG06-S3",
+    "t": "Palavra do colaborador"
+   },
+   {
+    "e": "Art. 15. Extrato, conversa e conteúdo precisam de ordem do juiz.",
+    "id": "MG06-09",
+    "q": "Que dados o delegado e o MP acessam sem ordem judicial?",
+    "r": "Só os cadastrais: qualificação pessoal, filiação e endereço",
+    "s": "MG06-S3",
+    "t": "Dados sem juiz"
+   },
+   {
+    "e": "Lei 9.613, art. 1º. A lista fechada de crimes antecedentes acabou em 2012. Pena: reclusão de 3 a 10 anos, e multa.",
+    "id": "MG06-10",
+    "q": "De que infração pode vir o dinheiro na lavagem?",
+    "r": "De qualquer infração penal: crime ou contravenção",
+    "s": "MG06-S4",
+    "t": "Origem do dinheiro lavado"
+   },
+   {
+    "e": "Art. 2º, II, e § 1º. Pune-se mesmo com o autor do antecedente desconhecido ou com a punibilidade dele extinta.",
+    "id": "MG06-11",
+    "q": "Para processar a lavagem, é preciso esperar o julgamento do crime de origem?",
+    "r": "Não. Bastam indícios suficientes da infração antecedente",
+    "s": "MG06-S4",
+    "t": "Processo da lavagem"
+   },
+   {
+    "e": "Art. 11, II. Os registros ficam guardados por no mínimo 5 anos (art. 10).",
+    "id": "MG06-12",
+    "q": "Em quanto tempo a empresa comunica ao Coaf a operação suspeita, e o cliente é avisado?",
+    "r": "24 horas\nNinguém é avisado, nem o cliente",
+    "s": "MG06-S4",
+    "t": "Coaf"
+   },
+   {
+    "e": "Lei 9.455. A banca inclui \"política\": está errado. Aqui qualquer pessoa pode cometer o crime.",
+    "id": "MG06-13",
+    "q": "Quais são as 3 finalidades da tortura do art. 1º, I?",
+    "r": "Obter informação, declaração ou confissão\nProvocar ação ou omissão criminosa\nDiscriminação racial ou religiosa",
+    "s": "MG06-S5",
+    "t": "Finalidades da tortura"
+   },
+   {
+    "e": "Art. 1º, § 2º. É a única detenção da lei e não começa obrigatoriamente no fechado. A tortura tem reclusão de 2 a 8 anos.",
+    "id": "MG06-14",
+    "q": "Que pena tem quem se omite diante da tortura, quando devia evitá-la ou apurá-la?",
+    "r": "Detenção de 1 a 4 anos",
+    "s": "MG06-S5",
+    "t": "Omissão"
+   },
+   {
+    "e": "Art. 1º, §§ 5º e 6º. Tortura não é imprescritível. Cometida por agente público, aumenta de 1/6 a 1/3.",
+    "id": "MG06-15",
+    "q": "Que efeito a condenação por tortura tem sobre o cargo, e o que a lei proíbe?",
+    "r": "Perda do cargo e interdição pelo dobro da pena\nInafiançável e sem graça ou anistia",
+    "s": "MG06-S5",
+    "t": "Efeitos da condenação"
+   },
+   {
+    "e": "Art. 1º, § 1º.",
+    "id": "MG06-16",
+    "q": "Contra pessoa presa, a tortura exige violência ou grave ameaça?",
+    "r": "Não. Basta impor sofrimento físico ou mental por ato não previsto em lei",
+    "s": "MG06-S5",
+    "t": "Tortura do preso"
+   },
+   {
+    "e": "Lei 12.846, arts. 2º e 3º, § 2º. Não há responsabilidade penal da pessoa jurídica nessa lei.",
+    "id": "MG06-17",
+    "q": "Na Lei Anticorrupção, como responde a empresa e como responde o dirigente?",
+    "r": "Empresa: objetivamente, nas esferas administrativa e civil\nDirigente: na medida da sua culpabilidade",
+    "s": "MG06-S6",
+    "t": "Empresa x dirigente"
+   },
+   {
+    "e": "Art. 6º. Nunca menor que a vantagem obtida, quando der para estimar. A dissolução da empresa é só judicial (art. 19).",
+    "id": "MG06-18",
+    "q": "Qual é a multa administrativa da Lei Anticorrupção?",
+    "r": "0,1% a 20% do faturamento bruto\nSem faturamento: R$ 6 mil a R$ 60 milhões",
+    "s": "MG06-S6",
+    "t": "Multa da empresa"
+   },
+   {
+    "e": "Art. 16. Requisitos: ser a primeira a cooperar, parar a infração e admitir a participação.",
+    "id": "MG06-19",
+    "q": "O que o acordo de leniência dá à empresa, e o que não dá?",
+    "r": "Dá: multa até 2/3 menor, sem publicação extraordinária e sem proibição de incentivos\nNão dá: perdão do dano",
+    "s": "MG06-S6",
+    "t": "Leniência"
+   },
+   {
+    "e": "Lei 13.869, art. 1º, § 1º. Divergência na interpretação da lei ou na avaliação das provas não é abuso (§ 2º).",
+    "id": "MG06-20",
+    "q": "Que intenção o agente precisa ter para haver abuso de autoridade?",
+    "r": "Prejudicar outrem, beneficiar a si ou a terceiro, ou mero capricho ou satisfação pessoal",
+    "s": "MG06-S7",
+    "t": "Finalidade do abuso"
+   },
+   {
+    "e": "Art. 4º, parágrafo único. A inabilitação vai de 1 a 5 anos.",
+    "id": "MG06-21",
+    "q": "No abuso de autoridade, a perda do cargo é automática?",
+    "r": "Não. Só para o reincidente em abuso, declarada com motivação na sentença",
+    "s": "MG06-S7",
+    "t": "Perda do cargo no abuso"
+   },
+   {
+    "e": "Art. 22, § 1º, III. A banca troca por 20h, 22h ou 6h. Sem mandado, não há crime em socorro, flagrante ou desastre (§ 2º).",
+    "id": "MG06-22",
+    "q": "Em que horário é abuso cumprir mandado de busca domiciliar?",
+    "r": "Depois das 21h ou antes das 5h",
+    "s": "MG06-S7",
+    "t": "Horário da busca"
+   },
+   {
+    "e": "Art. 3º. Se o MP perder o prazo, a vítima tem 6 meses para a ação privada subsidiária.",
+    "id": "MG06-23",
+    "q": "Qual é a ação penal nos crimes de abuso de autoridade, e que tipo de pena eles têm?",
+    "r": "Pública incondicionada\nSempre detenção",
+    "s": "MG06-S7",
+    "t": "Ação e pena no abuso"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Leis penais especiais"
+ },
+ {
+  "id": "MG07",
+  "cartoes": [
+   {
+    "e": "Art. 2º. No dia em que faz 12, já é adolescente; no dia em que faz 18, já é adulto. A palavra que decide é incompletos.",
+    "id": "MG07-01",
+    "q": "No ECA, até que idade é criança, e até que idade é adolescente?",
+    "r": "Criança: até 12 anos incompletos\nAdolescente: de 12 a 18 anos incompletos",
+    "s": "MG07-S1",
+    "t": "Criança x adolescente"
+   },
+   {
+    "e": "Art. 13. A suspeita já basta. As medidas contra quem usou castigo físico também são aplicadas pelo Conselho Tutelar (art. 18-B).",
+    "id": "MG07-02",
+    "q": "A quem se comunica a suspeita de castigo físico ou de maus-tratos contra criança?",
+    "r": "Ao Conselho Tutelar da localidade, obrigatoriamente",
+    "s": "MG07-S1",
+    "t": "Comunicar maus-tratos"
+   },
+   {
+    "e": "Art. 83. Não precisa para comarca vizinha no mesmo estado ou na mesma região metropolitana, nem com parente maior até o 3º grau ou adulto autorizado pelos pais.",
+    "id": "MG07-03",
+    "q": "Quem precisa de autorização judicial para viajar desacompanhado para fora da comarca?",
+    "r": "O menor de 16 anos",
+    "s": "MG07-S2",
+    "t": "Viagem no Brasil"
+   },
+   {
+    "e": "Art. 84. Para o exterior, a regra vale até os 18 anos.",
+    "id": "MG07-04",
+    "q": "Quando a criança ou o adolescente viaja ao exterior sem autorização judicial?",
+    "r": "Com os dois pais ou o responsável\nCom um dos pais, autorizado pelo outro em documento com firma reconhecida",
+    "s": "MG07-S2",
+    "t": "Viagem ao exterior"
+   },
+   {
+    "e": "Art. 81. Hospedagem em hotel ou motel, só autorizada ou acompanhada pelos pais ou responsável (art. 82).",
+    "id": "MG07-05",
+    "q": "O que o art. 81 do ECA proíbe vender a criança e adolescente?",
+    "r": "Armas, munições e explosivos\nBebida alcoólica\nProdutos que causem dependência\nFogos, salvo os de reduzido potencial\nRevistas impróprias\nBilhetes lotéricos",
+    "s": "MG07-S2",
+    "t": "Venda proibida"
+   },
+   {
+    "e": "Arts. 131 e 132. A recondução é por novos processos de escolha, sem limite de vezes. Integra a administração pública local.",
+    "id": "MG07-06",
+    "q": "Como é o Conselho Tutelar: natureza, número de membros e mandato?",
+    "r": "Permanente, autônomo e não jurisdicional\n5 membros escolhidos pela população\nMandato de 4 anos, com recondução",
+    "s": "MG07-S3",
+    "t": "Conselho Tutelar"
+   },
+   {
+    "e": "Art. 133. A banca troca por 18 anos.",
+    "id": "MG07-07",
+    "q": "Quais são os requisitos para ser conselheiro tutelar?",
+    "r": "Idoneidade moral\nIdade superior a 21 anos\nResidir no município",
+    "s": "MG07-S3",
+    "t": "Requisitos do conselheiro"
+   },
+   {
+    "e": "Art. 137. Nem prefeito, nem MP, nem CMDCA.",
+    "id": "MG07-08",
+    "q": "Quem pode rever a decisão do Conselho Tutelar?",
+    "r": "Só o juiz, a pedido de quem tenha legítimo interesse",
+    "s": "MG07-S3",
+    "t": "Quem revê a decisão"
+   },
+   {
+    "e": "Art. 101, § 2º. Se entender necessário o afastamento, o Conselho comunica na hora ao MP (art. 136, parágrafo único).",
+    "id": "MG07-09",
+    "q": "O Conselho Tutelar pode afastar a criança da família?",
+    "r": "Não. Afastar do convívio familiar é competência exclusiva do juiz",
+    "s": "MG07-S3",
+    "t": "Afastar da família"
+   },
+   {
+    "e": "Art. 105. Nunca medida socioeducativa nem internação: essas são só para adolescente.",
+    "id": "MG07-10",
+    "q": "Que medida recebe a criança que pratica ato infracional?",
+    "r": "Só medida de proteção (art. 101)",
+    "s": "MG07-S4",
+    "t": "Criança infratora"
+   },
+   {
+    "e": "Arts. 106 e 107. Em flagrante, ele vai desde logo à autoridade policial (art. 172).",
+    "id": "MG07-11",
+    "q": "Quando o adolescente pode ser apreendido, e a quem se comunica a apreensão?",
+    "r": "Só em flagrante ou por ordem escrita e fundamentada do juiz\nComunica-se na hora ao juiz e à família",
+    "s": "MG07-S4",
+    "t": "Apreensão"
+   },
+   {
+    "e": "Art. 122. Rol fechado. Na internação por descumprimento, o prazo é de até 3 meses (§ 1º).",
+    "id": "MG07-12",
+    "q": "Em que 3 casos cabe a internação?",
+    "r": "Ato com grave ameaça ou violência a pessoa\nReiteração em infrações graves\nDescumprimento reiterado e injustificável de medida anterior",
+    "s": "MG07-S4",
+    "t": "Quando cabe internação"
+   },
+   {
+    "e": "Art. 121. A internação provisória dura no máximo 45 dias (art. 108).",
+    "id": "MG07-13",
+    "q": "Quais são os prazos da internação?",
+    "r": "Reavaliação a cada 6 meses\nMáximo de 3 anos\nLiberação compulsória aos 21",
+    "s": "MG07-S4",
+    "t": "Prazos da internação"
+   },
+   {
+    "e": "Arts. 117 e 118.",
+    "id": "MG07-14",
+    "q": "Quanto duram a prestação de serviços à comunidade e a liberdade assistida?",
+    "r": "Serviços: até 6 meses, no máximo 8 horas semanais\nLiberdade assistida: no mínimo 6 meses",
+    "s": "MG07-S4",
+    "t": "Serviços e liberdade assistida"
+   },
+   {
+    "e": "Arts. 226, § 1º, e 227.",
+    "id": "MG07-15",
+    "q": "Nos crimes contra criança e adolescente, cabe a Lei 9.099? E qual é a ação penal?",
+    "r": "Não cabe a Lei 9.099, seja qual for a pena\nAção pública incondicionada",
+    "s": "MG07-S5",
+    "t": "Regras dos crimes do ECA"
+   },
+   {
+    "e": "A mesma pena vale para quem apreende sem as formalidades legais. A autoridade policial que não comunica ao juiz e à família comete o do art. 231.",
+    "id": "MG07-16",
+    "q": "Que crime comete quem apreende adolescente sem flagrante e sem ordem escrita do juiz?",
+    "r": "O do art. 230: detenção de 6 meses a 2 anos",
+    "s": "MG07-S5",
+    "t": "Apreensão ilegal"
+   },
+   {
+    "e": "Súmula 500 do STJ. Pena: reclusão de 1 a 4 anos. Vale para menor de 18.",
+    "id": "MG07-17",
+    "q": "Na corrupção de menores do art. 244-B, é preciso provar que o menor se corrompeu?",
+    "r": "Não. É crime formal",
+    "s": "MG07-S5",
+    "t": "Corrupção de menores"
+   },
+   {
+    "e": "Bebida: detenção de 2 a 4 anos, e multa. Arma (art. 242): reclusão de 3 a 6 anos. A banca inverte.",
+    "id": "MG07-18",
+    "q": "Vender bebida alcoólica a adolescente é crime ou infração administrativa?",
+    "r": "Os dois: crime para quem vende ou serve (art. 243)\nInfração administrativa para o estabelecimento (art. 258-C)",
+    "s": "MG07-S5",
+    "t": "Bebida a menor"
+   },
+   {
+    "e": "Arts. 1º, 39, 34 e 3º, § 2º. A troca de 65 por 60 é clássica.",
+    "id": "MG07-19",
+    "q": "No Estatuto da Pessoa Idosa, o que acontece aos 60, aos 65 e aos 80 anos?",
+    "r": "60: é pessoa idosa\n65: ônibus urbano gratuito e benefício assistencial\n80: prioridade especial",
+    "s": "MG07-S6",
+    "t": "Idades da pessoa idosa"
+   },
+   {
+    "e": "Art. 40. No ônibus urbano não há limite de renda.",
+    "id": "MG07-20",
+    "q": "Que direito a pessoa idosa tem no ônibus interestadual?",
+    "r": "2 vagas gratuitas por veículo\nDepois delas, desconto de no mínimo 50%\nSó para renda de até 2 salários mínimos",
+    "s": "MG07-S6",
+    "t": "Ônibus interestadual"
+   },
+   {
+    "e": "Estatuto da Pessoa Idosa, art. 41, e Lei Brasileira de Inclusão, art. 47.",
+    "id": "MG07-21",
+    "q": "Que percentual das vagas de estacionamento é reservado à pessoa idosa e à pessoa com deficiência?",
+    "r": "Pessoa idosa: 5%\nPessoa com deficiência: 2%, garantida pelo menos 1",
+    "s": "MG07-S10",
+    "t": "Vagas de estacionamento"
+   },
+   {
+    "e": "Art. 94, parágrafo único (Lei 15.163/2025). Questão antiga diz que cabe nas penas de até 4 anos.",
+    "id": "MG07-22",
+    "q": "Nos crimes do Estatuto e nos praticados com violência contra pessoa idosa, cabe a Lei 9.099?",
+    "r": "Não, seja qual for a pena",
+    "s": "MG07-S7",
+    "t": "Lei 9.099 e pessoa idosa"
+   },
+   {
+    "e": "Ação pública incondicionada, sem as imunidades dos arts. 181 e 182 do Código Penal (art. 95).",
+    "id": "MG07-23",
+    "q": "Reter o cartão do benefício, gastar a aposentadoria do avô, deixá-lo no hospital: que crimes são?",
+    "r": "Reter o cartão para garantir dívida: art. 104\nApropriar-se dos proventos: art. 102\nAbandonar no hospital: art. 98",
+    "s": "MG07-S7",
+    "t": "Três casos"
+   },
+   {
+    "e": "Lei 13.146, art. 2º. Pé quebrado é temporário: não é deficiência. A avaliação, quando necessária, é biopsicossocial.",
+    "id": "MG07-24",
+    "q": "Quais são os 2 ingredientes do conceito de pessoa com deficiência?",
+    "r": "Impedimento de longo prazo (físico, mental, intelectual ou sensorial)\nInteração com barreiras",
+    "s": "MG07-S8",
+    "t": "Conceito de deficiência"
+   },
+   {
+    "e": "Art. 85. Não alcança corpo, sexualidade, casamento, privacidade, educação, saúde, trabalho e voto.",
+    "id": "MG07-25",
+    "q": "O que a curatela da pessoa com deficiência alcança?",
+    "r": "Só os atos patrimoniais e negociais",
+    "s": "MG07-S8",
+    "t": "Curatela"
+   },
+   {
+    "e": "Discriminação (88), apropriação (89) e abandono (90) são de reclusão. O abandono hoje é de 2 a 5 anos.",
+    "id": "MG07-26",
+    "q": "Dos 4 crimes da Lei Brasileira de Inclusão, qual é de detenção?",
+    "r": "Só o de reter ou usar o cartão ou documento para obter vantagem (art. 91)",
+    "s": "MG07-S9",
+    "t": "Crimes da LBI"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "ECA, Pessoa Idosa e Pessoa com Deficiência"
+ },
+ {
   "id": "MG08",
   "cartoes": [
    {
@@ -878,6 +1710,238 @@
   "conferido": "2026-12-25",
   "criado": "2026-12-25",
   "titulo": "Informática para Marituba"
+ },
+ {
+  "id": "NC01",
+  "cartoes": [
+   {
+    "e": "Quem tem repertório erra por excesso. Erros plantados: extrapolação, redução, contradição e troca de voz.",
+    "id": "NC01-01",
+    "q": "Qual é a diferença entre \"segundo o texto\" e \"infere-se\" no comando da questão?",
+    "r": "Segundo o texto: o que está escrito\nInfere-se: o que o texto autoriza a concluir",
+    "s": "NC01-S1",
+    "t": "Segundo o texto x infere-se"
+   },
+   {
+    "e": "O pressuposto vem marcado por uma palavra (já, ainda, deixar de, voltar a) e não dá para negar. O subentendido depende do contexto.",
+    "id": "NC01-02",
+    "q": "Em \"Rosa já não podia cuidar da lavoura\", o que está pressuposto?",
+    "r": "Que antes ela podia",
+    "s": "NC01-S1",
+    "t": "Pressuposto"
+   },
+   {
+    "e": "Acordo Ortográfico, Base IX. Sem acento: ideia, assembleia, heroico, jiboia. Com acento: herói, papéis, chapéu, céu, dói.",
+    "id": "NC01-03",
+    "q": "Ideia e herói: por que uma perdeu o acento e a outra não?",
+    "r": "O acento de ei e oi caiu só nas paroxítonas\nOxítonas e monossílabos mantêm",
+    "s": "NC01-S2",
+    "t": "Ideia x herói"
+   },
+   {
+    "e": "Ele tem, eles têm; ele mantém, eles mantêm. Diferenciais que sobraram: pôr e pôde.",
+    "id": "NC01-04",
+    "q": "Quais levam acento: creem, deem, leem, ou têm e vêm?",
+    "r": "Creem, deem e leem: sem acento\nTêm e vêm (plural): com acento",
+    "s": "NC01-S2",
+    "t": "Creem x têm"
+   },
+   {
+    "e": "Co- e re- ficam juntos mesmo com vogal igual: cooperar, reeleição. Ex-, vice-, recém-, pós- e pré- levam sempre hífen.",
+    "id": "NC01-05",
+    "q": "Quando o prefixo terminado em vogal leva hífen?",
+    "r": "Vogal igual: micro-ondas\nPalavra com H: anti-higiênico\nVogal diferente: junto (autoestrada)\nR ou S: junto e dobrado (antirreligioso)",
+    "s": "NC01-S2",
+    "t": "Hífen com prefixo"
+   },
+   {
+    "e": "Ratificar = confirmar; retificar = corrigir. Infringir = violar; infligir = aplicar pena.",
+    "id": "NC01-06",
+    "q": "Mandado x mandato e iminente x eminente: qual é a diferença?",
+    "r": "Mandado: ordem judicial; mandato: período de quem foi eleito\nIminente: prestes a acontecer; eminente: ilustre",
+    "s": "NC01-S3",
+    "t": "Parônimos"
+   },
+   {
+    "e": "\"Afirmou que a violência cresce\" = afirmou isso: integrante. \"A lei que aprovaram\" = a qual: relativo.",
+    "id": "NC01-07",
+    "q": "Como saber se o que é pronome relativo ou conjunção integrante?",
+    "r": "Relativo: dá para trocar por o qual\nIntegrante: a oração inteira vira ISSO",
+    "s": "NC01-S4",
+    "t": "Que relativo x integrante"
+   },
+   {
+    "e": "Com verbo transitivo direto, o se é apassivador e o verbo concorda. Com verbo que pede preposição, fica no singular.",
+    "id": "NC01-08",
+    "q": "Em \"vendem-se redes\" e \"precisa-se de guardas\", que papel tem o se?",
+    "r": "Vendem-se redes: pronome apassivador\nPrecisa-se de guardas: índice de indeterminação do sujeito",
+    "s": "NC01-S4",
+    "t": "Valores do se"
+   },
+   {
+    "e": "Futuro do subjuntivo de ver: vir. De vir: vier. Intervir segue vir: interveio, e não interviu.",
+    "id": "NC01-09",
+    "q": "Qual é o certo: \"se o guarda ver\" ou \"se o guarda vir\"?",
+    "r": "Se o guarda vir",
+    "s": "NC01-S4",
+    "t": "Futuro do subjuntivo"
+   },
+   {
+    "e": "\"Alguém bateu\" tem sujeito simples: alguém. Haver no sentido de existir não tem sujeito.",
+    "id": "NC01-10",
+    "q": "Qual é a diferença entre sujeito oculto e sujeito indeterminado?",
+    "r": "Oculto: o contexto diz quem é\nIndeterminado: não se sabe quem (\"Bateram à porta\")",
+    "s": "NC01-S5",
+    "t": "Oculto x indeterminado"
+   },
+   {
+    "e": "Macete: Adjunto = Agente. O termo que completa adjetivo ou advérbio é sempre complemento nominal.",
+    "id": "NC01-11",
+    "q": "Em \"a criação de polícias\" e \"a atuação das forças\", que termo é cada um?",
+    "r": "Criação de polícias: complemento nominal (sofrem a ação)\nAtuação das forças: adjunto adnominal (praticam a ação)",
+    "s": "NC01-S5",
+    "t": "Complemento x adjunto"
+   },
+   {
+    "e": "Troque por masculino: se der AO, há crase. \"Voltou a Belém\": sem artigo. \"Refere-se a normas\": A singular antes de plural é só preposição.",
+    "id": "NC01-12",
+    "q": "O que precisa haver para ter crase?",
+    "r": "Preposição A pedida pelo termo anterior\nArtigo A aceito pela palavra seguinte",
+    "s": "NC01-S6",
+    "t": "As duas peças da crase"
+   },
+   {
+    "e": "Paralelismo. Depois de após, desde, para e entre, não há crase: \"após as 9h\". Com até, é facultativa.",
+    "id": "NC01-13",
+    "q": "Por que \"de segunda a sexta\" não tem crase e \"das 8h às 17h\" tem?",
+    "r": "De sem artigo pede a sem artigo\nDas com artigo pede às com artigo",
+    "s": "NC01-S6",
+    "t": "De... a e das... às"
+   },
+   {
+    "e": "\"Críticas a/à sua emenda\"; \"alusão a/à Eunice\"; \"até a/à praça\". Nunca \"à suas\".",
+    "id": "NC01-14",
+    "q": "Em que 3 casos a crase é facultativa?",
+    "r": "Antes de possessivo feminino singular com o substantivo\nAntes de nome próprio feminino de pessoa\nDepois de até",
+    "s": "NC01-S6",
+    "t": "Crase facultativa"
+   },
+   {
+    "e": "Haver no sentido de existir não tem sujeito: fica no singular, e o auxiliar também. Existir, ocorrer e faltar concordam: \"devem existir vagas\".",
+    "id": "NC01-15",
+    "q": "\"Houveram feridos\" e \"devem haver vagas\" estão certos?",
+    "r": "Não: houve feridos; deve haver vagas",
+    "s": "NC01-S7",
+    "t": "Haver = existir"
+   },
+   {
+    "e": "Verbo com preposição + se = índice de indeterminação: singular. Com verbo transitivo direto, concorda: \"vendem-se redes\".",
+    "id": "NC01-16",
+    "q": "Qual é o certo: \"tratam-se de casos isolados\" ou \"trata-se de casos isolados\"?",
+    "r": "Trata-se de casos isolados",
+    "s": "NC01-S7",
+    "t": "Trata-se de"
+   },
+   {
+    "e": "Chegar e ir pedem a: \"chegou ao posto\". Preferir algo a algo, nunca \"mais\" nem \"do que\".",
+    "id": "NC01-17",
+    "q": "\"Implica em custos\" está certo na norma-padrão?",
+    "r": "Não. No sentido de acarretar, implicar é direto: implica custos",
+    "s": "NC01-S8",
+    "t": "Implicar"
+   },
+   {
+    "e": "No sentido de ver, não aceita lhe: assisti a ele. Visar (objetivar) também pede a.",
+    "id": "NC01-18",
+    "q": "Qual é a regência de assistir no sentido de ver, e no de ajudar?",
+    "r": "Ver: assistir a (\"assistiu à votação\")\nAjudar: direto (\"assistiu o ferido\")",
+    "s": "NC01-S8",
+    "t": "Assistir"
+   },
+   {
+    "e": "A preposição do verbo vai para antes do que: a lei a que obedecemos; o colega em quem confio. Cujo nunca tem artigo; onde é só para lugar.",
+    "id": "NC01-19",
+    "q": "Qual é o certo: \"o cargo que aspiro\" ou \"o cargo a que aspiro\"?",
+    "r": "O cargo a que aspiro",
+    "s": "NC01-S8",
+    "t": "Preposição antes do relativo"
+   },
+   {
+    "e": "\"Não lhe direi.\" Atraem: negação, advérbio sem vírgula, relativo, indefinido, conjunção subordinativa. A vírgula solta o ímã: \"Aqui, trabalha-se\".",
+    "id": "NC01-20",
+    "q": "Com palavra atrativa antes do verbo, onde vai o pronome?",
+    "r": "Antes do verbo (próclise), até com o futuro",
+    "s": "NC01-S9",
+    "t": "Palavra atrativa"
+   },
+   {
+    "e": "Ênclise com futuro, nunca: \"direi-lhe\" está errado. Com particípio, o pronome nunca vai depois dele.",
+    "id": "NC01-21",
+    "q": "Verbo no futuro abrindo a frase, sem palavra atrativa: onde vai o pronome?",
+    "r": "Mesóclise: dir-lhe-ei",
+    "s": "NC01-S9",
+    "t": "Futuro sem atrativa"
+   },
+   {
+    "e": "Também é proibida entre o verbo e o complemento. Termo intercalado tem duas vírgulas ou nenhuma.",
+    "id": "NC01-22",
+    "q": "Pode haver vírgula entre o sujeito e o verbo?",
+    "r": "Não, por mais comprido que o sujeito seja",
+    "s": "NC01-S10",
+    "t": "Sujeito e verbo"
+   },
+   {
+    "e": "Antes de oração adjetiva restritiva, a vírgula é proibida.",
+    "id": "NC01-23",
+    "q": "\"Os guardas, que fizeram o curso, receberam\": o que muda sem as vírgulas?",
+    "r": "Com vírgulas: todos fizeram o curso (explicativa)\nSem vírgulas: só os que fizeram receberam (restritiva)",
+    "s": "NC01-S10",
+    "t": "Explicativa x restritiva"
+   },
+   {
+    "e": "\"Li Dalcídio Jurandir\" é metonímia. Com como, é comparação. \"Pé da mesa\" é catacrese.",
+    "id": "NC01-24",
+    "q": "Qual é a diferença entre metáfora e metonímia?",
+    "r": "Metáfora: parece com (sem conectivo)\nMetonímia: está ligado a (autor pela obra, lugar pelo povo, parte pelo todo)",
+    "s": "NC01-S11",
+    "t": "Metáfora x metonímia"
+   },
+   {
+    "e": "Dia e noite: antítese. \"É ferida que dói e não se sente\" (Camões): paradoxo.",
+    "id": "NC01-25",
+    "q": "Qual é a diferença entre antítese e paradoxo?",
+    "r": "Antítese: opostos lado a lado\nParadoxo: opostos ao mesmo tempo na mesma coisa",
+    "s": "NC01-S11",
+    "t": "Antítese x paradoxo"
+   },
+   {
+    "e": "Com dois nomes já citados, este é o mais próximo e aquele, o mais distante.",
+    "id": "NC01-26",
+    "q": "Isso e isto: qual retoma e qual anuncia?",
+    "r": "Esse, essa, isso: retomam o que já foi dito\nEste, esta, isto: anunciam o que vem",
+    "s": "NC01-S12",
+    "t": "Isso x isto"
+   },
+   {
+    "e": "O mais-que-perfeito (deixara = tinha deixado) é um passado anterior a outro passado.",
+    "id": "NC01-27",
+    "q": "Que diferença de sentido há entre \"trazia o terreiro varrido\" e \"trouxe o terreiro varrido\"?",
+    "r": "Trazia (imperfeito): costume, duração\nTrouxe (perfeito): fato único, acabado",
+    "s": "NC01-S13",
+    "t": "Perfeito x imperfeito"
+   },
+   {
+    "e": "Trocar por \"movimentou\" muda o sentido. Na hipótese com se, o certo é \"se eu tivesse\", e não \"se eu teria\".",
+    "id": "NC01-28",
+    "q": "\"O grupo teria movimentado dinheiro\": o que o futuro do pretérito indica aí?",
+    "r": "Que o fato não está confirmado",
+    "s": "NC01-S13",
+    "t": "Teria em notícia"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Português"
  },
  {
   "id": "NC02",
@@ -1303,5 +2367,589 @@
   "conferido": "2026-12-26",
   "criado": "2026-12-26",
   "titulo": "Constituição Federal"
+ },
+ {
+  "id": "NC04",
+  "cartoes": [
+   {
+    "e": "Súmulas 346 e 473 do STF. A banca troca os nomes.",
+    "id": "NC04-01",
+    "q": "Qual é a diferença entre autotutela e tutela?",
+    "r": "Autotutela: a Administração revê os próprios atos\nTutela: a direta controla a finalidade da indireta, sem hierarquia",
+    "s": "NC04-S1",
+    "t": "Autotutela x tutela"
+   },
+   {
+    "e": "Macete: desCOncentração = Cria Órgãos; desCEntralização = Cria Entidades. Órgão não tem personalidade jurídica.",
+    "id": "NC04-02",
+    "q": "O que separa desconcentração de descentralização?",
+    "r": "Desconcentração: cria órgãos na mesma pessoa, com hierarquia\nDescentralização: passa a outra pessoa, com vinculação",
+    "s": "NC04-S2",
+    "t": "Desconcentração x descentralização"
+   },
+   {
+    "e": "CF, art. 37, XIX. A lei complementar só define a área de atuação da fundação.",
+    "id": "NC04-03",
+    "q": "Que entidade a lei cria, e quais ela só autoriza?",
+    "r": "Cria: autarquia\nAutoriza: empresa pública, sociedade de economia mista e fundação",
+    "s": "NC04-S2",
+    "t": "Lei cria x autoriza"
+   },
+   {
+    "e": "As duas são de direito privado, apesar do nome. A autarquia é de direito público.",
+    "id": "NC04-04",
+    "q": "O que separa empresa pública de sociedade de economia mista?",
+    "r": "Empresa pública: capital 100% público, qualquer forma societária\nEconomia mista: capital misto, maioria do voto pública, sempre S.A.",
+    "s": "NC04-S2",
+    "t": "Empresa pública x economia mista"
+   },
+   {
+    "e": "O disciplinar alcança quem tem vínculo especial com a Administração. Procure o vínculo.",
+    "id": "NC04-05",
+    "q": "Multa a empresa contratada e multa a motorista qualquer: que poder é cada uma?",
+    "r": "Empresa contratada: poder disciplinar\nMotorista qualquer: poder de polícia",
+    "s": "NC04-S3",
+    "t": "Disciplinar x polícia"
+   },
+   {
+    "e": "A licença é exceção: é vinculada. Não confunda com os atributos do ato, PATI.",
+    "id": "NC04-06",
+    "q": "Quais são os atributos do poder de polícia?",
+    "r": "Coercibilidade, autoexecutoriedade e discricionariedade (CAD)",
+    "s": "NC04-S3",
+    "t": "Atributos do poder de polícia"
+   },
+   {
+    "e": "No trânsito: a lei que exige habilitação, a CNH, a blitz e a multa. Criar a norma (ordem de polícia) não se delega.",
+    "id": "NC04-07",
+    "q": "Quais são as 4 fases do ciclo de polícia?",
+    "r": "Ordem, consentimento, fiscalização e sanção",
+    "s": "NC04-S3",
+    "t": "Ciclo de polícia"
+   },
+   {
+    "e": "Macete: CEP (Competência, Excesso de Poder) e FDP (Finalidade, Desvio de Poder).",
+    "id": "NC04-08",
+    "q": "O que separa excesso de poder de desvio de poder?",
+    "r": "Excesso: vai além da competência\nDesvio: tem competência, mas usa para outro fim",
+    "s": "NC04-S3",
+    "t": "Excesso x desvio"
+   },
+   {
+    "e": "Macetes CO-FI-FO-MO-OB e FO-CO. No ato discricionário, o mérito está no motivo e no objeto.",
+    "id": "NC04-09",
+    "q": "Quais são os 5 elementos do ato administrativo, e quais admitem convalidação?",
+    "r": "Competência, finalidade, forma, motivo e objeto\nConvalidam: forma e competência",
+    "s": "NC04-S4",
+    "t": "Elementos do ato"
+   },
+   {
+    "e": "Macete PATI. Presunção de legitimidade e tipicidade estão em todos. A presunção é relativa.",
+    "id": "NC04-10",
+    "q": "Quais atributos não estão presentes em todo ato administrativo?",
+    "r": "Autoexecutoriedade e imperatividade",
+    "s": "NC04-S4",
+    "t": "Atributos do ato"
+   },
+   {
+    "e": "Súmula 473 do STF. O Judiciário anula, mas só revoga os próprios atos.",
+    "id": "NC04-11",
+    "q": "O que separa anulação de revogação, quanto ao motivo e aos efeitos?",
+    "r": "Anulação: ilegalidade, efeito ex tunc\nRevogação: conveniência e oportunidade, efeito ex nunc",
+    "s": "NC04-S4",
+    "t": "Anulação x revogação"
+   },
+   {
+    "e": "Lei 9.784, art. 54. É decadência. Com má-fé, esse prazo não corre.",
+    "id": "NC04-12",
+    "q": "Em quanto tempo a Administração perde o direito de anular ato favorável a quem está de boa-fé?",
+    "r": "5 anos, contados da prática do ato",
+    "s": "NC04-S4",
+    "t": "Prazo para anular"
+   },
+   {
+    "e": "Art. 2º. O agente político está incluído. O mesário é agente público.",
+    "id": "NC04-13",
+    "q": "Para a Lei 8.429, quem é agente público?",
+    "r": "Quem exerce mandato, cargo, emprego ou função, ainda que transitoriamente ou sem remuneração",
+    "s": "NC04-S5",
+    "t": "Agente público"
+   },
+   {
+    "e": "Absolvição por falta de provas não livra. A Súmula Vinculante 5 dispensa advogado no processo disciplinar.",
+    "id": "NC04-14",
+    "q": "Quando a absolvição criminal afasta a punição administrativa?",
+    "r": "Quando reconhece que o fato não existiu ou que o servidor não foi o autor",
+    "s": "NC04-S5",
+    "t": "Esferas independentes"
+   },
+   {
+    "e": "CF, art. 37, § 6º. A vítima processa o Estado, não o agente (Tema 940 do STF).",
+    "id": "NC04-15",
+    "q": "Como responde o Estado perante a vítima, e como responde o agente?",
+    "r": "Estado: objetivamente\nAgente: só em regresso, com dolo ou culpa",
+    "s": "NC04-S6",
+    "t": "Estado x agente"
+   },
+   {
+    "e": "No risco integral não há excludente. Quem prova a excludente é o Estado.",
+    "id": "NC04-16",
+    "q": "No risco administrativo, o que exclui a responsabilidade do Estado, e o que só reduz?",
+    "r": "Excluem: culpa exclusiva da vítima, caso fortuito ou força maior, fato exclusivo de terceiro\nReduz: culpa concorrente",
+    "s": "NC04-S6",
+    "t": "Excludentes"
+   },
+   {
+    "e": "O dano tem de vir do agente agindo como agente. Prazo da vítima contra a Fazenda: 5 anos.",
+    "id": "NC04-17",
+    "q": "Guarda de folga briga num bar por motivo pessoal. O Município responde pelo art. 37, § 6º?",
+    "r": "Não. Falta o \"nessa qualidade\": ele não agia como agente",
+    "s": "NC04-S6",
+    "t": "Nessa qualidade"
+   },
+   {
+    "e": "Lei 8.429, art. 1º, §§ 1º e 2º. Dolo é querer o resultado ilícito; não basta a voluntariedade.",
+    "id": "NC04-18",
+    "q": "Existe improbidade culposa?",
+    "r": "Não. Desde 2021, só condutas dolosas",
+    "s": "NC04-S7",
+    "t": "Dolo na improbidade"
+   },
+   {
+    "e": "Fraude em concurso e nepotismo são art. 11. A lista do art. 11 é taxativa.",
+    "id": "NC04-19",
+    "q": "Como separar os 3 tipos de improbidade?",
+    "r": "Art. 9º: o agente enriqueceu\nArt. 10: o cofre perdeu de verdade\nArt. 11: violou princípio, sem enriquecer nem causar perda",
+    "s": "NC04-S7",
+    "t": "Três tipos de improbidade"
+   },
+   {
+    "e": "Art. 12. Perda da função e suspensão dos direitos políticos só com trânsito em julgado (art. 20).",
+    "id": "NC04-20",
+    "q": "Até quanto tempo vai a proibição de contratar com o poder público em cada tipo?",
+    "r": "Art. 9º: até 14 anos\nArt. 10: até 12 anos\nArt. 11: até 4 anos",
+    "s": "NC04-S7",
+    "t": "Escada 14, 12, 4"
+   },
+   {
+    "e": "Art. 23. Antes de 2021, contava do fim do mandato.",
+    "id": "NC04-21",
+    "q": "Em quanto tempo prescreve a ação de improbidade, e de quando conta?",
+    "r": "8 anos, do fato ou do fim da permanência",
+    "s": "NC04-S7",
+    "t": "Prescrição da improbidade"
+   },
+   {
+    "e": "Art. 13. Macete CE-NO-RA. A delegação não exige hierarquia; a avocação exige e é excepcional e temporária.",
+    "id": "NC04-22",
+    "q": "O que não pode ser delegado na Lei 9.784?",
+    "r": "Ato normativo\nDecisão de recurso administrativo\nCompetência exclusiva",
+    "s": "NC04-S8",
+    "t": "O que não se delega"
+   },
+   {
+    "e": "Arts. 59 e 49. No máximo 3 instâncias (art. 57). Prazo em dias é corrido.",
+    "id": "NC04-23",
+    "q": "Quais são os prazos para recorrer e para a Administração decidir?",
+    "r": "Recorrer: 10 dias\nDecidir: 30 dias, prorrogáveis por igual período",
+    "s": "NC04-S8",
+    "t": "Prazos da Lei 9.784"
+   },
+   {
+    "e": "Arts. 64 e 65. A revisão cabe a qualquer tempo, com fato novo. O recurso, em regra, não tem efeito suspensivo.",
+    "id": "NC04-24",
+    "q": "Recurso e revisão podem piorar a situação de quem pede?",
+    "r": "Recurso: pode, se o recorrente for avisado antes\nRevisão: nunca",
+    "s": "NC04-S8",
+    "t": "Recurso x revisão"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Direito Administrativo"
+ },
+ {
+  "id": "NC05",
+  "cartoes": [
+   {
+    "e": "Art. 2º. MP e Defensoria são funções essenciais à Justiça. O Tribunal de Contas auxilia o Legislativo no controle externo.",
+    "id": "NC05-01",
+    "q": "Ministério Público, Defensoria e Tribunal de Contas são Poderes?",
+    "r": "Não. Os Poderes são só 3: Legislativo, Executivo e Judiciário",
+    "s": "NC05-S1",
+    "t": "Quem é Poder"
+   },
+   {
+    "e": "A função típica é legislar e fiscalizar, administrar e julgar. A separação dos Poderes é cláusula pétrea (art. 60, § 4º, III).",
+    "id": "NC05-02",
+    "q": "Dê um exemplo de função atípica de cada Poder.",
+    "r": "Legislativo julga: o Senado no impeachment\nExecutivo legisla: a medida provisória\nJudiciário legisla: o regimento interno do tribunal",
+    "s": "NC05-S1",
+    "t": "Função atípica"
+   },
+   {
+    "e": "Arts. 45 e 46. Cada Estado e o DF têm 3 senadores, cada um com 2 suplentes. Deputados: de 8 a 70 por Estado.",
+    "id": "NC05-03",
+    "q": "Quem cada Casa representa, e quanto dura o mandato?",
+    "r": "Câmara: o povo, 4 anos, sistema proporcional\nSenado: os Estados e o DF, 8 anos, sistema majoritário",
+    "s": "NC05-S2",
+    "t": "Câmara x Senado"
+   },
+   {
+    "e": "Arts. 51, 52 e 86. A condenação tira o cargo e deixa 8 anos sem exercer função pública.",
+    "id": "NC05-04",
+    "q": "No crime de responsabilidade do Presidente, quem autoriza, quem julga e quem preside o julgamento?",
+    "r": "Autoriza: a Câmara, por 2/3\nJulga: o Senado, que condena por 2/3\nPreside: o Presidente do STF",
+    "s": "NC05-S2",
+    "t": "Impeachment"
+   },
+   {
+    "e": "Art. 53, § 2º. Os autos vão em 24 horas à Casa, que decide sobre a prisão pela maioria de seus membros. A banca troca diploma por posse.",
+    "id": "NC05-05",
+    "q": "Desde quando o deputado ou senador não pode ser preso, e qual é a exceção?",
+    "r": "Desde a expedição do diploma\nExceção: flagrante de crime inafiançável",
+    "s": "NC05-S3",
+    "t": "Prisão do parlamentar"
+   },
+   {
+    "e": "Art. 29, VIII. Ele não tem a proteção contra prisão do art. 53.",
+    "id": "NC05-06",
+    "q": "Que imunidade tem o vereador?",
+    "r": "Só a material: opiniões, palavras e votos, no exercício do mandato e dentro do Município",
+    "s": "NC05-S3",
+    "t": "Vereador"
+   },
+   {
+    "e": "Art. 58, § 3º. A CPI investiga com poderes de autoridade judicial, mas não condena: manda as conclusões ao Ministério Público.",
+    "id": "NC05-07",
+    "q": "Quais são os 3 requisitos para criar uma CPI?",
+    "r": "Requerimento de 1/3 dos membros\nFato determinado\nPrazo certo",
+    "s": "NC05-S3",
+    "t": "CPI"
+   },
+   {
+    "e": "Art. 60. A emenda não passa por sanção nem veto do Presidente.",
+    "id": "NC05-08",
+    "q": "Como se aprova uma emenda à Constituição, e quem a promulga?",
+    "r": "3/5 dos membros, em 2 turnos, em cada Casa\nPromulgam: as Mesas da Câmara e do Senado",
+    "s": "NC05-S4",
+    "t": "Emenda à Constituição"
+   },
+   {
+    "e": "Art. 60, § 4º. O voto obrigatório não está na lista.",
+    "id": "NC05-09",
+    "q": "Quais são as 4 cláusulas pétreas?",
+    "r": "Forma federativa de Estado\nVoto direto, secreto, universal e periódico\nSeparação dos Poderes\nDireitos e garantias individuais",
+    "s": "NC05-S4",
+    "t": "Cláusulas pétreas"
+   },
+   {
+    "e": "Arts. 69 e 47. Absoluta: mais da metade de todos os membros. Simples: mais votos a favor, com a maioria absoluta presente.",
+    "id": "NC05-10",
+    "q": "Por qual maioria se aprova a lei complementar, e por qual a ordinária?",
+    "r": "Complementar: maioria absoluta\nOrdinária: maioria simples",
+    "s": "NC05-S4",
+    "t": "Quórum das leis"
+   },
+   {
+    "e": "Art. 62. O prazo para no recesso. Medida provisória não pode tratar de direito penal nem de processo penal.",
+    "id": "NC05-11",
+    "q": "Quanto dura a medida provisória, e quando ela tranca a pauta?",
+    "r": "60 dias, prorrogáveis uma vez por mais 60\nTranca a pauta depois de 45 dias",
+    "s": "NC05-S4",
+    "t": "Medida provisória"
+   },
+   {
+    "e": "Art. 66. Não existe veto tácito. O Congresso derruba o veto pela maioria absoluta dos Deputados e dos Senadores, em sessão conjunta.",
+    "id": "NC05-12",
+    "q": "Qual é o prazo para o Presidente vetar, e o que acontece se ele ficar calado?",
+    "r": "15 dias úteis\nSilêncio = sanção tácita",
+    "s": "NC05-S4",
+    "t": "Veto"
+   },
+   {
+    "e": "Art. 71, I. As contas dos demais administradores o próprio TCU julga. O TCU não faz parte do Judiciário.",
+    "id": "NC05-13",
+    "q": "Nas contas do Presidente, o que faz o TCU?",
+    "r": "Só dá parecer prévio. Quem julga é o Congresso",
+    "s": "NC05-S4",
+    "t": "Contas do Presidente"
+   },
+   {
+    "e": "Art. 80. Só o Vice sucede. Os outros três ocupam o cargo por um tempo.",
+    "id": "NC05-14",
+    "q": "Na falta do Presidente e do Vice, quem é chamado, e em que ordem?",
+    "r": "1º Presidente da Câmara\n2º Presidente do Senado\n3º Presidente do STF",
+    "s": "NC05-S5",
+    "t": "Substitutos do Presidente"
+   },
+   {
+    "e": "Art. 82, com a EC 111/2021, a partir da eleição de 2026. \"1º de janeiro\" é a resposta antiga. Governador: 6 de janeiro.",
+    "id": "NC05-15",
+    "q": "Em que dia começa o mandato do Presidente?",
+    "r": "5 de janeiro do ano seguinte ao da eleição",
+    "s": "NC05-S5",
+    "t": "Posse do Presidente"
+   },
+   {
+    "e": "Art. 86. A autorização da Câmara, sozinha, não afasta. Ele só pode ser preso depois da sentença condenatória.",
+    "id": "NC05-16",
+    "q": "No crime comum, quem julga o Presidente, e quando ele é afastado?",
+    "r": "Julga: o STF, depois da autorização da Câmara por 2/3\nAfastado: quando o STF recebe a denúncia, por até 180 dias",
+    "s": "NC05-S5",
+    "t": "Crime comum do Presidente"
+   },
+   {
+    "e": "Macete: Time de Futebol (11), Todos de Jesus (33), Trinta Sem Três (27) e SET de trás para a frente (7). O STM tem 15.",
+    "id": "NC05-17",
+    "q": "Quantos Ministros têm STF, STJ, TST e TSE?",
+    "r": "STF: 11\nSTJ: no mínimo 33\nTST: 27\nTSE: no mínimo 7",
+    "s": "NC05-S6",
+    "t": "Tamanho dos tribunais"
+   },
+   {
+    "e": "Art. 95. O juiz de 1º grau fica vitalício com 2 anos. O servidor comum fica estável com 3.",
+    "id": "NC05-18",
+    "q": "Quais são as 3 garantias dos juízes?",
+    "r": "Vitaliciedade (no 1º grau, depois de 2 anos)\nInamovibilidade\nIrredutibilidade de subsídio",
+    "s": "NC05-S6",
+    "t": "Garantias do juiz"
+   },
+   {
+    "e": "Art. 103-A. Obriga o Judiciário e a administração pública federal, estadual e municipal, a guarda inclusive.",
+    "id": "NC05-19",
+    "q": "Quem edita súmula vinculante, por qual quórum, e quem ela não obriga?",
+    "r": "Só o STF, por 2/3 dos membros\nNão obriga o Legislativo quando faz leis",
+    "s": "NC05-S6",
+    "t": "Súmula vinculante"
+   },
+   {
+    "e": "Arts. 105, I, e 29, X. Deputados federais e senadores são julgados pelo STF, desde o diploma.",
+    "id": "NC05-20",
+    "q": "No crime comum, quem julga o Governador e quem julga o Prefeito?",
+    "r": "Governador: STJ\nPrefeito: Tribunal de Justiça",
+    "s": "NC05-S6",
+    "t": "Quem julga quem"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Os três Poderes"
+ },
+ {
+  "id": "NC08",
+  "cartoes": [
+   {
+    "e": "São 3 em cada 5 pessoas, e não 3/2 nem 2/3. Use a letra k: homens 3k, mulheres 2k.",
+    "id": "NC08-01",
+    "q": "Homens e mulheres estão na razão 3 para 2. Que fração do grupo são os homens?",
+    "r": "3/5",
+    "s": "NC08-S1",
+    "t": "Parte e todo"
+   },
+   {
+    "e": "R$ 260: soma 13, cada parte vale 20. Ficam 120, 80 e 60. Quem tem o número maior recebe menos.",
+    "id": "NC08-02",
+    "q": "Como dividir um valor em partes inversamente proporcionais a 2, 3 e 4?",
+    "r": "Inverta: 1/2, 1/3 e 1/4\nTire o MMC (12): 6, 4 e 3\nDivida em partes diretas a 6, 4 e 3",
+    "s": "NC08-S1",
+    "t": "Partes inversas"
+   },
+   {
+    "e": "Pergunte antes: se uma aumenta, a outra aumenta ou diminui? Mais trabalhadores, menos dias: inversa.",
+    "id": "NC08-03",
+    "q": "Na regra de três, como fica a conta das grandezas diretas e das inversas?",
+    "r": "Diretas: multiplica em cruz\nInversas: multiplica em linha (o produto é igual)",
+    "s": "NC08-S2",
+    "t": "Direta x inversa"
+   },
+   {
+    "e": "8 × 6 × 10 = 480 horas para 120 m: 4 horas por metro. 240 m pedem 960 horas. A turma nova faz 80 por dia: 960 ÷ 80 = 12.",
+    "id": "NC08-04",
+    "q": "8 homens, 6 h/dia, fazem 120 m em 10 dias. Em quantos dias 10 homens, 8 h/dia, fazem 240 m?",
+    "r": "12 dias",
+    "s": "NC08-S2",
+    "t": "Regra de três composta"
+   },
+   {
+    "e": "Para voltar ao valor de antes do aumento, divida pelo fator: 230 ÷ 1,15 = 200. Tirar 15% de 230 está errado.",
+    "id": "NC08-05",
+    "q": "Qual é o fator de um aumento de 15%, e qual é o de um desconto de 15%?",
+    "r": "Aumento: 1,15\nDesconto: 0,85",
+    "s": "NC08-S3",
+    "t": "Fator"
+   },
+   {
+    "e": "Para voltar depois de um desconto de 20%, é preciso subir 25% (20 ÷ 80).",
+    "id": "NC08-06",
+    "q": "Um preço sobe 20% e depois cai 20%. Voltou ao original?",
+    "r": "Não. Caiu 4%: 1,20 × 0,80 = 0,96",
+    "s": "NC08-S3",
+    "t": "Sobe e desce"
+   },
+   {
+    "e": "2 ÷ 8 = 0,25. Dois aumentos seguidos de 10% dão 21%, e não 20%.",
+    "id": "NC08-07",
+    "q": "A taxa foi de 8% para 10%. Quanto subiu?",
+    "r": "2 pontos percentuais\nUm crescimento de 25%",
+    "s": "NC08-S3",
+    "t": "Pontos percentuais"
+   },
+   {
+    "e": "Sempre J = M - C. \"Quanto rendeu\" pede os juros; \"quanto terá\" pede o montante.",
+    "id": "NC08-08",
+    "q": "Quais são as fórmulas dos juros simples e do montante nos juros compostos?",
+    "r": "Simples: J = C × i × t\nCompostos: M = C × (1 + i), elevado a t",
+    "s": "NC08-S4",
+    "t": "Fórmulas dos juros"
+   },
+   {
+    "e": "1,05 × 1,05 = 1,1025. Depois, 2.000 × 1,1025 = 2.205.",
+    "id": "NC08-09",
+    "q": "R$ 2.000 a 5% ao mês, juros compostos, por 2 meses: qual é o montante, e quais são os juros?",
+    "r": "Montante: R$ 2.205\nJuros: R$ 205",
+    "s": "NC08-S4",
+    "t": "Montante composto"
+   },
+   {
+    "e": "1,1 × 1,1 = 1,21. Do mesmo jeito, 1% ao mês dá cerca de 12,68% ao ano, e não 12%.",
+    "id": "NC08-10",
+    "q": "Nos juros compostos, 10% ao mês dão quanto no bimestre?",
+    "r": "21%",
+    "s": "NC08-S4",
+    "t": "Taxa no bimestre"
+   },
+   {
+    "e": "\"No máximo 2\" é a acumulada da linha 2. \"Pelo menos 3\" é o total menos ela.",
+    "id": "NC08-11",
+    "q": "O que é frequência relativa, e o que é frequência acumulada?",
+    "r": "Relativa: absoluta ÷ total, em %\nAcumulada: soma da linha com todas as de cima",
+    "s": "NC08-S5",
+    "t": "Frequências"
+   },
+   {
+    "e": "No máximo 3: entra. Menos de 3: não entra.",
+    "id": "NC08-12",
+    "q": "\"Pelo menos 3\" e \"mais de 3\": o 3 entra na conta?",
+    "r": "Pelo menos 3: entra\nMais de 3: não entra",
+    "s": "NC08-S5",
+    "t": "Pelo menos x mais de"
+   },
+   {
+    "e": "100% = 360°. Multiplique a porcentagem por 3,6.",
+    "id": "NC08-13",
+    "q": "No gráfico de setores, quantos graus valem 25% e 30%?",
+    "r": "25%: 90°\n30%: 108°",
+    "s": "NC08-S5",
+    "t": "Gráfico de setores"
+   },
+   {
+    "e": "A CETAP já perguntou só isso.",
+    "id": "NC08-14",
+    "q": "Quais são as medidas de posição, e quais são as de dispersão?",
+    "r": "Posição: média, mediana e moda\nDispersão: amplitude, variância, desvio padrão e coeficiente de variação",
+    "s": "NC08-S6",
+    "t": "Posição x dispersão"
+   },
+   {
+    "e": "Com quantidade par, faça a média dos dois do meio: (5 + 7) ÷ 2. Antes, ponha sempre os dados em ordem.",
+    "id": "NC08-15",
+    "q": "Qual é a mediana de 3, 5, 7, 8?",
+    "r": "6",
+    "s": "NC08-S6",
+    "t": "Mediana"
+   },
+   {
+    "e": "Em 2, 4, 4, 4, 5, 5, 7, 9: média 5, soma dos quadrados 32, variância 4, desvio 2.",
+    "id": "NC08-16",
+    "q": "Como se calcula o desvio padrão, em 5 passos?",
+    "r": "Média\nDistância de cada dado até a média\nEleve ao quadrado e some\nDivida pela quantidade (variância)\nTire a raiz",
+    "s": "NC08-S6",
+    "t": "Desvio padrão"
+   },
+   {
+    "e": "A variância multiplica por 9. Desvio padrão zero quer dizer que todos os valores são iguais.",
+    "id": "NC08-17",
+    "q": "Somar 10 a todos os dados e multiplicar todos por 3: o que acontece com a média e com o desvio?",
+    "r": "+10: a média sobe 10, o desvio não muda\n× 3: a média e o desvio multiplicam por 3",
+    "s": "NC08-S6",
+    "t": "Somar ou multiplicar todos"
+   },
+   {
+    "e": "Comissão de 3 é combinação; com presidente, relator e secretário, é arranjo. Com 8 candidatos: arranjo de 3 = 336; comissão de 3 = 56.",
+    "id": "NC08-18",
+    "q": "Como saber se é arranjo ou combinação?",
+    "r": "Troque a ordem de um resultado\nMudou alguma coisa: arranjo\nNão mudou: combinação",
+    "s": "NC08-S7",
+    "t": "Arranjo x combinação"
+   },
+   {
+    "e": "São 6 letras, com 2 letras A: 6! ÷ 2! = 720 ÷ 2.",
+    "id": "NC08-19",
+    "q": "Quantos anagramas tem a palavra GUARDA?",
+    "r": "360",
+    "s": "NC08-S7",
+    "t": "Anagramas"
+   },
+   {
+    "e": "Pelo menos uma cara em 3 moedas: 1 - 1/8 = 7/8. E multiplica, OU soma.",
+    "id": "NC08-20",
+    "q": "Qual é o caminho mais rápido para contar \"pelo menos um\"?",
+    "r": "Total menos nenhum",
+    "s": "NC08-S7",
+    "t": "Pelo menos um"
+   },
+   {
+    "e": "5/8 × 4/7 = 20/56. Com reposição seria 5/8 × 5/8 = 25/64. Tirar duas de uma vez é sem reposição.",
+    "id": "NC08-21",
+    "q": "Urna com 5 vermelhas e 3 azuis. Tirando duas sem reposição, qual a chance de as duas serem vermelhas?",
+    "r": "5/14",
+    "s": "NC08-S8",
+    "t": "Sem reposição"
+   },
+   {
+    "e": "3/6 + 2/6 - 1/6 = 4/6. Tira-se o 6, que estava nos dois grupos.",
+    "id": "NC08-22",
+    "q": "Num dado, qual é a chance de sair par ou maior que 4?",
+    "r": "2/3",
+    "s": "NC08-S8",
+    "t": "Probabilidade com OU"
+   },
+   {
+    "e": "an = a1 + (n - 1) × r: 5 + 19 × 3. Do 1º ao 20º são 19 passos, e não 20.",
+    "id": "NC08-23",
+    "q": "Qual é o 20º termo da PA 5, 8, 11...?",
+    "r": "62",
+    "s": "NC08-S9",
+    "t": "Termo da PA"
+   },
+   {
+    "e": "Na PA 5, 8, ..., 62 (20 termos): 67 × 20 ÷ 2 = 670.",
+    "id": "NC08-24",
+    "q": "Como se calcula a soma dos termos de uma PA?",
+    "r": "(primeiro + último) × quantidade ÷ 2",
+    "s": "NC08-S9",
+    "t": "Soma da PA"
+   },
+   {
+    "e": "Só jornal 20, os dois 10, só rádio 15: 45. Sem a palavra \"só\", o número inclui a interseção.",
+    "id": "NC08-25",
+    "q": "50 entrevistados: 30 leem jornal, 25 ouvem rádio, 10 fazem os dois. Quantos não fazem nenhum?",
+    "r": "5",
+    "s": "NC08-S10",
+    "t": "Dois conjuntos"
+   },
+   {
+    "e": "Com 3 elementos: 8, contando o vazio e o próprio conjunto.",
+    "id": "NC08-26",
+    "q": "Quantos subconjuntos tem um conjunto de n elementos?",
+    "r": "2 elevado a n",
+    "s": "NC08-S10",
+    "t": "Subconjuntos"
+   }
+  ],
+  "conferido": "2026-12-30",
+  "criado": "2026-12-30",
+  "titulo": "Matemática"
  }
 ]
