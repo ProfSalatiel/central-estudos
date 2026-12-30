@@ -549,3 +549,14 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .mi .btn{flex:none;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border-color:light-dark(#4C215D,#9570A4)}.mv{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:0 8px;border-radius:50%;background:#188038;color:#fff}.mv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .eic{display:grid;place-items:center;background:#4C215D;border-radius:50%}.eic svg{width:60%;height:60%;fill:none;stroke:#FFC94D;stroke-width:2.4;stroke-linecap:round}
 .perto{min-height:60px;margin:0 0 14px;background:var(--card);border-color:var(--line);border-radius:16px}.prox .med{flex:none}.perto .med{width:42px;height:42px;border-width:2px}.perto .med svg{width:22px;height:22px}
+
+/* Revanche: botão dourado com espadas e brilho que passa (escolha dele em 30/12/2026); também o Fazer meu primeiro quiz do Desempenho travado */
+.rvx{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:72px;margin-top:12px;padding:12px 18px;border-radius:16px;border:2px solid #FFE7A3;background:linear-gradient(135deg,#FFE08A,#F2B53A 45%,#D98A1F);color:#3A1646;box-shadow:0 4px 14px #E79A3255;text-align:left;text-decoration:none;cursor:pointer;font:inherit}
+.rvx:active{transform:scale(.985)}.rvx span{flex:1}.rvx b{display:block;font:700 19px/1.25 Poppins,sans-serif;color:#3A1646}.rvx small{display:block;font-size:14px;line-height:1.35;font-weight:600;color:#5A2C10}
+.rvx .ic{flex:none;width:42px;height:42px;fill:none;stroke:#3A1646;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rvx::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:35%;background:linear-gradient(100deg,transparent,#fff8 50%,transparent);transform:skewX(-20deg);animation:rvbrilho 3.5s ease-in-out infinite;z-index:-1;pointer-events:none}
+@keyframes rvbrilho{0%,60%{left:-40%}100%{left:120%}}
+@media (prefers-reduced-motion:reduce){.rvx::after{display:none}}
+.fpq{justify-content:center;text-align:center;min-height:56px}.fpq span{flex:none}
+.fpr .lk{fill:none;stroke:#FFE3A3;stroke-width:3;stroke-linejoin:round}
+.ats .trav{opacity:.6;cursor:default}.ats .trav small{display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-left:6px}.lki{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;flex:none}
