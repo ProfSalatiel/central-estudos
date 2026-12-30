@@ -740,11 +740,11 @@ function animo() {
   if (u === h) {
     const ant = l.at(-2); if (ant && paradoDias(ant, h) >= VOLTA) return { c: "festa", t: "Você voltou!", s: "Respawn feito. Bora de novo.", volta: true };
     let n = 1; for (let i = l.length - 1; i > 0 && paradoDias(l[i - 1], l[i]) <= 2; i--) n++;
-    const fg = fogo(), seq = (fg ? VISUAL.fogoIco(fg.k) : "") + `<em class="fn">${n}</em> ` + (n > 1 ? "dias seguidos evoluindo" : "dia evoluindo"), mc = SEQ.filter(x => x[0] <= n).at(-1)[1];
+    const fg = fogo(), seq = `<em class="fn">${n} ${n > 1 ? "dias" : "dia"}</em> ` + (n > 1 ? "seguidos evoluindo" : "evoluindo"), mc = SEQ.filter(x => x[0] <= n).at(-1)[1];
     return ps.length && ps.every(k => f[k]) ? { c: "festa", t: "Dia fechado!", s: seq + ". " + mc, n } : { c: "feliz", t: seq + "!", s: mc, n };
   }
   const g = paradoDias(u, h), fg = fogo();
-  return g >= VOLTA ? { c: "saudade", t: "Que bom te ver!", s: "Senti saudade. A canoa ficou no mesmo lugar." } : g >= 2 ? { c: "sono", t: "Zzz... opa, oi!", s: fg && fg.brasa ? `${VISUAL.fogoIco("brasa")}A luz virou brasa. Estude hoje e os <em class="fn">${fg.n}</em> dias voltam.` : "Tirei um cochilo na canoa. É só chamar." } : { c: "firme", n: fg && !fg.brasa ? fg.n : 0, t: fg ? `${VISUAL.fogoIco(fg.k)}<em class="fn">${fg.n}</em> ${fg.n > 1 ? "dias seguidos" : "dia"}. Bora remar hoje?` : "Bora remar hoje?", s: d && d.tipo === "folga" ? "Hoje é folga. Se quiser, aproveite para descansar." : fg && d ? "A luz segue acesa. O estudo de hoje está logo abaixo." : d ? "O estudo de hoje está logo abaixo." : "Uma parte já conta." };
+  return g >= VOLTA ? { c: "saudade", t: "Que bom te ver!", s: "Senti saudade. A canoa ficou no mesmo lugar." } : g >= 2 ? { c: "sono", t: "Zzz... opa, oi!", s: fg && fg.brasa ? `A luz virou brasa. Estude hoje e os <em class="fn">${fg.n} dias</em> voltam.` : "Tirei um cochilo na canoa. É só chamar." } : { c: "firme", n: fg && !fg.brasa ? fg.n : 0, t: fg ? `<em class="fn">${fg.n} ${fg.n > 1 ? "dias" : "dia"}</em>${fg.n > 1 ? " seguidos" : ""}. Bora remar hoje?` : "Bora remar hoje?", s: d && d.tipo === "folga" ? "Hoje é folga. Se quiser, aproveite para descansar." : fg && d ? "A luz segue acesa. O estudo de hoje está logo abaixo." : d ? "O estudo de hoje está logo abaixo." : "Uma parte já conta." };
 }
 /* só aparece para quem já começou (fez algo ou tem cronograma), para não competir com o Como começar */
 function animoLinha() { if (!D.tentativas.length && !D.crono) return ""; const a = animo(); return `<div class="ani">${texuVivo({ cara: a.c, n: a.n || 0 })}<p><b>${a.t}</b><span>${a.s}</span></p></div>`; }
