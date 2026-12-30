@@ -560,3 +560,6 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .fpq{justify-content:center;text-align:center;min-height:56px}.fpq span{flex:none}
 .fpr .lk{fill:none;stroke:#FFE3A3;stroke-width:3;stroke-linejoin:round}
 .ats .trav{opacity:.6;cursor:default}.ats .trav small{display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-left:6px}.lki{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;flex:none}
+
+/* faixa do chapéu ao vento na canoa (30/12) */
+.canoa .fita{transform-box:fill-box;transform-origin:100% 40%;animation:fitav 1.5s ease-in-out infinite alternate}@keyframes fitav{from{transform:rotate(-4deg) scaleX(.96)}to{transform:rotate(5deg) scaleX(1.04)}}@media (prefers-reduced-motion:reduce){.canoa .fita{animation:none}}
