@@ -93,13 +93,21 @@ const GX=(()=>{
   function ouroGanha(){ls("ouro-ganho","1");ls("ouro-ate",String(Date.now()+DIA));ls("ouro",null);ouroPinta()}
 
   /* ---------- 4. expansão de domínio (vazio roxo) ---------- */
-  function expansao(sub="Vazio roxo"){
+  /* arte (31/12, pedido dele: melhorar): o texugo Soberano no centro abre o domínio com a mão; a mandala dele cresce e o vazio roxo toma a tela */
+  function expansao(sub="Vazio roxo",depoisDe){
     document.getElementById("gxexp")?.remove();
-    const st=Array.from({length:70},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(Math.random()*2).toFixed(2)}s;--s:${(1+Math.random()*2.4).toFixed(1)}px"></i>`).join("");
-    const o=el(`<div id="gxexp" class="gxexp${leve()?" leve":""}" role="status" aria-live="polite"><div class="gxv">${st}<svg class="gxan" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="92" class="a1"/><circle r="74" class="a2"/><circle r="56" class="a3"/><path class="a4" d="M0-86L10-10 86 0 10 10 0 86-10 10-86 0-10-10z"/><circle r="22" class="a5"/></svg><div class="gxet"><b>Expansão de domínio</b><span>${xe(sub)}</span></div></div></div>`);
-    document.body.append(o);const fim=()=>{o.classList.add("sai");setTimeout(()=>o.remove(),600)};o.onclick=fim;setTimeout(fim,leve()?1800:3800);
+    const st=Array.from({length:80},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(Math.random()*2).toFixed(2)}s;--s:${(1+Math.random()*2.4).toFixed(1)}px"></i>`).join("");
+    const art=C.soberano?C.soberano():"";
+    const o=el(`<div id="gxexp" class="gxexp${leve()?" leve":""}" role="status" aria-live="polite"><div class="gxv">${st}<svg class="gxan" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" class="a0"/><circle r="92" class="a1"/><circle r="74" class="a2"/><circle r="56" class="a3"/><path class="a4" d="M0-86L10-10 86 0 10 10 0 86-10 10-86 0-10-10z"/><g class="a6">${Array.from({length:12},(_,i)=>`<path d="M0-62l3-8h-6z" transform="rotate(${i*30})"/>`).join("")}</g></svg><div class="gxsob">${art}</div><div class="gxet"><b>Expansão de domínio</b><span>${xe(sub)}</span></div></div></div>`);
+    document.body.append(o);let f=false;const fim=()=>{if(f)return;f=true;o.classList.add("sai");setTimeout(()=>o.remove(),600);if(depoisDe)depoisDe()};o.onclick=fim;setTimeout(fim,leve()?1800:3600);
   }
-
+  /* modo domínio no Treino (31/12, escolha dele): quem é Teimoso Soberano pode fazer o Treino dentro do vazio roxo, sem distração.
+     Botão "Território Soberano" (nome dele) no cartão do Treino; liga a classe gxdom no html durante o quiz e desliga sozinho quando o quiz sai da tela. */
+  let dom=false;
+  const domBotao=(gid,tem)=>{try{if(!C||!C.soberanoOk())return""}catch(e){return""}return`<button type="button" class="btn gxdomb" data-gxdom="${xe(gid)}|${tem?"cont":"novo"}">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>')}<span>Território Soberano<small>${tem?"Continuar o Treino no vazio roxo, sem distração":"Treino no vazio roxo, sem distração"}</small></span></button>`};
+  function domLiga(on){dom=on;document.documentElement.classList.toggle("gxdom",on);let f=document.getElementById("gxdomf");
+    if(on&&!f){f=el(`<div id="gxdomf" aria-hidden="true">${Array.from({length:60},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(Math.random()*3).toFixed(2)}s;--s:${(1+Math.random()*1.8).toFixed(1)}px"></i>`).join("")}<svg viewBox="-100 -100 200 200"><circle r="92"/><circle r="70"/><path d="M0-86L10-10 86 0 10 10 0 86-10 10-86 0-10-10z"/></svg></div>`);document.body.prepend(f)}
+    if(!on)f?.remove()}
   /* ---------- 5. datas comemorativas ---------- */
   const pascoa=a=>{const b=a%19,c=Math.floor(a/100),d=a%100,e=Math.floor(c/4),f=c%4,g=Math.floor((c+8)/25),h=Math.floor((c-g+1)/3),i=(19*b+c-e-h+15)%30,k=Math.floor(d/4),l=d%4,m=(32+2*f+2*k-i-l)%7,n=Math.floor((b+11*i+22*m)/451),mes=Math.floor((i+m-7*n+114)/31),dia=(i+m-7*n+114)%31+1;return new Date(a,mes-1,dia)};
   const md=d=>String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -191,6 +199,7 @@ const GX=(()=>{
   function depois(){
     if(!C)return;const app=C.app(),v=C.view();if(!app)return;
     try{ouroPinta();temaPinta()}catch(e){}
+    if(dom&&!C.treinando())domLiga(false);
     if(C.jogando()){app.querySelector(".gxdica")?.remove();return}
     try{faixa(v,app);aplicaEsconde(v,app);dica(v,app)}catch(e){}
   }
@@ -199,11 +208,12 @@ const GX=(()=>{
     const b=el(`<button type="button" id="gxeng" class="gxeng" aria-label="Do seu jeito: esconder o que não usa e outras opções">${ic(ENG)}</button>`);
     b.onclick=folha;const ref=cfg.botao();ref?ref.before(b):document.querySelector("header")?.append(b);
     ouroPinta();
-    document.addEventListener("click",e=>{const b=e.target.closest("[data-gxexp],[data-gxouro]");if(!b)return;if(b.dataset.gxexp!==undefined)expansao();else{ouroLiga(!ouro().on);C.render()}});
+    document.addEventListener("click",e=>{const d=e.target.closest("[data-gxdom]");if(d){const[g,m]=d.dataset.gxdom.split("|");d.disabled=true;expansao("Território Soberano",()=>{C.abreTreino(g,m==="novo");if(C.treinando())domLiga(true);depois()});return}
+      const b=e.target.closest("[data-gxexp],[data-gxouro]");if(!b)return;if(b.dataset.gxexp!==undefined)expansao();else{ouroLiga(!ouro().on);C.render()}});
     if(!tut().b)setTimeout(()=>{if(!tut().b&&!C.jogando())boasVindas(0)},900);
   }
   /* raios roxos do cartão do Teimoso Soberano */
   const RAIOS='<svg class="gxraios" viewBox="0 0 140 176" aria-hidden="true"><path class="r1" d="M36 40L24 31l7-3-17-17"/><path class="r2" d="M104 40l12-9-7-3 17-17"/><path class="r3" d="M14 92L2 84l7-4-12-10"/><path class="r4" d="M126 92l12-8-7-4 12-10"/><path class="r5" d="M30 146l-12 9 7 4-13 13"/><path class="r6" d="M110 146l12 9-7 4 13 13"/></svg>';
   const sob=svg=>`<span class="gxsobw">${svg}${RAIOS}</span>`;
-  return{sob,init,depois,expansao,temaHoje,temaDe,boasVindas,ouro:{ganha:ouroGanha,liga:ouroLiga,estado:ouro}};
+  return{sob,domBotao,init,depois,expansao,temaHoje,temaDe,boasVindas,ouro:{ganha:ouroGanha,liga:ouroLiga,estado:ouro}};
 })();

@@ -1122,7 +1122,7 @@ function simCard(g) {
   const av = [pl.parcial ? `<strong>Simulado parcial.</strong> Ficam de fora, por falta de questões: ${esc(juntaE(fora.map(b => b.nome + " (" + (b.n - b.tem) + ")")))}.` : "", ...lista(s.avisos).map(rico), pl.curtas.length ? `<strong>Formato diferente.</strong> A prova tem ${s.alternativas} alternativas, e as questões da ${esc(juntaE(pl.curtas))} têm uma a menos.` : ""].filter(Boolean);
   return `<div class="card" id="simulado" data-alvo="simulado"><h2 tabindex="-1">Treino <span class="nc">simulado deste concurso</span></h2><p style="margin:0">${pl.parcial ? `<strong>${pl.n} questões</strong>, das ${pl.tot} da prova, em ${horas(pl.n * pl.minq)}.` : `<strong>${pl.n} questões em ${horas(pl.n * pl.minq)}</strong>, como na prova.`} Sorteio novo a cada vez, sem correção até o fim.</p>
   ${av.map(x => `<div class="box av">${x}</div>`).join("")}
-  <div class="row">${p ? `<button class="btn main" data-sim="${esc(g.id)}|cont">Continuar (${respondidas(p)}/${lista(p.itens).length})</button><button class="btn" data-sim="${esc(g.id)}|novo">Sortear outro</button>` : `<button class="btn main" data-sim="${esc(g.id)}|novo">${ult.length ? "Sortear outro simulado" : "Sortear simulado"}</button>`}</div>
+  <div class="row">${p ? `<button class="btn main" data-sim="${esc(g.id)}|cont">Continuar (${respondidas(p)}/${lista(p.itens).length})</button><button class="btn" data-sim="${esc(g.id)}|novo">Sortear outro</button>` : `<button class="btn main" data-sim="${esc(g.id)}|novo">${ult.length ? "Sortear outro simulado" : "Sortear simulado"}</button>`}</div>${GX.domBotao(g.id,!!p)}
   <p class="muted" id="simMsg" role="status" style="margin:4px 0 0"></p>
   ${ult.length ? `<p class="muted" style="margin:4px 0 0">Último: ${ult[0].acertos} de ${ult[0].total} em ${br(ult[0].data)}${ult[0].nota != null ? " · nota " + num(ult[0].nota) : ""}${ult.length > 1 ? " · " + ult.length + " simulados feitos" : ""}</p>` : ""}
   <details style="margin-top:8px"><summary class="muted">Como o sorteio é montado</summary><div class="sb">${pl.blocos.map(b => `<span class="${b.tem ? "" : "fora"}">${esc(b.nome)}</span><b class="${b.tem ? "" : "fora"}">${b.tem === b.n ? b.n : b.tem + " de " + b.n}</b>`).join("")}</div>${lista(s.como).map(x => `<p class="muted">${rico(x)}</p>`).join("")}<p class="muted">O resultado entra nas suas métricas e os erros vão para o caderno. O simulado não marca ficha como estudada.</p>${s.fonte ? `<p class="muted">Fonte: ${esc(s.fonte)}</p>` : ""}</details></div>`;
@@ -2503,7 +2503,10 @@ function resumo(){
   const med=MED.map(m=>{const g=guardada(m.id),v=Math.min(m.m,m.v(p));return{...m,v:g?m.m:v,ok:!!g||v>=m.m,em:g?.em}});
   const sv=mp.l.filter(c=>niv[c]===5).length,sg=guardada("teimoso-supremo");
   const ft=fichasTodas(),bv=ft.filter(c=>nivelDe(c,pts)===5).length,bg=guardada("teimoso-soberano");
-  return{pts,mp,niv,med,sup:{v:sv,m:mp.l.length,ok:!!sg||mp.l.length>0&&sv===mp.l.length,em:sg?.em},sob:{v:bv,m:ft.length,ok:!!bg||ft.length>0&&bv===ft.length,em:bg?.em}};
+  const supOk=!!sg||mp.l.length>0&&sv===mp.l.length,dz=diasEstudo().length,pend=D.erros.filter(e=>e.tipo!=="acerto no chute"&&revDe(e).etapa<3).length,rz=guardada("revanche-zerada"),zer=!!rz||!!sg&&pend===0;
+  const sims=D.tentativas.filter(t=>t.simulado&&t.total).sort((x,y)=>(x.quando||"")<(y.quando||"")?1:-1).slice(0,3),spc=sims.length?Math.round(sims.reduce((n,t)=>n+Math.max(0,(t.acertos||0)-(t.acertosNoChute||0)),0)/sims.reduce((n,t)=>n+t.total,0)*100):null;
+  const reg=[{t:"Ser Teimoso Supremo",ok:supOk},{t:"Lenda em todas as matérias com ficha",ok:ft.length>0&&bv===ft.length,s:bv+" de "+ft.length},{t:"100 dias estudados no total",ok:dz>=100,s:Math.min(dz,100)+" de 100"},{t:"Zerar a Revanche depois de virar Supremo",ok:zer,s:sg?pend+" erro"+(pend===1?"":"s")+" pendente"+(pend===1?"":"s"):"depois do Supremo"},{t:"80% nos últimos 3 simulados",ok:sims.length>=3&&spc>=80,s:sims.length<3?sims.length+" de 3 simulados":spc+"%"}];
+  return{pts,mp,niv,med,zer,rz,sup:{v:sv,m:mp.l.length,ok:supOk,em:sg?.em},sob:{v:bv,m:ft.length,ok:!!bg||reg.every(x=>x.ok),em:bg?.em,reg}};
 }
 let conT=null;
 /* grava o que acabou de sair e comemora uma vez, com o maior feito na frente; no meio de um quiz, espera acabar */
@@ -2511,6 +2514,7 @@ function conqConfere(){
   clearTimeout(conT);conT=setTimeout(()=>{
     if(play&&!play.fim)return;
     const r=resumo(),em=new Date().toISOString(),pri=!D.conquistas.length,nv=[],gr=[];
+    if(r.zer&&!r.rz){D.conquistas=D.conquistas.concat({id:"revanche-zerada",em});salva()}
     const poe=(id,d,f)=>{gr.push([id,d]);nv.push(f)};
     if(r.sob.ok&&!r.sob.em)poe("teimoso-soberano",{em},{o:10,t:"Teimoso Soberano!",s:FRASE_SOB,a:SOBERANO(),big:true,sob:true});
     if(r.sup.ok&&!r.sup.em)poe("teimoso-supremo",{em},{o:9,t:"Teimoso Supremo!",s:FRASE,a:SUPREMO,big:true});
@@ -2544,7 +2548,7 @@ V.conquistas=()=>{
     return`<div class="nv">${evIm(n,true)}<div class="grow"><strong>${esc(nomeF(c))}</strong><span class="muted">${NIV[n].n}${px?p.p>=px.p&&n===4?`: falta chegar a 80% de acerto (agora ${p.pc??0}%)`:`, ${p.p} de ${px.p} pontos para ${px.n}`:""}</span>${px?barraP(pc,"Caminho até "+px.n):""}</div>${n>1?botSh("nivel-"+c,NIV[n].n+" em "+nomeF(c)):""}</div>`};
   const cel=m=>`<li class="${m.ok?"ok":""}">${medalha(m,m.ok)}<b>${m.sec&&!m.ok?"???":esc(m.t)}</b><span>${m.sec&&!m.ok?"Secreta: continue estudando":esc(m.d)}</span>${m.ok&&m.f?`<span class="fr">${esc(m.f)}</span>`:""}${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>${m.sec||MIC[m.i]?botSh(m.id,m.t):""}`:m.sec?"":`<em>${m.v.toLocaleString("pt-BR")} de ${m.m.toLocaleString("pt-BR")}</em>`}</li>`;
   const b=r.sob;app.innerHTML=`<div class="card sup ${s.ok?"ok":""}">${SUPREMO}<div><h2>Teimoso Supremo</h2><p>${s.ok?FRASE+".":"O título dourado. Chegue a Lenda em todas as matérias da sua próxima prova do cronograma."}</p>${s.ok?`<p class="muted">${s.em?"Desde "+br(diaLocal(s.em)):""}</p>${botSh("teimoso-supremo","Teimoso Supremo")}`:s.m?`${barraP(Math.round(s.v/s.m*100),"Matérias no nível Lenda")}<p class="muted">${s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}</p>`:""}</div></div>
-  <div class="card sob ${b.ok?"ok vazio":""}">${GX.sob(SOBERANO())}<div><h2>Teimoso Soberano</h2><p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Chegue a Lenda em todas as matérias com ficha."}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}<button type="button" class="btn sm gxbexp" data-gxexp="1">Expansão de domínio</button>`:b.m?`${barraP(Math.round(b.v/b.m*100),"Matérias com ficha no nível Lenda")}<p class="muted">${b.v} de ${b.m} matérias com ficha</p>`:""}</div></div>
+  <div class="card sob ${b.ok?"ok vazio":""}">${GX.sob(SOBERANO())}<div><h2>Teimoso Soberano</h2><p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Pede cinco coisas:"}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}<button type="button" class="btn sm gxbexp" data-gxexp="1">Expansão de domínio</button>`:`<ul class="gxreg">${b.reg.map(x=>`<li class="${x.ok?"ok":""}"><span aria-hidden="true">${x.ok?"✓":"○"}</span><span>${esc(x.t)}${x.s&&!x.ok?`<small>${esc(x.s)}</small>`:""}</span><span class="sr">${x.ok?"feito":"falta"}</span></li>`).join("")}</ul>`}</div></div>
   <button type="button" class="btn main duo semb" data-sh="semana">Compartilhar minha semana <small>imagem pronta para status e stories</small></button>
   <div class="card"><h2>Medalhas <span class="nc">${ok} de ${mm.length}</span></h2><ul class="meds">${mm.slice().sort((a,b)=>b.ok-a.ok).map(cel).join("")}</ul></div>
   <div class="card"><h2>Insígnias <span class="nc">${ins.filter(m=>m.ok).length} de ${ins.length}</span></h2><p class="muted">Dias seguidos de estudo. A folga do cronograma não quebra a sequência.</p><ul class="insl">${ins.map(m=>`<li>${insignia(m,m.ok)}<b>${esc(m.t)}</b><span>${m.m} dias seguidos</span>${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>`:`<em>${m.v} de ${m.m}</em>`}</li>`).join("")}</ul></div>
@@ -2955,7 +2959,7 @@ bsom.addEventListener("click", () => { const on = SOM.troca(); bsom.setAttribute
 
 /* ---------- extras (31/12): tutorial, engrenagem, modo dourado, expansão de domínio, datas comemorativas; o código está em js/extras.js ---------- */
 {const r0=render;render=function(){r0.apply(this,arguments);try{GX.depois()}catch(e){}}}
-GX.init({pre:"central-estudos:",inicio:"inicio",backup:"backup",dicaBackup:"Seus dados ficam só neste aparelho. Baixe uma cópia de vez em quando para não perder nada.",dados:"aparelho",view:()=>view,app:()=>app,jogando:()=>!!play||view.startsWith("ficha-"),botao:()=>document.getElementById("bsom"),render:()=>render(),texugo:()=>evo(1)});
+GX.init({pre:"central-estudos:",inicio:"inicio",backup:"backup",dicaBackup:"Seus dados ficam só neste aparelho. Baixe uma cópia de vez em quando para não perder nada.",dados:"aparelho",view:()=>view,app:()=>app,jogando:()=>!!play||view.startsWith("ficha-"),botao:()=>document.getElementById("bsom"),render:()=>render(),texugo:()=>evo(1),soberano:()=>SOBERANO(),soberanoOk:()=>resumo().sob.ok,abreTreino:(g,n)=>abrirSim(g,n),treinando:()=>!!(play&&play.sim)});
 /* ---------- início ---------- */
 carregaConteudo().then(rota);
 })();
