@@ -22,7 +22,7 @@ const GX=(()=>{
     ["Bem-vindo ao Ganbá","Aqui você estuda para concurso remando até a posse. O texugo anda no rio a cada dia de estudo e comemora com você."],
     ["Estudo de hoje",C.dados==="conta"?"No Início fica o que estudar hoje. Leia a ficha e toque em Feito quando terminar cada parte.":"Crie seu cronograma automático no Início. Depois, cada dia mostra o que estudar: leia a ficha e toque em Feito."],
     ["Quizzes e Revanche","Depois da ficha, faça o quiz. O que você errar volta na Revanche até você acertar, e as matérias voltam nas Revisões no dia certo."],
-    ["Conquistas","Cada acerto vale ponto. Suba de nível em cada matéria, ganhe medalhas e insígnias e veja tudo em Mais, Conquistas. Tem medalha secreta."],
+    ["Conquistas","Cada acerto vale ponto. Suba de nível em cada matéria, ganhe medalhas e insígnias. Para ver tudo, toque no texugo redondo do topo, ao lado da engrenagem. Tem medalha secreta."],
     ["Do seu jeito","Na engrenagem do topo você troca o tema (claro, escuro ou automático), esconde o que não usa e pode rever este tutorial quando quiser."]];
   const DICAS={
     materiais:"Cada matéria tem ficha, mapa, quiz e flashcards. Comece pela ficha e faça o quiz em seguida.",
@@ -31,6 +31,7 @@ const GX=(()=>{
     erros:"Todo erro dos quizzes fica guardado aqui. Refaça até acertar: é a sua Revanche.",
     desempenho:"Seu acerto por matéria, a ficha de personagem e a árvore de habilidades. Tudo sai dos seus quizzes.",
     conquistas:"Níveis por matéria, medalhas, insígnias e os títulos Teimoso Supremo e Teimoso Soberano. Algumas medalhas são secretas.",
+    texugo:"Aqui fica tudo do seu texugo: a ficha de personagem, as conquistas e os seus números. Use os botões logo abaixo para pular de uma parte para outra.",
     taf:"Registre aqui seus treinos do teste físico e acompanhe a evolução.",
     backup:"",cronograma:"Aqui ficam todos os dias do seu cronograma. Toque num dia para mudar o que estudar.",
     prazos:"Inscrições, pagamentos e provas, em ordem de data."};
@@ -60,7 +61,7 @@ const GX=(()=>{
   const nomeCard0=e=>e.dataset.gxn||(e.classList.contains("ani")?"Texugo e dias seguidos":e.classList.contains("perto")?"Conquista mais perto":(()=>{const h=e.querySelector("h2,summary h3,summary b,h3,b");if(!h)return"";const c=h.cloneNode(true);c.querySelectorAll(".nc,small,span:not(:first-child)").forEach(x=>x.remove());return c.textContent})().replace(/\s+\d+ de \d+$/,"").trim().slice(0,60));
   const nomeCard=e=>{const n=nomeCard0(e);return/^\d+$/.test(n)?"Contagem até a prova":n};
   const chaveCard=(v,e)=>v+"|"+nomeCard(e).replace(/[\d:]+.*$/,"").trim();
-  const cards=app=>[...app.children].filter(e=>!e.classList.contains("montop")&&!e.classList.contains("gxdica")&&!e.classList.contains("gxfaixa")&&!e.classList.contains("palco")&&e.tagName!=="SCRIPT"&&nomeCard(e));
+  const cards=app=>[...app.children].filter(e=>!e.classList.contains("montop")&&!e.classList.contains("gxdica")&&!e.classList.contains("gxfaixa")&&!e.classList.contains("palco")&&!e.classList.contains("mtfixo")&&e.tagName!=="SCRIPT"&&nomeCard(e));
   function aplicaEsconde(v,app){const s=esc_();for(const e of cards(app))e.classList.toggle("gxoff",s.has(chaveCard(v,e)));
     document.querySelectorAll("#nlista li").forEach(li=>{const a=li.querySelector("[data-v],a"),k=a&&("aba|"+(a.dataset.v||a.getAttribute("href").slice(1)));li.classList.toggle("gxoff",!!k&&s.has(k))})}
   const ABAS_FIXAS=new Set(["sobre","backup"]);

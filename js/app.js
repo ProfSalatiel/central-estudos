@@ -7,7 +7,7 @@ const KEY = "central-estudos:v1";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "desempenho", "conquistas", "cronograma", "prazos", "taf", "backup", "sobre", "legenda"];
+const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "texugo", "desempenho", "conquistas", "cronograma", "prazos", "taf", "backup", "sobre", "legenda"];
 
 const app = document.getElementById("app");
 /* desenhos (js/visual.js). Se o navegador guardou um index.html antigo, sem esse arquivo, o app funciona sem os desenhos até a próxima visita */
@@ -570,14 +570,14 @@ V.inicio = () => {
   ${pz.length || eu ? `<details class="card rec" data-rec="pz" ${recAberto("pz") ? "open" : ""}><summary><span class="grow"><h2>Prazos e provas</h2><span class="muted">${pz.length ? esc(pz[0].titulo) + ", " + (diasAte(pz[0].data) === 0 ? "hoje" : diasAte(pz[0].data) === 1 ? "amanhã" : "em " + diasAte(pz[0].data) + " dias") : "Nenhum prazo no seu cronograma por enquanto."}</span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</details>` : ""}`;
   rioAnda(rio); respawnConfere();
 };
-/* ---------- desempenho (igual à Central, 27/12): números, mapa de constância, acerto por matéria e raio-x saíram do Início para esta aba, no Mais ---------- */
-V.desempenho = () => {
+/* ---------- desempenho (igual à Central, 27/12): números, mapa de constância, acerto por matéria e raio-x. Desde 31/12 é a parte de baixo da aba Meu Texugo (desHTML devolve o texto) ---------- */
+const desHTML = () => {
   const tq = D.tentativas.reduce((a, t) => a + (t.total || 0), 0), ta = D.tentativas.reduce((a, t) => a + (t.acertos || 0), 0);
   const venc = D.erros.filter(vencido), rx = raioX(), eu = meus(), pz = eu ? eu.prazos : prazosFuturos();
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${fichaPers()}${estimaLinha()}${mapaCard()}
+  return `${fichaPers()}${estimaLinha()}${mapaCard()}
   <div class="grid">
    <div class="stat"><b>${tq ? Math.round(ta / tq * 100) + "%" : "-"}</b><span>acerto geral</span></div>
    <div class="stat"><b>${new Set(D.tentativas.map(t => t.lote || t.id)).size}</b><span>quizzes feitos</span></div>
@@ -2523,7 +2523,7 @@ function conqConfere(){
     if(!gr.length)return;nv.sort((a,b)=>b.o-a.o);
     if(nv.some(x=>x.big))GX.ouro.ganha();
     const fz=(...a)=>nv.some(x=>x.sob)?(GX.expansao(),setTimeout(()=>VISUAL.festa(...a),3900)):VISUAL.festa(...a);
-    if(pri&&nv.length>1)fz(nv.length+" conquistas!","Pelo que você já estudou. Veja em Mais, Conquistas",2200,{a:medalha(MED[4],true),som:"nivel"});
+    if(pri&&nv.length>1)fz(nv.length+" conquistas!","Pelo que você já estudou. Veja no texugo do topo",2200,{a:medalha(MED[4],true),som:"nivel"});
     else fz(nv[0].t,nv[0].s+(nv.length>1?` (e mais ${nv.length-1})`:""),2200,{a:nv[0].a,som:"nivel"});
     for(const[id,d]of gr)D.conquistas=D.conquistas.filter(x=>x.id!==id).concat({id,...d});salva();
   },700);
@@ -2558,12 +2558,12 @@ function pertoLinha(){
 /* palco da evolução: mostra grande o nível tocado; de saída, o mais alto que a pessoa já tem */
 let evSel=0;
 const evN0=r=>evSel||Math.max(1,...Object.values(r.niv)),evPalco=n=>`${evo(n)}<p><b>${NIV[n].n}</b><span>${NIV[n].f}</span></p>`;
-V.conquistas=()=>{
+const conqHTML=()=>{
   const r=resumo(),s=r.sup,mm=r.med.filter(m=>!m.ins),ins=r.med.filter(m=>m.ins),ok=mm.filter(m=>m.ok).length,out=Object.keys(r.niv).filter(c=>!r.mp.l.includes(c)).sort();
   const lin=c=>{const n=r.niv[c],p=r.pts[c]||{p:0},px=NIV[n+1],de=NIV[n].p,pc=px?Math.max(0,Math.min(100,Math.round((p.p-de)/(px.p-de)*100))):100;
     return`<div class="nv">${evIm(n,true)}<div class="grow"><strong>${esc(nomeF(c))}</strong><span class="muted">${NIV[n].n}${px?p.p>=px.p&&n===4?`: falta chegar a 80% de acerto (agora ${p.pc??0}%)`:`, ${p.p} de ${px.p} pontos para ${px.n}`:""}</span>${px?barraP(pc,"Caminho até "+px.n):""}</div>${n>1?botSh("nivel-"+c,NIV[n].n+" em "+nomeF(c)):""}</div>`};
   const cel=medCel;
-  const b=r.sob;app.innerHTML=`<div class="card sup ${s.ok?"ok":""}">${SUPREMO}<div><h2>Teimoso Supremo</h2><p>${s.ok?FRASE+".":"O título dourado. Chegue a Lenda em todas as matérias da sua próxima prova do cronograma."}</p>${s.ok?`<p class="muted">${s.em?"Desde "+br(diaLocal(s.em)):""}</p>${botSh("teimoso-supremo","Teimoso Supremo")}`:s.m?`${barraP(Math.round(s.v/s.m*100),"Matérias no nível Lenda")}<p class="muted">${s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}</p>`:""}</div></div>
+  const b=r.sob;return`<div class="card sup ${s.ok?"ok":""}">${SUPREMO}<div><h2>Teimoso Supremo</h2><p>${s.ok?FRASE+".":"O título dourado. Chegue a Lenda em todas as matérias da sua próxima prova do cronograma."}</p>${s.ok?`<p class="muted">${s.em?"Desde "+br(diaLocal(s.em)):""}</p>${botSh("teimoso-supremo","Teimoso Supremo")}`:s.m?`${barraP(Math.round(s.v/s.m*100),"Matérias no nível Lenda")}<p class="muted">${s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}</p>`:""}</div></div>
   <div class="card sob ${b.ok?"ok vazio":""}">${GX.sob(SOBERANO())}<div><h2>Teimoso Soberano</h2><p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Pede cinco coisas:"}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}<button type="button" class="btn sm gxbexp" data-gxexp="1">Expansão de domínio</button>`:`<ul class="gxreg">${b.reg.map(x=>`<li class="${x.ok?"ok":""}"><span aria-hidden="true">${x.ok?"✓":"○"}</span><span>${esc(x.t)}${x.s&&!x.ok?`<small>${esc(x.s)}</small>`:""}</span><span class="sr">${x.ok?"feito":"falta"}</span></li>`).join("")}</ul>`}</div></div>
   <button type="button" class="btn main duo semb" data-sh="semana">Compartilhar minha semana <small>imagem pronta para status e stories</small></button>
   <div class="card"><h2>Medalhas <span class="nc">${ok} de ${mm.length}</span></h2><p class="muted medh">Toque numa medalha para ver os detalhes.</p><ul class="meds v${MEDV.toLowerCase()}">${mm.slice().sort((a,b)=>b.ok-a.ok).map(cel).join("")}</ul></div>
@@ -2571,6 +2571,46 @@ V.conquistas=()=>{
   ${GX.ouro.estado().ganho?`<div class="card ourob"><p><b>Modo dourado</b><br><span class="muted">Prêmio das conquistas grandes</span></p><button type="button" class="btn sm" data-gxouro="1" aria-pressed="${GX.ouro.estado().on}">${GX.ouro.estado().on?"Desligar":"Ligar"}</button></div>`:""}
   <div class="card"><h2>Nível por matéria</h2>${premioHTML(s,s.m?`Falta: Lenda em ${s.m-s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}`:"Falta: criar o cronograma com a sua prova, no Início")}<div class="evs" id="evs">${evPalco(evN0(r))}</div><div class="skins" role="group" aria-label="Skin do texugo"><p class="muted">Skin do texugo, vale em todo lugar onde ele aparece</p><div class="skr">${SKINS.map(([k,t])=>`<button type="button" id="b_skin_${k}" data-skin="${k}" aria-pressed="${skinAtual()===k}">${evIm(evN0(r),false,k)}<b>${t}</b></button>`).join("")}</div></div><ol class="trilha">${NIV.slice(1).map((x,i)=>`<li><button type="button" id="b_ev${i+1}" data-ev="${i+1}" aria-pressed="${evN0(r)===i+1}">${evIm(i+1)}<b>${x.n}</b><span>${i?x.p+" pts":"início"}</span></button></li>`).join("")}</ol><p class="muted">Cada acerto vale 1 ponto, sem contar chute. Na missão da semana, vale 2 ou 3. Lenda pede também 80% de acerto nas últimas respostas. Nível ganho não se perde.</p>${r.mp.l.map(lin).join("")}${out.length?`<details class="dob" ${abertos.has("nvout")?"open":""} data-ab="nvout"><summary class="muted">Matérias de outras provas (${out.length})</summary>${out.map(lin).join("")}</details>`:""}</div>`;
 };
+
+/* ---------- aba Meu Texugo (31/12, pedido dele): Desempenho e Conquistas numa aba só ----------
+   Abre pelo texugo redondo do cabeçalho (#btx, ao lado da engrenagem). Os endereços antigos #desempenho e #conquistas caem aqui, na seção certa.
+   Topo: texugo com a skin, maior nível, barra até o próximo, contagem e troca de skin. Depois: pular para Ficha, Conquistas ou Números; ficha de personagem; conquistas; números. */
+const mtSec=(id,t,s)=>`<div class="mtsec mtfixo" id="mt-${id}"><h3>${t}</h3>${s?`<p>${s}</p>`:""}</div>`;
+function mtNivel(r){
+  let b=null;for(const[c,n]of Object.entries(r.niv)){const p=r.pts[c]?.p||0;if(!b||n>b.n||n===b.n&&p>b.p)b={c,n,p}}
+  if(!b)b={c:null,n:1,p:0};const px=NIV[b.n+1],de=NIV[b.n].p,pc=px?Math.max(0,Math.min(100,Math.round((b.p-de)/(px.p-de)*100))):100;
+  return{...b,px,pc};
+}
+let mtAlvo=null;
+V.texugo=()=>{
+  const r=resumo(),b=mtNivel(r),okM=r.med.filter(m=>!m.ins&&m.ok).length,totM=r.med.filter(m=>!m.ins).length,okI=r.med.filter(m=>m.ins&&m.ok).length;
+  const des=document.createElement("div");des.innerHTML=desHTML();const con=document.createElement("div");con.innerHTML=conqHTML();
+  const ch=[...con.children],dc=[...des.children],tit=(e,t)=>{const h=e.querySelector("h2");return!!h&&h.textContent.startsWith(t)},um=(l,f)=>{const e=l.find(f);return e?e.outerHTML:""};
+  const nv=ch.find(e=>tit(e,"Nível por matéria"));if(nv)nv.querySelector(".skins")?.remove();
+  const hero=`<div class="card mthero mtfixo">
+   <div class="mtx">${evo(b.n)}</div>
+   <div class="mti"><span class="mtk">Meu Texugo</span><h2>${r.sob.ok?"Teimoso Soberano":r.sup.ok?"Teimoso Supremo":NIV[b.n].n}</h2><p class="mtm">${b.c?`Seu maior nível, em ${esc(nomeF(b.c))}`:"Faça quizzes para subir de nível"}</p>
+    ${b.px?`${barraP(b.pc,"Caminho até "+b.px.n)}<p class="mtf"><b>${b.p} de ${b.px.p} pontos</b> para ${b.px.n}</p>`:`<p class="mtf"><b>Nível máximo</b> nesta matéria</p>`}</div>
+   <div class="mtchips"><span>${okM} de ${totM} medalhas</span><span>${plural(diasEstudo().length,"dia estudado","dias estudados")}</span><span>${plural(okI,"insígnia","insígnias")}</span></div>
+   <div class="mtsk" role="group" aria-label="Skin do texugo, vale em todo lugar onde ele aparece">${SKINS.map(([k,t])=>`<button type="button" data-skin="${k}" aria-pressed="${skinAtual()===k}">${evIm(b.n,true,k)}<b>${t}</b></button>`).join("")}</div></div>
+  <div class="mtpulos mtfixo" role="group" aria-label="Pular para"><button type="button" data-mtv="mt-ficha">Ficha</button><button type="button" data-mtv="mt-conq">Conquistas</button><button type="button" data-mtv="mt-num">Números</button></div>`;
+  app.innerHTML=hero+`<div id="mt-ficha" class="mtfixo mtanc"></div>`+um(dc,e=>e.matches(".fp"))
+   +mtSec("conq","Conquistas","Títulos, medalhas e o nível de cada matéria.")
+   +um(ch,e=>e.matches(".sup"))+um(ch,e=>tit(e,"Medalhas"))+um(ch,e=>tit(e,"Insígnias"))+(nv?nv.outerHTML:"")+um(ch,e=>e.matches(".sob"))+um(ch,e=>e.matches(".ourob"))+um(ch,e=>e.matches(".semb"))
+   +mtSec("num","Números","Tudo sai dos seus quizzes e do cronograma.")
+   +dc.filter(e=>!e.matches(".fp")).map(e=>e.outerHTML).join("");
+  document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
+  if(mtAlvo){const a=mtAlvo;mtAlvo=null;setTimeout(()=>mtVai(a),0)}
+};
+function mtVai(id){const c=document.getElementById(id);if(!c)return;const p=app.querySelector(".mtpulos");scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-(p?p.offsetHeight:0)-6)})}
+/* o texugo redondo do cabeçalho: rosto do maior nível, com o número do nível; fica antes da engrenagem */
+function txBotao(){
+  try{let e=document.getElementById("btx");const top=document.querySelector(".top"),g=top&&(top.querySelector(".gxeng")||document.getElementById("bsom"));if(!top)return;
+    if(!e){e=document.createElement("a");e.id="btx";e.href="#texugo"}
+    if(g&&e.nextElementSibling!==g)g.before(e);else if(!g&&!e.isConnected)top.append(e);
+    const b=mtNivel(resumo());e.setAttribute("aria-label","Meu Texugo: "+NIV[b.n].n+", nível "+b.n+" de 5");e.innerHTML=`${evo(b.n,true)}<b class="mtlv" aria-hidden="true">${b.n}</b>`;
+    e.toggleAttribute("aria-current",view==="texugo");if(view==="texugo")e.setAttribute("aria-current","page")}catch(x){}
+}
 /* ---------- compartilhar em imagem ----------
    Desenha na hora uma imagem em pé (1080x1920) da semana ou de uma conquista, para status e stories. Nada é enviado: a imagem fica no aparelho até a pessoa tocar em Compartilhar ou Salvar.
    Só entra coisa boa e nada pessoal: dias estudados, questões feitas e conquistas. Nunca notas, nome da pessoa nem a prova que ela vai fazer (no nível entra só o nome da matéria, sem a cidade).
@@ -2722,6 +2762,7 @@ function render() {
   document.body.classList.toggle("lendo", lendo()); document.body.classList.toggle("jogando", !!play);
   const aba = view === "legenda" ? "materiais" : view.startsWith("quiz-") ? "quizzes" : view.startsWith("ficha-") ? "materiais" : view.startsWith("materiais-") ? "materiais" : view.startsWith("montar") ? "cronograma" : view;
   document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + aba ? "page" : "false"));
+  txBotao();
   document.getElementById("ntaf").hidden = view !== "taf" && !mostraTaf();
   const aq = nmais.querySelector('[aria-current="page"]'); nmais.classList.toggle("aqui", !!aq); document.getElementById("naqui").textContent = aq ? ", aberta agora: " + aq.textContent : "";
   if (play) return play.fc ? telaFc() : play.fim ? telaResultado() : telaQuestao();
@@ -2749,7 +2790,8 @@ function rota() {
   if (play) encerra();
   let y = daFicha && voltou ? ondeY[h] || 0 : 0;
   if (parado) { const p = parado; parado = null; play = p.play; if (p.h === h && !menu) { if (!play.fim) play.t0 = Date.now(); } else { encerra(); y = 0; } }
-  const nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") || h === "montar" || h.startsWith("montar-") ? h : "inicio";
+  let nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") || h === "montar" || h.startsWith("montar-") ? h : "inicio";
+  if (nv === "desempenho" || nv === "conquistas") { mtAlvo = nv === "desempenho" ? "mt-num" : "mt-conq"; nv = "texugo"; history.replaceState(history.state, "", "#texugo"); }
   if (!nv.startsWith("montar")) G = null;
   if (view === "cronograma" && nv !== "cronograma") editDia = null;
   view = nv; hashAqui = h; objEdit = false;
@@ -2785,7 +2827,8 @@ app.addEventListener("click", e => {
   if (ds.qsec) { const [c, x] = ds.qsec.split("|"); return comecaSec(c, x.split(",")); }
   if (ds.mt) return cliqueMontar(ds.mt);
   if (ds.rdia) return comecaRevDia();
-  if (ds.conq) { location.hash = "#conquistas"; return; }
+  if (ds.conq) { mtAlvo = "mt-conq"; if (view === "texugo") { render(); } else location.hash = "#texugo"; return; }
+  if (ds.mtv) return mtVai(ds.mtv);
   if (ds.skin && !play) { guarda("central-estudos:skin", ds.skin); return render(); }
   if (ds.ev && !play) { evSel = +ds.ev; const e = document.getElementById("evs"); if (e) e.innerHTML = evPalco(evSel); app.querySelectorAll("[data-ev]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
   if (ds.med && !play) return void abreMed(ds.med);
@@ -2812,7 +2855,7 @@ app.addEventListener("click", e => {
   if (ds.deltaf) { D.taf.registros = D.taf.registros.filter(x => x.id !== ds.deltaf); salva(); render(); return; }
   if (ds.act === "baixar") return baixar();
   if (ds.mapa && !play) { mapaPg = +ds.mapa; const f = ds.mapa; render(); (app.querySelector(`[data-mapa="${+f + (b.nextElementSibling ? -1 : 1)}"]:not(:disabled)`) || app.querySelector("[data-mapa]:not(:disabled)"))?.focus({ preventScroll: true }); return; }
-  if (ds.dia !== undefined && !play) { if (!ds.dia) return; if (ds.dia === hoje()) mapaPg = null; diaSel = ds.dia === hoje() ? null : ds.dia; const sobe = ds.sobe; if (view === "desempenho") { view = hashAqui = "inicio"; history.replaceState(null, "", "#inicio"); } render(); const c = sobe && app.querySelector(".dia"); if (c) scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) }); return; }
+  if (ds.dia !== undefined && !play) { if (!ds.dia) return; if (ds.dia === hoje()) mapaPg = null; diaSel = ds.dia === hoje() ? null : ds.dia; const sobe = ds.sobe; if (view === "desempenho" || view === "texugo") { view = hashAqui = "inicio"; history.replaceState(null, "", "#inicio"); } render(); const c = sobe && app.querySelector(".dia"); if (c) scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) }); return; }
   if (ds.obj) return cliqueObj(ds.obj);
   if (ds.feito) return marcaFeito(...ds.feito.split("|"));
   if (ds.modelo) return aplicaModelo(ds.modelo);
