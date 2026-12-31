@@ -1,0 +1,57 @@
+rules_version = '2';
+// Regras do banco do Ganbá (Cloud Firestore). Colar em: console do Firebase > Firestore Database > Regras > Publicar.
+// Ideia: cada pessoa só lê e grava as próprias coisas; ninguém lê as de outra pessoa; o resto do banco fica fechado.
+// A Tripulação ganha as regras dela quando for feita (o desenho está em ganba/tripulacao/banco-de-dados.md).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function dono(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function dados() {
+      return request.resource.data;
+    }
+
+    // Perfil: só nome, e-mail e datas. O e-mail tem que ser o mesmo da conta Google que entrou.
+    match /usuarios/{uid} {
+      allow read, delete: if dono(uid);
+      allow create, update: if dono(uid)
+        && dados().keys().hasOnly(['nome', 'email', 'versao', 'criadoEm', 'mudadoEm'])
+        && dados().nome is string && dados().nome.size() <= 80
+        && dados().email == request.auth.token.email
+        && dados().versao is int
+        && dados().mudadoEm == request.time;
+
+      // Progresso: cada parte (progresso, tentativas, erros, crono, preferencias...) em pedaços de até 300 mil caracteres.
+      match /progresso/{pedaco} {
+        allow read, delete: if dono(uid);
+        allow create, update: if dono(uid)
+          && pedaco.matches('^[a-zA-Z]{1,20}[.][0-9]$')
+          && dados().keys().hasOnly(['p', 'i', 'n', 'h', 'json', 'em'])
+          && dados().p is string && pedaco == dados().p + '.' + string(dados().i)
+          && dados().i is int && dados().n is int
+          && dados().n >= 1 && dados().n <= 10 && dados().i >= 0 && dados().i < dados().n
+          && dados().h is string && dados().h.size() <= 40
+          && dados().json is string && dados().json.size() <= 300000
+          && dados().em == request.time;
+      }
+
+      // Comprovante dos títulos Aprovado e Empossado: o print reduzido, guardado como texto.
+      match /comprovantes/{id} {
+        allow read, delete: if dono(uid);
+        allow create, update: if dono(uid)
+          && id.matches('^[A-Za-z0-9_-]{1,40}$')
+          && dados().keys().hasOnly(['tipo', 'concurso', 'img', 'em'])
+          && dados().tipo in ['aprovado', 'empossado']
+          && dados().concurso is string && dados().concurso.size() <= 120
+          && dados().img is string && dados().img.size() <= 700000
+          && dados().em == request.time;
+      }
+    }
+
+    // Todo o resto fica fechado.
+    match /{caminho=**} {
+      allow read, write: if false;
+    }
+  }
+}
