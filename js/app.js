@@ -2603,12 +2603,13 @@ V.texugo=()=>{
   if(mtAlvo){const a=mtAlvo;mtAlvo=null;setTimeout(()=>mtVai(a),0)}
 };
 function mtVai(id){const c=document.getElementById(id);if(!c)return;const p=app.querySelector(".mtpulos");scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-(p?p.offsetHeight:0)-6)})}
+const btxVB=n=>{const[x,y,w]=EVB[n].split(" ").map(Number),s=w*1.42;return`${(x+w/2+3-s/2).toFixed(1)} ${(y+w/2+3-s/2).toFixed(1)} ${s.toFixed(1)} ${s.toFixed(1)}`};
 /* o texugo redondo do cabeçalho: rosto do maior nível, com o número do nível; fica antes da engrenagem */
 function txBotao(){
   try{let e=document.getElementById("btx");const top=document.querySelector(".top"),g=top&&(top.querySelector(".gxeng")||document.getElementById("bsom"));if(!top)return;
     if(!e){e=document.createElement("a");e.id="btx";e.href="#texugo"}
     if(g&&e.nextElementSibling!==g)g.before(e);else if(!g&&!e.isConnected)top.append(e);
-    const b=mtNivel(resumo());e.setAttribute("aria-label","Meu Texugo: "+NIV[b.n].n+", nível "+b.n+" de 5");e.innerHTML=`${evo(b.n,true)}`;
+    const b=mtNivel(resumo());e.setAttribute("aria-label","Meu Texugo: "+NIV[b.n].n+", nível "+b.n+" de 5");e.innerHTML=`<span class="btxi">${evo(b.n,true).replace(`viewBox="${EVB[b.n]}"`,`viewBox="${btxVB(b.n)}"`)}</span><b class="mtlv" aria-hidden="true">${b.n}</b>`;
     e.toggleAttribute("aria-current",view==="texugo");if(view==="texugo")e.setAttribute("aria-current","page")}catch(x){}
 }
 /* ---------- compartilhar em imagem ----------
