@@ -2512,13 +2512,15 @@ function conqConfere(){
     if(play&&!play.fim)return;
     const r=resumo(),em=new Date().toISOString(),pri=!D.conquistas.length,nv=[],gr=[];
     const poe=(id,d,f)=>{gr.push([id,d]);nv.push(f)};
-    if(r.sob.ok&&!r.sob.em)poe("teimoso-soberano",{em},{o:10,t:"Teimoso Soberano!",s:FRASE_SOB,a:SOBERANO()});
-    if(r.sup.ok&&!r.sup.em)poe("teimoso-supremo",{em},{o:9,t:"Teimoso Supremo!",s:FRASE,a:SUPREMO});
-    for(const[c,n]of Object.entries(r.niv)){const g=guardada("nivel-"+c);if(n>1&&n>(g?.n||1))poe("nivel-"+c,{n,em:{...g?.em,[n]:em}},{o:n,t:NIV[n].n+"!",s:"Novo nível em "+nomeF(c),a:evo(n)})}
-    for(const m of r.med)if(m.ok&&!m.em)poe(m.id,{em},{o:1.5,t:m.t,s:m.d,a:medalha(m,true)});
+    if(r.sob.ok&&!r.sob.em)poe("teimoso-soberano",{em},{o:10,t:"Teimoso Soberano!",s:FRASE_SOB,a:SOBERANO(),big:true,sob:true});
+    if(r.sup.ok&&!r.sup.em)poe("teimoso-supremo",{em},{o:9,t:"Teimoso Supremo!",s:FRASE,a:SUPREMO,big:true});
+    for(const[c,n]of Object.entries(r.niv)){const g=guardada("nivel-"+c);if(n>1&&n>(g?.n||1))poe("nivel-"+c,{n,em:{...g?.em,[n]:em}},{o:n,t:NIV[n].n+"!",s:"Novo nível em "+nomeF(c),a:evo(n),big:n===5})}
+    for(const m of r.med)if(m.ok&&!m.em)poe(m.id,{em},{o:m.big?4:1.5,t:m.t,s:m.f||m.d,a:m.ins?insignia(m,true):medalha(m,true),big:m.big});
     if(!gr.length)return;nv.sort((a,b)=>b.o-a.o);
-    if(pri&&nv.length>1)VISUAL.festa(nv.length+" conquistas!","Pelo que você já estudou. Veja em Mais, Conquistas",2200,{a:medalha(MED[4],true),som:"nivel"});
-    else VISUAL.festa(nv[0].t,nv[0].s+(nv.length>1?` (e mais ${nv.length-1})`:""),2200,{a:nv[0].a,som:"nivel"});
+    if(nv.some(x=>x.big))GX.ouro.ganha();
+    const fz=(...a)=>nv.some(x=>x.sob)?(GX.expansao(),setTimeout(()=>VISUAL.festa(...a),3900)):VISUAL.festa(...a);
+    if(pri&&nv.length>1)fz(nv.length+" conquistas!","Pelo que você já estudou. Veja em Mais, Conquistas",2200,{a:medalha(MED[4],true),som:"nivel"});
+    else fz(nv[0].t,nv[0].s+(nv.length>1?` (e mais ${nv.length-1})`:""),2200,{a:nv[0].a,som:"nivel"});
     for(const[id,d]of gr)D.conquistas=D.conquistas.filter(x=>x.id!==id).concat({id,...d});salva();
   },700);
 }
@@ -2537,14 +2539,16 @@ function pertoLinha(){
 let evSel=0;
 const evN0=r=>evSel||Math.max(1,...Object.values(r.niv)),evPalco=n=>`${evo(n)}<p><b>${NIV[n].n}</b><span>${NIV[n].f}</span></p>`;
 V.conquistas=()=>{
-  const r=resumo(),s=r.sup,ok=r.med.filter(m=>m.ok).length,out=Object.keys(r.niv).filter(c=>!r.mp.l.includes(c)).sort();
+  const r=resumo(),s=r.sup,mm=r.med.filter(m=>!m.ins),ins=r.med.filter(m=>m.ins),ok=mm.filter(m=>m.ok).length,out=Object.keys(r.niv).filter(c=>!r.mp.l.includes(c)).sort();
   const lin=c=>{const n=r.niv[c],p=r.pts[c]||{p:0},px=NIV[n+1],de=NIV[n].p,pc=px?Math.max(0,Math.min(100,Math.round((p.p-de)/(px.p-de)*100))):100;
     return`<div class="nv">${evIm(n,true)}<div class="grow"><strong>${esc(nomeF(c))}</strong><span class="muted">${NIV[n].n}${px?p.p>=px.p&&n===4?`: falta chegar a 80% de acerto (agora ${p.pc??0}%)`:`, ${p.p} de ${px.p} pontos para ${px.n}`:""}</span>${px?barraP(pc,"Caminho até "+px.n):""}</div>${n>1?botSh("nivel-"+c,NIV[n].n+" em "+nomeF(c)):""}</div>`};
-  const cel=m=>`<li class="${m.ok?"ok":""}">${medalha(m,m.ok)}<b>${m.sec&&!m.ok?"???":esc(m.t)}</b><span>${m.sec&&!m.ok?"Secreta: continue estudando":esc(m.d)}</span>${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>${m.sec||MIC[m.i]?botSh(m.id,m.t):""}`:m.sec?"":`<em>${m.v.toLocaleString("pt-BR")} de ${m.m.toLocaleString("pt-BR")}</em>`}</li>`;
-  const b=r.sob;app.innerHTML=`<div class="card sob ${b.ok?"ok":""}">${SOBERANO()}<div><h2>Teimoso Soberano</h2><p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Chegue a Lenda em todas as matérias com ficha."}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}`:b.m?`${barraP(Math.round(b.v/b.m*100),"Matérias com ficha no nível Lenda")}<p class="muted">${b.v} de ${b.m} matérias com ficha</p>`:""}</div></div>
-  <div class="card sup ${s.ok?"ok":""}">${SUPREMO}<div><h2>Teimoso Supremo</h2><p>${s.ok?FRASE+".":"O título dourado. Chegue a Lenda em todas as matérias da sua próxima prova do cronograma."}</p>${s.ok?`<p class="muted">${s.em?"Desde "+br(diaLocal(s.em)):""}</p>${botSh("teimoso-supremo","Teimoso Supremo")}`:s.m?`${barraP(Math.round(s.v/s.m*100),"Matérias no nível Lenda")}<p class="muted">${s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}</p>`:""}</div></div>
+  const cel=m=>`<li class="${m.ok?"ok":""}">${medalha(m,m.ok)}<b>${m.sec&&!m.ok?"???":esc(m.t)}</b><span>${m.sec&&!m.ok?"Secreta: continue estudando":esc(m.d)}</span>${m.ok&&m.f?`<span class="fr">${esc(m.f)}</span>`:""}${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>${m.sec||MIC[m.i]?botSh(m.id,m.t):""}`:m.sec?"":`<em>${m.v.toLocaleString("pt-BR")} de ${m.m.toLocaleString("pt-BR")}</em>`}</li>`;
+  const b=r.sob;app.innerHTML=`<div class="card sup ${s.ok?"ok":""}">${SUPREMO}<div><h2>Teimoso Supremo</h2><p>${s.ok?FRASE+".":"O título dourado. Chegue a Lenda em todas as matérias da sua próxima prova do cronograma."}</p>${s.ok?`<p class="muted">${s.em?"Desde "+br(diaLocal(s.em)):""}</p>${botSh("teimoso-supremo","Teimoso Supremo")}`:s.m?`${barraP(Math.round(s.v/s.m*100),"Matérias no nível Lenda")}<p class="muted">${s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}</p>`:""}</div></div>
+  <div class="card sob ${b.ok?"ok vazio":""}">${GX.sob(SOBERANO())}<div><h2>Teimoso Soberano</h2><p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Chegue a Lenda em todas as matérias com ficha."}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}<button type="button" class="btn sm gxbexp" data-gxexp="1">Expansão de domínio</button>`:b.m?`${barraP(Math.round(b.v/b.m*100),"Matérias com ficha no nível Lenda")}<p class="muted">${b.v} de ${b.m} matérias com ficha</p>`:""}</div></div>
   <button type="button" class="btn main duo semb" data-sh="semana">Compartilhar minha semana <small>imagem pronta para status e stories</small></button>
-  <div class="card"><h2>Medalhas <span class="nc">${ok} de ${r.med.length}</span></h2><ul class="meds">${r.med.slice().sort((a,b)=>b.ok-a.ok).map(cel).join("")}</ul></div>
+  <div class="card"><h2>Medalhas <span class="nc">${ok} de ${mm.length}</span></h2><ul class="meds">${mm.slice().sort((a,b)=>b.ok-a.ok).map(cel).join("")}</ul></div>
+  <div class="card"><h2>Insígnias <span class="nc">${ins.filter(m=>m.ok).length} de ${ins.length}</span></h2><p class="muted">Dias seguidos de estudo. A folga do cronograma não quebra a sequência.</p><ul class="insl">${ins.map(m=>`<li>${insignia(m,m.ok)}<b>${esc(m.t)}</b><span>${m.m} dias seguidos</span>${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>`:`<em>${m.v} de ${m.m}</em>`}</li>`).join("")}</ul></div>
+  ${GX.ouro.estado().ganho?`<div class="card ourob"><p><b>Modo dourado</b><br><span class="muted">Prêmio das conquistas grandes</span></p><button type="button" class="btn sm" data-gxouro="1" aria-pressed="${GX.ouro.estado().on}">${GX.ouro.estado().on?"Desligar":"Ligar"}</button></div>`:""}
   <div class="card"><h2>Nível por matéria</h2>${premioHTML(s,s.m?`Falta: Lenda em ${s.m-s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}`:"Falta: criar o cronograma com a sua prova, no Início")}<div class="evs" id="evs">${evPalco(evN0(r))}</div><div class="skins" role="group" aria-label="Skin do texugo"><p class="muted">Skin do texugo, vale em todo lugar onde ele aparece</p><div class="skr">${SKINS.map(([k,t])=>`<button type="button" id="b_skin_${k}" data-skin="${k}" aria-pressed="${skinAtual()===k}">${evIm(evN0(r),false,k)}<b>${t}</b></button>`).join("")}</div></div><ol class="trilha">${NIV.slice(1).map((x,i)=>`<li><button type="button" id="b_ev${i+1}" data-ev="${i+1}" aria-pressed="${evN0(r)===i+1}">${evIm(i+1)}<b>${x.n}</b><span>${i?x.p+" pts":"início"}</span></button></li>`).join("")}</ol><p class="muted">Cada acerto vale 1 ponto, sem contar chute. Na missão da semana, vale 2 ou 3. Lenda pede também 80% de acerto nas últimas respostas. Nível ganho não se perde.</p>${r.mp.l.map(lin).join("")}${out.length?`<details class="dob" ${abertos.has("nvout")?"open":""} data-ab="nvout"><summary class="muted">Matérias de outras provas (${out.length})</summary>${out.map(lin).join("")}</details>`:""}</div>`;
 };
 /* ---------- compartilhar em imagem ----------
@@ -2553,6 +2557,24 @@ V.conquistas=()=>{
    O compartilhar do celular pode ser barrado dentro do Claude; aí o botão some e fica o Salvar (capacidade downloads), e segurar o dedo na imagem também salva. */
 /* o que a pessoa fez, para a imagem (em MED está como pedido) */
 const MEDF={"primeira-remada":"1 dia de estudo fechado","mare-cheia":"7 dias de estudo fechados","rio-acima":"25 dias de estudo fechados",embalo:"5 dias seguidos de estudo","cem-certeiras":"100 questões certas","mil-certeiras":"1.000 questões certas",gabaritou:"Um quiz inteiro sem errar",revanche:"30 questões difíceis vencidas","missao-cumprida":"3 missões da semana completas",tempestade:"5 treinos relâmpago","casca-grossa":"5 simulados feitos","estante-cheia":"5 fichas lidas até o fim","primeira-lenda":"Nível Lenda em uma matéria",respawn:"De volta aos estudos","antes-do-sol":"Um quiz antes das 6 da manhã",virada:"Chegou a 90% em uma matéria difícil"};
+Object.assign(MIC,{cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8.5 14.5l2.2 2.2 4.5-4.5"/>',cem:'<path d="M3.5 9.5L6 7.5V17"/><rect x="8.6" y="7.5" width="5.2" height="9.5" rx="2.6"/><rect x="15.6" y="7.5" width="5.2" height="9.5" rx="2.6"/>',trofeu:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9.5 17h5"/>',livros:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M15.5 5.5l3.4-.9 2.9 14.6-3.4.9z"/>',lapis:'<path d="M14.5 4.5l5 5L10 19H5v-5z"/><path d="M12.5 6.5l5 5"/><path d="M3 21h10"/>',cartas:'<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v12"/><path d="M7 12h4M7 15.5h4"/>',coruja:'<path d="M5 9c0-3 3-5 7-5s7 2 7 5v6c0 3-3 6-7 6s-7-3-7-6z"/><circle cx="9.3" cy="10.5" r="2.2"/><circle cx="14.7" cy="10.5" r="2.2"/><path d="M12 13.2l-1 1.4h2zM5.5 5.5l2 2M18.5 5.5l-2 2"/>',saud:'<path d="M8 22.5C7.6 20.4 7 18.6 6 17.2L2.6 13.4c-.8-.9.3-2.2 1.3-1.6L6.6 13.6 3.8 4.2a2.45 2.45 0 0 1 4.7-1.4l2.8 8.6c.3.7 1.1.7 1.4 0l2.8-8.6a2.45 2.45 0 0 1 4.7 1.4L18 13c-.4 3.6-.8 6.6-1.5 9.5"/><path d="M6.15 3.5l1.6 4.9M17.85 3.5l-1.6 4.9"/>'});
+/* medalhas novas e insígnias (31/12, ideia 2 aprovada por ele). big = conquista grande: deixa o app dourado por 24 horas. f = frase que aparece quando sai. ins = insígnia do foguinho (dias seguidos), mostrada numa fileira própria em Conquistas. */
+MED.push(
+  {id:"trinta-dias",i:"cal",t:"Mês de estudo",d:"Estude em 30 dias diferentes",m:30,v:()=>diasEstudo().length},
+  {id:"cem-dias",i:"cem",t:"Centenário",d:"Estude em 100 dias diferentes",m:100,big:true,v:()=>diasEstudo().length},
+  {id:"maratonista",i:"livros",t:"Maratonista",d:"Termine 50 quizzes",m:50,v:()=>lotes(()=>true)},
+  {id:"revanche-total",i:"volta",t:"Revanche total",d:"Vença 100 erros nas três revisões",m:100,v:()=>D.erros.filter(e=>e.tipo!=="acerto no chute"&&revDe(e).etapa>=3).length},
+  {id:"biblioteca",i:"livro",t:"Biblioteca",d:"Leia 15 fichas até o fim",m:15,v:()=>Object.values(D.leituras).filter(l=>l&&l.fim).length},
+  {id:"marca-texto",i:"lapis",t:"Marca-texto",d:"Grife 20 trechos nas fichas",m:20,v:()=>D.grifos.length},
+  {id:"cartas-na-mesa",i:"cartas",t:"Cartas na mesa",d:"Responda 100 flashcards diferentes",m:100,v:()=>Object.values(D.flash||{}).reduce((n,m)=>n+Object.keys(m||{}).length,0)},
+  {id:"panteao",i:"trofeu",t:"Panteão",d:"Chegue a Lenda em 5 matérias",m:5,big:true,v:p=>p.lendas},
+  {id:"coruja",i:"coruja",t:"Coruja",d:"Terminou um quiz depois da meia-noite",m:1,sec:true,v:()=>D.tentativas.some(t=>{const h=horaDe(t);return h>=0&&h<3})?1:0},
+  {id:"eu-tenho-a-forca",i:"saud",t:"Eu tenho a força",d:"Estudou no sábado e no domingo do mesmo fim de semana",f:"Que a teimosia esteja contigo",m:1,sec:true,v:()=>{const s=new Set(diasEstudo());return[...s].some(d=>{const x=new Date(d+"T12:00:00");if(x.getDay()!==6)return false;x.setDate(x.getDate()+1);return s.has(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"))})?1:0}},
+  ...[[3,"Lamparina"],[7,"Lampião"],[15,"Tocha"],[30,"Fogueira",1],[60,"Chama de açaí",1],[100,"Aura de aprovado",1]].map(([n,t,big])=>({id:"ins-"+n,i:"fogo",t,d:`Estude ${n} dias seguidos (folga não quebra)`,m:n,ins:true,big:!!big,v:maiorSeq}))
+);
+Object.assign(MEDF,{"trinta-dias":"30 dias de estudo","cem-dias":"100 dias de estudo",maratonista:"50 quizzes terminados","revanche-total":"100 questões difíceis vencidas",biblioteca:"15 fichas lidas até o fim","marca-texto":"20 trechos grifados","cartas-na-mesa":"100 flashcards respondidos",panteao:"Nível Lenda em 5 matérias",coruja:"Um quiz depois da meia-noite","eu-tenho-a-forca":"Que a teimosia esteja contigo","ins-3":"3 dias seguidos de estudo","ins-7":"7 dias seguidos de estudo","ins-15":"15 dias seguidos de estudo","ins-30":"30 dias seguidos de estudo","ins-60":"60 dias seguidos de estudo","ins-100":"100 dias seguidos de estudo"});
+/* insígnia: escudo com a chama e o número de dias; dourada quando sai */
+const insignia=(m,ok)=>`<span class="ins ${ok?"ok":""}" aria-hidden="true"><svg viewBox="0 0 48 56"><path class="es" d="M24 2l20 7v17c0 14-9 23-20 28C13 49 4 40 4 26V9z"/><path class="ch" d="M24 11c1.6 6 9 8.6 9 16a9 9 0 0 1-18 0c0-4.5 3-6 3-10.5 3 1.5 4.5 3 4.5 6 1.5-3 1.5-7.5 1.5-11.5z"/><text x="24" y="49" text-anchor="middle">${m.m}</text></svg></span>`;
 const IW=1080,IH=1920;
 const svgImg=(s,wd,ht,css="")=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error("svg"));i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s.replace(/<svg /,`<svg xmlns="http://www.w3.org/2000/svg" `).replace(/ (width|height)="[\d.]+"(?=[^>]*aria-hidden)/g,"").replace(/<svg ([^>]*)>/,`<svg $1 width="${wd}" height="${ht}">${css?`<style>${css}</style>`:""}`))});
 function semanaDados(ini){
@@ -2931,6 +2953,9 @@ const bsom = document.getElementById("bsom");
 bsom.hidden = !SOM.tem; bsom.setAttribute("aria-pressed", SOM.ligado());
 bsom.addEventListener("click", () => { const on = SOM.troca(); bsom.setAttribute("aria-pressed", on); aviso(on ? "Sons ligados." : "Sons desligados."); });
 
+/* ---------- extras (31/12): tutorial, engrenagem, modo dourado, expansão de domínio, datas comemorativas; o código está em js/extras.js ---------- */
+{const r0=render;render=function(){r0.apply(this,arguments);try{GX.depois()}catch(e){}}}
+GX.init({pre:"central-estudos:",inicio:"inicio",backup:"backup",dicaBackup:"Seus dados ficam só neste aparelho. Baixe uma cópia de vez em quando para não perder nada.",dados:"aparelho",view:()=>view,app:()=>app,jogando:()=>!!play||view.startsWith("ficha-"),botao:()=>document.getElementById("bsom"),render:()=>render(),texugo:()=>evo(1)});
 /* ---------- início ---------- */
 carregaConteudo().then(rota);
 })();
