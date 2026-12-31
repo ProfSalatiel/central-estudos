@@ -35,7 +35,7 @@ let semStorage = false;
 const limpaObj = x => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 50).trim() : "";
 const EXOBJ = ["Passar na PM", "Meu primeiro concurso", "Estar em dia quando sair o edital"];
 const MARCOS = { 25: "Já saiu da margem. O rio é seu.", 50: "Metade do rio ficou para trás.", 75: "Já dá para ver a outra margem." };
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], consigo: {}, conquistas: [], nomeOk: false, aprov: [], aprovResp: {} }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], missaoDia: [], consigo: {}, conquistas: [], nomeOk: false, aprov: [], aprovResp: {} }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -50,6 +50,7 @@ function normaliza(d) {
     leituras: d.leituras && typeof d.leituras === "object" && !Array.isArray(d.leituras) ? d.leituras : {},
     consigo: d.consigo && typeof d.consigo === "object" && !Array.isArray(d.consigo) ? Object.fromEntries(Object.entries(d.consigo).filter(([k, v]) => /^[A-Z]+\d+$/.test(k) && Array.isArray(v)).map(([k, v]) => [k, v.filter(x => typeof x === "string" && x)]).filter(([, v]) => v.length)) : {},
     conquistas: Array.isArray(d.conquistas) ? d.conquistas.filter(x => x && typeof x.id === "string" && /^[\w-]+$/.test(x.id) && (typeof x.em === "string" || x.em && typeof x.em === "object")) : [],
+    missaoDia: Array.isArray(d.missaoDia) ? d.missaoDia.filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.id || "") && typeof x.c === "string" && /^[A-Z]+\d+$/.test(x.c)).slice(-90).map(x => ({ id: x.id, g: String(x.g || ""), c: x.c, ...(typeof x.ganho === "string" ? { ganho: x.ganho } : {}) })) : [],
     missoes: Array.isArray(d.missoes) ? d.missoes.filter(m => m && /^\d{4}-\d{2}-\d{2}$/.test(m.id || "") && Array.isArray(m.alvos)).map(m => ({ ...m, ganhos: m.ganhos && typeof m.ganhos === "object" ? m.ganhos : {} })) : [],
     grifos: Array.isArray(d.grifos) ? d.grifos.filter(g => g && typeof g.id === "string" && /^[\w-]+$/.test(g.id) && typeof g.c === "string" && Array.isArray(g.p) && g.p.length && g.p.every(x => x && typeof x.t === "string" && x.t && Number.isInteger(x.b) && Number.isInteger(x.o) && x.o >= 0)).map(g => ({ ...g, n: typeof g.n === "string" ? g.n : "" })) : [],
     nomeOk: d.nomeOk === true,
@@ -276,7 +277,7 @@ function finaliza() {
   const nq = its.filter(x => !x.flash).length, na = its.filter((x, k) => !x.flash && play.ok[k]).length;
   const meta = (play.salvar || play.rv) && nq && na >= Math.ceil(nq * .8);
   if (meta) VISUAL.festa("Meta batida!", na + " de " + nq + " certas");
-  missaoConfere(500);
+  missaoConfere(500); mdConfere(1600);
 }
 function telaResultado() {
   const its = play.items, ok = play.ok, n = ok.filter(Boolean).length, tot = its.length;
@@ -629,11 +630,11 @@ function fichaPers() {
   <div class="ats">${at.map((a, i) => nv ? `<button type="button" class="trav" disabled><span>${a.n}</span><small>${LKI}travado</small></button>` : `<button type="button" data-at="${i}" aria-pressed="${atSel === i}"><span>${a.n}</span>${a.v === null ? `<small>poucos<br>dados</small><b class="q">?</b>` : `<b>${a.v}</b>`}</button>`).join("")}</div>
   <div aria-live="polite">${x ? `<div class="atd"><strong>${x.n}</strong><p>${x.r}${x.v === null ? " Ainda é pouco para dar nota." : ""}</p><p><b>Para subir:</b> ${x.s}</p></div>` : nv ? `<a class="rvx fpq" href="#quizzes"><span><b>Fazer meu primeiro quiz</b></span></a>` : `<p class="muted" style="margin:10px 0 0">Toque num atributo para ver o número e como subir.</p>`}</div></div>`;
 }
-/* linha do Quanto eu faria hoje: só para quem tem no cronograma uma prova com número de alternativas; abre a página do concurso, no cartão da estimativa */
+/* linha do Poder para a prova no Início: só para quem tem no cronograma uma prova com número de alternativas; abre a página do concurso, no cartão do poder */
 function estimaLinha() {
   const g = proxG(), x = g && estima(g); if (!x) return "";
-  const t = x.feito >= .5 ? `Hoje eu faria cerca de ${n1(x.nota * x.k)} de ${num(x.total)}` : "Quanto eu faria hoje", s_ = x.mais ? "Onde você mais ganha ponto: " + esc(x.mais.nome) : esc(g.curto || g.nome);
-  return `<button type="button" class="prox perto" data-est="${esc(g.id)}"><span class="med eic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>${t}</b><span class="nc">${s_}</span></span><i aria-hidden="true">›</i></button>`;
+  const p = pwPoder(x), d = mdHoje(g, x), t = `Poder para a prova: ${PWLV[pwNv(p)].n}`, s_ = d ? (d.ganho ? "Missão do dia cumprida" : "Missão do dia: " + esc(pwCurto(nomeMat(d.c)))) : esc(g.curto || g.nome);
+  return `<button type="button" class="prox perto" data-est="${esc(g.id)}"><span class="med eic pwe" aria-hidden="true">${PWRAIO}</span><span><b>${t}</b><span class="nc">${s_}</span></span><i aria-hidden="true">›</i></button>`;
 }
 /* ---------- árvore de habilidades (igual à Central, 30/12; no lugar do raio-x) ----------
    Um ramo por matéria da próxima prova do cronograma, só com as seções que caem nela, mais as matérias de fora que já têm resposta. Sem cronograma, as matérias que já têm resposta. Dados: raioX().
@@ -1164,15 +1165,64 @@ function estima(g,ate){
   return{l:l.sort((a,b)=>b.v-a.v),total:sim.total||total,k:(sim.total||total)/(total||1),nota,feito:total?feito/total:0,alvo,mais,min:sim.minimo,ch,n:l.filter(m=>m.tem).length};
 }
 const n1=x=>x.toFixed(1).replace(".",",");
-function estimaCard(g){
-  const x=estima(g),pv=provaDe(g).data;if(!x||pv&&diasAte(pv)<=0)return"";
-  const cheia=x.feito>=.5,nota=x.nota*x.k,m=x.mais,qz=m&&LISTA.filter(q=>base(q.id)===m.c&&(!q.desde||q.desde<=hoje())).map(q=>q.id).sort()[0];
-  return`<div class="card est" id="estima" data-alvo="estima"><h2 tabindex="-1">Quanto eu faria hoje <span class="nc">estimativa</span></h2>
-  ${cheia?`<p class="ent"><b>${n1(nota)}</b> <span>de ${num(x.total)}${x.min?` · mínimo para passar: ${num(x.min)}`:""}</span></p>${barraP(Math.round(nota/x.total*100),"Nota estimada",x.min&&nota>=x.min)}`:`<p style="margin:0">${x.n?`Você já treinou <b>${x.n} de ${x.l.length}</b> matérias desta prova, ${Math.round(x.feito*100)}% dos pontos.`:"Ainda não há questões suficientes desta prova."} A nota aparece quando chegar a 50%.</p>${barraP(Math.round(x.feito*100),"Pontos da prova já treinados")}`}
-  ${m?`<div class="esm"><p><small>O que mais aumenta sua nota agora</small><b>${esc(m.nome)}</b><span>${m.tem?`Você acerta ${Math.round(m.a/m.t*100)}%. Chegando a ${Math.round(x.alvo*100)}%, são`:`Vale ${num(m.v*x.k)} de ${num(x.total)} pontos, e você ainda não treinou. Chegando a ${Math.round(x.alvo*100)}%, são`} cerca de ${n1(m.g*x.k)} ponto${m.g*x.k>=1.95?"s":""} a mais.</span></p><div class="row"><a class="btn main" href="#ficha-${m.c.toLowerCase()}">Ler a ficha</a>${qz?`<a class="btn" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz</a>`:""}</div></div>`:""}
-  <details class="dob" ${aberto("est-"+g.id)}><summary class="muted">Matéria por matéria e como a conta é feita</summary><div class="sb">${x.l.map(m=>`<span class="${m.tem?"":"fora"}">${esc(m.nome)}</span><b class="${m.tem?"":"fora"}">${m.tem?Math.round(m.a/m.t*100)+"% de acerto":m.c?"sem treino":"sem ficha"}</b>`).join("")}</div>
-  <p class="muted">É uma estimativa, não uma previsão. Usa suas últimas ${EULT} respostas de cada matéria e o peso dela na prova. Matéria sem treino conta como chute, ${Math.round(x.ch*100)}% de acerto. No quiz a matéria está fresca, então na prova a nota pode vir menor.</p></details></div>`;
+/* ---------- poder para a prova e missão do dia (31/12, no lugar do "Quanto eu faria hoje"; escolha dele) ----------
+   Poder (0 a 1): cada matéria da prova pesa o que vale nela e enche com as últimas respostas (até 20) e com o acerto (até 80%). Só lê dados (estima).
+   Níveis do poder: Aquecendo, Pegando ritmo (25%), Quase pronto (50%), Pronto pra prova (80%). O fogo atrás do texugo muda de cor e cresce a cada nível (cores em --pf-*, nada de verde).
+   Missão do dia: D.missaoDia = [{ id: AAAA-MM-DD, g: concurso, c: matéria, ganho: ISO }]. A matéria é a que mais aumenta a nota na primeira vez que o cartão aparece no dia e fica a mesma até meia-noite.
+   Responder MDQ questões dela no dia (quizzes, revisões e simulado contam, pelas tentativas) vale MDP pontos no nível da matéria (pontosDe). */
+const PWLV = [{ n: "Aquecendo", d: 0 }, { n: "Pegando ritmo", d: .25 }, { n: "Quase pronto", d: .5 }, { n: "Pronto pra prova", d: .8 }], MDQ = 10, MDP = 20;
+const pwPoder = x => { const t = x.l.reduce((s, m) => s + m.v, 0) || 1; return x.l.reduce((s, m) => s + m.v * Math.min(1, m.t / 20) * Math.min(1, (m.tem ? m.p : 0) / .8), 0) / t; };
+const pwNv = p => PWLV.reduce((k, l, j) => p >= l.d ? j : k, 0);
+const pwCurto = n => String(n).split(/:\s|\s\(/)[0];
+const PWRAIO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2L4 13.500h6.500L9.500 22 20 9.800h-6.700z"/></svg>`;
+const PWALVO = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.600" class="c"/></svg>`;
+function pwAura(lv) {
+  const k = [.78, .92, 1.06, 1.2][lv];
+  const ch = (x, h, w, r, j) => `<g transform="translate(${x} 150) rotate(${r})"><path style="animation-delay:-${(j * .23).toFixed(2)}s" d="M0 0C${-w} -${h * k * .25} ${-w * .7} -${h * k * .7} 0 -${h * k}C${w * .7} -${h * k * .7} ${w} -${h * k * .25} 0 0Z"/></g>`;
+  const fora = [[-58, 70, 18, -24], [-40, 96, 20, -12], [-18, 118, 22, -4], [6, 128, 22, 2], [30, 112, 21, 9], [50, 92, 19, 18], [64, 66, 16, 28]], dentro = fora.map(([x, h, w, r]) => [x * .82, h * .72, w * .7, r]);
+  const raios = lv === 3 ? `<g class="rr">${[[-80, 60, -20], [80, 50, 18], [-70, 18, 10], [72, 14, -12]].map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(.9)"><path style="animation-delay:-${(i * .6).toFixed(1)}s" d="M5-16L-7 2H-1L-3 16 8-2H2Z"/></g>`).join("")}</g>` : "";
+  return `<svg class="pwaura" viewBox="-100 -40 200 210" aria-hidden="true"><defs><radialGradient id="pwg${lv}" cx="50%" cy="66%" r="50%"><stop offset="0" stop-color="var(--fl)" stop-opacity=".9"/><stop offset="1" stop-color="var(--fl)" stop-opacity="0"/></radialGradient></defs><ellipse class="gl" cx="0" cy="104" rx="92" ry="74" fill="url(#pwg${lv})"/><g class="f1">${fora.map((a, j) => ch(...a, j)).join("")}</g><g class="f2">${dentro.map((a, j) => ch(...a, j + 3)).join("")}</g>${raios}<g class="fa">${[[-74, 40], [72, 30], [-62, 4], [58, 0], [-84, 84], [84, 70]].map(([x, y], i) => `<g transform="translate(${x} ${y}) scale(${i % 2 ? .5 : .38})"><path style="animation-delay:-${i * .4}s" d="M0-12L3-3 12 0 3 3 0 12-3 3-12 0-3-3z"/></g>`).join("")}</g><ellipse class="chao" cx="0" cy="160" rx="62" ry="9"/></svg>`;
 }
+function pwBarra(p) {
+  const i = pwNv(p), seg = PWLV.map((l, j) => { const a = l.d, b = (PWLV[j + 1] || { d: 1 }).d; return Math.max(0, Math.min(1, (p - a) / (b - a))); });
+  return `<div class="pwbar" role="progressbar" aria-label="Poder para a prova" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p * 100)}"><i class="pwr">${PWRAIO}</i>${seg.map(f => `<span class="pws ${f >= 1 ? "cheio" : f > 0 ? "meio" : ""}"><u style="width:${Math.round(f * 100)}%"></u></span>`).join("")}</div><div class="pwlb" aria-hidden="true"><i></i>${PWLV.map((l, j) => `<span class="${j === i ? "on" : j < i ? "ok" : ""}">${l.n}</span>`).join("")}</div>`;
+}
+/* missão do dia: garante a do concurso hoje, conta as questões da matéria no dia e comemora uma vez só */
+function mdHoje(g, x) {
+  const id = hoje(); let d = lista(D.missaoDia).find(y => y.id === id && y.g === g.id);
+  if (!d && x.mais) { d = { id, g: g.id, c: x.mais.c }; D.missaoDia.push(d); D.missaoDia = D.missaoDia.slice(-90); salva(); }
+  return d || null;
+}
+const mdConta = d => D.tentativas.filter(t => t.data === d.id).reduce((n, t) => n + (t.secoes && Object.keys(t.secoes).length ? Object.entries(t.secoes).filter(([s]) => base(s) === d.c).reduce((k, [, v]) => k + (v.t || 0), 0) : base(t.quiz || "") === d.c ? t.total || 0 : 0), 0);
+let mdT = null;
+function mdConfere(ms) {
+  clearTimeout(mdT); mdT = setTimeout(() => {
+    if (play && !play.fim) return;
+    const l = lista(D.missaoDia).filter(y => y.id === hoje() && !y.ganho && mdConta(y) >= MDQ); if (!l.length) return;
+    const em = new Date().toISOString(); for (const d of l) d.ganho = em; salva();
+    VISUAL.festa("Missão do dia cumprida!", `+${MDP} pontos em ${pwCurto(nomeMat(l[0].c))}`);
+  }, ms);
+}
+function mdBloco(m, x, d) {
+  const qz = LISTA.filter(q => base(q.id) === m.c && (!q.desde || q.desde <= hoje())).map(q => q.id).sort()[0], gn = Math.max(0, x.alvo - m.p) * m.v, n = Math.min(MDQ, mdConta(d)), ok = !!d.ganho;
+  return `<div class="esm qs2 ${ok ? "ok" : ""}"><div class="q2t"><span class="q2i">${PWALVO}</span><span class="q2n">${ok ? "Missão cumprida" : "Missão do dia"}</span><span class="q2p">${ok ? `+${MDP} ganhos` : `+${MDP} pontos`}</span></div>
+  <p><small>O que mais aumenta sua nota agora</small><b>${esc(m.nome)}</b><span>${m.tem ? `Você acerta ${Math.round(m.a / m.t * 100)}%. Chegando a ${Math.round(x.alvo * 100)}%, são` : `Vale ${num(m.v * x.k)} de ${num(x.total)} pontos, e você ainda não treinou. Chegando a ${Math.round(x.alvo * 100)}%, são`} cerca de ${n1(gn * x.k)} ponto${gn * x.k >= 1.95 ? "s" : ""} a mais.</span></p>
+  <div class="q2b"><span>${ok ? "Amanhã sai outra missão." : `Responda ${MDQ} questões hoje`}</span><b>${ok ? MDQ : n} de ${MDQ}</b></div>${barraP(ok ? 100 : Math.round(n / MDQ * 100), "Missão do dia")}
+  <div class="row"><a class="btn main" href="#ficha-${m.c.toLowerCase()}">Ler a ficha</a>${qz ? `<a class="btn" href="#quiz-${esc(qz.toLowerCase())}">Fazer o quiz</a>` : ""}</div></div>`;
+}
+function estimaCard(g) {
+  const x = estima(g), pv = provaDe(g).data; if (!x || pv && diasAte(pv) <= 0) return "";
+  const p = pwPoder(x), i = pwNv(p), nx = PWLV[i + 1], nm = Math.max(1, ...Object.values(resumo().niv)), d = mdHoje(g, x), m = d && (x.l.find(y => y.c === d.c) || x.mais);
+  return `<div class="card est pw1" id="estima" data-alvo="estima"><h2 tabindex="-1">Poder para a prova <span class="nc">${esc(g.curto || g.nome)}</span></h2>
+  <div class="pwtop"><div class="pwtx lv${i + 1}">${pwAura(i)}${evo(nm)}</div><div class="pwin"><small>Nível ${i + 1} de 4 · ${Math.round(p * 100)}%</small><b class="pwlv">${PWLV[i].n}</b><p>Cada questão desta prova enche a barra.</p></div></div>
+  ${pwBarra(p)}
+  <p class="pwnx">${nx ? `Faltam <b>${Math.max(1, Math.round((nx.d - p) * 100))}%</b> para <b>${nx.n}</b>.` : "Barra cheia. Agora é manter o ritmo até a prova."}</p>
+  ${m ? mdBloco(m, x, d) : ""}
+  <details class="dob" ${aberto("est-" + g.id)}><summary class="muted">Matéria por matéria e como a barra enche</summary><div class="sb">${x.l.map(m => `<span class="${m.tem ? "" : "fora"}">${esc(m.nome)}</span><b class="${m.tem ? "" : "fora"}">${m.tem ? Math.round(m.a / m.t * 100) + "% de acerto" : m.c ? "sem treino" : "sem ficha"}</b>`).join("")}</div>
+  <p class="muted">Cada matéria pesa o que vale na prova e enche a barra com as suas últimas respostas, até 20, e com o acerto, até 80%. Aquecendo vai até 25%, Pegando ritmo até 50%, Quase pronto até 80% e daí em diante é Pronto pra prova.</p>
+  <p class="muted">A missão do dia é a matéria que mais aumenta sua nota agora, e fica a mesma até meia-noite. Responda ${MDQ} questões dela no dia, em quiz, revisão ou simulado, e ganhe ${MDP} pontos no nível dessa matéria.</p></details></div>`;
+}
+
 function simCard(g) {
   if (!simDe(g)) return "";
   const pl = planoSim(g), s = pl.sim, p = D.progresso[simId(g)], fora = pl.blocos.filter(b => b.tem < b.n);
@@ -2265,6 +2315,7 @@ function pontosDe(){
     for(const[k,v]of Object.entries(l)){c(k).p+=v.a;c(k).ult.push(v)}
   }
   for(const x of D.missoes)for(const a of missaoAnda(x))if(a.t==="secao")c(base(a.s)).p+=a.n*(a.v-1);
+  for(const x of lista(D.missaoDia))if(x.ganho)c(x.c).p+=MDP;
   for(const x of Object.values(m)){let a=0,t=0;for(const v of x.ult){if(t>=20)break;a+=v.a;t+=v.t}x.pc=t>=20?Math.round(a/t*100):null;x.p=Math.round(x.p)}
   return m;
 }
