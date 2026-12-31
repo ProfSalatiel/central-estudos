@@ -249,23 +249,64 @@
 
   /* ---------- tela ---------- */
   const css = document.createElement("style");
-  css.textContent = `.gbconta{border:1px solid var(--line,#E3DAE6);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
-.gbconta p{margin:0 0 8px}.gbconta .gbst{font-size:.88rem;opacity:.8}.gbconta .row{display:flex;flex-wrap:wrap;gap:8px}
-.gbconta .gbg{display:inline-flex;align-items:center;gap:8px}.gbconta .gbg svg{width:18px;height:18px}
-.gbconta .gbx{background:none;border:0;color:#FF7A70;text-decoration:underline;padding:4px 0;font:inherit;cursor:pointer}
-.gbconta a{font-size:.88rem;color:inherit;opacity:.85}html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
-#gbesc{max-width:420px;border:0;border-radius:16px;padding:18px}#gbesc::backdrop{background:#0008}#gbesc .row{display:flex;flex-direction:column;gap:8px;margin-top:12px}`;
+  css.textContent = `#gbconta .gbconta{border-radius:18px;padding:14px;margin:6px 0 14px}
+#gbconta p{margin:0}#gbconta svg{width:18px;height:18px;flex:none}#gbconta .gbtopo{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+#gbconta .gbtit{display:block;font-size:1.02rem}#gbconta .gbtopo p,#gbconta .gbmail{font-size:.88rem;opacity:.82;line-height:1.4}
+#gbconta .gbtx{width:52px;height:52px;flex:none;border-radius:50%;background:radial-gradient(#5A2672,#2B1034);border:2px solid #FFC94D;overflow:hidden;display:grid;place-items:center}#gbconta .gbtx svg{width:100%;height:100%}
+#gbconta .gbav{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+#gbconta button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+#gbconta .gbentrar{width:100%;min-height:50px;border-radius:999px;font-weight:700;font-size:1rem}
+#gbconta .gbg{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}#gbconta .gbg svg{width:18px;height:18px}
+#gbconta .gbst{font-size:.86rem;opacity:.85;margin-top:8px;min-height:1px}#gbconta .gbst:empty{display:none}
+#gbconta .gbpill{display:flex;gap:8px;align-items:center;border-radius:12px;padding:8px 10px;margin:0 0 12px;opacity:1}
+#gbconta .gbpill svg path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#gbconta .gbacoes{display:flex;gap:8px}#gbconta .gbb{flex:1;min-height:46px;border-radius:14px;font-weight:700;padding:0 12px}
+#gbconta .gbb svg path,#gbconta .gbx svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gbconta .gbsec{flex:0 0 auto}#gbconta .gbpe{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+#gbconta .gbx{background:none;border:0;color:#FF8F86;padding:4px 0;font-size:.86rem;gap:6px}#gbconta .gbx svg{width:16px;height:16px}
+#gbconta .gbpriv{font-size:.86rem;color:inherit;opacity:.8}#gbconta .gbfora .gbpriv{display:block;text-align:center;margin-top:10px}
+html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
+#gbesc{max-width:420px;border:0;border-radius:16px;padding:18px}#gbesc::backdrop{background:#0008}#gbesc .row{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+/* A Dourado */
+html:not([data-gbestilo]) #gbconta .gbconta,[data-gbestilo=a] #gbconta .gbconta{background:#3A2342;border:1.5px solid #5E3F6B}
+html:not([data-gbestilo]) #gbconta .gbentrar,[data-gbestilo=a] #gbconta .gbentrar,html:not([data-gbestilo]) #gbconta .gbprim,[data-gbestilo=a] #gbconta .gbprim{background:linear-gradient(#FFD977,#E9A92E);border:1.5px solid #C98A1E;color:#3A2400;box-shadow:0 3px 0 #A86F12}
+html:not([data-gbestilo]) #gbconta .gbsec,[data-gbestilo=a] #gbconta .gbsec{background:transparent;border:1.5px solid #8A6699;color:#F3E8FA}
+html:not([data-gbestilo]) #gbconta .gbav,[data-gbestilo=a] #gbconta .gbav{background:#4C215D;border:2px solid #FFC94D;color:#FFC94D}
+html:not([data-gbestilo]) #gbconta .gbpill,[data-gbestilo=a] #gbconta .gbpill{background:#2B1932;color:#FFE08A}
+/* B Google */
+[data-gbestilo=b] #gbconta .gbconta{background:transparent;border:1.5px solid #5E3F6B}
+[data-gbestilo=b] #gbconta .gbentrar{background:#fff;border:1px solid #DADCE0;color:#1F1F1F;font-weight:600}
+[data-gbestilo=b] #gbconta .gbentrar .gbg{background:transparent;width:22px}
+[data-gbestilo=b] #gbconta .gbprim{background:#F3E8FA;border:0;color:#3D1A4B}
+[data-gbestilo=b] #gbconta .gbsec{background:#3A2342;border:0;color:#F3E8FA}
+[data-gbestilo=b] #gbconta .gbav{background:#F3E8FA;color:#4C215D}
+[data-gbestilo=b] #gbconta .gbpill{background:#3A2342;color:#F3E8FA}
+/* C Roxo do texugo */
+[data-gbestilo=c] #gbconta .gbconta{background:linear-gradient(160deg,#5B2A70,#2E1538);border:1.5px solid #FFC94D;box-shadow:inset 0 0 0 3px #2B1932}
+[data-gbestilo=c] #gbconta .gbentrar,[data-gbestilo=c] #gbconta .gbprim{background:#FFC94D;border:0;color:#3A2400;box-shadow:0 4px 0 #B8821E}
+[data-gbestilo=c] #gbconta .gbsec{background:#2B1932;border:0;color:#FFC94D}
+[data-gbestilo=c] #gbconta .gbav{background:#FFC94D;color:#4C215D}
+[data-gbestilo=c] #gbconta .gbpill{background:#0003;color:#FFE08A}
+`;
   document.head.append(css);
   if (NOAPP) document.documentElement.classList.add("gbsemback");
   const G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg>';
+  const IC = { sinc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M18 2.8v4h-4M6 21.2v-4h4"/></svg>',
+    sair: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg>',
+    lixo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>',
+    nuvem: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.2A3.5 3.5 0 0 0 7 18.5z"/><path class="ok" d="M9.3 13.6l2 2 3.6-3.8"/></svg>' };
   function secao() {
-    if (!usuario) return `<div id="gbconta"><h3>Conta</h3><section class="gbconta"><p>Entre com a sua conta Google para guardar o progresso e usar o Ganbá em mais de um aparelho. Sem entrar, tudo continua só neste aparelho.</p>
-      <div class="row"><button type="button" class="btn main gbg" data-gbc="entrar">${G}Entrar com Google</button></div><p class="gbst" id="gbst">${xe(status)}</p><a href="privacidade.html">O que o Ganbá guarda</a></section></div>`;
-    return `<div id="gbconta"><h3>Conta</h3><section class="gbconta"><p>Conectado como <b>${xe(usuario.displayName || "você")}</b><br><span class="gbst">${xe(usuario.email || "")}</span></p>
-      <p class="gbst" id="gbst" aria-live="polite">${xe(status || "Seu progresso fica guardado na conta.")}</p>
-      <div class="row"><button type="button" class="btn gxbl" data-gbc="sinc">Sincronizar agora</button><button type="button" class="btn gxbl" data-gbc="sair">Sair</button></div>
-      <p style="margin-top:10px"><button type="button" class="gbx" data-gbc="apagar">Apagar minha conta</button></p><a href="privacidade.html">O que o Ganbá guarda</a></section></div>`;
+    const txg = () => { const t = document.querySelector("#gxeng-f .gxtxc"); return t ? t.innerHTML : ""; };
+    const rodapeLinks = `<a class="gbpriv" href="privacidade.html">O que o Ganbá guarda</a>`;
+    if (!usuario) return `<div id="gbconta"><h3>Conta</h3><section class="gbconta gbfora"><div class="gbtopo"><span class="gbtx" aria-hidden="true">${txg()}</span><div><b class="gbtit">Guarde seu progresso</b><p>Entre com o Google e continue de onde parou em qualquer aparelho. Sem entrar, tudo fica só neste aparelho.</p></div></div>
+      <button type="button" class="gbentrar" data-gbc="entrar"><span class="gbg">${G}</span><span>Entrar com o Google</span></button><p class="gbst" id="gbst" aria-live="polite">${xe(status)}</p>${rodapeLinks}</section></div>`;
+    const nome = usuario.displayName || "você", ini = (nome.trim()[0] || "G").toUpperCase();
+    return `<div id="gbconta"><h3>Conta</h3><section class="gbconta gbdentro"><div class="gbtopo"><span class="gbav" aria-hidden="true">${xe(ini)}</span><div><b class="gbtit">${xe(nome)}</b><span class="gbmail">${xe(usuario.email || "")}</span></div></div>
+      <p class="gbst gbpill" id="gbst" aria-live="polite">${IC.nuvem}<span>${xe(status || "Seu progresso fica guardado na conta.")}</span></p>
+      <div class="gbacoes"><button type="button" class="gbb gbprim" data-gbc="sinc">${IC.sinc}<span>Sincronizar agora</span></button><button type="button" class="gbb gbsec" data-gbc="sair">${IC.sair}<span>Sair</span></button></div>
+      <div class="gbpe"><button type="button" class="gbx" data-gbc="apagar">${IC.lixo}<span>Apagar minha conta</span></button>${rodapeLinks}</div></section></div>`;
   }
+  function mostra(t) { status = t; const el = document.getElementById("gbst"); if (el) { const sp = el.querySelector("span"); (sp || el).textContent = t; } }
   function poe() {
     const d = document.getElementById("gxeng-f"); if (!d || !d.open) return;
     const velho = d.querySelector("#gbconta"), novo = document.createElement("div"); novo.innerHTML = secao(); const s = novo.firstChild;
@@ -275,7 +316,6 @@
       Promise.resolve().then(f).catch(erro).finally(() => { b.disabled = false; poe(); }); });
   }
   new MutationObserver(() => { const d = document.getElementById("gxeng-f"); if (d && d.open && !d.querySelector("#gbconta")) poe(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });
-  function mostra(t) { status = t; const el = document.getElementById("gbst"); if (el) el.textContent = t; }
   function avisa(t) {
     mostra(t); let el = document.getElementById("gbtoast");
     if (!el) { el = document.createElement("div"); el.id = "gbtoast"; el.className = "aviso"; el.setAttribute("role", "status"); el.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:600px;margin:0 auto"; document.body.append(el); }
