@@ -770,13 +770,13 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
   --gi-moeda:light-dark(#A3530F,#E8A866);--gi-balanca:light-dark(#4D6078,#A9BCD3);--gi-alvo:light-dark(#B0256F,#E88ABD);--gi-doc:light-dark(#5B6574,#9AA7B8);
   --st-insc:light-dark(#E0A91E,#FFC94D);--st-aberta:light-dark(#9A6BC8,#C9A3EE);--st-sem:light-dark(#A8A0AE,#6F5E78);
   --sc-alto:var(--mem-firme);--sc-medio:var(--mem-esfriando);--sc-baixo:var(--mem-fria);
-  --mq-ouro:#FFC94D;--mq-ouro-esc:light-dark(#D9A21F,#B07E0E);--mq-tinta:#4C215D;--mq-trilho:light-dark(#EDE4F1,#3D2647)
+  --mq-ouro:#FFC94D;--gx-faixa:var(--mq-ouro);--mq-ouro-esc:light-dark(#D9A21F,#B07E0E);--mq-tinta:#4C215D;--mq-trilho:light-dark(#EDE4F1,#3D2647)
 }
 .gi-livro{--a:var(--gi-livro)}.gi-escudo{--a:var(--gi-escudo)}.gi-cadeado{--a:var(--gi-cadeado)}.gi-moeda{--a:var(--gi-moeda)}.gi-balanca{--a:var(--gi-balanca)}.gi-alvo{--a:var(--gi-alvo)}.gi-doc{--a:var(--gi-doc)}
 .ic.gi{width:48px;height:48px;border-radius:14px}.ic.gi svg{width:26px;height:26px}
 /* cartão do concurso */
 .gbtn.gx{position:relative;align-items:flex-start;gap:12px;padding:14px 12px 14px 16px;overflow:hidden;background:var(--card);border-color:var(--line);box-shadow:0 1px 0 light-dark(#E3DAE6,#00000040)}
-.gbtn.gx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--st,transparent)}
+.gbtn.gx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gx-faixa)}
 .st-insc{--st:var(--st-insc)}.st-aberta{--st:var(--st-aberta)}.st-sem{--st:var(--st-sem)}.st-treino{--st:var(--st-sem)}
 .gbtn.gx .gt{flex:1;min-width:0}.gbtn.gx .gt>b{padding-right:62px;font-size:17px}
 .gbtn.gx small{font-size:13.5px;margin-top:4px}.gbtn.gx small b{display:inline;font-size:inherit;color:var(--ink)}

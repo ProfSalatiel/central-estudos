@@ -909,8 +909,7 @@ V.materiais = (gid) => {
   const ligados = new Set(todos.flatMap(x => fichasDe(x).map(f => f.m))), resto = ord.filter(m => !ligados.has(m));
   const vivos = todos.filter(x => gSit(x).k !== "treino"), treino = todos.filter(x => gSit(x).k === "treino");
   app.innerHTML = `<div class="card"><h2>O que você vai estudar?</h2><div class="grupos">${vivos.map(gCartao).join("")}</div>
-  ${treino.length ? `<details class="mqtr" ${aberto("mtreino")}><summary><span>Só treino</span><span class="pill qn">${treino.length}</span><small class="muted">desistiu da inscrição, segue para treinar</small><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></summary><div class="grupos">${treino.map(gCartao).join("")}</div></details>` : ""}
-  <p class="mqlg" aria-hidden="true"><span class="st-insc">Inscrito</span><span class="st-aberta">Inscrição aberta</span><span class="st-sem">Sem edital</span></p></div>
+  ${treino.length ? `<details class="mqtr" ${aberto("mtreino")}><summary><span>Só treino</span><span class="pill qn">${treino.length}</span><small class="muted">desistiu da inscrição, segue para treinar</small><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></summary><div class="grupos">${treino.map(gCartao).join("")}</div></details>` : ""}</div>
   ${resto.length ? `<div class="card"><h2>Guia das fichas</h2>${resto.map(m => matItem(m, "")).join("")}</div>` : ""}${ROD_MAT}`;
 };
 /* ---- Quizzes ---- */
