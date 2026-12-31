@@ -847,4 +847,3 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 
 /* visual do Soberano: Clássico ou Armadura de leão (31/12) */
 .sobsk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.sobsk>p{flex-basis:100%;margin:0;font-size:12px;color:#E2CCEE}.sobsk button{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px 4px 4px;border-radius:999px;border:1.5px solid #FFFFFF40;background:#FFFFFF12;color:#fff;font:inherit;cursor:pointer}.sobsk button[aria-pressed=true]{border-color:#FFC94D;background:#FFC94D26;box-shadow:0 0 0 2px #FFC94D55}.sobsk b{font:700 12px/1.15 Poppins,sans-serif}.sobsk .sbki{flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#9C62C0,#3A1150 62%,#1A0526)}.sobsk .sbki svg{width:100%;height:100%;display:block}
-.sob .sobsk .desperto .sc{filter:none!important}.sob .sobsk .desperto :is(.mandala,.riscos,.chao){opacity:1!important}
