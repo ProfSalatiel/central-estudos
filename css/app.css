@@ -463,7 +463,31 @@ mark.gr{background:light-dark(#F9B8E4,#8E2F74);color:light-dark(#2A0F24,#fff);bo
 .rl>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.rl[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 .rl .grow{flex:1}.rl .grow>strong,.rl .grow>.muted{display:block;line-height:1.35}.rl>.rb{margin:0 0 12px}.rl>.rb+.rb{margin-top:-4px}.rl>.rt{margin:0 0 4px}.rl ul,.dob ul{margin:0 0 10px;padding-left:20px}
 .mem{display:flex;align-items:center;gap:10px;margin-top:4px}.mem .pt{flex:1;height:8px;margin:0}.mem b{flex:none;width:5.4em;font-size:13px;font-weight:600;color:var(--muted)}
-.mem.fi .pt u{background:#34A853}.mem.es .pt u{background:#F2A20C}.mem.fr .pt u{background:var(--blueb)}
+/* revisões, visual de 31/12 (aprovado por ele, escala lilás): botão dourado, pílulas, etiquetas; cores de estado em variáveis, sem verde (verde é do rival do texugo) */
+.rvd>.rvb{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px 10px 8px;border-radius:16px;background:var(--yel);border-color:var(--yel);color:#4C215D;text-align:left;box-shadow:0 3px 0 light-dark(#D9A21F,#B07E0E),0 6px 16px light-dark(#FFC94D55,#00000055)}
+.rvd>.rvb:active{transform:translateY(2px);box-shadow:0 1px 0 light-dark(#D9A21F,#B07E0E)}
+.rvb .rvc{flex:none;width:64px;display:grid;place-items:center}.rvb .canoa{display:block;width:64px;height:auto;animation:fbob 3.2s ease-in-out infinite}
+.rvb .rvt{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.25}.rvb .rvt b{font-size:17px}.rvb .rvt small{font-size:13.5px;font-weight:600;color:#6A3F7A}
+.rvs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.rvsh{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6A3F7A}
+.rvsm{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:#FFFFFFB8;font-size:13.5px;font-weight:700;color:#4C215D}
+.rvsm .ic.p{width:24px;height:24px;border-radius:999px;background:#fff}.rvsm .ic.p svg{width:15px;height:15px}
+.rvd>.rvp{justify-content:center;gap:8px;margin-top:12px}
+.rvd>.rvp button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 16px;border-radius:999px;font-size:15px;font-weight:700;border:1.5px solid light-dark(#C9B5D3,#5C4068);background:transparent;color:var(--ink)}
+.rvd>.rvp button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rvd>.rvp button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#4C215D}
+/* barras de memória: sem verde (verde fica para o rival do texugo) */
+:root{--mem-fria:light-dark(#4FA9DB,#8FD3F7);--mem-esfriando:light-dark(#9A6BC8,#C9A3EE);--mem-firme:light-dark(#E0A91E,#FFC94D)}
+.mem.fr{--mc:var(--mem-fria)}.mem.es{--mc:var(--mem-esfriando)}.mem.fi{--mc:var(--mem-firme)}
+.mem.fi .pt u,.mem.es .pt u,.mem.fr .pt u{background:var(--mc)}
+.rl .mem .pt{background:light-dark(#EDE4F1,#3D2647)}
+.mem:is(.fr,.es,.fi) b{flex:none;width:auto;min-width:5.6em;text-align:center;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;color:light-dark(color-mix(in srgb,var(--mc) 70%,#2A1530),var(--mc));background:color-mix(in srgb,var(--mc) 18%,transparent);border:1px solid color-mix(in srgb,var(--mc) 45%,transparent)}
+/* linha da matéria que é para hoje: borda dourada */
+.rl.rhj{border:2px solid var(--yel);border-radius:14px;padding:0 10px;margin:8px 0;background:light-dark(#FFF8E6,#3A2632)}
+.rl.rhj+.rl{border-top:0}
+/* Como funciona */
+.rvcf{margin:0 0 6px}.rvcf p{margin:6px 0}.rvlg{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--muted)}.rvlg .mem{margin:0}.rvlg .mem b{min-width:0;width:6.4em}
+.mem.fi{padding:0} /* conserta: .fi da folha dava 16px de recuo na barra Firme */
 .rfim .code{background:var(--card)}
 /* avisar erro (abre o WhatsApp com a mensagem pronta) */
 .zap{margin:8px 0 0}.zap a,.zapm{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.zapm{display:flex;border-top:1px solid var(--line);color:var(--ink)}.zap svg,.zapm svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
