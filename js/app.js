@@ -2300,8 +2300,8 @@ function rAtad(p,q,n,r,cor="#F2EBDD"){let s=rTubo([[p,q]],cor,r);for(let i=1;i<n
 /* bermuda curta em forma única (para o filhote): cintura y0/w0, barra yb, centros das pernas xl e xr, meia largura lw */
 function rBerm(y0,w0,yb,xl,xr,lw,f,barra){const c=150;let s=evP(`M${c-w0} ${y0}L${c+w0} ${y0}L${xr+lw} ${yb}L${xr-lw} ${yb}L${c} ${yb-7}L${xl+lw} ${yb}L${xl-lw} ${yb}z`,f,2.4);
   if(barra)for(const x of[xl,xr])s+=evP(`M${x-lw-.6} ${yb-4.5}L${x+lw+.6} ${yb-4.5}L${x+lw} ${yb+1}L${x-lw} ${yb+1}z`,barra,2.2);return s}
-const L1={L:[[140,336,9],[136,348,8],[135,356,7]],R:[[160,336,9],[164,348,8],[165,356,7]],A:[[134,300,7],[116,318,6],[110,336,5.5]],B:[[166,300,7],[198,286,6],[208,248,5.5]]};
-const evn1=(roupa)=>{const{L,R,A,B}=L1,r=roupa;return`${evM(...L)}${evM(...R)}${r.pernas||""}${evFoot(132,361,8,-1)}${evFoot(168,361,8,1)}${evM(...A)}${r.bracoA||""}${evF(109,340,7,8)}${evT(300,21,326,17,342,19,12)}<ellipse cx="150" cy="326" rx="12" ry="14" fill="${EVK.m}"/>${r.corpo||""}${evH(150,240,.8,-4,"kid",["chapeu"])}${evM(...B)}${r.bracoB||""}${evF(209,240,7.500,190)}`};
+const L1={L:[[140,336,9],[136,348,8],[135,356,7]],R:[[160,336,9],[164,348,8],[165,356,7]],A:[[134,300,7],[116,318,6],[110,336,5.5]],B:[[166,302,7],[190,292,6],[201,276,5.5]]};
+const evn1=(roupa)=>{const{L,R,A,B}=L1,r=roupa;return`${evM(...L)}${evM(...R)}${r.pernas||""}${evFoot(132,361,8,-1)}${evFoot(168,361,8,1)}${evM(...A)}${r.bracoA||""}${evF(109,340,7,8)}${evM(...B)}${r.bracoB||""}${evF(202,271,7,190)}${evT(300,21,326,17,342,19,12)}<ellipse cx="150" cy="326" rx="12" ry="14" fill="${EVK.m}"/>${r.corpo||""}${evH(150,240,.8,-4,"kid",["chapeu"])}`};
 const G1=[300,21,326,17,338,20];
 const V1={
  pirata:()=>{const{L,R}=L1;return evn1({
