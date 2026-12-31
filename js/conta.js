@@ -267,26 +267,12 @@
 #gbconta .gbpriv{font-size:.86rem;color:inherit;opacity:.8}#gbconta .gbfora .gbpriv{display:block;text-align:center;margin-top:10px}
 html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
 #gbesc{max-width:420px;border:0;border-radius:16px;padding:18px}#gbesc::backdrop{background:#0008}#gbesc .row{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-/* A Dourado */
-html:not([data-gbestilo]) #gbconta .gbconta,[data-gbestilo=a] #gbconta .gbconta{background:#3A2342;border:1.5px solid #5E3F6B}
-html:not([data-gbestilo]) #gbconta .gbentrar,[data-gbestilo=a] #gbconta .gbentrar,html:not([data-gbestilo]) #gbconta .gbprim,[data-gbestilo=a] #gbconta .gbprim{background:linear-gradient(#FFD977,#E9A92E);border:1.5px solid #C98A1E;color:#3A2400;box-shadow:0 3px 0 #A86F12}
-html:not([data-gbestilo]) #gbconta .gbsec,[data-gbestilo=a] #gbconta .gbsec{background:transparent;border:1.5px solid #8A6699;color:#F3E8FA}
-html:not([data-gbestilo]) #gbconta .gbav,[data-gbestilo=a] #gbconta .gbav{background:#4C215D;border:2px solid #FFC94D;color:#FFC94D}
-html:not([data-gbestilo]) #gbconta .gbpill,[data-gbestilo=a] #gbconta .gbpill{background:#2B1932;color:#FFE08A}
-/* B Google */
-[data-gbestilo=b] #gbconta .gbconta{background:transparent;border:1.5px solid #5E3F6B}
-[data-gbestilo=b] #gbconta .gbentrar{background:#fff;border:1px solid #DADCE0;color:#1F1F1F;font-weight:600}
-[data-gbestilo=b] #gbconta .gbentrar .gbg{background:transparent;width:22px}
-[data-gbestilo=b] #gbconta .gbprim{background:#F3E8FA;border:0;color:#3D1A4B}
-[data-gbestilo=b] #gbconta .gbsec{background:#3A2342;border:0;color:#F3E8FA}
-[data-gbestilo=b] #gbconta .gbav{background:#F3E8FA;color:#4C215D}
-[data-gbestilo=b] #gbconta .gbpill{background:#3A2342;color:#F3E8FA}
-/* C Roxo do texugo */
-[data-gbestilo=c] #gbconta .gbconta{background:linear-gradient(160deg,#5B2A70,#2E1538);border:1.5px solid #FFC94D;box-shadow:inset 0 0 0 3px #2B1932}
-[data-gbestilo=c] #gbconta .gbentrar,[data-gbestilo=c] #gbconta .gbprim{background:#FFC94D;border:0;color:#3A2400;box-shadow:0 4px 0 #B8821E}
-[data-gbestilo=c] #gbconta .gbsec{background:#2B1932;border:0;color:#FFC94D}
-[data-gbestilo=c] #gbconta .gbav{background:#FFC94D;color:#4C215D}
-[data-gbestilo=c] #gbconta .gbpill{background:#0003;color:#FFE08A}
+/* visual escolhido por ele (31/12): Roxo do texugo */
+#gbconta .gbconta{background:linear-gradient(160deg,#5B2A70,#2E1538);border:1.5px solid #FFC94D;box-shadow:inset 0 0 0 3px #2B1932}
+#gbconta .gbentrar,#gbconta .gbprim{background:#FFC94D;border:0;color:#3A2400;box-shadow:0 4px 0 #B8821E}
+#gbconta .gbsec{background:#2B1932;border:0;color:#FFC94D}
+#gbconta .gbav{background:#FFC94D;color:#4C215D}
+#gbconta .gbpill{background:#0003;color:#FFE08A}
 `;
   document.head.append(css);
   if (NOAPP) document.documentElement.classList.add("gbsemback");
