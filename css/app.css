@@ -843,3 +843,4 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .mqmodo button>span:last-child{display:contents}
 .mqmodo small{grid-column:1/-1;margin-top:2px}
 .mqmodo .mqi{width:34px;height:34px;border-radius:10px}
+.mtpm summary span{font:600 13px Inter,sans-serif;color:var(--muted);margin-left:6px}.mtpm[open] summary{margin-bottom:6px}.mtpm .nv:first-of-type{border-top:0}

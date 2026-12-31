@@ -2733,7 +2733,7 @@ function mtMonta(dc,ch,b,barraF,nomeF_){
     const regra=[...nv.querySelectorAll(":scope>p")].find(p=>/Cada acerto/.test(p.textContent)),evs=nv.querySelector(".evs"),tri=nv.querySelector(".trilha");
     const lin=[...nv.querySelectorAll(":scope>.nv")].map(e=>e.outerHTML).join(""),dob=nv.querySelector(":scope>details");
     const falta=b&&b.px?`<div class="mtfal">${barraF(b.pc,"Caminho até "+b.px.n)}<p><b>Faltam ${b.px.p-b.p} pontos</b> para ${b.px.n}${b.c?` em ${esc(nomeF_(b.c))}`:""}</p></div>`:"";
-    nivel=`<div class="card mtniv"><h2>Seu nível</h2><div class="mtpal">${evs?evs.outerHTML:""}${tri?tri.outerHTML:""}</div>${falta}${regra?`<details class="mtcomo"><summary>Como subir de nível</summary><p>${regra.innerHTML}</p></details>`:""}${lin?`<h3 class="mtsub">Por matéria</h3>${lin}`:""}${dob?dob.outerHTML:""}</div>`}
+    nivel=`<div class="card mtniv"><h2>Seu nível</h2><div class="mtpal">${evs?evs.outerHTML:""}${tri?tri.outerHTML:""}</div>${falta}${regra?`<details class="mtcomo"><summary>Como subir de nível</summary><p>${regra.innerHTML}</p></details>`:""}${lin?`<details class="mtcomo mtpm"><summary>Por matéria <span>${nv.querySelectorAll(".nv").length} matérias</span></summary>${lin}${dob?dob.outerHTML:""}</details>`:dob?dob.outerHTML:""}</div>`}
   const sup=um(ch,e=>e.matches(".sup")),sob=um(ch,e=>e.matches(".sob"));
   const tt=sup||sob?`<div class="mttit">${sup}<div class="mtseta" aria-hidden="true"><i></i><span>Depois do Supremo</span><i></i></div>${sob}${premio}</div>`:premio;
   let mi="";const med=ch.find(e=>tit(e,"Medalhas")),ins=ch.find(e=>tit(e,"Insígnias"));
