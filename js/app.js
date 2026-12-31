@@ -2529,6 +2529,22 @@ function conqConfere(){
   },700);
 }
 const medalha=(m,ok)=>`<span class="med ${ok?"ok":""}" aria-hidden="true"><svg viewBox="0 0 24 24">${m.sec&&!ok?'<path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.1"/>':MIC[m.i]}</svg></span>`;
+
+/* ---------- medalhas com tamanho padrão (31/12, pedido dele) ----------
+   No quadro, cada medalha tem o mesmo tamanho: medalha, nome (até 2 linhas) e data ou progresso. Tocar abre a janelinha #medf com a descrição inteira, a frase especial e o Compartilhar.
+   Secreta ainda não ganha continua com "???". MEDV = "A" (só nome e data no quadro) ou "B" (descrição cortada em 2 linhas e Compartilhar no quadro). */
+const MEDV="A";
+const medQd=m=>m.ok?(m.em?br(diaLocal(m.em)):"agora"):m.sec?"Secreta":`${m.v.toLocaleString("pt-BR")} de ${m.m.toLocaleString("pt-BR")}`;
+const medCel=m=>{const s=m.sec&&!m.ok,t=s?"???":esc(m.t),bt=`<button type="button" class="medb" data-med="${esc(m.id)}" aria-haspopup="dialog" aria-label="${s?"Medalha secreta":esc(m.t)}, ${m.ok?"conquistada em "+medQd(m):s?"ainda não descoberta":medQd(m)}. Ver detalhes">${medalha(m,m.ok)}<b>${t}</b>${MEDV==="B"?`<span class="md">${s?"Continue estudando":esc(m.d)}</span>`:""}<em>${medQd(m)}</em></button>`;
+  return`<li class="${m.ok?"ok":""}">${bt}${MEDV==="B"&&m.ok&&(m.sec||MIC[m.i])?botSh(m.id,m.t):""}</li>`};
+function abreMed(id){
+  const m=resumo().med.find(x=>x.id===id);if(!m)return;
+  let d=document.getElementById("medf");if(!d){d=document.createElement("dialog");d.id="medf";d.setAttribute("aria-labelledby","medft");document.body.append(d);
+    d.addEventListener("click",e=>{if(e.target===d)return d.close();const b=e.target.closest("button");if(!b)return;if(b.dataset.medx)return d.close();if(b.dataset.sh){d.close();abreImagem(b.dataset.sh)}})}
+  const s=m.sec&&!m.ok,pc=Math.round(m.v/m.m*100);d.className=m.ok?"ok":"";
+  d.innerHTML=`<div class="mfi">${medalha(m,m.ok)}<h2 id="medft" tabindex="-1">${s?"Medalha secreta":esc(m.t)}</h2><p class="md">${s?"Ainda não descoberta. Continue estudando que ela aparece.":esc(m.d)}</p>${m.ok&&m.f?`<p class="fr">${esc(m.f)}</p>`:""}${m.ok?`<p class="qd">Conquistada em ${medQd(m)}</p>`:s?"":`<div class="qp">${barraP(pc,"Caminho até "+m.t)}<p>${medQd(m)}</p></div>`}<div class="row">${m.ok&&(m.sec||MIC[m.i])?botSh(m.id,m.t):""}<button type="button" class="btn" data-medx="1">Fechar</button></div></div>`;
+  d.showModal();d.querySelector("h2").focus();
+}
 /* a conquista mais perto de sair: a de maior parte já feita */
 function maisPerto(r){
   const l=r.med.filter(m=>!m.ok&&!m.sec&&m.v).map(m=>({k:m.v/m.m,t:m.t,s:`${m.v} de ${m.m}`,m}));
@@ -2546,11 +2562,11 @@ V.conquistas=()=>{
   const r=resumo(),s=r.sup,mm=r.med.filter(m=>!m.ins),ins=r.med.filter(m=>m.ins),ok=mm.filter(m=>m.ok).length,out=Object.keys(r.niv).filter(c=>!r.mp.l.includes(c)).sort();
   const lin=c=>{const n=r.niv[c],p=r.pts[c]||{p:0},px=NIV[n+1],de=NIV[n].p,pc=px?Math.max(0,Math.min(100,Math.round((p.p-de)/(px.p-de)*100))):100;
     return`<div class="nv">${evIm(n,true)}<div class="grow"><strong>${esc(nomeF(c))}</strong><span class="muted">${NIV[n].n}${px?p.p>=px.p&&n===4?`: falta chegar a 80% de acerto (agora ${p.pc??0}%)`:`, ${p.p} de ${px.p} pontos para ${px.n}`:""}</span>${px?barraP(pc,"Caminho até "+px.n):""}</div>${n>1?botSh("nivel-"+c,NIV[n].n+" em "+nomeF(c)):""}</div>`};
-  const cel=m=>`<li class="${m.ok?"ok":""}">${medalha(m,m.ok)}<b>${m.sec&&!m.ok?"???":esc(m.t)}</b><span>${m.sec&&!m.ok?"Secreta: continue estudando":esc(m.d)}</span>${m.ok&&m.f?`<span class="fr">${esc(m.f)}</span>`:""}${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>${m.sec||MIC[m.i]?botSh(m.id,m.t):""}`:m.sec?"":`<em>${m.v.toLocaleString("pt-BR")} de ${m.m.toLocaleString("pt-BR")}</em>`}</li>`;
+  const cel=medCel;
   const b=r.sob;app.innerHTML=`<div class="card sup ${s.ok?"ok":""}">${SUPREMO}<div><h2>Teimoso Supremo</h2><p>${s.ok?FRASE+".":"O título dourado. Chegue a Lenda em todas as matérias da sua próxima prova do cronograma."}</p>${s.ok?`<p class="muted">${s.em?"Desde "+br(diaLocal(s.em)):""}</p>${botSh("teimoso-supremo","Teimoso Supremo")}`:s.m?`${barraP(Math.round(s.v/s.m*100),"Matérias no nível Lenda")}<p class="muted">${s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}</p>`:""}</div></div>
   <div class="card sob ${b.ok?"ok vazio":""}">${GX.sob(SOBERANO())}<div><h2>Teimoso Soberano</h2><p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Pede cinco coisas:"}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}<button type="button" class="btn sm gxbexp" data-gxexp="1">Expansão de domínio</button>`:`<ul class="gxreg">${b.reg.map(x=>`<li class="${x.ok?"ok":""}"><span aria-hidden="true">${x.ok?"✓":"○"}</span><span>${esc(x.t)}${x.s&&!x.ok?`<small>${esc(x.s)}</small>`:""}</span><span class="sr">${x.ok?"feito":"falta"}</span></li>`).join("")}</ul>`}</div></div>
   <button type="button" class="btn main duo semb" data-sh="semana">Compartilhar minha semana <small>imagem pronta para status e stories</small></button>
-  <div class="card"><h2>Medalhas <span class="nc">${ok} de ${mm.length}</span></h2><ul class="meds">${mm.slice().sort((a,b)=>b.ok-a.ok).map(cel).join("")}</ul></div>
+  <div class="card"><h2>Medalhas <span class="nc">${ok} de ${mm.length}</span></h2><p class="muted medh">Toque numa medalha para ver os detalhes.</p><ul class="meds v${MEDV.toLowerCase()}">${mm.slice().sort((a,b)=>b.ok-a.ok).map(cel).join("")}</ul></div>
   <div class="card"><h2>Insígnias <span class="nc">${ins.filter(m=>m.ok).length} de ${ins.length}</span></h2><p class="muted">Dias seguidos de estudo. A folga do cronograma não quebra a sequência.</p><ul class="insl">${ins.map(m=>`<li>${insignia(m,m.ok)}<b>${esc(m.t)}</b><span>${m.m} dias seguidos</span>${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>`:`<em>${m.v} de ${m.m}</em>`}</li>`).join("")}</ul></div>
   ${GX.ouro.estado().ganho?`<div class="card ourob"><p><b>Modo dourado</b><br><span class="muted">Prêmio das conquistas grandes</span></p><button type="button" class="btn sm" data-gxouro="1" aria-pressed="${GX.ouro.estado().on}">${GX.ouro.estado().on?"Desligar":"Ligar"}</button></div>`:""}
   <div class="card"><h2>Nível por matéria</h2>${premioHTML(s,s.m?`Falta: Lenda em ${s.m-s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}`:"Falta: criar o cronograma com a sua prova, no Início")}<div class="evs" id="evs">${evPalco(evN0(r))}</div><div class="skins" role="group" aria-label="Skin do texugo"><p class="muted">Skin do texugo, vale em todo lugar onde ele aparece</p><div class="skr">${SKINS.map(([k,t])=>`<button type="button" id="b_skin_${k}" data-skin="${k}" aria-pressed="${skinAtual()===k}">${evIm(evN0(r),false,k)}<b>${t}</b></button>`).join("")}</div></div><ol class="trilha">${NIV.slice(1).map((x,i)=>`<li><button type="button" id="b_ev${i+1}" data-ev="${i+1}" aria-pressed="${evN0(r)===i+1}">${evIm(i+1)}<b>${x.n}</b><span>${i?x.p+" pts":"início"}</span></button></li>`).join("")}</ol><p class="muted">Cada acerto vale 1 ponto, sem contar chute. Na missão da semana, vale 2 ou 3. Lenda pede também 80% de acerto nas últimas respostas. Nível ganho não se perde.</p>${r.mp.l.map(lin).join("")}${out.length?`<details class="dob" ${abertos.has("nvout")?"open":""} data-ab="nvout"><summary class="muted">Matérias de outras provas (${out.length})</summary>${out.map(lin).join("")}</details>`:""}</div>`;
@@ -2770,6 +2786,7 @@ app.addEventListener("click", e => {
   if (ds.conq) { location.hash = "#conquistas"; return; }
   if (ds.skin && !play) { guarda("central-estudos:skin", ds.skin); return render(); }
   if (ds.ev && !play) { evSel = +ds.ev; const e = document.getElementById("evs"); if (e) e.innerHTML = evPalco(evSel); app.querySelectorAll("[data-ev]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
+  if (ds.med && !play) return void abreMed(ds.med);
   if (ds.sh && !play) return void abreImagem(ds.sh);
   if (ds.premio && !play) return void abreImagem("card-texugo");
   if (ds.at !== undefined && !play) { atSel = atSel === +ds.at ? null : +ds.at; const y = scrollY; render(); scrollTo({ top: y }); app.querySelector(`[data-at="${ds.at}"]`)?.focus({ preventScroll: true }); return; }

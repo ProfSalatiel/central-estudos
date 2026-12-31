@@ -662,3 +662,24 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 /* comemoração que fica até tocar */
 #festa.on{pointer-events:auto;cursor:pointer;background:rgba(18,8,24,.42)}
 #festa .fdica{display:block;margin-top:12px;font:600 13px/1.3 system-ui,sans-serif;color:#E7DBEB;opacity:.9}
+
+/* medalhas com tamanho padrao (31/12): no quadro so medalha, nome e data ou progresso; ao tocar, janelinha com tudo */
+.meds .medb{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;min-height:0;padding:6px 2px 8px;border:0;border-radius:14px;background:transparent;color:inherit;font:inherit;text-align:center;cursor:pointer}
+.meds .medb:hover{background:light-dark(#F3ECF6,#33203B)}.meds .medb:focus-visible{outline:3px solid light-dark(#6A2C82,#E0C2EE);outline-offset:1px}
+.meds .medb b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.5em}
+.meds .medb .md{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.7em}
+.meds .medb em{margin-top:auto}
+.meds.vb li{justify-content:flex-start}.meds.vb .shb{margin-top:auto}
+.medh{margin:-4px 0 14px;font-size:13px}
+#medf{width:min(380px,calc(100vw - 32px));padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 18px 60px #0009;overflow:visible}
+#medf::backdrop{background:#1C0F22CC}
+#medf .mfi{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 20px 16px}
+#medf.ok{border-top:3px solid #FFC94D}
+#medf .med{width:104px;height:104px;border-width:4px;margin-bottom:12px}#medf .med svg{width:56px;height:56px}
+#medf h2{margin:0 0 6px;font:700 21px/1.25 Poppins,sans-serif}#medf h2:focus{outline:none}
+#medf .md{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+#medf .fr{margin:10px 0 0;font-style:italic;font-size:15px;color:light-dark(#4C215D,#E0B7F5)}
+#medf .qd{margin:14px 0 0;font:700 15px/1.4 Inter,sans-serif;color:light-dark(#8A5200,#FFC94D)}
+#medf .qp{width:100%;margin:14px 0 0}#medf .qp p{margin:6px 0 0;font:700 14px/1.4 Inter,sans-serif}
+#medf .row{display:flex;gap:10px;justify-content:center;width:100%;margin-top:16px}#medf .row .btn{flex:1;min-height:46px}
+#medf .shb{flex:1;min-height:46px;border-radius:12px;background:light-dark(#F1E6F6,#3A2443)}
