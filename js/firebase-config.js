@@ -6,5 +6,6 @@ window.GANBA_FIREBASE = {
   projectId: "ganba-teimoso",
   storageBucket: "ganba-teimoso.firebasestorage.app",
   messagingSenderId: "851497062598",
-  appId: "1:851497062598:web:4508dd08af61d9c29847c7"
+  appId: "1:851497062598:web:4508dd08af61d9c29847c7",
+  soTeste: true  /* enquanto true, a Conta só aparece com ?conta=teste no endereço; virar false para lançar */
 };

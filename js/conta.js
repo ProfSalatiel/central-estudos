@@ -24,6 +24,13 @@
   const LIGADO = !!(CFG.apiKey && CFG.projectId && CFG.appId);
   const NOAPP = !!window.GanbaApp;
   if (!LIGADO) { window.GanbaConta = { ligado: false }; return; }
+  /* modo de teste: enquanto CFG.soTeste for true, a Conta só aparece para quem abrir o site com ?conta=teste (e some com ?conta=fora) */
+  if (CFG.soTeste && !NOAPP) {
+    const q = new URLSearchParams(location.search).get("conta"), CT = "central-estudos:conta-teste";
+    try { if (q === "teste") localStorage.setItem(CT, "1"); else if (q === "fora") localStorage.removeItem(CT); } catch (e) { }
+    let ok = false; try { ok = localStorage.getItem(CT) === "1"; } catch (e) { }
+    if (!ok) { window.GanbaConta = { ligado: false }; return; }
+  }
 
   const PRE = "central-estudos:", KEY = PRE + "v1", EST = PRE + "conta", COPIA = PRE + "conta-copia";
   const PEDACO = 300000, MAXPED = 10, LOTE = 3000000;
