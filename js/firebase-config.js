@@ -1,12 +1,10 @@
-/* Configuração do Firebase do Ganbá.
-   Enquanto estiver vazia, o login fica escondido e o site funciona como sempre (tudo só no aparelho).
-   Para ligar: cole aqui os valores do bloco firebaseConfig que o console do Firebase mostra
-   em Configurações do projeto > Seus apps > app da Web. Esses valores não são senha: o que protege o banco são as regras (firestore.rules). */
+/* Configuração do Firebase do Ganbá (projeto ganba-teimoso, conta do Ganbá, plano grátis Spark), colada em 31/12/2026.
+   Esses valores não são senha: o que protege o banco são as regras (firestore.rules). */
 window.GANBA_FIREBASE = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBYdKsC0NOwZYCmGn2JkKMPO1xxABZKdMU",
+  authDomain: "ganba-teimoso.firebaseapp.com",
+  projectId: "ganba-teimoso",
+  storageBucket: "ganba-teimoso.firebasestorage.app",
+  messagingSenderId: "851497062598",
+  appId: "1:851497062598:web:4508dd08af61d9c29847c7"
 };
