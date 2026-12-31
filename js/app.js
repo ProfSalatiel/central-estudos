@@ -2467,7 +2467,7 @@ function desperto5(uid="d5"){
   const gola=`<path d="M100 178C88 156 92 136 104 124C110 140 120 152 134 160L150 156L166 160C180 152 190 140 196 124C208 136 212 156 200 178C184 172 116 172 100 178z" fill="${D2.acai2}" stroke="${D2.o}" stroke-width="3" stroke-linejoin="round"/><path d="M104 124C110 140 120 152 134 160L150 156L166 160C180 152 190 140 196 124" fill="none" stroke="${D2.ouro}" stroke-width="3.500" stroke-linejoin="round"/>`;
   const cabeca=`<g transform="translate(150 112) scale(.82) translate(-100 -98)">${cabeca5(uid)}</g>`;
   const corpo=`<g filter="url(#${uid}g)">${casaco}${pernas}${tronco}${lapelas}${faixa}${braE}${pataAberta(112,244,1.1,-8,uid)}${braD}${pataAberta(278,204,1.1,70,uid)}${ombros}${gola}${cabeca}</g>`;
-  return`<svg class="txg supremo desperto" viewBox="-70 -90 440 590" aria-hidden="true">${defs}${mandala5(uid)}${coluna}${riscos}${chao}<g class="sc flut">${corpo}${marca}${circuloMao}${faiscas}</g></svg>`;
+  return`<svg class="txg supremo desperto" viewBox="-78 -96 456 612" aria-hidden="true">${defs}${mandala5(uid)}${coluna}${riscos}${chao}<g class="sc flut">${corpo}${marca}${circuloMao}${faiscas}</g></svg>`;
 }
 /* Forma desperta, sexta versão (30/12 17h04): ombreiras de placas que acompanham o ombro, capuz com a ponta presa no próprio contorno,
    braçadeiras alinhadas com o antebraço. O resto igual à quinta versão. */
