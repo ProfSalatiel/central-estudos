@@ -2704,10 +2704,15 @@ V.texugo=()=>{
    +M_.nivel+M_.tit+M_.mi+um(ch,e=>e.matches(".ourob"))+um(ch,e=>e.matches(".semb"))
    +mtSec("num","Números","Tudo sai dos seus quizzes e do cronograma.")
    +dc.filter(e=>!e.matches(".fp")).map(e=>e.outerHTML).join("");
-  document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
+  mtEspia();document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
   if(mtAlvo){const a=mtAlvo;mtAlvo=null;setTimeout(()=>mtVai(a),0)}
 };
-function mtVai(id){const c=document.getElementById(id);if(!c)return;const p=app.querySelector(".mtpulos");scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-(p?p.offsetHeight:0)-6)})}
+/* botões Ficha, Conquistas e Números: o dourado segue a parte que está na tela, ao tocar e ao rolar (31/12, pedido dele) */
+const MT_SEC=["mt-ficha","mt-conq","mt-num"];let mtEspT=0;
+function mtMarca(id){app.querySelectorAll(".mtpulos [data-mtv]").forEach(x=>x.setAttribute("aria-current",x.dataset.mtv===id?"true":"false"))}
+function mtEspia(){if(view!=="texugo")return;const p=app.querySelector(".mtpulos");if(!p)return;const lim=p.getBoundingClientRect().bottom+12;let at=MT_SEC[0];for(const id of MT_SEC){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=lim)at=id}if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)at=MT_SEC[MT_SEC.length-1];mtMarca(at)}
+addEventListener("scroll",()=>{if(!mtEspT)mtEspT=requestAnimationFrame(()=>{mtEspT=0;mtEspia()})},{passive:true});
+function mtVai(id){const c=document.getElementById(id);if(!c)return;mtMarca(id);const p=app.querySelector(".mtpulos");scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-(p?p.offsetHeight:0)-6)})}
 const btxVB=n=>{const[x,y,w]=EVB[n].split(" ").map(Number),s=w*1.42;return`${(x+w/2+3-s/2).toFixed(1)} ${(y+w/2+3-s/2).toFixed(1)} ${s.toFixed(1)} ${s.toFixed(1)}`};
 /* botão com título: Teimoso Supremo (dourado) ou Soberano (roxo) aparecem no lugar do texugo do nível, com uma coroa no selo; viewBox mira a cabeça de cada desenho */
 const btxTit=r=>r.sob.ok?"sob":r.sup.ok?"sup":"";
