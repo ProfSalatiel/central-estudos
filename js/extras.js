@@ -23,7 +23,7 @@ const GX=(()=>{
     ["Estudo de hoje",C.dados==="conta"?"No Início fica o que estudar hoje. Leia a ficha e toque em Feito quando terminar cada parte.":"Crie seu cronograma automático no Início. Depois, cada dia mostra o que estudar: leia a ficha e toque em Feito."],
     ["Quizzes e Revanche","Depois da ficha, faça o quiz. O que você errar volta na Revanche até você acertar, e as matérias voltam nas Revisões no dia certo."],
     ["Conquistas","Cada acerto vale ponto. Suba de nível em cada matéria, ganhe medalhas e insígnias e veja tudo em Mais, Conquistas. Tem medalha secreta."],
-    ["Do seu jeito","Na engrenagem do topo você esconde o que não usa e pode rever este tutorial quando quiser."]];
+    ["Do seu jeito","Na engrenagem do topo você troca o tema (claro, escuro ou automático), esconde o que não usa e pode rever este tutorial quando quiser."]];
   const DICAS={
     materiais:"Cada matéria tem ficha, mapa, quiz e flashcards. Comece pela ficha e faça o quiz em seguida.",
     quizzes:"Escolha o concurso e o quiz. No modo estudo a correção aparece a cada questão; no modo prova, só no fim.",
@@ -75,6 +75,10 @@ const GX=(()=>{
   /* ícone de cada cartão, pelo nome */
   const ICN=[[/texugo/i,'<circle cx="12" cy="10" r="6"/><path d="M8 18c2 2 6 2 8 0"/>'],[/conquista|medalha/i,'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>'],[/revis/i,'<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>'],[/revanche|erro/i,'<path d="M5 19L19 5M5 5l14 14"/><path d="M4 16l4 4M16 4l4 4"/>'],[/taf/i,'<circle cx="12" cy="5" r="2"/><path d="M10 9l-3 6M14 9l2 4 3 1M10 15l-2 6M12 13l3 8"/>'],[/desempenho/i,'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],[/prazo|prova|contagem/i,'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'],[/relâmpago|treino/i,'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],[/miss/i,'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'],[/cronograma/i,'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 11h3M8 15h6"/>'],[/estudo de hoje|hoje/i,'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'],[/arco/i,'<path d="M3 20a9 9 0 0 1 18 0"/><path d="M12 11V4"/>']];
   const icDe=t=>{for(const[r,d]of ICN)if(r.test(t))return d;return'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/>'};
+  /* tema claro/escuro/automático (31/12, pedido dele: sai do cabeçalho e fica no topo da engrenagem); chave tema = light, dark ou vazia */
+  const TEMAS_COR=[["light","Claro",'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>'],["dark","Escuro",'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/>'],["","Auto",'<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" class="ch"/>']];
+  const corTema=()=>{const v=ls("tema");return v==="light"||v==="dark"?v:""};
+  function corAplica(v){const h=document.documentElement;if(v)h.dataset.theme=v;else delete h.dataset.theme}
   function folha(){
     let d=document.getElementById("gxeng-f");
     if(!d){d=el(`<dialog id="gxeng-f" class="gxeng-f" aria-labelledby="gxet"></dialog>`);document.body.append(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
@@ -85,15 +89,17 @@ const GX=(()=>{
     const o=ouro(),tem=temaHoje(),temOn=ls("temas")!=="0",temOrd=lj("ordem",[]).length;
     const cad=ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>');
     d.innerHTML=`<div class="gxal" aria-hidden="true"></div><div class="gxcab"><span class="gxtxc" aria-hidden="true">${C.texugo?C.texugo(true):""}</span><div><h2 id="gxet">Do seu jeito</h2><p>O que você não usa some. Nada é apagado.</p></div><button type="button" class="gxx" aria-label="Fechar" data-gxe="x">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
-      ${lc?`<h3>${ini?"No Início":"Em "+xe(nomeAba)}</h3><ul class="gxlista" id="gxlc">${lc}</ul>${ini?`<p class="gxnota">Segure e arraste pelos risquinhos para mudar a ordem dos cartões no Início.</p>`:""}`:""}
-      ${abas?`<h3>Menu Mais</h3><ul class="gxlista">${abas}</ul>`:""}
-      <h3>Visual</h3><div class="gxvis">
+      <h3>Visual</h3><div class="gxtm" role="group" aria-label="Tema">${TEMAS_COR.map(([k,n,d])=>`<button type="button" data-gxe="cor" data-cor="${k}" aria-pressed="${corTema()===k}">${ic(d)}<b>${n}</b></button>`).join("")}</div>
+      <div class="gxvis">
         <button type="button" class="gxvb ouro ${o.on?"on":""}" data-gxe="ouro" ${o.ganho?`aria-pressed="${o.on}"`:'aria-disabled="true"'}>${o.ganho?"":cad}<b>Modo dourado</b><small>${o.ganho?(o.on?"Ligado · toque para desligar":"Desligado · toque para ligar"):"Sai na primeira conquista grande"}</small></button>
         <button type="button" class="gxvb roxo ${temOn?"on":""}" data-gxe="temas" aria-pressed="${temOn}"><b>Datas comemorativas</b><small>${temOn?(tem?"Agora: "+xe(tem.n):"Ligadas"):"Desligadas · toque para ligar"}</small></button></div>
+      ${lc?`<h3>${ini?"No Início":"Em "+xe(nomeAba)}</h3><ul class="gxlista" id="gxlc">${lc}</ul>${ini?`<p class="gxnota">Segure e arraste pelos risquinhos para mudar a ordem dos cartões no Início.</p>`:""}`:""}
+      ${abas?`<h3>Menu Mais</h3><ul class="gxlista">${abas}</ul>`:""}
       ${s.size||temOrd?`<p class="gxlinks">${s.size?`<button type="button" data-gxe="tudo">Mostrar tudo de novo</button>`:""}${temOrd?`<button type="button" data-gxe="ordem">Ordem original do Início</button>`:""}</p>`:""}
       <div class="gxbt"><button type="button" class="btn gxbl" data-gxe="tut">Rever o tutorial</button><button type="button" class="btn gxbo" data-gxe="x">Pronto</button></div>`;
     d.querySelectorAll("input[data-gxk]").forEach(i=>i.onchange=()=>{const k=i.dataset.gxk,s=esc_();i.checked?s.delete(k):s.add(k);sj("esconde",[...s]);depois()});
     d.querySelectorAll("[data-gxe]").forEach(b=>b.onclick=()=>{const a=b.dataset.gxe;if(a==="x")return d.close();
+      if(a==="cor"){const v=b.dataset.cor;ls("tema",v||null);corAplica(v);return folha()}
       if(a==="ouro"){if(!ouro().ganho)return;ouroLiga(!ouro().on);C.render();return folha()}
       if(a==="temas"){ls("temas",ls("temas")==="0"?null:"0");depois();return folha()}
       if(a==="tudo"){ls("esconde",null);depois();return folha()}
@@ -234,7 +240,8 @@ const GX=(()=>{
   }
   function init(cfg){
     C=cfg;
-    const b=el(`<button type="button" id="gxeng" class="gxeng" aria-label="Do seu jeito: esconder o que não usa e outras opções">${ic(ENG)}</button>`);
+    corAplica(corTema());
+    const b=el(`<button type="button" id="gxeng" class="gxeng" aria-label="Do seu jeito: tema, esconder o que não usa e outras opções">${ic(ENG)}</button>`);
     b.onclick=folha;const ref=cfg.botao();ref?ref.before(b):document.querySelector("header")?.append(b);
     ouroPinta();
     document.addEventListener("click",e=>{const d=e.target.closest("[data-gxdom]");if(d){const[g,m]=d.dataset.gxdom.split("|");d.disabled=true;expansao("Território Soberano",()=>{C.abreTreino(g,m==="novo");if(C.treinando())domLiga(true);depois()});return}

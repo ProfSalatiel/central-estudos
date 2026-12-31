@@ -34,12 +34,13 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;padding
 .top h1{font-size:20px;margin:0}
 /* nome Ganbá: o desenho das letras já vem em SVG no index.html */
 .nm{flex:1}/* nome e lema com a mesma largura: a haste do R começa sob o corpo do G. Se mudar um tamanho, manter 42.8 : 16 : 2.65 : 5 */.marca{display:block;height:42.8px;width:auto}.lema{margin:5px 0 0}.lema svg{display:block;height:16px;width:auto;margin-left:2.65px}@media(max-width:350px){.marca{height:37.45px}.lema{margin-top:4px}.lema svg{height:14px;margin-left:2.32px}}
-.tema{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:4px 12px;min-height:36px;font-size:14px;white-space:nowrap}
+/* engrenagem e som: mesmo tamanho e no mesmo alinhamento (31/12) */
+.top .gxeng{position:relative;align-self:center}
 /* alto-falante: liga e desliga os sons. Em tela estreita, "automático" vira "auto" para caber tudo na mesma linha */
 #bsom{flex:none;position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;display:grid;place-items:center}#bsom[hidden]{display:none}#bsom:focus-visible{outline-color:var(--yel)}
 #bsom svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bsom path:first-child{fill:currentColor}#bsom[aria-pressed=true] .sx,#bsom[aria-pressed=false] .so{display:none}#bsom[aria-pressed=false]{color:#C5B2CD}
-@media(max-width:430px){.top{gap:8px}.tema{padding:4px 10px}.tema span{display:none}}
-@media(max-width:350px){.top{gap:6px}.tema{padding:4px 8px;font-size:12.5px}#bsom{width:38px;height:38px}#bsom::after{content:"";position:absolute;inset:-3px}}
+@media(max-width:430px){.top{gap:8px}}
+@media(max-width:350px){.top{gap:6px}#bsom,.top .gxeng{width:38px;height:38px}#bsom::after,.top .gxeng::after{content:"";position:absolute;inset:-3px}}
 nav{display:flex;justify-content:space-between;position:relative}
 nav a,.nmais button{color:#DFD0E5;text-decoration:none;font-weight:700;font-size:clamp(13px,3.85vw,15px);min-height:44px;display:flex;align-items:center;white-space:nowrap}
 nav>a{flex:none;padding:10px clamp(2px,calc((100vw - 300px)/14),12px);border-bottom:3px solid transparent}

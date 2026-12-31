@@ -3,7 +3,7 @@
 "use strict";
 
 const SOM = window.SOM || { toca() { }, troca: () => false, ligado: () => false, tem: false }; // js/som.js; se ele não carregar, o app segue sem som
-const KEY = "central-estudos:v1", KEY_TEMA = "central-estudos:tema";
+const KEY = "central-estudos:v1";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
@@ -2959,17 +2959,7 @@ function restaurar(f) {
   r.readAsText(f);
 }
 
-/* ---------- tema ---------- */
-const temaBtn = document.getElementById("tema");
-function mostraTema() { const t = document.documentElement.dataset.theme; const n = t === "light" ? "claro" : t === "dark" ? "escuro" : "automático"; temaBtn.innerHTML = "Tema: " + n.replace("mático", "<span>mático</span>"); temaBtn.setAttribute("aria-label", "Tema: " + n); }
-temaBtn.addEventListener("click", () => {
-  const ord = [undefined, "light", "dark"], t = document.documentElement.dataset.theme;
-  const nt = ord[(ord.indexOf(t) + 1) % 3];
-  if (nt) document.documentElement.dataset.theme = nt; else delete document.documentElement.dataset.theme;
-  try { nt ? localStorage.setItem(KEY_TEMA, nt) : localStorage.removeItem(KEY_TEMA); } catch (e) { }
-  mostraTema();
-});
-mostraTema();
+/* ---------- tema: fica no topo da engrenagem (js/extras.js), chave central-estudos:tema ---------- */
 
 /* ---------- sons (js/som.js) ---------- */
 const bsom = document.getElementById("bsom");

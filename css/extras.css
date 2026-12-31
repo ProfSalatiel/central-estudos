@@ -150,3 +150,11 @@ html.gxdom #app h1,html.gxdom #app h2,html.gxdom #app h3{color:#E9C9FF}
 .insl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px}.insl li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.insl b{font-size:14px}.insl span{font-size:12.5px;color:var(--muted)}.insl em{font-style:normal;font-size:12px;color:var(--muted)}
 .meds .fr{font-style:italic;color:light-dark(#4C215D,#E0B7F5);font-size:12.5px}
 .ourob{display:flex;align-items:center;gap:10px;justify-content:space-between}.ourob p{margin:0}
+/* tema claro/escuro/automático no topo da engrenagem (31/12): três botões lado a lado */
+.gxtm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;margin:0 0 10px;border-radius:16px;background:#1C0F22;border:1.5px solid #442C4E}
+.gxtm button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 6px;border:0;border-radius:12px;background:transparent;color:#CDB3DA;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gxtm button b{font-size:14.5px}
+.gxtm svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gxtm svg .ch{fill:currentColor;stroke:none}
+.gxtm button[aria-pressed=true]{background:#FFC94D;color:#3A1649}
+.gxtm button:focus-visible{outline:3px solid #FFC94D;outline-offset:1px}
+.gxeng-f .gxcab+h3{margin-top:12px}
