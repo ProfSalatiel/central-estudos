@@ -35,7 +35,7 @@ let semStorage = false;
 const limpaObj = x => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 50).trim() : "";
 const EXOBJ = ["Passar na PM", "Meu primeiro concurso", "Estar em dia quando sair o edital"];
 const MARCOS = { 25: "Já saiu da margem. O rio é seu.", 50: "Metade do rio ficou para trás.", 75: "Já dá para ver a outra margem." };
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], consigo: {}, conquistas: [], nomeOk: false }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], consigo: {}, conquistas: [], nomeOk: false, aprov: [], aprovResp: {} }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -53,6 +53,8 @@ function normaliza(d) {
     missoes: Array.isArray(d.missoes) ? d.missoes.filter(m => m && /^\d{4}-\d{2}-\d{2}$/.test(m.id || "") && Array.isArray(m.alvos)).map(m => ({ ...m, ganhos: m.ganhos && typeof m.ganhos === "object" ? m.ganhos : {} })) : [],
     grifos: Array.isArray(d.grifos) ? d.grifos.filter(g => g && typeof g.id === "string" && /^[\w-]+$/.test(g.id) && typeof g.c === "string" && Array.isArray(g.p) && g.p.length && g.p.every(x => x && typeof x.t === "string" && x.t && Number.isInteger(x.b) && Number.isInteger(x.o) && x.o >= 0)).map(g => ({ ...g, n: typeof g.n === "string" ? g.n : "" })) : [],
     nomeOk: d.nomeOk === true,
+    aprov: Array.isArray(d.aprov) ? d.aprov.filter(x => x && typeof x.id === "string" && typeof x.c === "string" && x.c.trim() && /^\d{4}-\d{2}-\d{2}$/.test(x.ap || "")).map(x => ({ id: x.id.slice(0, 40), c: x.c.slice(0, 120), cargo: typeof x.cargo === "string" ? x.cargo.slice(0, 120) : "", ap: x.ap, po: /^\d{4}-\d{2}-\d{2}$/.test(x.po || "") ? x.po : "", ...(/^\d{4}-\d{2}-\d{2}$/.test(x.p || "") ? { p: x.p } : {}) })) : [],
+    aprovResp: d.aprovResp && typeof d.aprovResp === "object" && !Array.isArray(d.aprovResp) ? Object.fromEntries(Object.entries(d.aprovResp).filter(([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && ["espera", "ok", "nao"].includes(v))) : {},
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
       ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {}, ...(d.crono.auto && typeof d.crono.auto === "object" ? { auto: d.crono.auto } : {}), ...(limpaObj(d.crono.objetivo) ? { objetivo: limpaObj(d.crono.objetivo) } : {}), ...(Array.isArray(d.crono.marcos) ? { marcos: d.crono.marcos.filter(n => MARCOS[n]) } : {}) } : null
   };
@@ -566,11 +568,11 @@ V.inicio = () => {
   const porMat = {}, soma = (k, a, t) => { const o = porMat[k] = porMat[k] || { a: 0, t: 0 }; o.a += a || 0; o.t += t || 0; };
   for (const t of D.tentativas) { const k = base(t.quiz); if (t.secoes && !MAT.some(m => mid(m) === k)) for (const [s, v] of Object.entries(t.secoes)) soma(base(s), v.a, v.t); else soma(k, t.acertos, t.total); }
   const mats = Object.entries(porMat).filter(([, v]) => v.t);
-  app.innerHTML = `${rio ? rioHTML(rio) : VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${animoLinha()}${rio ? "" : contaHTML()}${estudoCard()}${finalCard()}${relBotao()}${missaoCard()}${pertoLinha()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
+  app.innerHTML = `${rio ? rioHTML(rio) : ttRioPos() || VISUAL.espera("Quizzes, revisões e caderno de erros para concursos", "Crie seu cronograma e comece a remar")}${montarTopo()}${comecarHTML()}${animoLinha()}${rio ? "" : contaHTML()}${estudoCard()}${finalCard()}${relBotao()}${missaoCard()}${pertoLinha()}${revisoesCard()}${semStorage ? `<div class="aviso">Este navegador não está deixando salvar dados (modo anônimo?). Seu progresso vai se perder ao fechar.</div>` : ""}
   ${FALHAS.length ? `<div class="aviso">Não consegui carregar: ${FALHAS.map(esc).join("; ")}.</div>` : ""}
   <div class="card"><h2>Revanche <span class="nc">revisão rápida dos erros</span></h2>${venc.length ? `<p>${plural(venc.length, "erro", "erros")} para refazer hoje.</p>${revBtn('data-act="revisar"', "Começar a revanche", venc.length > 40 ? "Os 40 primeiros de hoje" : "Hoje você vence " + plural(venc.length, "erro", "erros"))}` : D.erros.filter(ativo).length ? `<p class="muted">Nada para hoje. Cada erro volta 1, 7 e 30 dias depois, e nunca depois da sua prova: acertou, passa para o próximo intervalo; errou, volta para 1 dia.</p>${revBtn('href="#erros"', "Refazer meus erros", "Treinar antes do dia não muda a data")}` : `<p>Aqui você refaz o que errar nos quizzes, até acertar. Ainda não tem nenhum erro.</p>${revBtn('href="#quizzes"', "Fazer um quiz", "Seus erros viram sua revanche")}`}</div>
   ${pz.length || eu ? `<details class="card rec" data-rec="pz" ${recAberto("pz") ? "open" : ""}><summary><span class="grow"><h2>Prazos e provas</h2><span class="muted">${pz.length ? esc(pz[0].titulo) + ", " + (diasAte(pz[0].data) === 0 ? "hoje" : diasAte(pz[0].data) === 1 ? "amanhã" : "em " + diasAte(pz[0].data) + " dias") : "Nenhum prazo no seu cronograma por enquanto."}</span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>${pz.slice(0, 4).map(linhaPrazo).join("")}${pz.length > 4 ? `<details class="mais"><summary class="btn sm">Ver todos</summary>${pz.slice(4).map(linhaPrazo).join("")}</details>` : ""}${eu ? `<div class="row"><a class="btn sm" href="#prazos">Prazos de todos os concursos</a></div>` : ""}</details>` : ""}`;
-  rioAnda(rio); respawnConfere();
+  rioAnda(rio); respawnConfere(); ttBandeira(rio);
 };
 /* ---------- desempenho (igual à Central, 27/12): números, mapa de constância, acerto por matéria e raio-x. Desde 31/12 é a parte de baixo da aba Meu Texugo (desHTML devolve o texto) ---------- */
 const desHTML = () => {
@@ -2762,8 +2764,8 @@ V.texugo=()=>{
   <div class="mtpulos mtfixo" role="group" aria-label="Pular para"><button type="button" data-mtv="mt-ficha">Ficha</button><button type="button" data-mtv="mt-conq">Conquistas</button><button type="button" data-mtv="mt-num">Números</button></div>`;
   const M_=mtMonta(dc,ch,b,barraP,nomeF);
   app.innerHTML=hero+`<div id="mt-ficha" class="mtfixo mtanc"></div>`+M_.ficha
-   +mtSec("conq","Conquistas","Seu nível, os títulos, as medalhas e as insígnias.")
-   +M_.nivel+M_.tit+M_.mi+um(ch,e=>e.matches(".ourob"))+um(ch,e=>e.matches(".semb"))
+   +mtSec("conq","Conquistas","Seu nível, os títulos, as aprovações, as medalhas e as insígnias.")
+   +M_.nivel+M_.tit+ttCard()+M_.mi+um(ch,e=>e.matches(".ourob"))+um(ch,e=>e.matches(".semb"))
    +mtSec("num","Números","Tudo sai dos seus quizzes e do cronograma.")
    +dc.filter(e=>!e.matches(".fp")).map(e=>e.outerHTML).join("");
   mtEspia();document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
@@ -2860,7 +2862,7 @@ async function abreImagem(k){
   folha.innerHTML=`<div class="fi"><h2 id="ftit" tabindex="-1">${sem?"Sua semana em imagem":card?"Seu card do texugo":"Sua conquista em imagem"}</h2>${sem?`<div class="op" role="group" aria-label="Qual semana"><button type="button" data-sh="semana-${semHoje()}" aria-pressed="${ini===semHoje()}">Esta semana</button><button type="button" data-sh="semana-${ant}" aria-pressed="${ini===ant}">Semana passada</button></div>`:""}<div class="fv" id="fprev">${card?`<div class="pcard big">${cardCamadas(CARD_ALT)}</div>`:"<span>Desenhando…</span>"}</div><p class="msg" id="fmsg" role="status"></p><div class="row"><button type="button" class="btn main" id="fcomp" hidden>Compartilhar</button><button type="button" class="btn main" id="fsalv" disabled>${card?"Salvar como wallpaper":"Salvar imagem"}</button><button type="button" class="btn" id="ffecha">Fechar</button></div><p class="muted">${card?"Imagem em pé, do tamanho da tela do celular, para usar de fundo.":"Sem erros, notas nem dados seus. Só sai daqui se você compartilhar ou salvar."}</p></div>`;
   if(!folha.open)folha.showModal();document.getElementById("ftit").focus({preventScroll:true});
   try{
-    const cv=await(sem?imagemSemana(ini):card?imagemCard():imagemConquista(k)),bl=await new Promise(r=>cv.toBlob(r,"image/png"));if(n!==shN||!folha.open)return;if(!bl)throw 0;
+    const cv=await(sem?imagemSemana(ini):card?imagemCard():/^(aprovado|empossado)-/.test(k)?imagemTitulo(k):imagemConquista(k)),bl=await new Promise(r=>cv.toBlob(r,"image/png"));if(n!==shN||!folha.open)return;if(!bl)throw 0;
     shF=new File([bl],nome,{type:"image/png"});const im=new Image();im.alt=sem?"Imagem da semana: "+semanaDados(ini).ds.length+" dias de estudo":"Imagem da conquista";im.src=cv.toDataURL("image/png");if(!card)document.getElementById("fprev").replaceChildren(im);
     let pode=false;try{pode=!!navigator.canShare?.({files:[shF]})&&!shNao}catch(e){}document.getElementById("fcomp").hidden=!pode;const sv=document.getElementById("fsalv");sv.disabled=false;sv.classList.toggle("main",!pode);
   }catch(e){if(n===shN&&folha.open)document.getElementById("fprev").innerHTML="<span>Não deu para desenhar a imagem neste aparelho.</span>"}
@@ -2968,7 +2970,7 @@ function rota() {
   let y = daFicha && voltou ? ondeY[h] || 0 : 0;
   if (parado) { const p = parado; parado = null; play = p.play; if (p.h === h && !menu) { if (!play.fim) play.t0 = Date.now(); } else { encerra(); y = 0; } }
   let nv = TABS.includes(h) ? h : h.startsWith("quiz-") || h.startsWith("materiais-") || h === "montar" || h.startsWith("montar-") ? h : "inicio";
-  if (nv === "desempenho" || nv === "conquistas") { mtAlvo = nv === "desempenho" ? "mt-num" : "mt-conq"; nv = "texugo"; history.replaceState(history.state, "", "#texugo"); }
+  if (nv === "desempenho" || nv === "conquistas" || nv === "aprovacoes") { mtAlvo = nv === "desempenho" ? "mt-num" : nv === "aprovacoes" ? "mt-aprov" : "mt-conq"; nv = "texugo"; history.replaceState(history.state, "", "#texugo"); }
   if (!nv.startsWith("montar")) G = null;
   if (view === "cronograma" && nv !== "cronograma") editDia = null;
   view = nv; hashAqui = h; objEdit = false;
@@ -3193,5 +3195,183 @@ bsom.addEventListener("click", () => { const on = SOM.troca(); bsom.setAttribute
 {const r0=render;render=function(){r0.apply(this,arguments);try{GX.depois()}catch(e){}}}
 GX.init({pre:"central-estudos:",inicio:"inicio",backup:"backup",dicaBackup:"Seus dados ficam só neste aparelho. Baixe uma cópia de vez em quando para não perder nada.",dados:"aparelho",view:()=>view,app:()=>app,jogando:()=>!!play||view.startsWith("ficha-"),botao:()=>document.getElementById("bsom"),render:()=>render(),texugo:b=>evo(1,!!b),soberano:()=>SOBERANO(),soberanoOk:()=>resumo().sob.ok,abreTreino:(g,n)=>abrirSim(g,n),treinando:()=>!!(play&&play.sim)});
 /* ---------- início ---------- */
+/* ---------- títulos Aprovado e Empossado (31/12, aprovados por ele) ----------
+   À parte dos níveis: qualquer pessoa ganha, em qualquer nível, quando passa num concurso. Dois degraus por concurso: Aprovado (dia do resultado) e Empossado (dia da posse).
+   No site e na Central a própria pessoa marca (vale a palavra dela); no app com banco vai pedir o print da lista de aprovados ou do termo de posse.
+   Onde aparece: um bloco em Conquistas, na aba Meu Texugo (#mt-aprov), antes de Medalhas e insígnias. Nada no topo da aba.
+   A bandeira do rio: no dia da prova ela pisca ("Depois da prova, toque aqui"); depois da prova o rio fica parado com a canoa na bandeira até a pessoa responder
+   (até 180 dias, ou até ela criar outro cronograma). Tocar abre a pergunta: Passei / Ainda não saiu o resultado (continua piscando) / Não passei desta vez (para).
+   Dados (vão no backup e, no app, no banco): D.aprov = [{ id, c: concurso, cargo, ap: "AAAA-MM-DD", po: "AAAA-MM-DD" ou "", p: dia da prova do cronograma, se veio da bandeira }]
+   e D.aprovResp = { "AAAA-MM-DD da prova": "espera" | "ok" | "nao" }. Cores em variáveis --tt-* (css). Sem verde: verde é da Sucuri. */
+const TT = (() => {
+  const TXK = (cara = "feliz") => TXP.cabeca + TXC[cara] + TXP.nariz + TXP.cora;
+  const acai = (x, y, h, s = 1, c = "var(--tt-marg)") => { const t = y - h; return `<g fill="none" stroke="${c}" stroke-linecap="round"><path d="M${x} ${y}q${3 * s} ${-h / 2} 0 ${-h}" stroke-width="2.4"/>${[[-16, 6], [16, 6], [-13, -6], [13, -6], [-4, -12], [5, -12], [-18, 13], [18, 13]].map(([dx, dy]) => `<path d="M${x} ${t}q${dx * .5 * s} ${dy - 6} ${dx * s} ${dy + 2}" stroke-width="2.6"/>`).join("")}</g><g fill="${c}">${[[-4, 4], [3, 5], [0, 6]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${t + dy}" r="2"/>`).join("")}</g>`; };
+  const casco = (x, y, w) => `<g transform="translate(${x} ${y}) scale(${w / 76})"><path d="M2 27.5c5 3.3 14 4.5 32 4.5s31-1.5 40-7c-2.5 10.5-12 16-24 16H22C11 41 4 36.5 2 27.5z" fill="#240F2D"/><path d="M2 27.5c5 3.3 14 4.5 32 4.5s31-1.5 40-7" fill="none" stroke="var(--tt-ouro)" stroke-width="1.8" stroke-linecap="round"/></g>`;
+  const brilho = pts => pts.map(([x, y, r], i) => `<path class="ttb" style="--d:${-i * .45}s" d="M${x} ${y - r}Q${x + r * .2} ${y - r * .2} ${x + r} ${y}Q${x + r * .2} ${y + r * .2} ${x} ${y + r}Q${x - r * .2} ${y + r * .2} ${x - r} ${y}Q${x - r * .2} ${y - r * .2} ${x} ${y - r}z" fill="#FFF3C4"/>`).join("");
+  /* texugo de terno roxo, crachá dourado no peito e o chapéu de palha erguido na mão (coordenadas do TXP: cabeça em 100,98) */
+  const TERNO = () => `<g class="ttx">
+    <path d="M80 226v58M120 226v58" stroke="#24102C" stroke-width="28" stroke-linecap="round"/>
+    <path d="M62 292h32M106 292h32" stroke="#1B1A20" stroke-width="17" stroke-linecap="round"/><path d="M65 294v5M75 295v5M85 295v5M115 295v5M125 295v5M135 294v5" stroke="#E9DDC4" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M56 170Q38 196 44 226" fill="none" stroke="var(--tt-terno)" stroke-width="26" stroke-linecap="round"/><path d="M44 222l2 10" stroke="#F2F6FB" stroke-width="27" stroke-linecap="round"/><circle cx="46" cy="240" r="13" fill="#1B1A20"/><path d="M38 249v5M46 251v5M54 249v5" stroke="#E9DDC4" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M100 140c38 0 54 30 54 66 0 26-16 40-54 40s-54-14-54-40c0-36 16-66 54-66z" fill="var(--tt-terno)"/>
+    <path d="M100 140c-14 0-26 4-34 12 8 4 18 30 34 56 16-26 26-52 34-56-8-8-20-12-34-12z" fill="#F2F6FB"/>
+    <path d="M95 148h10l3 8-5 34-3 6-3-6-5-34z" fill="var(--tt-gravata)"/><path d="M95 148h10l-2 6h-6z" fill="#2A0F36"/><path d="M97 166l7-4M96 178l8-4" stroke="var(--tt-ouro)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M66 152c10 4 22 34 34 58-14-10-30-30-40-50z" fill="var(--tt-lapela)"/><path d="M134 152c-10 4-22 34-34 58 14-10 30-30 40-50z" fill="var(--tt-lapela)"/>
+    <path d="M100 210v34" stroke="var(--tt-lapela)" stroke-width="2"/><circle cx="104" cy="220" r="3" fill="var(--tt-ouro)"/><circle cx="104" cy="234" r="3" fill="var(--tt-ouro)"/>
+    <path d="M70 150q-2 30 12 54" fill="none" stroke="var(--tt-ouro)" stroke-width="2.6" stroke-linecap="round"/>
+    <g transform="translate(66 196) rotate(-6)"><rect x="0" y="0" width="30" height="38" rx="5" fill="var(--tt-ouro)" stroke="var(--tt-ouro2)" stroke-width="2.2"/><rect x="10" y="-4" width="10" height="7" rx="2" fill="#E9DDC4" stroke="var(--tt-ouro2)" stroke-width="1.6"/><circle cx="15" cy="15" r="7.5" fill="var(--tt-roxo)"/><path d="M11.5 15l2.5 2.5 4.5-5" fill="none" stroke="var(--tt-ouro)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 28h16M9 33h12" stroke="var(--tt-roxo)" stroke-width="2.4" stroke-linecap="round"/></g>
+    <path d="M144 166Q170 140 176 104" fill="none" stroke="var(--tt-terno)" stroke-width="26" stroke-linecap="round"/><path d="M176 108l2-10" stroke="#F2F6FB" stroke-width="27" stroke-linecap="round"/><circle cx="179" cy="88" r="13" fill="#1B1A20"/>
+    <g transform="translate(186 60) rotate(14) scale(.8) translate(-100 -30)">${TXP.chapeu}</g>
+    <path d="M170 82v-8M179 78v-9M188 82v-8" stroke="#E9DDC4" stroke-width="3.5" stroke-linecap="round"/>
+    ${TXK("feliz")}</g>`;
+  /* cenas 360x190: aprov = a canoa chega na outra margem ao amanhecer; posse = o texugo de terno no trapiche. sombra = ainda não ganhou */
+  let q = 0;
+  const cena = (k, sombra) => {
+    const id = "tt" + k + (sombra ? "s" : "") + (++q), ap = k === "aprov", ceu = ap ? ["#2F1240", "#7A3A86", "#E58A5C", "#FFD27A"] : ["#3B1650", "#8A4A9A", "#F0A867", "#FFE3A3"];
+    const sol = ap ? `<circle cx="300" cy="118" r="30" fill="url(#${id}g)"/><circle cx="300" cy="118" r="20" fill="#FFE7A6"/>` : `<g class="ttrai" style="transform-origin:176px 80px">${Array.from({ length: 14 }, (_, i) => `<path d="M176 80L${(176 + 260 * Math.cos(i / 14 * 6.283)).toFixed(1)} ${(80 + 260 * Math.sin(i / 14 * 6.283)).toFixed(1)}L${(176 + 260 * Math.cos((i + .45) / 14 * 6.283)).toFixed(1)} ${(80 + 260 * Math.sin((i + .45) / 14 * 6.283)).toFixed(1)}z" fill="#FFF1C2" opacity=".18"/>`).join("")}</g><circle cx="176" cy="80" r="74" fill="url(#${id}g)"/>`;
+    const agua = `<rect x="0" y="122" width="360" height="68" fill="url(#${id}a)"/>${ap ? [[272, 128, 56], [282, 136, 40], [290, 144, 26], [278, 152, 18]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="2.6" rx="1.3" fill="#FFD977" opacity=".65"/>`).join("") : [[150, 160, 30], [196, 168, 22], [120, 174, 18]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="2.4" rx="1.2" fill="#FFE7A6" opacity=".4"/>`).join("")}`;
+    const fr = ap ? `<path d="M0 124c18-5 40-6 62-2v4H0z" fill="#5B2A6A" opacity=".85"/>${acai(14, 124, 20, .7, "#5B2A6A")}${acai(36, 124, 16, .6, "#5B2A6A")}
+      <path d="M232 128c22-9 58-13 92-10 14 1 26 4 36 6v10H226z" fill="var(--tt-marg)"/>${acai(300, 120, 44, 1.1)}${acai(326, 122, 36, .95)}${acai(346, 124, 50, 1.1)}${acai(276, 124, 30, .8)}
+      <path d="M212 132h46M218 132v14M234 132v14M250 132v14" stroke="#8A5A34" stroke-width="3.2" stroke-linecap="round"/><path d="M212 129.5h46" stroke="#B5763F" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M252 129V84" stroke="#F2F6FB" stroke-width="2.6" stroke-linecap="round"/><path d="M253 85c9-4 14 3 24 0v18c-10 3-15-4-24 0z" fill="var(--tt-ouro)"/><path d="M259 94l3.5 3.5 7-7" fill="none" stroke="var(--tt-roxo)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="ttcan" transform="translate(118 88) scale(1.38)">${VISUAL.canoa.replace(' aria-hidden="true"', "")}</g>
+      <path d="M118 158q20-6 40 0M196 152q12-4 24 0" fill="none" stroke="#C9A2DA" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      ${sombra ? "" : brilho([[62, 48, 6], [104, 30, 4], [214, 40, 5], [336, 60, 4], [176, 62, 3.5]])}`
+      : `<path d="M0 126c40-9 110-12 180-10s120 6 180 10v10H0z" fill="var(--tt-marg)"/>${acai(28, 124, 46, 1.1)}${acai(56, 124, 34, .9)}${acai(310, 124, 48, 1.1)}${acai(338, 126, 36, .9)}${acai(290, 126, 28, .7)}
+      <path d="M96 158h190" stroke="#8A5A34" stroke-width="7" stroke-linecap="round"/><path d="M96 155h190" stroke="#C48A52" stroke-width="2.4" stroke-linecap="round"/><path d="M106 162v22M150 162v22M196 162v22M240 162v22M278 162v22" stroke="#6B3F22" stroke-width="4" stroke-linecap="round"/>
+      ${casco(30, 146, 66)}<path d="M92 160q-14 6-26 2" fill="none" stroke="#C48A52" stroke-width="1.6"/>
+      <g class="ttpe" transform="translate(128 12) scale(.48)">${TERNO()}</g>
+      ${sombra ? "" : brilho([[90, 46, 6], [118, 22, 4], [282, 34, 6], [316, 82, 4], [70, 92, 3.5], [258, 96, 3.5]])}`;
+    return `<svg class="ttcena ${k}${sombra ? " sombra" : ""}" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ceu[0]}"/><stop offset=".45" stop-color="${ceu[1]}"/><stop offset=".8" stop-color="${ceu[2]}"/><stop offset="1" stop-color="${ceu[3]}"/></linearGradient><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B4790"/><stop offset="1" stop-color="#22102C"/></linearGradient><radialGradient id="${id}g"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".5" stop-color="#FFC94D" stop-opacity=".55"/><stop offset="1" stop-color="#FFC94D" stop-opacity="0"/></radialGradient></defs><rect width="360" height="126" fill="url(#${id}c)"/>${sol}${agua}${fr}</svg>`;
+  };
+  /* crachá: fita, presilha, faixa com o nome Ganbá, foto do texugo (de chapéu no Aprovado; de terno no Empossado), título e data. Sem data = ainda não ganhou */
+  const ROSTO = { ap: () => texu({ cara: "feliz" }), po: () => `<svg class="txg" viewBox="14 -14 188 194" aria-hidden="true"><path d="M22 180C30 160 58 148 100 148s70 12 78 32z" fill="var(--tt-terno)"/><path d="M78 150l22 26 22-26z" fill="#F2F6FB"/><path d="M96 154h8l2 5-4 16-2 3-2-3-4-16z" fill="var(--tt-gravata)"/><path d="M70 152l30 28-38-12zM130 152l-30 28 38-12z" fill="var(--tt-lapela)"/><rect x="128" y="160" width="16" height="20" rx="3" fill="var(--tt-ouro)" stroke="var(--tt-ouro2)" stroke-width="2"/>${TXK("feliz")}</svg>` };
+  const cracha = (x, k) => { const ap = k === "ap", d = ap ? x.ap : x.po, ok = !!d;
+    return `<div class="tc2 ${ap ? "ap" : "po"}${ok ? " ok" : ""}"><i class="tcf" aria-hidden="true"></i><div class="tcb"><span class="tcclip" aria-hidden="true"></span><div class="tch">Ganbá<span>${ap ? "Aprovação" : "Posse"}</span></div><div class="tcp">${ROSTO[ap ? "ap" : "po"]()}</div><b>${ap ? "Aprovado" : "Empossado"}</b><span class="tcd">${ok ? br(d) : ap ? "No dia do resultado" : "No dia da posse"}</span></div></div>`; };
+  return { cena, cracha, ROSTO };
+})();
+/* a prova do cronograma que ainda espera resposta: já passou (ou é hoje), até 180 dias, sem "ok" nem "nao" */
+function ttPend() {
+  const C = D.crono; if (!C) return null; const h = hoje(), r = D.aprovResp || {};
+  const l = paradas(C).filter(p => !p.meta && p.d <= h && diasAte(p.d) >= -180 && r[p.d] !== "ok" && r[p.d] !== "nao" && !lista(D.aprov).some(x => x.p === p.d));
+  const p = l.at(-1); if (!p) return null; const g = GRUPOS.find(x => provaDe(x).data === p.d);
+  return { d: p.d, hoje: p.d === h, n: g ? g.nome || g.curto || p.n : p.n === "Prova" ? "" : p.n };
+}
+/* rio depois da prova: a canoa parada na bandeira até a pessoa responder (só quando o cronograma já acabou) */
+function ttRioPos() { const p = ttPend(); if (!p || p.hoje) return ""; return VISUAL.cena(1, `<div class="conta ttconta"><b>Prova feita!</b></div>`, "<b>Chegou na bandeira</b>", "Prova " + br5(p.d), [], {}); }
+/* a bandeira do rio: pisca enquanto espera resposta; dourada com o crachá depois do Passei */
+function ttBandeira(rio) {
+  const el = document.getElementById("rio"); if (!el) return; const p = ttPend();
+  if (p && (p.hoje || !rio)) { el.classList.add("ttpisca"); el.insertAdjacentHTML("beforeend", `<button type="button" class="ttband" data-ttband="1" aria-label="${p.hoje ? "Depois da prova, toque na bandeira para contar como foi" : "Saiu o resultado? Toque na bandeira"}"><span class="ttha" aria-hidden="true"></span><span class="ttbal" aria-hidden="true">${p.hoje ? "Depois da prova, toque aqui" : "Saiu o resultado? Toque aqui"}</span></button>`); return; }
+  const ok = rio && rio.hoje && lista(D.aprov).find(x => x.p === rio.p.d);
+  if (ok) { el.classList.add("ttouro"); el.insertAdjacentHTML("beforeend", `<a class="ttband ok" href="#aprovacoes" aria-label="${ok.po ? "Empossado" : "Aprovado"}: ver em Conquistas"><span class="ttpil">${ok.po ? "Empossado" : "Aprovado"}</span></a>`); }
+}
+/* o bloco em Conquistas: faixa com a cena, título, e os crachás lado a lado por concurso */
+function ttCard() {
+  const L = lista(D.aprov), emp = L.filter(x => x.po), ap = L.filter(x => !x.po), k = emp.length ? "posse" : "aprov", vz = !L.length, p = ttPend();
+  const fx = (t, s) => `<div class="ttfx">${TT.cena(k, vz)}</div><div class="ttfxt"><h2>${t}</h2><p>${s}</p></div>`;
+  const per = p ? `<button type="button" class="btn ttbt" data-ttperg="1">${p.hoje ? "Contar como foi a prova" : "Saiu o resultado? Contar aqui"}</button>` : "";
+  if (vz) return `<div class="card tt3 vazio" id="mt-aprov">${fx("Aprovado e Empossado", "Os títulos de quem passa")}<div class="tt3i"><p class="tt3d">No dia da prova, a bandeira do rio pisca e traz você até aqui.</p><div class="ttpar">${TT.cracha({}, "ap")}${TT.cracha({}, "po")}</div>${per || `<button type="button" class="ttlink" data-ttmarca="1">Já passei num concurso</button>`}</div></div>`;
+  const um = x => `<li class="tt3c${x.po ? " emp" : ""}"><div class="ttnm"><strong>${esc(x.c)}</strong>${x.cargo ? `<span>${esc(x.cargo)}</span>` : ""}</div><div class="ttpar">${TT.cracha(x, "ap")}${TT.cracha(x, "po")}</div><div class="ttac">${x.po ? "" : `<button type="button" class="btn ttbt" data-ttposse="${esc(x.id)}">Marcar a posse</button>`}${botSh((x.po ? "empossado-" : "aprovado-") + x.id, x.po ? "Empossado" : "Aprovado")}</div></li>`;
+  return `<div class="card tt3 ${emp.length ? "emp" : "apv"}" id="mt-aprov">${fx(emp.length ? "Empossado" : "Aprovado", emp.length ? "Desceu no trapiche. A teimosia venceu." : "A canoa chegou na outra margem.")}<div class="tt3i">${per}<ul class="ttl">${[...emp, ...ap].map(um).join("")}</ul><button type="button" class="ttlink" data-ttmarca="1">+ Marcar outra aprovação</button></div></div>`;
+}
+/* janelas: a pergunta da bandeira, marcar a aprovação e marcar a posse */
+const TTINFO = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg>`;
+function ttDlg(cls, html) {
+  let d = document.getElementById("ttdlg"); if (!d) { d = document.createElement("dialog"); d.id = "ttdlg"; d.setAttribute("aria-labelledby", "ttdt"); document.body.append(d); d.addEventListener("click", ttClique); d.addEventListener("change", e => { if (e.target.id === "ttc") document.getElementById("ttol").hidden = e.target.value !== "__outro"; }); }
+  d.className = cls; d.innerHTML = `<div class="ttf">${html}</div>`; if (!d.open) d.showModal(); d.querySelector("h2")?.focus({ preventScroll: true });
+}
+function ttPergunta() {
+  const p = ttPend(); if (!p) return ttMarca();
+  ttDlg("ap pg", `<div class="ttfh ttfa"><span class="ttfc">${TT.cena("aprov")}</span><h2 id="ttdt" tabindex="-1">Chegou na bandeira!</h2><p>Como foi a prova${p.n ? " de " + esc(p.n) : ""}?</p></div><button type="button" class="btn ttok ttg" data-tta="passei">Passei</button><button type="button" class="btn ttg" data-tta="espera">Ainda não saiu o resultado</button><button type="button" class="ttlink ttno" data-tta="nao">Não passei desta vez</button><p class="ttnota">${TTINFO}"Ainda não saiu" deixa a bandeira piscando até você voltar aqui.</p>`);
+}
+function ttMarca(p) {
+  const g0 = p && GRUPOS.find(x => provaDe(x).data === p.d), op = [...new Set([...(p && p.n ? [p.n] : []), ...GRUPOS.filter(g => g && g !== g0 && (g.nome || g.curto)).map(g => g.nome || g.curto)])].slice(0, 12);
+  ttDlg("ap", `<div class="ttfh">${TT.cracha({ ap: hoje() }, "ap")}<h2 id="ttdt" tabindex="-1">Passei num concurso</h2><p>Parabéns! Marque o concurso e o dia do resultado.</p></div>
+  <label><span>Concurso</span><select id="ttc">${op.map(n => `<option>${esc(n)}</option>`).join("")}<option value="__outro"${op.length ? "" : " selected"}>Outro concurso</option></select></label>
+  <label id="ttol"${op.length ? " hidden" : ""}><span>Nome do concurso</span><input id="ttco" maxlength="120" placeholder="Ex.: Prefeitura de Belém"></label>
+  <label><span>Cargo <small>opcional</small></span><input id="ttcg" maxlength="120" placeholder="Ex.: Guarda Municipal"></label>
+  <label><span>Dia do resultado</span><input type="date" id="ttd" value="${hoje()}" max="${hoje()}"></label>
+  <p class="ttnota">${TTINFO}No site, vale a sua palavra. No aplicativo, vai pedir o print da lista de aprovados.</p>
+  <p class="msg" id="ttmsg" role="status"></p><div class="row"><button type="button" class="btn" data-tta="x">Cancelar</button><button type="button" class="btn ttok" data-tta="ok" data-ttp="${p ? p.d : ""}">Marcar Aprovado</button></div>`);
+}
+function ttPosse(id) {
+  const x = lista(D.aprov).find(y => y.id === id); if (!x) return;
+  ttDlg("po", `<div class="ttfh">${TT.cracha({ ...x, po: hoje() }, "po")}<h2 id="ttdt" tabindex="-1">Marcar a posse</h2><p>${esc(x.c)}</p></div>
+  <label><span>Dia da posse</span><input type="date" id="ttd" value="${hoje()}" min="${x.ap}" max="${hoje()}"></label>
+  <p class="ttnota">${TTINFO}No site, vale a sua palavra. No aplicativo, vai pedir o print do termo de posse.</p>
+  <p class="msg" id="ttmsg" role="status"></p><div class="row"><button type="button" class="btn" data-tta="x">Cancelar</button><button type="button" class="btn ttok" data-tta="okpo" data-ttid="${esc(id)}">Marcar Empossado</button></div>`);
+}
+function ttFesta(t, sub, k) { try { VISUAL.festa(t, sub, 0, { a: `<span class="ttfe">${TT.cena(k)}</span>` }); } catch (e) {} }
+function ttClique(e) {
+  const b = e.target.closest("[data-tta]"), d = document.getElementById("ttdlg"); if (!b) { if (e.target === d) d.close(); return; }
+  const a = b.dataset.tta, p = ttPend(), dt = v => /^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : "", msg = t => { const m = document.getElementById("ttmsg"); if (m) m.textContent = t; };
+  D.aprovResp = D.aprovResp || {}; D.aprov = lista(D.aprov);
+  if (a === "x") return d.close();
+  if (a === "passei") return ttMarca(p);
+  if (a === "espera") { if (p) { D.aprovResp[p.d] = "espera"; salva(); } d.close(); aviso("Combinado. A bandeira fica piscando até você voltar."); return render(); }
+  if (a === "nao") { if (p) { D.aprovResp[p.d] = "nao"; salva(); } d.close(); aviso("Faz parte da travessia. O texugo segue remando com você para a próxima."); return render(); }
+  if (a === "ok") {
+    const s = document.getElementById("ttc").value, c = (s === "__outro" ? document.getElementById("ttco").value : s).trim().slice(0, 120), ap = dt(document.getElementById("ttd").value);
+    if (!c) return msg("Escreva o nome do concurso."); if (!ap) return msg("Escolha o dia do resultado.");
+    const x = { id: "a" + Date.now().toString(36), c, cargo: document.getElementById("ttcg").value.trim().slice(0, 120), ap, po: "" }; if (b.dataset.ttp) { x.p = b.dataset.ttp; D.aprovResp[x.p] = "ok"; }
+    D.aprov.push(x); salva(); d.close(); mtAlvo = "mt-aprov"; if (view === "texugo") render(); else location.hash = "#texugo"; ttFesta("Aprovado!", c, "aprov"); return;
+  }
+  if (a === "okpo") { const x = D.aprov.find(y => y.id === b.dataset.ttid), po = dt(document.getElementById("ttd").value); if (!x) return d.close(); if (!po) return msg("Escolha o dia da posse."); if (po < x.ap) return msg("A posse vem depois do resultado."); x.po = po; salva(); d.close(); render(); ttFesta("Empossado!", x.c, "posse"); }
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest?.("[data-ttband],[data-ttperg],[data-ttmarca],[data-ttposse]"); if (!t) return; e.preventDefault();
+  if (t.dataset.ttband) { mtAlvo = "mt-aprov"; if (view === "texugo") render(); else location.hash = "#texugo"; setTimeout(ttPergunta, 60); return; }
+  if (t.dataset.ttperg) return ttPergunta();
+  if (t.dataset.ttmarca) return ttMarca(ttPend());
+  if (t.dataset.ttposse) return ttPosse(t.dataset.ttposse);
+});
+/* imagem para status e stories (1080x1920): logotipo no topo, a cena, o crachá grande pendurado na fita, linhas de velocidade estilo mangá (desenho nosso), confete, dias estudados.
+   Nada de nota nem nome da pessoa. O desenho vai em SVG (svgImg) e as letras no canvas, com as fontes do app. */
+const TTCSSV = "svg{--tt-ouro:#FFC94D;--tt-ouro2:#E79A32;--tt-roxo:#4C215D;--tt-roxo2:#7A3796;--tt-terno:#5B2A70;--tt-lapela:#3A1748;--tt-gravata:#4C215D;--tt-marg:#271030}";
+async function imagemTitulo(k) {
+  const po = k.startsWith("empossado-"), x = lista(D.aprov).find(y => y.id === k.replace(/^\w+-/, "")); if (!x) throw Error("titulo");
+  await Promise.all(["900 100px Poppins, sans-serif", "800 60px Poppins, sans-serif", "700 40px Poppins, sans-serif", "600 40px Inter, sans-serif"].map(f => document.fonts.load(f, "Ganbá 0123").catch(() => {})));
+  const S = 3, cv = document.createElement("canvas"); cv.width = IW; cv.height = IH; const c = cv.getContext("2d"), de = diasEstudo().length, dias = x.po ? Math.round((parseD(x.po) - parseD(x.ap)) / 864e5) : 0;
+  const lin = Array.from({ length: 36 }, (_, i) => { const a = i / 36 * 6.283, r1 = 120 + (i % 3) * 14, r2 = 420, P = (r, d) => `${(180 + r * Math.cos(a + d)).toFixed(1)} ${(410 + r * Math.sin(a + d)).toFixed(1)}`; return `<path d="M${P(r1, 0)}L${P(r2, .02)}L${P(r2, -.02)}z"/>`; }).join("");
+  const conf = Array.from({ length: 26 }, (_, i) => { const x0 = i % 2 ? 6 + (i * 37) % 34 : 320 + (i * 29) % 34, y0 = 70 + (i * 89) % 470, r = 2 + i % 3; return i % 4 ? `<circle cx="${x0}" cy="${y0}" r="${r}" fill="${["#FFC94D", "#FFE38F", "#C98BFF"][i % 3]}"/>` : `<rect x="${x0}" y="${y0}" width="6" height="3" rx="1" fill="#FFC94D" transform="rotate(${i * 23} ${x0} ${y0})"/>`; }).join("");
+  const fita = po ? "#E79A32" : "#7A3796", corpo = po ? `<linearGradient id="tb" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".45" stop-color="#FFC94D"/><stop offset="1" stop-color="#E79A32"/></linearGradient>` : `<linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6FF"/><stop offset="1" stop-color="#EBDDF3"/></linearGradient>`;
+  const foto = TT.ROSTO[po ? "po" : "ap"]().replace(/<svg [^>]*viewBox="([^"]*)"[^>]*>/, (m, v) => `<svg x="139" y="328" width="82" height="82" viewBox="${v}">`);
+  const cena = TT.cena(po ? "posse" : "aprov").replace(/<svg [^>]*>/, `<svg x="20" y="96" width="320" height="164" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice">`);
+  const svg = `<svg viewBox="0 0 360 640"><defs><radialGradient id="tf" cx=".5" cy=".62" r=".75"><stop offset="0" stop-color="#7A3796"/><stop offset=".55" stop-color="#3A1550"/><stop offset="1" stop-color="#1A0822"/></radialGradient>${corpo}<radialGradient id="tp" cx=".5" cy=".4"><stop offset="0" stop-color="${po ? "#FFF3C4" : "#C9A2DA"}"/><stop offset="1" stop-color="${po ? "#E79A32" : "#7A3796"}"/></radialGradient><clipPath id="tc"><rect x="20" y="96" width="320" height="164" rx="18"/></clipPath><clipPath id="tcb"><rect x="73" y="285" width="214" height="252" rx="18"/></clipPath></defs>
+    <rect width="360" height="640" fill="url(#tf)"/><g fill="#FFF3C4" opacity=".09">${lin}</g>${conf}
+    <rect x="18" y="94" width="324" height="168" rx="20" fill="#FFC94D" opacity=".35"/><g clip-path="url(#tc)">${cena}</g><rect x="20" y="96" width="320" height="164" rx="18" fill="none" stroke="#FFC94D" stroke-width="2"/>
+    <path d="M155 258h14l11 30h-12zM191 258h14l-13 30h-12z" fill="${fita}"/>
+    <g transform="rotate(-3 180 410)"><rect x="73" y="289" width="214" height="252" rx="18" fill="#0006"/><g clip-path="url(#tcb)"><rect x="73" y="285" width="214" height="252" fill="url(#tb)"/><rect x="73" y="285" width="214" height="36" fill="${po ? "#4C215D" : "url(#tbh)"}"/></g><defs><linearGradient id="tbh" x1="0" x2="1"><stop offset="0" stop-color="#4C215D"/><stop offset="1" stop-color="#7A3796"/></linearGradient></defs>
+      <rect x="165" y="291" width="30" height="7" rx="3.5" fill="#FFFFFFB0"/><rect x="139" y="328" width="82" height="82" rx="16" fill="url(#tp)"/><clipPath id="tpc"><rect x="139" y="328" width="82" height="82" rx="16"/></clipPath><g clip-path="url(#tpc)">${foto}</g>
+      <rect x="125" y="508" width="110" height="20" rx="10" fill="#4C215D"/></g></svg>`;
+  c.drawImage(await svgImg(svg, IW, IH, TTCSSV), 0, 0, IW, IH);
+  try { const lg = await svgImg(TTLOGO, 102 * S, 74 * S); c.drawImage(lg, (IW - 102 * S) / 2, 14 * S, 102 * S, 74 * S); } catch (e) {}
+  const caber = (t, f, tam, max) => { for (; tam > 20; tam -= 2) { c.font = f.replace("#", tam); if (c.measureText(t).width <= max) break; } return tam; };
+  c.save(); c.translate(180 * S, 410 * S); c.rotate(-3 * Math.PI / 180); c.translate(-180 * S, -410 * S); c.textAlign = "center"; c.textBaseline = "alphabetic";
+  c.font = "900 39px Poppins, sans-serif"; c.fillStyle = "#FFC94D"; c.textAlign = "left"; c.fillText("GANBÁ", 85 * S, 309 * S); c.textAlign = "right"; c.font = "700 33px Poppins, sans-serif"; c.fillText(po ? "POSSE" : "APROVAÇÃO", 275 * S, 309 * S); c.textAlign = "center";
+  const tt = po ? "EMPOSSADO" : "APROVADO"; caber(tt, "900 #px Poppins, sans-serif", 75, 190 * S); c.fillStyle = "#4C215D"; c.fillText(tt, 180 * S, 446 * S);
+  const nm = x.c; let tn = caber(nm, "800 #px Poppins, sans-serif", 44, 196 * S), y = 470 * S;
+  if (tn < 34 && nm.includes(" ")) { const w = nm.split(" "), h = Math.ceil(w.length / 2), l1 = w.slice(0, h).join(" "), l2 = w.slice(h).join(" "); tn = Math.min(caber(l1, "800 #px Poppins, sans-serif", 42, 196 * S), caber(l2, "800 #px Poppins, sans-serif", 42, 196 * S)); c.font = `800 ${tn}px Poppins, sans-serif`; c.fillText(l1, 180 * S, 466 * S); c.fillText(l2, 180 * S, 466 * S + tn * 1.1); y = 466 * S + tn * 1.1; } else c.fillText(nm, 180 * S, y);
+  if (x.cargo) { caber(x.cargo, "600 #px Inter, sans-serif", 36, 196 * S); c.globalAlpha = .85; c.fillText(x.cargo, 180 * S, Math.min(y + 50, 500 * S)); c.globalAlpha = 1; }
+  c.font = "700 36px Poppins, sans-serif"; c.fillStyle = "#FFC94D"; c.fillText(br(po ? x.po : x.ap), 180 * S, 522.5 * S); c.restore();
+  const chip = (cx, b, t) => { c.font = "900 45px Poppins, sans-serif"; const wb = c.measureText(b).width; c.font = "600 37px Inter, sans-serif"; const wt = c.measureText(t).width, w = wb + wt + (b ? 22 : 0) + 66, x0 = cx - w / 2; c.fillStyle = "#FFFFFF18"; c.strokeStyle = "#FFC94D55"; c.lineWidth = 3; c.beginPath(); c.roundRect(x0, 556 * S, w, 34 * S, 17 * S); c.fill(); c.stroke(); c.textAlign = "left"; c.font = "900 45px Poppins, sans-serif"; c.fillStyle = "#FFD977"; c.fillText(b, x0 + 33, 579 * S); c.font = "600 37px Inter, sans-serif"; c.fillStyle = "#F1E6F5"; c.fillText(t, x0 + 33 + wb + (b ? 22 : 0), 579 * S); };
+  chip(98 * S, String(de), de === 1 ? "dia estudado" : "dias estudados"); po ? chip(262 * S, String(dias), dias === 1 ? "dia até a posse" : "dias até a posse") : chip(262 * S, "", "Agora, rumo à posse");
+  c.textAlign = "center"; c.font = "800 39px Poppins, sans-serif"; c.fillStyle = "#E7DBEB"; c.letterSpacing = "6px"; c.fillText("TEIMOSO ATÉ A POSSE", IW / 2, 625 * S);
+  return cv;
+}
+
+/* logotipo D (medalhão + Ganbá, kit logo-final de 31/12), para a imagem de compartilhar */
+const TTLOGO=`<svg viewBox="-70 -60 918.47 667.9"><g transform="translate(389.235 175) scale(0.74153)"><circle r="236" fill="#E79A32"/><circle r="220" fill="#FFC94D"/><circle r="190" fill="#4C215D" stroke="none" stroke-width="0"/><g transform="translate(0 6) scale(2.05) translate(-100 -86)"><circle cx="40" cy="86" r="15" fill="#C7D0DB" stroke="#0F0E14" stroke-width="5"/><circle cx="160" cy="86" r="15" fill="#C7D0DB" stroke="#0F0E14" stroke-width="5"/>
+<path d="M100 46c40 0 62 24 62 54 0 32-27 54-62 54s-62-22-62-54c0-30 22-54 62-54z" fill="#1B1A20" stroke="#0F0E14" stroke-width="5"/>
+<path d="M40 94c2-30 27-48 60-48s58 18 60 48c-15-14-35-21-60-21s-45 7-60 21z" fill="#C7D0DB" stroke="#0F0E14" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="100" cy="126" rx="34" ry="23" fill="#4A4655" stroke="none" stroke-width="5"/>
+<circle cx="72" cy="104" r="16" fill="#fff" stroke="none" stroke-width="5"/><circle cx="128" cy="104" r="16" fill="#fff" stroke="none" stroke-width="5"/>
+<circle cx="74" cy="106" r="10" fill="#08070A"/><circle cx="126" cy="106" r="10" fill="#08070A"/><circle cx="78" cy="101" r="3.8" fill="#fff"/><circle cx="130" cy="101" r="3.8" fill="#fff"/>
+<path d="M88 114c4-5 20-5 24 0 2 6-6 11-12 11s-14-5-12-11z" fill="#08070A"/>
+<path d="M84 134c8 8 24 8 32 0" fill="none" stroke="#F1E6D2" stroke-width="6" stroke-linecap="round"/>
+<path d="M18 60C50 50 84 8 100-4C116 8 150 50 182 60C150 70 50 70 18 60z" fill="#F6BE4B" stroke="#0F0E14" stroke-width="5" stroke-linejoin="round"/><path d="M100 0C97 20 95 40 95 58M100 0C108 20 118 38 128 56M100 0C90 18 80 36 72 56" fill="none" stroke="#D99A2E" stroke-width="3" stroke-linecap="round"/><path d="M60 36C86 46 114 46 140 36L150 48C118 60 82 60 50 48z" fill="#D9482B"/>
+<path d="M50 46C38 40 24 42 12 48C24 54 38 54 48 50zM50 50C40 56 34 64 32 74C44 70 50 62 54 52z" fill="#D9482B" stroke="#0F0E14" stroke-width="3" stroke-linejoin="round"/></g></g><path d="M111.32000000000001 470.71999999999997Q108.33 465.89 102.81 463.245Q97.29 460.59999999999997 89.47 460.59999999999997Q74.75 460.59999999999997 66.7 470.145Q58.650000000000006 479.68999999999994 58.650000000000006 496.25Q58.650000000000006 515.3399999999999 67.62 524.77Q76.59 534.1999999999999 95.22 534.1999999999999Q112.93 534.1999999999999 123.74000000000001 519.9399999999999H83.03V483.83H166.06V534.89Q155.48000000000002 553.06 136.85000000000002 566.055Q118.22 579.05 89.7 579.05Q64.4 579.05 45.655 568.585Q26.91 558.12 16.905 539.26Q6.9 520.4 6.9 496.25Q6.9 472.09999999999997 16.905 453.24Q26.91 434.38 45.54 423.91499999999996Q64.17 413.44999999999993 89.24000000000001 413.44999999999993Q121.21000000000001 413.44999999999993 141.335 428.85999999999996Q161.46 444.27 165.14000000000001 470.71999999999997Z M225.15 446.56999999999994Q237.8 446.56999999999994 247.00000000000003 451.74499999999995Q256.20000000000005 456.91999999999996 261.03000000000003 465.89V448.17999999999995H311.86V577.9H261.03000000000003V560.1899999999999Q256.20000000000005 569.16 247.00000000000003 574.335Q237.8 579.51 225.15 579.51Q209.97000000000003 579.51 197.78000000000003 571.575Q185.59 563.64 178.575 548.575Q171.56 533.51 171.56 513.04Q171.56 492.57 178.575 477.505Q185.59 462.43999999999994 197.78000000000003 454.50499999999994Q209.97000000000003 446.56999999999994 225.15 446.56999999999994ZM242.17000000000002 491.18999999999994Q233.89000000000001 491.18999999999994 228.60000000000002 496.93999999999994Q223.31 502.68999999999994 223.31 513.04Q223.31 523.39 228.60000000000002 529.14Q233.89000000000001 534.89 242.17000000000002 534.89Q250.45000000000002 534.89 255.74 529.14Q261.03000000000003 523.39 261.03000000000003 513.04Q261.03000000000003 502.68999999999994 255.74 496.93999999999994Q250.45000000000002 491.18999999999994 242.17000000000002 491.18999999999994Z M467.09000000000003 502.68999999999994V577.9H416.26V509.13Q416.26 499.92999999999995 411.315 494.525Q406.37 489.12 398.09000000000003 489.12Q389.58000000000004 489.12 384.75 494.525Q379.92 499.92999999999995 379.92 509.13V577.9H328.86V448.17999999999995H379.92V467.96Q385.90000000000003 458.76 395.90500000000003 453.01Q405.91 447.26 419.71000000000004 447.26Q442.02000000000004 447.26 454.55500000000006 462.21Q467.09000000000003 477.15999999999997 467.09000000000003 502.68999999999994Z M569.88 446.56999999999994Q585.0600000000001 446.56999999999994 597.25 454.50499999999994Q609.44 462.43999999999994 616.455 477.505Q623.47 492.57 623.47 513.04Q623.47 533.51 616.455 548.575Q609.44 563.64 597.25 571.575Q585.0600000000001 579.51 569.88 579.51Q557.23 579.51 548.145 574.335Q539.0600000000001 569.16 534.23 560.1899999999999V577.9H483.17V407.69999999999993H534.23V465.89Q539.0600000000001 456.91999999999996 548.145 451.74499999999995Q557.23 446.56999999999994 569.88 446.56999999999994ZM552.86 491.18999999999994Q544.58 491.18999999999994 539.29 496.93999999999994Q534.0 502.68999999999994 534.0 513.04Q534.0 523.39 539.29 529.14Q544.58 534.89 552.86 534.89Q561.14 534.89 566.4300000000001 529.14Q571.72 523.39 571.72 513.04Q571.72 502.68999999999994 566.4300000000001 496.93999999999994Q561.14 491.18999999999994 552.86 491.18999999999994Z M680.2600000000001 446.56999999999994Q692.9100000000001 446.56999999999994 702.1100000000001 451.74499999999995Q711.3100000000001 456.91999999999996 716.1400000000001 465.89V448.17999999999995H766.97V577.9H716.1400000000001V560.1899999999999Q711.3100000000001 569.16 702.1100000000001 574.335Q692.9100000000001 579.51 680.2600000000001 579.51Q665.08 579.51 652.8900000000001 571.575Q640.7 563.64 633.6850000000001 548.575Q626.6700000000001 533.51 626.6700000000001 513.04Q626.6700000000001 492.57 633.6850000000001 477.505Q640.7 462.43999999999994 652.8900000000001 454.50499999999994Q665.08 446.56999999999994 680.2600000000001 446.56999999999994Z M697.2800000000001 491.18999999999994Q689.0 491.18999999999994 683.71 496.93999999999994Q678.4200000000001 502.68999999999994 678.4200000000001 513.04Q678.4200000000001 523.39 683.71 529.14Q689.0 534.89 697.2800000000001 534.89Q705.5600000000001 534.89 710.8500000000001 529.14Q716.1400000000001 523.39 716.1400000000001 513.04Q716.1400000000001 502.68999999999994 710.8500000000001 496.93999999999994Q705.5600000000001 491.18999999999994 697.2800000000001 491.18999999999994Z M731.32 417.81999999999994 671.75 439.43999999999994V405.4L731.32 380.09999999999997Z" fill="#F7F0FA"/><g transform="translate(714.07 405.16999999999996) rotate(-30) scale(0.7576) translate(-100 -64)"><path d="M15 60C50 50 84 8 100-4C116 8 150 50 185 60C150 72 50 72 15 60z" fill="#F6BE4B" stroke="#0F0E14" stroke-width="7" stroke-linejoin="round"/><path d="M60 36C86 46 114 46 140 36L150 48C118 60 82 60 50 48z" fill="#D9482B"/></g></svg>`;
+
 carregaConteudo().then(rota);
 })();
