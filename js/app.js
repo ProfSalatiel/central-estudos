@@ -2608,7 +2608,7 @@ function txBotao(){
   try{let e=document.getElementById("btx");const top=document.querySelector(".top"),g=top&&(top.querySelector(".gxeng")||document.getElementById("bsom"));if(!top)return;
     if(!e){e=document.createElement("a");e.id="btx";e.href="#texugo"}
     if(g&&e.nextElementSibling!==g)g.before(e);else if(!g&&!e.isConnected)top.append(e);
-    const b=mtNivel(resumo());e.setAttribute("aria-label","Meu Texugo: "+NIV[b.n].n+", nível "+b.n+" de 5");e.innerHTML=`${evo(b.n,true)}<b class="mtlv" aria-hidden="true">${b.n}</b>`;
+    const b=mtNivel(resumo());e.setAttribute("aria-label","Meu Texugo: "+NIV[b.n].n+", nível "+b.n+" de 5");e.innerHTML=`${evo(b.n,true)}`;
     e.toggleAttribute("aria-current",view==="texugo");if(view==="texugo")e.setAttribute("aria-current","page")}catch(x){}
 }
 /* ---------- compartilhar em imagem ----------
