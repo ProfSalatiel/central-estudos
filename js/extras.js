@@ -77,6 +77,9 @@ const GX=(()=>{
   const icDe=t=>{for(const[r,d]of ICN)if(r.test(t))return d;return'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/>'};
   /* tema claro/escuro/automático (31/12, pedido dele: sai do cabeçalho e fica no topo da engrenagem); chave tema = light, dark ou vazia */
   const TEMAS_COR=[["light","Claro",'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>'],["dark","Escuro",'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/>'],["","Auto",'<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" class="ch"/>']];
+  /* selos dos cartões do Visual (31/12, opção B escolhida por ele): moeda com estrela e brilhos */
+  const SELO_OURO='<path d="M12 4.6l2.2 4.5 5 .7-3.6 3.5.9 5L12 15.9l-4.5 2.4.9-5-3.6-3.5 5-.7z"/>';
+  const SELO_DATAS='<path d="M10.5 5.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/><path class="b2" d="M17 3.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/><circle class="b3" cx="6.2" cy="6" r="1.3"/>';
   const corTema=()=>{const v=ls("tema");return v==="light"||v==="dark"?v:""};
   function corAplica(v){const h=document.documentElement;if(v)h.dataset.theme=v;else delete h.dataset.theme}
   function folha(){
@@ -91,8 +94,8 @@ const GX=(()=>{
     d.innerHTML=`<div class="gxal" aria-hidden="true"></div><div class="gxcab"><span class="gxtxc" aria-hidden="true">${C.texugo?C.texugo(true):""}</span><div><h2 id="gxet">Do seu jeito</h2><p>O que você não usa some. Nada é apagado.</p></div><button type="button" class="gxx" aria-label="Fechar" data-gxe="x">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
       <h3>Visual</h3><div class="gxtm" role="group" aria-label="Tema">${TEMAS_COR.map(([k,n,d])=>`<button type="button" data-gxe="cor" data-cor="${k}" aria-pressed="${corTema()===k}">${ic(d)}<b>${n}</b></button>`).join("")}</div>
       <div class="gxvis">
-        <button type="button" class="gxvb ouro ${o.on?"on":""}" data-gxe="ouro" ${o.ganho?`aria-pressed="${o.on}"`:'aria-disabled="true"'}>${o.ganho?"":cad}<b>Modo dourado</b><small>${o.ganho?(o.on?"Ligado · toque para desligar":"Desligado · toque para ligar"):"Sai na primeira conquista grande"}</small></button>
-        <button type="button" class="gxvb roxo ${temOn?"on":""}" data-gxe="temas" aria-pressed="${temOn}"><b>Datas comemorativas</b><small>${temOn?(tem?"Agora: "+xe(tem.n):"Ligadas"):"Desligadas · toque para ligar"}</small></button></div>
+        <button type="button" class="gxvb ouro ${o.on?"on":""}" data-gxe="ouro" ${o.ganho?`aria-pressed="${o.on}"`:'aria-disabled="true"'}><span class="gxvt"><i class="gxselo" aria-hidden="true">${ic(SELO_OURO)}${o.ganho?"":`<span class="gxcad">${cad}</span>`}</i><em class="gxpill">${o.ganho?(o.on?"Ligado":"Desligado"):"Bloqueado"}</em></span><b>Modo dourado</b><small>${o.ganho?(o.on?"Toque para desligar":"Toque para ligar"):"Sai na primeira conquista grande"}</small></button>
+        <button type="button" class="gxvb roxo ${temOn?"on":""}" data-gxe="temas" aria-pressed="${temOn}"><span class="gxvt"><i class="gxselo" aria-hidden="true">${ic(SELO_DATAS)}</i><em class="gxpill">${temOn?"Ligado":"Desligado"}</em></span><b>Datas comemorativas</b><small>${temOn?(tem?"Agora: "+xe(tem.n):"Ligadas"):"Toque para ligar"}</small></button></div>
       ${lc?`<h3>${ini?"No Início":"Em "+xe(nomeAba)}</h3><ul class="gxlista" id="gxlc">${lc}</ul>${ini?`<p class="gxnota">Segure e arraste pelos risquinhos para mudar a ordem dos cartões no Início.</p>`:""}`:""}
       ${abas?`<h3>Menu Mais</h3><ul class="gxlista">${abas}</ul>`:""}
       ${s.size||temOrd?`<p class="gxlinks">${s.size?`<button type="button" data-gxe="tudo">Mostrar tudo de novo</button>`:""}${temOrd?`<button type="button" data-gxe="ordem">Ordem original do Início</button>`:""}</p>`:""}
