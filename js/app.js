@@ -2959,7 +2959,7 @@ bsom.addEventListener("click", () => { const on = SOM.troca(); bsom.setAttribute
 
 /* ---------- extras (31/12): tutorial, engrenagem, modo dourado, expansão de domínio, datas comemorativas; o código está em js/extras.js ---------- */
 {const r0=render;render=function(){r0.apply(this,arguments);try{GX.depois()}catch(e){}}}
-GX.init({pre:"central-estudos:",inicio:"inicio",backup:"backup",dicaBackup:"Seus dados ficam só neste aparelho. Baixe uma cópia de vez em quando para não perder nada.",dados:"aparelho",view:()=>view,app:()=>app,jogando:()=>!!play||view.startsWith("ficha-"),botao:()=>document.getElementById("bsom"),render:()=>render(),texugo:()=>evo(1),soberano:()=>SOBERANO(),soberanoOk:()=>resumo().sob.ok,abreTreino:(g,n)=>abrirSim(g,n),treinando:()=>!!(play&&play.sim)});
+GX.init({pre:"central-estudos:",inicio:"inicio",backup:"backup",dicaBackup:"Seus dados ficam só neste aparelho. Baixe uma cópia de vez em quando para não perder nada.",dados:"aparelho",view:()=>view,app:()=>app,jogando:()=>!!play||view.startsWith("ficha-"),botao:()=>document.getElementById("bsom"),render:()=>render(),texugo:b=>evo(1,!!b),soberano:()=>SOBERANO(),soberanoOk:()=>resumo().sob.ok,abreTreino:(g,n)=>abrirSim(g,n),treinando:()=>!!(play&&play.sim)});
 /* ---------- início ---------- */
 carregaConteudo().then(rota);
 })();

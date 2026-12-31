@@ -60,32 +60,58 @@ const GX=(()=>{
   const nomeCard0=e=>e.dataset.gxn||(e.classList.contains("ani")?"Texugo e dias seguidos":e.classList.contains("perto")?"Conquista mais perto":(()=>{const h=e.querySelector("h2,summary h3,summary b,h3,b");if(!h)return"";const c=h.cloneNode(true);c.querySelectorAll(".nc,small,span:not(:first-child)").forEach(x=>x.remove());return c.textContent})().replace(/\s+\d+ de \d+$/,"").trim().slice(0,60));
   const nomeCard=e=>{const n=nomeCard0(e);return/^\d+$/.test(n)?"Contagem até a prova":n};
   const chaveCard=(v,e)=>v+"|"+nomeCard(e).replace(/[\d:]+.*$/,"").trim();
-  const cards=app=>[...app.children].filter(e=>!e.classList.contains("gxdica")&&!e.classList.contains("gxfaixa")&&!e.classList.contains("palco")&&e.tagName!=="SCRIPT"&&nomeCard(e));
+  const cards=app=>[...app.children].filter(e=>!e.classList.contains("montop")&&!e.classList.contains("gxdica")&&!e.classList.contains("gxfaixa")&&!e.classList.contains("palco")&&e.tagName!=="SCRIPT"&&nomeCard(e));
   function aplicaEsconde(v,app){const s=esc_();for(const e of cards(app))e.classList.toggle("gxoff",s.has(chaveCard(v,e)));
     document.querySelectorAll("#nlista li").forEach(li=>{const a=li.querySelector("[data-v],a"),k=a&&("aba|"+(a.dataset.v||a.getAttribute("href").slice(1)));li.classList.toggle("gxoff",!!k&&s.has(k))})}
   const ABAS_FIXAS=new Set(["sobre","backup"]);
+  /* ordem dos cartões do Início (31/12, pedido dele): arrastar pelos risquinhos no menu da engrenagem; chave ordem = lista de chaves */
+  function aplicaOrdem(v,app){
+    if(v!==C.inicio)return;const o=lj("ordem",[]);if(!o.length)return;
+    const cs=cards(app);if(cs.length<2)return;const pos=new Map(o.map((k,i)=>[k,i]));
+    const ord=cs.map((e,i)=>({e,i,k:pos.has(chaveCard(v,e))?pos.get(chaveCard(v,e)):999+i})).sort((x,y)=>x.k-y.k||x.i-y.i).map(x=>x.e);
+    if(ord.every((e,i)=>e===cs[i]))return;
+    const ref=cs[0].previousSibling;let at=ref;for(const e of ord){at?at.after(e):app.prepend(e);at=e}
+  }
+  /* ícone de cada cartão, pelo nome */
+  const ICN=[[/texugo/i,'<circle cx="12" cy="10" r="6"/><path d="M8 18c2 2 6 2 8 0"/>'],[/conquista|medalha/i,'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>'],[/revis/i,'<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>'],[/revanche|erro/i,'<path d="M5 19L19 5M5 5l14 14"/><path d="M4 16l4 4M16 4l4 4"/>'],[/taf/i,'<circle cx="12" cy="5" r="2"/><path d="M10 9l-3 6M14 9l2 4 3 1M10 15l-2 6M12 13l3 8"/>'],[/desempenho/i,'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],[/prazo|prova|contagem/i,'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'],[/relâmpago|treino/i,'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],[/miss/i,'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'],[/cronograma/i,'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 11h3M8 15h6"/>'],[/estudo de hoje|hoje/i,'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'],[/arco/i,'<path d="M3 20a9 9 0 0 1 18 0"/><path d="M12 11V4"/>']];
+  const icDe=t=>{for(const[r,d]of ICN)if(r.test(t))return d;return'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/>'};
   function folha(){
     let d=document.getElementById("gxeng-f");
     if(!d){d=el(`<dialog id="gxeng-f" class="gxeng-f" aria-labelledby="gxet"></dialog>`);document.body.append(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
-    const v=C.view(),app=C.app(),s=esc_(),cs=cards(app),vist=new Set(),nomeAba=document.querySelector(`#nav [data-v="${v}"],#nav a[href="#${v}"]`)?.textContent?.trim()||"esta aba";
-    const linha=(k,t,on)=>`<label class="gxsw"><input type="checkbox" data-gxk="${xe(k)}" ${on?"checked":""}><span>${xe(t)}</span></label>`;
-    const lc=cs.map(e=>{const k=chaveCard(v,e);if(vist.has(k))return"";vist.add(k);return linha(k,nomeCard(e),!s.has(k))}).join("");
-    const abas=[...document.querySelectorAll("#nlista li")].map(li=>{const a=li.querySelector("[data-v],a");if(!a)return"";const id=a.dataset.v||a.getAttribute("href").slice(1);if(ABAS_FIXAS.has(id))return"";return linha("aba|"+id,(a.querySelector(".nl")||a).textContent.trim(),!s.has("aba|"+id))}).join("");
-    const o=ouro(),tem=temaHoje();
-    d.innerHTML=`<div class="gxcab"><h2 id="gxet">Do seu jeito</h2><button type="button" class="gxx" aria-label="Fechar" data-gxe="x">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
-      <p class="muted">Desmarque o que você não usa. Nada é apagado: marque de novo para voltar.</p>
-      ${lc?`<h3>Em ${xe(nomeAba)}</h3><div class="gxls">${lc}</div>`:""}
-      ${abas?`<h3>Abas do Mais</h3><div class="gxls">${abas}</div>`:""}
-      <h3>Visual</h3><div class="gxls">${linha("@temas","Datas comemorativas"+(tem?" (agora: "+tem.n+")":""),ls("temas")!=="0")}${o.ganho?linha("@ouro","Modo dourado",o.on):`<p class="gxlk">${ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')}<span>Modo dourado: liberado na primeira conquista grande (Lenda, Supremo, Soberano ou medalha dourada).</span></p>`}</div>
-      <div class="gxbt"><button type="button" class="btn" data-gxe="tut">Rever o tutorial</button>${s.size?`<button type="button" class="btn" data-gxe="tudo">Mostrar tudo</button>`:""}</div>`;
-    d.querySelectorAll("[data-gxk]").forEach(i=>i.onchange=()=>{const k=i.dataset.gxk;
-      if(k==="@temas"){ls("temas",i.checked?null:"0");return depois()}
-      if(k==="@ouro"){ouroLiga(i.checked);return}
-      const s=esc_();i.checked?s.delete(k):s.add(k);sj("esconde",[...s]);depois()});
+    const v=C.view(),app=C.app(),s=esc_(),cs=cards(app),vist=new Set(),ini=v===C.inicio,nomeAba=document.querySelector(`#nav [data-v="${v}"],#nav a[href="#${v}"]`)?.textContent?.trim()||"esta aba";
+    const linha=(k,t,on,arr)=>`<li class="gxit" data-gxk="${xe(k)}">${arr?`<button type="button" class="gxarr" aria-label="Mudar a ordem de ${xe(t)}: arraste, ou use as setas do teclado"><i></i><i></i><i></i></button>`:""}<span class="gxic" aria-hidden="true">${ic(icDe(t))}</span><span class="gxnm">${xe(t)}</span><label class="gxsw2"><input type="checkbox" role="switch" data-gxk="${xe(k)}" ${on?"checked":""} aria-label="Mostrar ${xe(t)}"><i aria-hidden="true"></i></label></li>`;
+    const lc=cs.map(e=>{const k=chaveCard(v,e);if(vist.has(k))return"";vist.add(k);return linha(k,nomeCard(e),!s.has(k),ini)}).join("");
+    const abas=[...document.querySelectorAll("#nlista li")].map(li=>{const a=li.querySelector("[data-v],a");if(!a)return"";const id=a.dataset.v||a.getAttribute("href").slice(1);if(ABAS_FIXAS.has(id))return"";const t=(a.querySelector(".nl")||a).textContent.trim();return linha("aba|"+id,t,!s.has("aba|"+id),false)}).join("");
+    const o=ouro(),tem=temaHoje(),temOn=ls("temas")!=="0",temOrd=lj("ordem",[]).length;
+    const cad=ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>');
+    d.innerHTML=`<div class="gxal" aria-hidden="true"></div><div class="gxcab"><span class="gxtxc" aria-hidden="true">${C.texugo?C.texugo(true):""}</span><div><h2 id="gxet">Do seu jeito</h2><p>O que você não usa some. Nada é apagado.</p></div><button type="button" class="gxx" aria-label="Fechar" data-gxe="x">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+      ${lc?`<h3>${ini?"No Início":"Em "+xe(nomeAba)}</h3><ul class="gxlista" id="gxlc">${lc}</ul>${ini?`<p class="gxnota">Segure e arraste pelos risquinhos para mudar a ordem dos cartões no Início.</p>`:""}`:""}
+      ${abas?`<h3>Menu Mais</h3><ul class="gxlista">${abas}</ul>`:""}
+      <h3>Visual</h3><div class="gxvis">
+        <button type="button" class="gxvb ouro ${o.on?"on":""}" data-gxe="ouro" ${o.ganho?`aria-pressed="${o.on}"`:'aria-disabled="true"'}>${o.ganho?"":cad}<b>Modo dourado</b><small>${o.ganho?(o.on?"Ligado · toque para desligar":"Desligado · toque para ligar"):"Sai na primeira conquista grande"}</small></button>
+        <button type="button" class="gxvb roxo ${temOn?"on":""}" data-gxe="temas" aria-pressed="${temOn}"><b>Datas comemorativas</b><small>${temOn?(tem?"Agora: "+xe(tem.n):"Ligadas"):"Desligadas · toque para ligar"}</small></button></div>
+      ${s.size||temOrd?`<p class="gxlinks">${s.size?`<button type="button" data-gxe="tudo">Mostrar tudo de novo</button>`:""}${temOrd?`<button type="button" data-gxe="ordem">Ordem original do Início</button>`:""}</p>`:""}
+      <div class="gxbt"><button type="button" class="btn gxbl" data-gxe="tut">Rever o tutorial</button><button type="button" class="btn gxbo" data-gxe="x">Pronto</button></div>`;
+    d.querySelectorAll("input[data-gxk]").forEach(i=>i.onchange=()=>{const k=i.dataset.gxk,s=esc_();i.checked?s.delete(k):s.add(k);sj("esconde",[...s]);depois()});
     d.querySelectorAll("[data-gxe]").forEach(b=>b.onclick=()=>{const a=b.dataset.gxe;if(a==="x")return d.close();
-      if(a==="tudo"){ls("esconde",null);depois();folha();return}
+      if(a==="ouro"){if(!ouro().ganho)return;ouroLiga(!ouro().on);C.render();return folha()}
+      if(a==="temas"){ls("temas",ls("temas")==="0"?null:"0");depois();return folha()}
+      if(a==="tudo"){ls("esconde",null);depois();return folha()}
+      if(a==="ordem"){ls("ordem",null);C.render();return folha()}
       if(a==="tut"){ls("tut",null);d.close();boasVindas(0)}});
+    if(ini)arrasta(d.querySelector("#gxlc"));
     if(!d.open)d.showModal();
+  }
+  function salvaOrdem(ul){sj("ordem",[...ul.children].map(li=>li.dataset.gxk));C.render()}
+  function arrasta(ul){
+    if(!ul)return;
+    ul.querySelectorAll(".gxarr").forEach(h=>{
+      h.onkeydown=e=>{const li=h.closest("li");if(e.key==="ArrowUp"&&li.previousElementSibling){li.previousElementSibling.before(li);h.focus();salvaOrdem(ul);e.preventDefault()}else if(e.key==="ArrowDown"&&li.nextElementSibling){li.nextElementSibling.after(li);h.focus();salvaOrdem(ul);e.preventDefault()}};
+      h.onpointerdown=e=>{e.preventDefault();const li=h.closest("li");li.classList.add("gxpega");let mudou=false;
+        /* escuta no documento: ao mover o item na lista, o navegador solta a captura do dedo */
+        const mv=ev=>{ev.preventDefault();const irm=[...ul.children].filter(x=>x!==li);for(const x of irm){const r=x.getBoundingClientRect();if(ev.clientY>r.top&&ev.clientY<r.bottom){const antes=ev.clientY<r.top+r.height/2,l=[...ul.children],idx=l.indexOf(li),ix=l.indexOf(x);if(antes&&ix<idx){x.before(li);mudou=true}else if(!antes&&ix>idx){x.after(li);mudou=true}break}}};
+        const fim=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",fim);document.removeEventListener("pointercancel",fim);li.classList.remove("gxpega");if(mudou)salvaOrdem(ul)};
+        document.addEventListener("pointermove",mv,{passive:false});document.addEventListener("pointerup",fim);document.addEventListener("pointercancel",fim)}})
   }
 
   /* ---------- 3. modo dourado ---------- */
@@ -195,7 +221,7 @@ const GX=(()=>{
     const k=t.id+"-"+new Date().getFullYear();if(ls("tema-fecha")===k)return;
     const f=el(`<div class="gxfaixa gxf-${t.id}" role="note"><p>${xe(t.f)}</p><button type="button" class="gxx" aria-label="Fechar o recado de ${xe(t.n)}">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>`);
     f.querySelector("button").onclick=()=>{ls("tema-fecha",k);f.remove()};
-    const dep=app.querySelector(".palco");dep?dep.after(f):app.prepend(f);
+    const dep=app.querySelector(":scope > .montop")||app.querySelector(".palco");dep?dep.after(f):app.prepend(f);
   }
 
   /* ---------- depois de cada render ---------- */
@@ -204,7 +230,7 @@ const GX=(()=>{
     try{ouroPinta();temaPinta()}catch(e){}
     if(dom&&!C.treinando())domLiga(false);
     if(C.jogando()){app.querySelector(".gxdica")?.remove();return}
-    try{faixa(v,app);aplicaEsconde(v,app);dica(v,app)}catch(e){}
+    try{faixa(v,app);aplicaOrdem(v,app);aplicaEsconde(v,app);dica(v,app)}catch(e){}
   }
   function init(cfg){
     C=cfg;

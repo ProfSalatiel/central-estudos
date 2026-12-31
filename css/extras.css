@@ -18,17 +18,35 @@
 .gxdica p{margin:0;flex:1;font-size:14.5px;line-height:1.4}
 .gxdi svg{width:22px;height:22px;fill:none;stroke:light-dark(var(--navy),#E0B7F5);stroke-width:2;stroke-linecap:round;display:block}
 .gxdica .btn{flex:none}
-/* engrenagem */
-.gxeng-f{max-height:86vh;overflow:auto}
-.gxcab{display:flex;align-items:center;justify-content:space-between;gap:8px}.gxcab h2{margin:0;font-size:21px}
+/* engrenagem: menu novo (31/12, escolha dele: lista com chaves da A, Visual da B, ordem do Início da C) */
+.gxeng-f{max-height:88vh;overflow:auto;background:#2B1932;color:#F3E8FA;border-top:2px solid #FFC94D;padding:10px 16px 18px}
+.gxeng-f .gxal{width:44px;height:5px;border-radius:3px;background:#6E5479;margin:0 auto 10px}
+.gxcab{display:flex;align-items:center;gap:10px}.gxcab>div{flex:1}.gxcab h2{margin:0;font-size:21px;color:#fff}.gxcab p{margin:2px 0 0;color:#CDB3DA;font-size:13.5px}
+.gxtxc{flex:none;width:48px;height:48px;border-radius:50%;background:radial-gradient(#5A2672,#2B1034);border:2px solid #FFC94D;overflow:hidden;display:grid;place-items:center}.gxtxc svg{width:100%;height:100%}
 .gxx{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
 .gxx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.gxeng-f h3{font-size:15px;margin:16px 0 6px;color:light-dark(var(--navy),#E0B7F5)}
-.gxls{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.gxsw{display:flex;gap:10px;align-items:center;padding:10px 12px;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}.gxsw:last-child{border-bottom:0}
-.gxsw input{width:22px;height:22px;accent-color:var(--navy);flex:none;margin:0}
-.gxlk{display:flex;gap:10px;align-items:center;margin:0;padding:10px 12px;font-size:14px;color:var(--muted)}.gxlk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
-.gxeng-f .gxbt{margin-top:16px}
+.gxeng-f h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px;color:#FFC94D}
+.gxlista{list-style:none;margin:0;padding:0;background:#24102E;border:1px solid #442C4E;border-radius:16px;overflow:hidden}
+.gxit{display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:52px;border-bottom:1px solid #3A2443;background:#24102E;font-size:15px}.gxit:last-child{border-bottom:0}
+.gxit.gxpega{background:#3A1A4B;box-shadow:0 6px 18px #000a;position:relative;z-index:1}
+.gxic{width:32px;height:32px;border-radius:10px;background:#3A1A4B;display:grid;place-items:center;flex:none}.gxic svg{width:18px;height:18px;fill:none;stroke:#E0B7F5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gxnm{flex:1}
+.gxarr{flex:none;width:30px;height:40px;border:0;background:transparent;display:grid;align-content:center;gap:3px;padding:0 4px;cursor:grab;touch-action:none}.gxarr i{display:block;height:2.5px;border-radius:2px;background:#9A7FA8}
+.gxarr:focus-visible{outline:2px solid #FFC94D;border-radius:6px}
+.gxsw2{flex:none;position:relative;width:48px;height:28px;cursor:pointer}.gxsw2 input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.gxsw2 i{position:absolute;inset:0;border-radius:14px;background:#4A3556;transition:background .2s}.gxsw2 i::after{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:#9A88A3;transition:transform .2s,background .2s}
+.gxsw2 input:checked+i{background:#FFC94D}.gxsw2 input:checked+i::after{transform:translateX(20px);background:#391846}
+.gxsw2 input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
+.gxnota{margin:6px 2px 0;font-size:12.5px;color:#CDB3DA}
+.gxvis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gxvb{border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:80px;cursor:pointer;border:1.5px solid transparent;font:inherit}
+.gxvb b{font-size:14.5px}.gxvb small{font-size:12px;opacity:.9}.gxvb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.gxvb.ouro{background:#3A2A10;color:#CDB37A;border-color:#6B5320}.gxvb.ouro.on{background:linear-gradient(135deg,#FFE3A3,#E9A92E);color:#3A2400;border-color:#C98A1E}
+.gxvb.ouro[aria-disabled=true]{cursor:default;opacity:.8}
+.gxvb.roxo{background:#24102E;color:#CDB3DA;border-color:#442C4E}.gxvb.roxo.on{background:linear-gradient(135deg,#5A1C7A,#2B0A3D);color:#FFE3A3;border-color:#B45CFF}
+.gxlinks{display:flex;gap:14px;flex-wrap:wrap;margin:10px 2px 0}.gxlinks button{background:none;border:0;color:#E0B7F5;text-decoration:underline;font:inherit;font-size:13.5px;padding:4px 0;cursor:pointer}
+.gxeng-f .gxbt{margin-top:16px}.gxeng-f .gxbt .btn{flex:1;min-height:46px;border-radius:12px;font-weight:700}
+.gxbl{background:transparent;border:1.5px solid #7D5A8C;color:#F3E8FA}.gxbo{background:linear-gradient(#FFD977,#E9A92E);border:1.5px solid #C98A1E;color:#3A2400}
 /* modo dourado: conquista grande */
 html.gxouro{--navy:#8A5A00;--line:light-dark(#EBD28F,#6B5320)}
 html.gxouro header{background:linear-gradient(90deg,#4A2A00,#7A4E05 50%,#4A2A00)!important;box-shadow:inset 0 -3px 0 #FFC94D}
