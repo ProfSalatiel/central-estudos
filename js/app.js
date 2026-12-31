@@ -3440,5 +3440,126 @@ const TTLOGO=`<svg viewBox="-70 -60 918.47 667.9"><g transform="translate(389.23
 <path d="M18 60C50 50 84 8 100-4C116 8 150 50 182 60C150 70 50 70 18 60z" fill="#F6BE4B" stroke="#0F0E14" stroke-width="5" stroke-linejoin="round"/><path d="M100 0C97 20 95 40 95 58M100 0C108 20 118 38 128 56M100 0C90 18 80 36 72 56" fill="none" stroke="#D99A2E" stroke-width="3" stroke-linecap="round"/><path d="M60 36C86 46 114 46 140 36L150 48C118 60 82 60 50 48z" fill="#D9482B"/>
 <path d="M50 46C38 40 24 42 12 48C24 54 38 54 48 50zM50 50C40 56 34 64 32 74C44 70 50 62 54 52z" fill="#D9482B" stroke="#0F0E14" stroke-width="3" stroke-linejoin="round"/></g></g><path d="M111.32000000000001 470.71999999999997Q108.33 465.89 102.81 463.245Q97.29 460.59999999999997 89.47 460.59999999999997Q74.75 460.59999999999997 66.7 470.145Q58.650000000000006 479.68999999999994 58.650000000000006 496.25Q58.650000000000006 515.3399999999999 67.62 524.77Q76.59 534.1999999999999 95.22 534.1999999999999Q112.93 534.1999999999999 123.74000000000001 519.9399999999999H83.03V483.83H166.06V534.89Q155.48000000000002 553.06 136.85000000000002 566.055Q118.22 579.05 89.7 579.05Q64.4 579.05 45.655 568.585Q26.91 558.12 16.905 539.26Q6.9 520.4 6.9 496.25Q6.9 472.09999999999997 16.905 453.24Q26.91 434.38 45.54 423.91499999999996Q64.17 413.44999999999993 89.24000000000001 413.44999999999993Q121.21000000000001 413.44999999999993 141.335 428.85999999999996Q161.46 444.27 165.14000000000001 470.71999999999997Z M225.15 446.56999999999994Q237.8 446.56999999999994 247.00000000000003 451.74499999999995Q256.20000000000005 456.91999999999996 261.03000000000003 465.89V448.17999999999995H311.86V577.9H261.03000000000003V560.1899999999999Q256.20000000000005 569.16 247.00000000000003 574.335Q237.8 579.51 225.15 579.51Q209.97000000000003 579.51 197.78000000000003 571.575Q185.59 563.64 178.575 548.575Q171.56 533.51 171.56 513.04Q171.56 492.57 178.575 477.505Q185.59 462.43999999999994 197.78000000000003 454.50499999999994Q209.97000000000003 446.56999999999994 225.15 446.56999999999994ZM242.17000000000002 491.18999999999994Q233.89000000000001 491.18999999999994 228.60000000000002 496.93999999999994Q223.31 502.68999999999994 223.31 513.04Q223.31 523.39 228.60000000000002 529.14Q233.89000000000001 534.89 242.17000000000002 534.89Q250.45000000000002 534.89 255.74 529.14Q261.03000000000003 523.39 261.03000000000003 513.04Q261.03000000000003 502.68999999999994 255.74 496.93999999999994Q250.45000000000002 491.18999999999994 242.17000000000002 491.18999999999994Z M467.09000000000003 502.68999999999994V577.9H416.26V509.13Q416.26 499.92999999999995 411.315 494.525Q406.37 489.12 398.09000000000003 489.12Q389.58000000000004 489.12 384.75 494.525Q379.92 499.92999999999995 379.92 509.13V577.9H328.86V448.17999999999995H379.92V467.96Q385.90000000000003 458.76 395.90500000000003 453.01Q405.91 447.26 419.71000000000004 447.26Q442.02000000000004 447.26 454.55500000000006 462.21Q467.09000000000003 477.15999999999997 467.09000000000003 502.68999999999994Z M569.88 446.56999999999994Q585.0600000000001 446.56999999999994 597.25 454.50499999999994Q609.44 462.43999999999994 616.455 477.505Q623.47 492.57 623.47 513.04Q623.47 533.51 616.455 548.575Q609.44 563.64 597.25 571.575Q585.0600000000001 579.51 569.88 579.51Q557.23 579.51 548.145 574.335Q539.0600000000001 569.16 534.23 560.1899999999999V577.9H483.17V407.69999999999993H534.23V465.89Q539.0600000000001 456.91999999999996 548.145 451.74499999999995Q557.23 446.56999999999994 569.88 446.56999999999994ZM552.86 491.18999999999994Q544.58 491.18999999999994 539.29 496.93999999999994Q534.0 502.68999999999994 534.0 513.04Q534.0 523.39 539.29 529.14Q544.58 534.89 552.86 534.89Q561.14 534.89 566.4300000000001 529.14Q571.72 523.39 571.72 513.04Q571.72 502.68999999999994 566.4300000000001 496.93999999999994Q561.14 491.18999999999994 552.86 491.18999999999994Z M680.2600000000001 446.56999999999994Q692.9100000000001 446.56999999999994 702.1100000000001 451.74499999999995Q711.3100000000001 456.91999999999996 716.1400000000001 465.89V448.17999999999995H766.97V577.9H716.1400000000001V560.1899999999999Q711.3100000000001 569.16 702.1100000000001 574.335Q692.9100000000001 579.51 680.2600000000001 579.51Q665.08 579.51 652.8900000000001 571.575Q640.7 563.64 633.6850000000001 548.575Q626.6700000000001 533.51 626.6700000000001 513.04Q626.6700000000001 492.57 633.6850000000001 477.505Q640.7 462.43999999999994 652.8900000000001 454.50499999999994Q665.08 446.56999999999994 680.2600000000001 446.56999999999994Z M697.2800000000001 491.18999999999994Q689.0 491.18999999999994 683.71 496.93999999999994Q678.4200000000001 502.68999999999994 678.4200000000001 513.04Q678.4200000000001 523.39 683.71 529.14Q689.0 534.89 697.2800000000001 534.89Q705.5600000000001 534.89 710.8500000000001 529.14Q716.1400000000001 523.39 716.1400000000001 513.04Q716.1400000000001 502.68999999999994 710.8500000000001 496.93999999999994Q705.5600000000001 491.18999999999994 697.2800000000001 491.18999999999994Z M731.32 417.81999999999994 671.75 439.43999999999994V405.4L731.32 380.09999999999997Z" fill="#F7F0FA"/><g transform="translate(714.07 405.16999999999996) rotate(-30) scale(0.7576) translate(-100 -64)"><path d="M15 60C50 50 84 8 100-4C116 8 150 50 185 60C150 72 50 72 15 60z" fill="#F6BE4B" stroke="#0F0E14" stroke-width="7" stroke-linejoin="round"/><path d="M60 36C86 46 114 46 140 36L150 48C118 60 82 60 50 48z" fill="#D9482B"/></g></svg>`;
 
+/* ---------- abas no nível das outras (31/12, aprovado por ele: "Eu adorei assim"): Prazos, Caderno de erros, Sobre, Meu cronograma e Cronograma automático.
+   Por cima das telas de antes: cada V.x original monta a tela e aqui ela ganha topo com ícone, cartões e cores. Igual no site e na Central. ---------- */
+const MK = {
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  caneta:'<path d="M4 20l1-4.3L15.7 5 19 8.3 8.3 19zM13.5 7.2l3.3 3.3"/>',
+  moeda:'<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3c-.5-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2 2.6.8 2.6 2-1.1 2-2.6 2c-1.2 0-2.2-.5-2.7-1.4M12 6.5V8M12 16v1.5"/>',
+  alvo:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.1"/>',
+  visto:'<path d="M5 12.5l4.5 4.5L19 7.5"/><rect x="3" y="3" width="18" height="18" rx="4"/>',
+  tenis:'<path d="M3 16.5h18v2.5H3zM3 16.5c0-3 1-6 2-8l3 1.5c1.5 2 4 3 7 3.5 3 .5 6 1 6 3"/><path d="M9 11l1.2-1.6M11.5 12l1.1-1.7"/>',
+  etiqueta:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
+  megafone:'<path d="M4 10v4h3l8 4V6l-8 4zM18 9.5a3.5 3.5 0 010 5M7 14l1.5 5h2.5l-1-5"/>',
+  livro:'<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 016.5 18H20v3H6.5A2.5 2.5 0 014 20.5M9 7.5h7"/>',
+  erro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9.5 10.5l5 5M14.5 10.5l-5 5"/>',
+  fogo:'<path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3 2.2-4.6 3.3-7.1.4 1.6 1.4 2.4 2.3 2.8C11.4 7.6 12.8 5 15.6 3c-.4 3 1 4.8 2.2 6.6 1 1.5 1.5 2.9 1.5 4.6C19.3 18 16.4 21 12 21z"/>',
+  lista:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/>',
+  pilha:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.1"/>',
+  alvo2:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.1"/>',
+  pessoa:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',
+  passos:'<path d="M6 4v16M6 4h10l-2 3.5 2 3.5H6"/>',
+  cofre:'<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M12 9v.1M7 19v2M17 19v2"/>',
+  bandeira:'<path d="M6 21V4h12l-3 4.5 3 4.5H6"/>',
+  relogio:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4.2l2.8 1.8M9.5 2.5h5"/>',
+  pronto:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  zero:'<path d="M4 20l1-4.3L15.7 5 19 8.3 8.3 19z"/><path d="M14 20h6"/>',
+  sino:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>'
+};
+const mkI = (k, cls = "") => `<span class="mki ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24">${MK[k] || MK.cal}</svg></span>`;
+const MESN = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const tipoPrazo = t => /taf/i.test(t) ? ["tenis","TAF"] : /gabarito/i.test(t) ? ["visto","Gabarito"] : /pagamento/i.test(t) ? ["moeda","Pagamento"] : /isen/i.test(t) ? ["etiqueta","Isenção"] : /convoca/i.test(t) ? ["megafone","Convocação"] : /^prova/i.test(t) ? ["alvo","Prova"] : /inscri/i.test(t) ? ["caneta","Inscrição"] : ["cal","Data"];
+const limpaT = t => String(t).replace(/\s*\((?:[^)]*)?até\)\s*$/i, "").replace(/\s*\(até\)/i, "");
+const contaMini = n => `<span class="mkc ${n <= 7 ? "pe" : ""}"><b>${n === 0 ? "hoje" : n}</b>${n === 0 ? "" : n === 1 ? "dia" : "dias"}</span>`;
+V.prazos = () => {
+  const fut = prazosFuturos(), pas = PRZ.filter(p => p && p.data && diasAte(p.data) < 0).sort((a, b) => a.data < b.data ? 1 : -1);
+  const px = fut[0], gN = id => { const g = id && grupoPor(id); return g ? nomeC(g) : ""; };
+  const linha = p => { const [k, tn] = tipoPrazo(p.titulo), n = diasAte(p.data), d = parseD(p.data), g = p.grupo && grupoPor(p.grupo);
+    return `<div class="mkp ${n <= 7 ? "pe" : ""}">${mkI(k, "t-" + k)}<div class="mkpt"><small class="mkpk">${tn}${g ? ` · <span class="mkg">${esc(gN(p.grupo))}</span>` : ""}</small><strong>${esc(limpaT(p.titulo).replace(/^(Prova|Inscrição na|Marituba|Receita Federal|ANPD):\s*/i, m => /^Prova/i.test(m) ? "" : m))}</strong><small class="muted">${DIAS3[d.getDay()]}, ${br(p.data).slice(0, 5)}</small></div>${contaMini(n)}</div>`; };
+  const meses = []; for (const p of fut) { const k = p.data.slice(0, 7); let m = meses.find(x => x.k === k); if (!m) meses.push(m = { k, l: [] }); m.l.push(p); }
+  app.innerHTML = `<div class="card mkcard"><div class="mqtop">${mkI("cal", "mkbig")}<div><h2>Prazos e provas</h2><p class="muted">${fut.length} datas pela frente${px ? ` · a próxima em ${diasAte(px.data)} dias` : ""}</p></div></div>
+  ${px ? (() => { const [k, tn] = tipoPrazo(px.titulo), n = diasAte(px.data); return `<div class="mkhero ${n <= 7 ? "pe" : ""}"><div><small>${n <= 7 ? "Corre, que está perto" : "A próxima data"}</small><b>${esc(limpaT(px.titulo))}</b><span>${DIAS[parseD(px.data).getDay()]}, ${br(px.data)}</span></div><span class="cdw"><b>${n}</b>${n === 1 ? "dia" : "dias"}</span></div>`; })() : ""}
+  <div class="mkleg"><span><i class="pe"></i>7 dias ou menos</span><span><i></i>mais longe</span></div>
+  ${meses.map(m => { const [a, mm] = m.k.split("-"); return `<h3 class="mkmes">${MESN[+mm - 1]} <span>${a}</span></h3>${m.l.map(linha).join("")}`; }).join("") || `<p class="muted">Nenhum prazo pela frente.</p>`}</div>
+  ${pas.length ? `<details class="card mkpas"><summary><b>Já passaram</b> <span class="pill qn">${pas.length}</span></summary>${pas.map(p => `<div class="mkp ps">${mkI(tipoPrazo(p.titulo)[0])}<div class="mkpt"><strong>${esc(limpaT(p.titulo))}</strong><small class="muted">${br(p.data)}</small></div></div>`).join("")}</details>` : ""}`;
+};
+/* Caderno de erros */
+const oE = V.erros;
+V.erros = () => {
+  oE();
+  const ab = D.erros.filter(ativo), nh = ab.filter(vencido).length, tot = D.erros.length, ch = D.erros.filter(e => /chute/.test(e.tipo || "")).length;
+  const pf = app.querySelector("#pfazer");
+  if (pf) {
+    const h = pf.querySelector("h2");
+    h.outerHTML = `<div class="mqtop">${mkI("erro", "mkbig mkred")}<div><h2>Caderno de erros</h2><p class="muted">Cada erro volta na hora certa até virar acerto</p></div></div>
+    <div class="mkst"><div class="${nh ? "on" : ""}"><b>${nh}</b><small>para hoje</small></div><div><b>${ab.length}</b><small>em revisão</small></div><div><b>${tot - ab.length}</b><small>resolvidos</small></div><div><b>${ch}</b><small>no chute</small></div></div>
+    <p class="mkh3">Fazer meus erros</p>`;
+    const op = pf.querySelector(".op");
+    op.classList.add("mkmodo"); op.classList.remove("op");
+    const ic = { "q|hoje": ["fogo", "Vencem hoje"], "q|todos": ["pilha", "Tudo em revisão"], "q|mat": ["livro", "Escolha a matéria"] };
+    op.querySelectorAll("button").forEach(b => { const x = ic[b.dataset.fz] || ["alvo", ""]; const t = b.textContent.replace(/\s*\(\d+\)/, ""), n = (b.textContent.match(/\((\d+)\)/) || [])[1];
+      b.innerHTML = `<span class="mqi"><svg viewBox="0 0 24 24" aria-hidden="true">${MK[x[0]]}</svg></span>${n ? `<em class="mkn">${n}</em>` : ""}<span><b>${t}</b><small>${x[1]}</small></span>`; });
+  }
+  const card = [...app.querySelectorAll(".card")].find(c => c.querySelector("#lista"));
+  if (card) {
+    card.classList.add("mkcard");
+    card.querySelector("h2").outerHTML = `<h2 class="mkh2">${mkI("lista", "p")}Todos os registros</h2>`;
+    card.querySelectorAll("#lista>details.item").forEach(d => { d.classList.add("mkei"); const s = d.querySelector("summary"), cd = s.querySelector(".cod,code,b"); });
+  }
+};
+/* Sobre */
+const oS = V.sobre;
+V.sobre = () => {
+  oS();
+  const ic = { "O que é": "info", "Objetivo": "alvo2", "Quem fez": "pessoa", "Como usar": "passos", "Seus dados": "cofre", "Achou um erro?": "bandeira" };
+  app.querySelectorAll(".sobre .card h2").forEach(h => { const k = ic[h.textContent.trim()]; if (k) { h.classList.add("mkh2"); h.insertAdjacentHTML("afterbegin", mkI(k, "p")); } });
+  const ol = [...app.querySelectorAll(".sobre ol")][0]; if (ol) ol.classList.add("mkol");
+  const topo = app.querySelector(".sobre .card"); if (topo) { topo.classList.add("mksobtop"); topo.insertAdjacentHTML("beforeend", `<div class="mkchips"><span>${LISTA.length} quizzes</span><span>${FICHAS.length} fichas</span><span>feito no Pará</span></div>`); }
+};
+/* Cronograma automático: barra de 4 passos, concursos em cartões, matérias em fichinhas, dias dourados, texugo com relógio, dois cartões no fim */
+const oM = V.montar;
+V.montar = (gid) => {
+  oM(gid);
+  const m = app.querySelector(".card.monta"); if (!m || !G || G.plano) return;
+  const gs = escolhidos(), ok = [gs.length > 0, !!G.ini, G.dias.size > 0, G.p > 0], nOk = ok.filter(Boolean).length;
+  const rot = ["Concurso", "Datas", "Dias", "Horas"];
+  m.querySelector("h2").outerHTML = `<div class="mqtop">${mkI("cal", "mkbig")}<div><h2>Cronograma automático</h2><p class="muted">4 passos e o Ganbá monta o plano</p></div></div>
+  <div class="mkstep" style="--p:${(nOk / 4) * 100}%"><div class="mkstl"><u></u></div>${rot.map((r, i) => `<span class="${ok[i] ? "on" : ""}"><i>${ok[i] ? `<svg viewBox="0 0 24 24">${MK.visto.split("<rect")[0]}</svg>` : i + 1}</i>${r}</span>`).join("")}</div>`;
+  m.querySelectorAll("h3>i").forEach((i, k) => i.parentElement.classList.add("mkh", ok[k] ? "on" : "x"));
+  const esc1 = m.querySelector(".esc");
+  if (esc1) { esc1.classList.add("mkgc"); esc1.querySelectorAll("button[data-mt^='g|']").forEach(b => { const g = gruposTodos().find(x => x.id === b.dataset.mt.slice(2)); if (!g) return; const c = provaDe(g), n = c.data ? diasAte(c.data) : null, q = fichasDe(g).length;
+    b.innerHTML = `${gIco(g)}<span class="gt"><b>${esc(nomeC(g))}</b><small>${g.tipo === "comum" ? "sem prova · valem para todos" : c.data ? "prova " + br(c.data) : "sem data de prova"} · ${q} fichas</small></span>${n !== null && n >= 0 ? `<span class="cdw"><b>${n}</b>dias</span>` : ""}<span class="mkck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`; }); }
+  const mm = m.querySelector("details.mm");
+  if (mm) { mm.open = true; mm.classList.add("mkfi"); mm.querySelectorAll("label").forEach(l => { const inp = l.querySelector("input"); l.classList.toggle("on", inp.checked); l.classList.toggle("off", inp.disabled); const c = (inp.dataset.mtmat || "").toUpperCase(); l.insertAdjacentHTML("afterbegin", `<span class="mkfc">${esc(c)}</span>`); }); }
+  const s7 = m.querySelector(".sem7"); if (s7) s7.classList.add("mkd7");
+  const nh = m.querySelector(".nh");
+  if (nh) nh.insertAdjacentHTML("beforebegin", `<div class="mkrel"><div class="mkrtx">${evo(mtNivel(resumo()).n, true)}<svg class="mkclk" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="18" fill="#FFF8E6" stroke="#E8B01E" stroke-width="4"/><circle cx="24" cy="25" r="2.4" fill="#4C215D"/><path d="M24 25V14" stroke="#4C215D" stroke-width="3" stroke-linecap="round" class="mkpt1"/><path d="M24 25l7 4" stroke="#7A3D8F" stroke-width="3" stroke-linecap="round"/><path d="M18 4h12M24 4v3" stroke="#E8B01E" stroke-width="4" stroke-linecap="round"/></svg></div><div><b>${G.p} ${G.p === 1 ? "hora" : "horas"} por dia</b><small>${SEM7.filter(d => G.dias.has(d)).map(d => DIAS3[d]).join(", ")}</small></div></div>`);
+  /* fim: o "Prefere outro jeito?" (só para quem ainda não tem cronograma) vira cartões lado a lado, como Estudo e Prova nos Quizzes */
+  const pj = [...app.querySelectorAll(".card")].find(c => c !== m && /Prefere outro jeito/.test(c.querySelector("h2")?.textContent || ""));
+  if (pj) pj.outerHTML = `<div class="card mkcard"><h2 class="mkh2">${mkI("info", "p")}Prefere outro jeito?</h2><div class="mqmodo mk2">
+  ${CRONOS.map(c => `<button type="button" data-modelo="${esc(c.id)}"><span class="mqi"><svg viewBox="0 0 24 24" aria-hidden="true">${MK.pronto}</svg></span><span><b>Plano pronto</b><small>${esc(c.titulo)}</small></span></button>`).join("")}
+  <button type="button" data-act="crono-zero"><span class="mqi"><svg viewBox="0 0 24 24" aria-hidden="true">${MK.zero}</svg></span><span><b>Montar do zero</b><small>Você escreve cada dia do seu jeito</small></span></button></div></div>`;
+};
+
+/* Meu cronograma */
+const oC = V.cronograma;
+V.cronograma = () => {
+  oC();
+  const C = D.crono; if (!C) return;
+  const c0 = app.querySelector(".card"), h2 = c0.querySelector("h2"), mu = c0.querySelector("p.muted");
+  const t = (mu.textContent.match(/(\d+) de (\d+)/) || [0, 0, 1]), ok = +t[1], tot = +t[2], pc = Math.round(ok / tot * 100);
+  const ds = Object.keys(C.dias).sort(), fim = ds[ds.length - 1], falta = diasAte(fim);
+  h2.outerHTML = `<div class="mqtop">${mkI("cal", "mkbig")}<div><h2>Meu cronograma</h2><p class="muted">${br(ds[0]).slice(0, 5)} a ${br(fim).slice(0, 5)} · faltam ${falta} dias</p></div></div>`;
+  mu.outerHTML = `<div class="mkprog"><div class="mkpb"><u style="width:${pc}%"></u></div><div class="mkpl"><b>${ok} de ${tot} horas feitas</b><span>${pc}%</span></div></div>`;
+  c0.querySelectorAll(":scope>details.item").forEach(d => { d.classList.add("mkwk"); const s = d.querySelector("summary"), pill = s.querySelector(".pill"), m = (pill.textContent.match(/(\d+)\/(\d+)/) || [0, 0, 1]), a = +m[1], b = +m[2] || 1, st = s.querySelector("strong");
+    const nome = st.textContent, tema = s.textContent.replace(nome, "").replace(pill.textContent, "").replace(/^:\s*/, "").trim();
+    s.innerHTML = `<span class="mkring ${a >= b ? "ok" : ""}" style="--p:${a / b * 100}%">${a >= b ? `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : `<b>${nome.replace(/\D/g, "")}</b>`}</span><span class="mkwt"><small>${esc(nome)} · ${a}/${b} h</small><b>${esc(tema)}</b></span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>`; });
+  c0.querySelectorAll(".cdia").forEach(r => { const e = r.querySelector("[data-cedit]"), x = r.querySelector("[data-cdel]"); if (e) { e.innerHTML = `<svg viewBox="0 0 24 24">${MK.caneta}</svg>`; e.classList.add("mkib"); e.setAttribute("aria-label", "Editar"); } if (x) { x.innerHTML = `<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg>`; x.classList.add("mkib", "mkdel"); }
+    if (r.classList.contains("hj")) r.insertAdjacentHTML("afterbegin", `<span class="mkhj">Hoje</span>`); });
+  const ic = { "Adicionar dia": "cal", "Recomeçar": "zero" };
+  app.querySelectorAll(".card h2").forEach(h => { const k = ic[h.textContent.trim()]; if (k) { h.classList.add("mkh2"); h.insertAdjacentHTML("afterbegin", mkI(k, "p")); } });
+};
+
 carregaConteudo().then(rota);
 })();
