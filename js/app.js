@@ -7,7 +7,7 @@ const KEY = "central-estudos:v1";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "texugo", "desempenho", "conquistas", "cronograma", "prazos", "taf", "backup", "sobre", "historia", "legenda"];
+const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "texugo", "desempenho", "conquistas", "aprovacoes", "cronograma", "prazos", "taf", "backup", "sobre", "historia", "legenda"];
 
 const app = document.getElementById("app");
 /* desenhos (js/visual.js). Se o navegador guardou um index.html antigo, sem esse arquivo, o app funciona sem os desenhos até a próxima visita */
