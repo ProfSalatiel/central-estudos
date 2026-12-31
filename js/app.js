@@ -867,28 +867,84 @@ function botoesQuiz(q) {
   return `${p ? `<button class="btn main sm" data-cont="${esc(q.id)}">Continuar ${p.modo === "prova" ? "prova" : "estudo"} (${resp}/${q.questoes.length})</button>` : ""}
   <button class="btn ${p ? "" : "main "}sm" data-play="${esc(q.id)}|estudo">Modo estudo</button><button class="btn sm" data-play="${esc(q.id)}|prova">⏱ Modo prova</button>`;
 }
-function linhaQuiz(q) {
-  const u = ultimaTent(q.id);
-  return `<div class="item"><div class="grow">${cod(q.id)}<strong>${esc(q.titulo)}</strong>
-   <div class="muted">${q.questoes.length} questões · ${q.questoes[0].o.length} alternativas${q.ordemFixa ? " · ordem fixa (prova real)" : ""}${u ? " · última: " + u.acertos + "/" + u.total + " em " + br(u.data) : ""}</div>
-   <div class="row" style="margin-top:6px">${botoesQuiz(q)}</div></div></div>`;
+/* ===== Materiais e Quizzes: visual novo (31/12). Só estética; as funções são as mesmas.
+   Ícones e cores num lugar só: GICO (desenho) e as variáveis --gi-* / --st-* / --sc-* no CSS. Grupo novo pode trazer "icone" no grupos.json. ===== */
+const GICO = {
+  livro: '<path d="M4 5.500A2.500 2.500 0 016.500 3H20v15H6.500A2.500 2.500 0 004 20.500zM4 20.500A2.500 2.500 0 016.500 18H20v3H6.500A2.500 2.500 0 014 20.500M9 7.500h7"/>',
+  escudo: '<path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6z"/><path d="M12 8.200l1.200 2.400 2.600.4-1.900 1.800.5 2.600-2.400-1.300-2.400 1.300.5-2.600-1.900-1.800 2.600-.4z"/>',
+  cadeado: '<rect x="4.500" y="10.500" width="15" height="10" rx="2.200"/><path d="M8 10.500V7.500a4 4 0 018 0v3M8.500 15.500h.1M12 15.500h.1M15.500 15.500h.1M8.500 18h7"/>',
+  moeda: '<circle cx="12" cy="12" r="8.500"/><path d="M14.600 9.300c-.5-.9-1.500-1.300-2.600-1.300-1.500 0-2.600.8-2.600 2s1.100 1.700 2.600 2 2.600.8 2.600 2-1.100 2-2.600 2c-1.200 0-2.200-.5-2.700-1.400M12 6.500V8M12 16v1.500"/>',
+  balanca: '<path d="M12 4v16M8 20h8M5 7h14M12 4.500h0"/><path d="M5 7l-2.800 6h5.600zM19 7l-2.800 6h5.600zM2.200 13a2.800 2.300 0 005.600 0M16.200 13a2.800 2.300 0 005.600 0"/>',
+  alvo: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12h.1"/>',
+  doc: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+  estudo: '<path d="M3 5.500c3-1.300 6-1.300 9 .5 3-1.800 6-1.800 9-.5V19c-3-1.300-6-1.300-9 .5-3-1.800-6-1.800-9-.5zM12 6v13.500"/>',
+  prova: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500M9.500 2.500h5M12 2.500V6M18.500 6.500L20 5"/>'
+};
+const GICO_DE = { comuns: "livro", marituba: "escudo", anpd: "cadeado", "iss-belem": "moeda", receita: "balanca", outros: "alvo" };
+const gIco = (g, cls = "") => { const k = (g && (g.icone || GICO_DE[g.id] || (g.tipo === "comum" ? "livro" : ""))) || "doc"; return `<span class="ic gi gi-${esc(k)} ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24">${GICO[k] || GICO.doc}</svg></span>`; };
+/* situação do concurso pela palavra do status: inscrito (faixa dourada), inscrição aberta (lilás), sem edital (cinza), desistiu (vai para Só treino) */
+function gSit(g) {
+  if (g.tipo === "comum") return { k: "comum" };
+  const c = provaDe(g), s = String(c.status || "").toLowerCase();
+  if (/^desisti/.test(s)) return { k: "treino", t: "Só treino" };
+  if (/inscrit[oa]/.test(s) && !/inscri[çc](?:[ãa]o|[õo]es)/.test(s)) return { k: "insc", t: "Inscrito" };
+  if (/inscri[çc](?:[ãa]o|[õo]es)/.test(s)) return { k: "aberta", t: "Inscrição aberta", x: c.status.replace(/^inscri[çc][ãa]o\s*(de\s*)?/i, "") };
+  if (/sem edital/.test(s) || !c.data) return { k: "sem", t: "Sem edital" };
+  return { k: "outro", x: c.status || "" };
 }
-/* Quizzes separados como em Materiais: matérias comuns no grupo comum; cada concurso com só as fichas dele; o que não cai em nenhum vai para Outros. Setinhas fechadas; o app lembra as abertas (data-ab). */
+const contaDias = c => { if (!c || !c.data) return ""; const n = diasAte(c.data); return n < 0 ? "" : n === 0 ? `<span class="cdw hj"><b>Hoje</b></span>` : `<span class="cdw" aria-label="Faltam ${n} dias para a prova"><b>${n}</b>${n === 1 ? "dia" : "dias"}</span>`; };
+/* barra com o número dentro: o texto aparece duas vezes, a de cima só na parte cheia (clip-path), para ler bem nos dois fundos */
+const barraN = (ok, n, rot) => { const p = n ? Math.round(ok / n * 100) : 0, t = `${ok} de ${n} ${rot}`; return `<span class="ptn" role="progressbar" aria-label="${esc(t)}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${ok}" style="--p:${p}%"><u></u><em>${t}</em><em class="on" aria-hidden="true">${t}</em></span>`; };
+function gCartao(x) {
+  const n = fichasDe(x).length, f = faltaDe(x).length, c = provaDe(x), r = n ? progressoDe(x) : null, s = gSit(x);
+  const l1 = x.tipo === "comum" ? "Valem para mais de um concurso" : [s.t ? `<span class="sp sp-${s.k}">${s.t}</span>` : "", s.x || c.data ? [s.x ? esc(s.x) : "", c.data ? "prova " + br(c.data) : ""].filter(Boolean).join(" · ") : ""].filter(Boolean).join(" ");
+  const l2 = [r && r.p !== null ? `<b>${r.p}%</b> de acerto` : "", f ? `${f === 1 ? "Falta 1 item" : "Faltam " + f + " itens"} do edital sem ficha` : n && x.tipo !== "comum" ? "Todo o edital já tem ficha" : ""].filter(Boolean).join(" · ");
+  return `<a class="gbtn gx st-${s.k}" href="#materiais-${esc(x.id)}">${gIco(x)}<span class="gt"><b>${esc(x.nome)}</b><small class="l1">${l1}</small>${r ? barraN(r.ok, r.n, r.n === 1 ? "ficha" : "fichas") : n ? `<small>${n} ficha${n === 1 ? "" : "s"}</small>` : ""}${l2 ? `<small>${l2}</small>` : ""}</span>${s.k === "treino" ? "" : contaDias(c)}<i aria-hidden="true">›</i></a>`;
+}
+V.materiais = (gid) => {
+  const ord = MAT.filter(m => m && m.codigo).sort((a, b) => mid(a) < mid(b) ? -1 : 1);
+  if (!GRUPOS.length) { app.innerHTML = `<div class="card"><h2>Materiais</h2>${ord.map(m => matItem(m, "")).join("") || `<p class="muted">Nenhum material cadastrado.</p>`}</div>` + ROD_MAT; return; }
+  const todos = gruposTodos(), g = gid && todos.find(x => x.id === gid);
+  if (g) { app.innerHTML = grupoView(g, todos) + ROD_MAT; return; }
+  const ligados = new Set(todos.flatMap(x => fichasDe(x).map(f => f.m))), resto = ord.filter(m => !ligados.has(m));
+  const vivos = todos.filter(x => gSit(x).k !== "treino"), treino = todos.filter(x => gSit(x).k === "treino");
+  app.innerHTML = `<div class="card"><h2>O que você vai estudar?</h2><div class="grupos">${vivos.map(gCartao).join("")}</div>
+  ${treino.length ? `<details class="mqtr" ${aberto("mtreino")}><summary><span>Só treino</span><span class="pill qn">${treino.length}</span><small class="muted">desistiu da inscrição, segue para treinar</small><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></summary><div class="grupos">${treino.map(gCartao).join("")}</div></details>` : ""}
+  <p class="mqlg" aria-hidden="true"><span class="st-insc">Inscrito</span><span class="st-aberta">Inscrição aberta</span><span class="st-sem">Sem edital</span></p></div>
+  ${resto.length ? `<div class="card"><h2>Guia das fichas</h2>${resto.map(m => matItem(m, "")).join("")}</div>` : ""}${ROD_MAT}`;
+};
+/* ---- Quizzes ---- */
+let qModo = (() => { try { return localStorage.getItem("central-estudos:qmodo") === "prova" ? "prova" : "estudo"; } catch (e) { return "estudo"; } })();
+const notaCls = p => p >= 80 ? "fi" : p >= 60 ? "es" : "fr";
+function linhaQuiz(q) {
+  const u = ultimaTent(q.id), p = D.progresso[q.id], n = q.questoes.length, resp = p ? respondidas(p) : 0, pc = u && u.total ? Math.round(u.acertos / u.total * 100) : null;
+  const bt = m => `<button class="btn ${!p && qModo === m ? "main " : ""}sm mqb" data-play="${esc(q.id)}|${m}"><svg viewBox="0 0 24 24" aria-hidden="true">${GICO[m]}</svg>${m === "prova" ? "Modo prova" : "Modo estudo"}</button>`;
+  return `<div class="item qi"><div class="grow"><div class="qit">${cod(q.id)}${u ? `<span class="nota ${notaCls(pc)}" aria-label="Última nota ${u.acertos} de ${u.total}"><b>${u.acertos}/${u.total}</b><small>${br(u.data).slice(0, 5)}</small></span>` : `<span class="nota nv">Novo</span>`}</div><strong>${esc(q.titulo)}</strong>
+   <div class="muted">${n} questões · ${q.questoes[0].o.length} alternativas${q.ordemFixa ? " · ordem fixa (prova real)" : ""}</div>
+   <div class="row mqbt">${p ? `<button class="btn main sm" data-cont="${esc(q.id)}">Continuar ${p.modo === "prova" ? "prova" : "estudo"} (${resp}/${n})</button>` : ""}${bt("estudo")}${bt("prova")}</div></div></div>`;
+}
 function quizGrupos() {
   const todos = gruposTodos(), comum = todos.find(x => x.tipo === "comum"), usados = new Set(), blocos = [];
   const doC = comum ? new Set(fichasDe(comum).map(f => mid(f.m))) : new Set();
   for (const g of todos) {
     const ids = new Set(fichasDe(g).map(f => mid(f.m)).filter(id => g.tipo === "comum" || !doC.has(id)));
     const ex = new Set(lista(g.extras).map(x => x && x.quiz).filter(Boolean)), qs = LISTA.filter(q => !usados.has(q.id) && (ids.has(base(q.id)) || ex.has(q.id))); qs.forEach(q => usados.add(q.id));
-    if (qs.length) blocos.push([g.tipo === "comum" ? "Matérias comuns" : g.nome, "qg-" + g.id, qs]);
+    if (qs.length) blocos.push([g.tipo === "comum" ? "Matérias comuns" : g.nome, "qg-" + g.id, qs, g]);
   }
-  const resto = LISTA.filter(q => !usados.has(q.id)); if (resto.length) blocos.push(["Outros", "qg-outros", resto]);
-  return blocos.map(([t, k, qs]) => `<details class="qg" ${aberto(k)}><summary><strong>${esc(t)}</strong> <span class="muted">· ${qs.length} ${qs.length === 1 ? "quiz" : "quizzes"}</span></summary>${qs.map(linhaQuiz).join("")}</details>`).join("");
+  const resto = LISTA.filter(q => !usados.has(q.id)); if (resto.length) blocos.push(["Outros", "qg-outros", resto, { id: "outros" }]);
+  return blocos.map(([t, k, qs, g]) => { const feitos = qs.filter(q => ultimaTent(q.id)).length;
+    return `<details class="qg gx" ${aberto(k)}><summary>${gIco(g)}<span class="gt"><b>${esc(t)}</b><span class="qgs"><span class="pill qn">${qs.length} ${qs.length === 1 ? "quiz" : "quizzes"}</span><small>${feitos ? `${feitos} já ${feitos === 1 ? "feito" : "feitos"}` : "nenhum feito ainda"}</small></span></span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></summary><div class="qgl">${qs.map(linhaQuiz).join("")}</div></details>`; }).join("");
+}
+function quizTopo() {
+  const r = resumo(), b = mtNivel(r), t = btxTit(r);
+  return `<div class="mqtop"><span class="mqtx ${t ? "t" + t : ""}"><span class="btxi">${btxImg(t, b.n)}</span><svg class="lapis" viewBox="0 0 24 24" aria-hidden="true"><path class="lc" d="M4 20l1-4.300L15.700 5l3.300 3.300L8.300 19z"/><path class="lp" d="M4 20l1-4.300 3.300 3.300z"/><path class="lb" d="M15.700 5l1.600-1.600a1.400 1.400 0 012 0l1.300 1.300a1.400 1.400 0 010 2L19 8.300z"/></svg></span><div><h2>Quizzes</h2><p class="muted">${LISTA.length} quizzes · escolha o modo e bora</p></div></div>
+  <div class="mqmodo" role="group" aria-label="Modo dos quizzes">${[["estudo", "Estudo", "Dica e correção na hora"], ["prova", "Prova", "Cronômetro, correção no fim"]].map(([m, n, s]) => `<button type="button" data-qm="${m}" aria-pressed="${qModo === m}"><span class="mqi"><svg viewBox="0 0 24 24" aria-hidden="true">${GICO[m]}</svg></span><span><b>${n}</b><small>${s}</small></span></button>`).join("")}</div>`;
 }
 V.quizzes = () => {
-  app.innerHTML = `<div class="card"><h2>Quizzes</h2>${LISTA.length ? `<p class="muted qmodo"><b>Modo estudo:</b> dica e correção na hora. <b>Modo prova:</b> com cronômetro, correção no fim.</p>` + quizGrupos() : `<p class="muted">Nenhum quiz encontrado.</p>`}</div>
-  <div class="card"><h2>Como funciona</h2><p class="muted"><b>Modo estudo:</b> dica opcional e correção logo após cada resposta.<br><b>Modo prova:</b> sem dica e sem correção até o fim, com cronômetro e tempo-alvo.<br>Nos dois: alternativas embaralhadas a cada tentativa, ✕ para riscar alternativa, botão Chutei e progresso salvo a cada resposta.</p></div>`;
+  app.innerHTML = `<div class="card mqq">${LISTA.length ? quizTopo() + `<div class="qgw">${quizGrupos()}</div>` : `<h2>Quizzes</h2><p class="muted">Nenhum quiz encontrado.</p>`}
+  <details class="dob rvcf mqcf" ${aberto("qcomo")}><summary class="muted">Como funciona</summary><p class="muted"><b>Modo estudo:</b> dica opcional e correção logo após cada resposta.<br><b>Modo prova:</b> sem dica e sem correção até o fim, com cronômetro e tempo-alvo.<br>Nos dois: alternativas embaralhadas a cada tentativa, ✕ para riscar alternativa, botão Chutei e progresso salvo a cada resposta.</p><p class="muted">O modo escolhido no topo fica em destaque nos botões. A nota no canto é a da sua última tentativa.</p></details></div>`;
 };
+app.addEventListener("click", e => { const b = e.target.closest("[data-qm]"); if (!b) return; qModo = b.dataset.qm; try { localStorage.setItem("central-estudos:qmodo", qModo); } catch (x) {} render(); });
 V.quiz = (q) => {
   const ts = D.tentativas.filter(t => t.quiz === q.id).sort((a, b) => a.quando < b.quando ? 1 : -1).slice(0, 5);
   app.innerHTML = `<div class="card">${cod(q.id)}<h2 style="margin-top:8px">${esc(q.titulo)}</h2>
@@ -1160,16 +1216,6 @@ function grupoView(g, todos) {
   ${souC ? "" : falta.length ? `<div class="card" data-alvo="falta"><h2 tabindex="-1">O que ainda falta</h2><details ${aberto("falta-" + g.id)}><summary>${falta.length === 1 ? "Ver o item do edital" : "Ver os " + falta.length + " itens do edital"} sem ficha</summary>${faltaH}</details></div>` : !fs.length && g.solto ? `<div class="card"><p style="margin:0">Ainda sem matérias ligadas.</p></div>` : ""}
   <a class="btn" href="#materiais" style="width:100%">‹ Todos os concursos</a>`;
 }
-V.materiais = (gid) => {
-  const ord = MAT.filter(m => m && m.codigo).sort((a, b) => mid(a) < mid(b) ? -1 : 1);
-  if (!GRUPOS.length) { app.innerHTML = `<div class="card"><h2>Materiais</h2>${ord.map(m => matItem(m, "")).join("") || `<p class="muted">Nenhum material cadastrado.</p>`}</div>` + ROD_MAT; return; }
-  const todos = gruposTodos(), g = gid && todos.find(x => x.id === gid);
-  if (g) { app.innerHTML = grupoView(g, todos) + ROD_MAT; return; }
-  const ligados = new Set(todos.flatMap(x => fichasDe(x).map(f => f.m))), resto = ord.filter(m => !ligados.has(m));
-  app.innerHTML = `<div class="card"><h2>O que você vai estudar?</h2><div class="grupos">${todos.map(x => { const n = fichasDe(x).length, f = faltaDe(x).length, c = provaDe(x), r = n ? progressoDe(x) : null;
-    return `<a class="gbtn" href="#materiais-${esc(x.id)}"><span><b>${esc(x.nome)}</b><small>${[x.tipo === "comum" ? "Valem para mais de um concurso" : esc([c.data ? br(c.data) : "", c.status || ""].filter(Boolean).join(" · ")), r ? `${r.ok} de ${r.n} estudada${r.n === 1 ? "" : "s"}${r.p === null ? "" : " · " + r.p + "% de acerto"}` : n ? `${n} ficha${n === 1 ? "" : "s"}` : "", f ? `${f === 1 ? "Falta 1 item" : "Faltam " + f + " itens"} do edital sem ficha` : n && x.tipo !== "comum" ? "Todo o edital já tem ficha" : ""].filter(Boolean).join("<br>")}</small>${r ? barraP(Math.round(r.ok / r.n * 100), "Fichas estudadas", r.ok === r.n) : ""}</span><i aria-hidden="true">›</i></a>`; }).join("")}</div></div>
-  ${resto.length ? `<div class="card"><h2>Guia das fichas</h2>${resto.map(m => matItem(m, "")).join("")}</div>` : ""}${ROD_MAT}`;
-};
 /* aba Sobre (no fim do Mais): o que é, objetivo, quem fez, como usar e dados. Texto aprovado por ele em 30/12/2026; mudar só com o sim dele. */
 V.sobre = () => {
   app.innerHTML = `<div class="sobre"><div class="card" style="text-align:center"><img src="img/icone.svg" width="72" height="72" alt="" style="border-radius:16px"><h2 style="margin:10px 0 2px">Sobre o Ganbá</h2><p class="muted" style="margin:0">Remando até a posse</p></div>
