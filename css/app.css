@@ -715,3 +715,28 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .hist .hx{width:150px;margin:0 auto}
 .hist .hx svg{width:100%;height:auto}
 .nmok{margin-top:12px}
+/* texugo do topo com título (31/12): Supremo dourado, Soberano roxo, coroa no selo */
+#btx .btxi svg{display:block;width:100%;height:100%;background:none}
+#btx.tsup{border-color:#FFE08A;box-shadow:0 0 0 3px #FFC94D66,0 0 16px #FFC94DCC}#btx.tsup .btxi{background:radial-gradient(circle at 50% 38%,#FFF3CC,#F2B54A 62%,#B9741C)}
+#btx.tsob{border-color:#D3A4FF;box-shadow:0 0 0 3px #B45CFF55,0 0 16px #B45CFFCC}#btx.tsob .btxi{background:radial-gradient(circle at 50% 38%,#9C62C0,#3A1150 62%,#1A0526)}
+#btx.tsup .mtlv,#btx.tsob .mtlv{display:grid;place-items:center;padding:0}#btx.tsob .mtlv{background:#6A2C82;color:#FFE3A3;border-color:#FFC94D}
+/* títulos juntos: Supremo e, logo abaixo, Soberano, ligados por uma trilha */
+.mttit{margin:0 0 14px}.mttit>.card{margin:0}
+.mtseta{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:4px 0}
+.mtseta i{display:block;width:3px;height:12px;border-radius:2px;background:linear-gradient(#FFC94D,#B45CFF)}
+.mtseta span{font:800 11.5px/1 Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:20px;background:linear-gradient(90deg,#FFC94D,#C98BFF);color:#2B1034}
+/* palco do nível: fundo de palco com raios girando, luz e chão */
+.evs{position:relative;isolation:isolate;background:radial-gradient(70% 45% at 50% 42%,#FFE9A866,transparent 70%),radial-gradient(60% 14% at 50% 80%,#14061C99,transparent 75%),radial-gradient(130% 100% at 50% 30%,#8A43AA,#45175E 58%,#1E0A2A);box-shadow:inset 0 0 0 1.5px #FFC94D55,inset 0 -40px 60px #0005}
+.evs::before{content:"";position:absolute;z-index:-1;left:50%;top:42%;width:220%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(#FFFFFF12 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent);animation:evsr 60s linear infinite}
+.evs::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(2px 2px at 14% 22%,#FFE3A3,transparent),radial-gradient(1.6px 1.6px at 84% 16%,#FFE3A3,transparent),radial-gradient(2px 2px at 78% 58%,#FFFFFFCC,transparent),radial-gradient(1.5px 1.5px at 22% 64%,#FFFFFFAA,transparent),radial-gradient(1.8px 1.8px at 60% 10%,#FFFFFFBB,transparent),radial-gradient(1.4px 1.4px at 92% 40%,#FFE3A3,transparent);opacity:.9}
+@keyframes evsr{to{transform:translate(-50%,-50%) rotate(360deg)}}
+/* Meu Texugo, organização: hexágono tocável, Seu nível, Como subir, abas de medalhas e insígnias */
+.fpr .atp{cursor:pointer;outline:none}.fpr .atp rect{fill:transparent;stroke:none}.fpr .atp:focus-visible rect,.fpr .atp.on rect{fill:#FFC94D22;stroke:#FFC94D;stroke-width:2}
+.mtniv h2{margin:0 0 10px}.mtpal .trilha{margin-top:10px}
+.mtfal{margin-top:12px}.mtfal p{margin:6px 0 0;font-size:14px;color:var(--muted)}.mtfal b{color:var(--ink)}
+.mtcomo{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.mtcomo summary{cursor:pointer;font:700 15px/1.3 Poppins,sans-serif;color:light-dark(#4C215D,#FFC94D)}.mtcomo p{margin:8px 0 2px;font-size:14px;color:var(--muted)}
+.mtsub{margin:18px 0 4px;font:700 15px/1.3 Poppins,sans-serif}
+.mtpremio{margin-top:10px}
+.mtabs{display:flex;gap:8px;margin:6px 0 12px}.mtabs button{flex:1;min-height:52px;padding:6px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 15px/1.2 Poppins,sans-serif}.mtabs button span{display:block;margin-top:2px;font:600 12px/1.2 Inter,sans-serif;color:var(--muted)}.mtabs button[aria-selected=true]{background:light-dark(#4C215D,#FFC94D);color:light-dark(#fff,#2B1034);border-color:transparent}.mtabs button[aria-selected=true] span{color:inherit;opacity:.85}
+.mtvz{margin:4px 0;font-size:14px;color:var(--muted)}
+.mtver{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}.mtver summary{cursor:pointer;padding:8px 0;font:700 15px/1.3 Poppins,sans-serif;color:light-dark(#4C215D,#FFC94D)}.mtver summary span{font:600 13px Inter,sans-serif;color:var(--muted);margin-left:6px}.mtver ul{margin-top:12px}

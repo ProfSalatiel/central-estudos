@@ -2608,11 +2608,38 @@ function mtNivel(r){
   return{...b,px,pc};
 }
 let mtAlvo=null;
+/* aba Meu Texugo, organização (31/12, ele pediu "Todas"): ficha só com o hexágono (cada ponta tocável), Seu nível num bloco só (palco, fileira, quanto falta, Como subir), títulos em trilha, medalhas e insígnias em abas com as ganhas primeiro */
+let mtTab="med";
+function mtMonta(dc,ch,b,barraF,nomeF_){
+  const tit=(e,t)=>{const h=e.querySelector("h2");return!!h&&h.textContent.startsWith(t)},um=(l,f)=>{const e=l.find(f);return e?e.outerHTML:""};
+  let ficha="";const fp=dc.find(e=>e.matches(".fp"));
+  if(fp){const ats=fp.querySelector(".ats"),svg=fp.querySelector("svg.fpr");
+    if(svg&&ats&&!ats.querySelector(".trav"))[...svg.querySelectorAll("text:not(.n)")].forEach((t,i)=>{const bt=ats.querySelector(`[data-at="${i}"]`);if(!bt)return;
+      const x=+t.getAttribute("x"),y=+t.getAttribute("y"),an=t.getAttribute("text-anchor"),cx=an==="start"?x+36:an==="end"?x-36:x,on=bt.getAttribute("aria-pressed")==="true";
+      const a=document.createElementNS("http://www.w3.org/2000/svg","a");a.setAttribute("data-at",i);a.setAttribute("tabindex","0");a.setAttribute("role","button");a.setAttribute("aria-pressed",on);a.setAttribute("aria-label",bt.textContent.replace(/\s+/g," ").trim());a.setAttribute("class","atp"+(on?" on":""));
+      const rc=document.createElementNS("http://www.w3.org/2000/svg","rect");rc.setAttribute("x",cx-44);rc.setAttribute("y",y-21);rc.setAttribute("width",88);rc.setAttribute("height",48);rc.setAttribute("rx",12);a.appendChild(rc);svg.appendChild(a)});
+    if(ats)ats.remove();ficha=fp.outerHTML}
+  let nivel="",premio="";const nv=ch.find(e=>tit(e,"Nível por matéria"));
+  if(nv){nv.querySelector(".skins")?.remove();const pr=nv.querySelector(".premio");if(pr){premio=`<div class="card mtpremio">${pr.outerHTML}</div>`;pr.remove()}
+    const regra=[...nv.querySelectorAll(":scope>p")].find(p=>/Cada acerto/.test(p.textContent)),evs=nv.querySelector(".evs"),tri=nv.querySelector(".trilha");
+    const lin=[...nv.querySelectorAll(":scope>.nv")].map(e=>e.outerHTML).join(""),dob=nv.querySelector(":scope>details");
+    const falta=b&&b.px?`<div class="mtfal">${barraF(b.pc,"Caminho até "+b.px.n)}<p><b>Faltam ${b.px.p-b.p} pontos</b> para ${b.px.n}${b.c?` em ${esc(nomeF_(b.c))}`:""}</p></div>`:"";
+    nivel=`<div class="card mtniv"><h2>Seu nível</h2><div class="mtpal">${evs?evs.outerHTML:""}${tri?tri.outerHTML:""}</div>${falta}${regra?`<details class="mtcomo"><summary>Como subir de nível</summary><p>${regra.innerHTML}</p></details>`:""}${lin?`<h3 class="mtsub">Por matéria</h3>${lin}`:""}${dob?dob.outerHTML:""}</div>`}
+  const sup=um(ch,e=>e.matches(".sup")),sob=um(ch,e=>e.matches(".sob"));
+  const tt=sup||sob?`<div class="mttit">${sup}<div class="mtseta" aria-hidden="true"><i></i><span>Depois do Supremo</span><i></i></div>${sob}${premio}</div>`:premio;
+  let mi="";const med=ch.find(e=>tit(e,"Medalhas")),ins=ch.find(e=>tit(e,"Insígnias"));
+  if(med||ins){const parte=(c,sel,okf)=>{const u=c&&c.querySelector(sel);if(!u)return{ok:"",no:"",n:0,t:0,cls:""};const l=[...u.children];const ok=l.filter(okf),no=l.filter(x=>!okf(x));return{ok:ok.map(x=>x.outerHTML).join(""),no:no.map(x=>x.outerHTML).join(""),n:ok.length,t:l.length,cls:u.className}};
+    const M=parte(med,"ul.meds",x=>x.classList.contains("ok")),I=parte(ins,"ul.insl",x=>!!x.querySelector(".ins.ok"));
+    const pn=(k,P,vz,nt)=>`<div class="mtpn" id="mtpn-${k}" role="tabpanel" data-mtpn="${k}"${mtTab===k?"":" hidden"}>${nt}${P.ok?`<ul class="${P.cls}">${P.ok}</ul>`:`<p class="mtvz">${vz}</p>`}${P.no?`<details class="mtver"><summary>Ver todas <span>${P.t-P.n} ainda travadas</span></summary><ul class="${P.cls}">${P.no}</ul></details>`:""}</div>`;
+    mi=`<div class="card mtmi"><h2>Medalhas e insígnias</h2><div class="mtabs" role="tablist" aria-label="Medalhas e insígnias"><button type="button" role="tab" data-mtab="med" aria-controls="mtpn-med" aria-selected="${mtTab==="med"}">Medalhas<span>${M.n} de ${M.t}</span></button><button type="button" role="tab" data-mtab="ins" aria-controls="mtpn-ins" aria-selected="${mtTab==="ins"}">Insígnias<span>${I.n} de ${I.t}</span></button></div>${pn("med",M,"Nenhuma medalha ainda. A primeira sai quando você fecha um dia do cronograma.",'<p class="muted medh">Toque numa medalha para ver os detalhes.</p>')}${pn("ins",I,"Nenhuma insígnia ainda. Estude 3 dias seguidos para ganhar a primeira.",'<p class="muted">Dias seguidos de estudo. A folga do cronograma não quebra a sequência.</p>')}</div>`}
+  return{ficha,nivel,tit:tt,mi};
+}
+function mtAba(k){mtTab=k;app.querySelectorAll("[data-mtab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.mtab===k));app.querySelectorAll("[data-mtpn]").forEach(x=>x.hidden=x.dataset.mtpn!==k)}
+app.addEventListener("keydown",e=>{const a=e.target;if((e.key==="Enter"||e.key===" ")&&a&&a.matches&&a.matches("a.atp")){e.preventDefault();a.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 V.texugo=()=>{
   const r=resumo(),b=mtNivel(r),okM=r.med.filter(m=>!m.ins&&m.ok).length,totM=r.med.filter(m=>!m.ins).length,okI=r.med.filter(m=>m.ins&&m.ok).length;
   const des=document.createElement("div");des.innerHTML=desHTML();const con=document.createElement("div");con.innerHTML=conqHTML();
   const ch=[...con.children],dc=[...des.children],tit=(e,t)=>{const h=e.querySelector("h2");return!!h&&h.textContent.startsWith(t)},um=(l,f)=>{const e=l.find(f);return e?e.outerHTML:""};
-  const nv=ch.find(e=>tit(e,"Nível por matéria"));if(nv)nv.querySelector(".skins")?.remove();
   const hero=`<div class="card mthero mtfixo">
    <div class="mtx">${evo(b.n)}</div>
    <div class="mti"><span class="mtk">Meu Texugo</span><h2>${r.sob.ok?"Teimoso Soberano":r.sup.ok?"Teimoso Supremo":NIV[b.n].n}</h2><p class="mtm">${b.c?`Seu maior nível, em ${esc(nomeF(b.c))}`:"Faça quizzes para subir de nível"}</p>
@@ -2620,9 +2647,10 @@ V.texugo=()=>{
    <div class="mtchips"><span>${okM} de ${totM} medalhas</span><span>${plural(diasEstudo().length,"dia estudado","dias estudados")}</span><span>${plural(okI,"insígnia","insígnias")}</span></div>
    <div class="mtsk" role="group" aria-label="Skin do texugo, vale em todo lugar onde ele aparece">${SKINS.map(([k,t])=>`<button type="button" data-skin="${k}" aria-pressed="${skinAtual()===k}">${evIm(b.n,true,k)}<b>${t}</b></button>`).join("")}</div></div>
   <div class="mtpulos mtfixo" role="group" aria-label="Pular para"><button type="button" data-mtv="mt-ficha">Ficha</button><button type="button" data-mtv="mt-conq">Conquistas</button><button type="button" data-mtv="mt-num">Números</button></div>`;
-  app.innerHTML=hero+`<div id="mt-ficha" class="mtfixo mtanc"></div>`+um(dc,e=>e.matches(".fp"))
-   +mtSec("conq","Conquistas","Títulos, medalhas e o nível de cada matéria.")
-   +um(ch,e=>e.matches(".sup"))+um(ch,e=>tit(e,"Medalhas"))+um(ch,e=>tit(e,"Insígnias"))+(nv?nv.outerHTML:"")+um(ch,e=>e.matches(".sob"))+um(ch,e=>e.matches(".ourob"))+um(ch,e=>e.matches(".semb"))
+  const M_=mtMonta(dc,ch,b,barraP,nomeF);
+  app.innerHTML=hero+`<div id="mt-ficha" class="mtfixo mtanc"></div>`+M_.ficha
+   +mtSec("conq","Conquistas","Seu nível, os títulos, as medalhas e as insígnias.")
+   +M_.nivel+M_.tit+M_.mi+um(ch,e=>e.matches(".ourob"))+um(ch,e=>e.matches(".semb"))
    +mtSec("num","Números","Tudo sai dos seus quizzes e do cronograma.")
    +dc.filter(e=>!e.matches(".fp")).map(e=>e.outerHTML).join("");
   document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
@@ -2630,12 +2658,16 @@ V.texugo=()=>{
 };
 function mtVai(id){const c=document.getElementById(id);if(!c)return;const p=app.querySelector(".mtpulos");scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-(p?p.offsetHeight:0)-6)})}
 const btxVB=n=>{const[x,y,w]=EVB[n].split(" ").map(Number),s=w*1.42;return`${(x+w/2+3-s/2).toFixed(1)} ${(y+w/2+3-s/2).toFixed(1)} ${s.toFixed(1)} ${s.toFixed(1)}`};
+/* botão com título: Teimoso Supremo (dourado) ou Soberano (roxo) aparecem no lugar do texugo do nível, com uma coroa no selo; viewBox mira a cabeça de cada desenho */
+const btxTit=r=>r.sob.ok?"sob":r.sup.ok?"sup":"";
+const BTXC=`<svg viewBox="0 0 24 24" width="11" height="11"><path d="M3 18V7l5 4 4-7 4 7 5-4v11z" fill="currentColor"/></svg>`;
+const btxImg=(t,n)=>t==="sob"?SOBERANO().replace(/viewBox="[^"]*"/,`viewBox="44 -5 210 210"`):t==="sup"?SUPREMO.replace(/viewBox="[^"]*"/,`viewBox="25 -196 254 254"`):evo(n,true).replace(`viewBox="${EVB[n]}"`,`viewBox="${btxVB(n)}"`);
 /* o texugo redondo do cabeçalho: rosto do maior nível, com o número do nível; fica antes da engrenagem */
 function txBotao(){
   try{let e=document.getElementById("btx");const top=document.querySelector(".top"),g=top&&(top.querySelector(".gxeng")||document.getElementById("bsom"));if(!top)return;
     if(!e){e=document.createElement("a");e.id="btx";e.href="#texugo"}
     if(g&&e.nextElementSibling!==g)g.before(e);else if(!g&&!e.isConnected)top.append(e);
-    const b=mtNivel(resumo());e.setAttribute("aria-label","Meu Texugo: "+NIV[b.n].n+", nível "+b.n+" de 5");e.innerHTML=`<span class="btxi">${evo(b.n,true).replace(`viewBox="${EVB[b.n]}"`,`viewBox="${btxVB(b.n)}"`)}</span><b class="mtlv" aria-hidden="true">${b.n}</b>`;
+    const r=resumo(),b=mtNivel(r),t=btxTit(r);e.classList.toggle("tsup",t==="sup");e.classList.toggle("tsob",t==="sob");e.setAttribute("aria-label","Meu Texugo: "+(t==="sob"?"Teimoso Soberano":t==="sup"?"Teimoso Supremo":NIV[b.n].n+", nível "+b.n+" de 5"));e.innerHTML=`<span class="btxi">${btxImg(t,b.n)}</span><b class="mtlv" aria-hidden="true">${t?BTXC:b.n}</b>`;
     e.toggleAttribute("aria-current",view==="texugo");if(view==="texugo")e.setAttribute("aria-current","page")}catch(x){}
 }
 /* ---------- compartilhar em imagem ----------
@@ -2856,6 +2888,7 @@ app.addEventListener("click", e => {
   if (ds.rdia) return comecaRevDia();
   if (ds.conq) { mtAlvo = "mt-conq"; if (view === "texugo") { render(); } else location.hash = "#texugo"; return; }
   if (ds.mtv) return mtVai(ds.mtv);
+  if (ds.mtab) return mtAba(ds.mtab);
   if (ds.skin && !play) { guarda("central-estudos:skin", ds.skin); return render(); }
   if (ds.ev && !play) { evSel = +ds.ev; const e = document.getElementById("evs"); if (e) e.innerHTML = evPalco(evSel); app.querySelectorAll("[data-ev]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
   if (ds.med && !play) return void abreMed(ds.med);
