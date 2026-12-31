@@ -2568,7 +2568,66 @@ function desperto6(uid="d6"){
   return s;
 }
 /* Teimoso Soberano (30/12, nome e desenho escolhidos por ele): acima do Teimoso Supremo; Lenda em todas as matérias com ficha (NC, MG e FT). Cada desenho ganha ids próprios. */
-const FRASE_SOB="O edital inteiro é seu";let sobN=0;const SOBERANO=()=>desperto6("sb"+(++sobN));
+/* Armadura dourada de leão do Teimoso Soberano (31/12, escolha dele: Leão desperto, sem orelhas). Desenho nosso: leão estilizado + grafismo marajoara, sem capacete de leão.
+   Só acrescenta peças por cima do desperto6 (juba atrás, peitoral, fivela, ombreiras com leão, cotoveleiras, joelheiras, grevas, tufos de juba no capuz); não tira nada. Sem verde. */
+const AO={o:"#0F0E14",a:"#FFC94D",b:"#E79A32",c:"#FFE9A8",d:"#FFF6D2",e:"#B9761E",gr:"#8A5414"};
+const arc=(cx,cy,r,a)=>[fN(cx+r*Math.cos(a*Math.PI/180)),fN(cy+r*Math.sin(a*Math.PI/180))];
+function leao(x,y,r,rot=0){ // rosto de leão estilizado, centrado em x y
+  let juba="";const n=14;for(let i=0;i<n;i++){const a=i/n*360-90,a2=a+180/n;const[p1x,p1y]=arc(0,0,r,a),[q1x,q1y]=arc(0,0,r*.7,a2-180/n*.9),[q2x,q2y]=arc(0,0,r*.7,a2+180/n*.9);juba+=`${i?"":"M"+q1x+" "+q1y}Q${p1x} ${p1y} ${q2x} ${q2y}`}
+  const f=v=>fN(v*r/20);
+  return`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="${juba}z" fill="${AO.b}" stroke="${AO.o}" stroke-width="${f(1.6)}" stroke-linejoin="round"/><circle r="${f(14.5)}" fill="${AO.a}" stroke="${AO.o}" stroke-width="${f(1.4)}"/>
+  <path d="M${f(-10)} ${f(-4)}C${f(-10)} ${f(-13)} ${f(10)} ${f(-13)} ${f(10)} ${f(-4)}C${f(10)} ${f(6)} ${f(5)} ${f(12)} 0 ${f(12)}C${f(-5)} ${f(12)} ${f(-10)} ${f(6)} ${f(-10)} ${f(-4)}z" fill="${AO.c}" stroke="${AO.gr}" stroke-width="${f(1.2)}"/>
+  <path d="M${f(-7)} ${f(-3)}l${f(4)} ${f(-1.6)}M${f(7)} ${f(-3)}l${f(-4)} ${f(-1.6)}" stroke="${AO.gr}" stroke-width="${f(1.8)}" stroke-linecap="round"/>
+  <path d="M${f(-3)} ${f(2)}h${f(6)}l${f(-3)} ${f(3.4)}z" fill="${AO.gr}"/><path d="M0 ${f(5.4)}v${f(2)}M${f(-4)} ${f(8.5)}q${f(4)} ${f(2.4)} ${f(8)} 0" fill="none" stroke="${AO.gr}" stroke-width="${f(1.2)}" stroke-linecap="round"/>
+  <path d="M${f(-11)} ${f(-12)}q${f(-1)} ${f(-5)} ${f(4)} ${f(-6)}M${f(11)} ${f(-12)}q${f(1)} ${f(-5)} ${f(-4)} ${f(-6)}" fill="none" stroke="${AO.o}" stroke-width="${f(1.4)}" stroke-linecap="round"/></g>`;
+}
+function jubaColar(){ // placas em chama atrás da cabeça e dos ombros
+  const cx=150,cy=150;let back="",front="";
+  const angs=[];for(let a=124;a<=252;a+=12)angs.push(a);for(let a=-72;a<=56;a+=12)angs.push(a);
+  for(const a of angs){const side=Math.abs(((a+360)%360)-180)<90?1:0;const u=Math.abs(Math.sin(a*Math.PI/180)),L=a>200||a<-20?112-u*14:122;
+    const sw=a>90?1:-1,p=(r,da)=>arc(cx,cy,r,a+da).join(" ");
+    back+=`<path d="M${p(56,-11)}Q${p(L-14,-9+sw*3)} ${p(L+10,sw*9)}Q${p(L-6,9+sw*5)} ${p(56,11)}z" fill="${AO.b}" stroke="${AO.o}" stroke-width="2.200" stroke-linejoin="round"/>`;
+    front+=`<path d="M${p(54,-6)}Q${p(L-28,-6+sw*2)} ${p(L-8,sw*7)}Q${p(L-24,6+sw*4)} ${p(54,6)}z" fill="${AO.a}"/><path d="M${p(60,0)}L${p(L-20,sw*5)}" stroke="${AO.d}" stroke-width="2" stroke-linecap="round" opacity=".8"/>`}
+  return`<g class="arj">${back}${front}</g>`;
+}
+function peitoral(){ // placa do peito com raios de juba em volta do símbolo do raio (que continua por cima)
+  let raios="";for(let i=0;i<16;i++){const a=i/16*360;raios+=`M${arc(150,222,29,a).join(" ")}L${arc(150,222,i%2?36:40,a).join(" ")}`}
+  return`<g class="arp"><path d="M108 176C128 170 172 170 192 176C196 206 194 240 186 262Q150 276 114 262C106 240 104 206 108 176z" fill="${AO.a}" stroke="${AO.o}" stroke-width="2.800" stroke-linejoin="round"/>
+  <path d="M114 182C132 178 168 178 186 182C189 206 188 236 182 256Q150 268 118 256C112 236 111 206 114 182z" fill="none" stroke="${AO.b}" stroke-width="3"/>
+  <path d="M112 196Q150 186 188 196" fill="none" stroke="${AO.e}" stroke-width="2"/>${marajoara(118,184,188,6,AO.e)}
+  <circle cx="150" cy="222" r="30" fill="${D2.acai2}" stroke="${AO.o}" stroke-width="2.200"/><circle cx="150" cy="222" r="25" fill="none" stroke="${AO.b}" stroke-width="2"/><path d="${raios}" stroke="${AO.a}" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 236C126 250 138 258 150 260C162 258 174 250 180 236" fill="none" stroke="${AO.c}" stroke-width="2.400" stroke-linecap="round" opacity=".9"/></g>`;
+}
+const fivela=()=>leao(150,287,15);
+function joelheira(x,y,d){return`<g transform="translate(${x} ${y}) rotate(${d*-8})"><path d="M-17-14C-12-22 12-22 17-14C20-2 14 12 0 18C-14 12-20-2-17-14z" fill="${AO.a}" stroke="${AO.o}" stroke-width="2.400" stroke-linejoin="round"/><path d="M-11-12C-6-17 6-17 11-12" fill="none" stroke="${AO.d}" stroke-width="2.200" stroke-linecap="round"/>${leao(0,0,10)}</g>`}
+function cotovelo(x,y,a){return`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-14 2C-14-10-6-16 0-16S14-10 14 2C8 8-8 8-14 2z" fill="${AO.a}" stroke="${AO.o}" stroke-width="2.200" stroke-linejoin="round"/><path d="M-8-6Q0-12 8-6" fill="none" stroke="${AO.d}" stroke-width="2" stroke-linecap="round"/><path d="M-10 2l3 8M0 4v9M10 2l-3 8" stroke="${AO.o}" stroke-width="2.600" stroke-linecap="round"/><path d="M-10 2l3 8M0 4v9M10 2l-3 8" stroke="${D2.garra}" stroke-width="1.400" stroke-linecap="round"/></g>`}
+function grevas(){return[[114,388,-1],[186,388,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})"><path d="M-17-10H17L15 6H-15z" fill="${AO.a}" stroke="${AO.o}" stroke-width="2.200" stroke-linejoin="round"/><path d="M-14-4H14" stroke="${AO.b}" stroke-width="2.400"/><path d="M-8-10l4 6 4-6 4 6 4-6" fill="none" stroke="${AO.e}" stroke-width="1.600"/></g>`).join("")}
+function franjaCapuz(){ // tufos de juba dourada na borda do capuz, no lugar onde fica a linha dourada (a linha continua)
+  const pts=[[36,150],[33,128],[36,106],[44,86],[56,70],[70,58],[86,51],[100,50],[114,51],[130,58],[144,70],[156,86],[164,106],[167,128],[164,150]];let t="";
+  for(let i=0;i<pts.length;i++){const[x,y]=pts[i],ang=Math.atan2(y-112,x-100);const ox=fN(x+Math.cos(ang)*14),oy=fN(y+Math.sin(ang)*14),px=fN(-Math.sin(ang)*6),py=fN(Math.cos(ang)*6);
+    t+=`<path d="M${fN(x-px)} ${fN(y-py)}Q${fN(ox-px*.6)} ${fN(oy-py*.6)} ${ox} ${oy}Q${fN(ox+px*.6)} ${fN(oy+py*.6)} ${fN(x+px)} ${fN(y+py)}z" fill="${i%2?AO.b:AO.a}" stroke="${AO.o}" stroke-width="1.800" stroke-linejoin="round"/>`}
+  return t;
+}
+function soberanoLeao(uid){
+  let s=desperto6(uid);
+  const tr=evT(176,96,246,50,288,56,24);
+  const pre=(alvo,add)=>{const i=s.indexOf(alvo);if(i<0)throw new Error("nao achei "+alvo.slice(0,40));s=s.slice(0,i)+add+s.slice(i)};
+  const pos=(alvo,add)=>{const i=s.indexOf(alvo);if(i<0)throw new Error("nao achei "+alvo.slice(0,40));const j=s.indexOf("/>",i)+2;s=s.slice(0,j)+add+s.slice(j)};
+  // juba atrás do tronco (fica por trás dos ombros e do capuz)
+  pre(tr,grevas()+joelheira(112,350,-1)+joelheira(188,350,1)+jubaColar());
+  pre(`<path d="M92 172C80 200`,peitoral());
+  pos(`<path d="M160 294l8 44`,fivela());
+  {
+    const o1=ombreira(80,186,-28,1),o2=ombreira(220,186,28,-1);
+    s=s.replace(o1,o1+leao(80,180,16,-28)).replace(o2,o2+leao(220,180,16,28));
+    s=s.replace(ombreira(220,186,28,-1)+leao(220,180,16,28),"$&"+cotovelo(54,250,40)+cotovelo(252,238,-40));
+  }
+  {
+    pos(`<path d="M34 156C30 108 50 66 80 54C92 50 108 50 120 54C150 66 170 108 166 156" fill="none" stroke="${D2.ouro}"`,franjaCapuz());
+  }
+  return s;
+}
+const FRASE_SOB="O edital inteiro é seu";let sobN=0;const SOBERANO=()=>{const u="sb"+(++sobN);try{return soberanoLeao(u)}catch(e){return desperto6(u)}};
 const fichasTodas=()=>[...new Set(MAT.map(mid).filter(id=>/^(NC|MG|FT)\d\d$/.test(id)))];
 
 /* o texugo do Teimoso Supremo: desenho nosso, com aura e raios. Com menos movimento no aparelho, tudo parado. */
