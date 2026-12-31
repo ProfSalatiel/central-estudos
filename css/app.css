@@ -563,7 +563,7 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .ats .trav{opacity:.6;cursor:default}.ats .trav small{display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-left:6px}.lki{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;flex:none}
 
 /* faixa do chapéu ao vento na canoa (30/12) */
-.canoa .fita{transform-box:fill-box;transform-origin:100% 40%;animation:fitav 1.5s ease-in-out infinite alternate}@keyframes fitav{from{transform:rotate(-4deg) scaleX(.96)}to{transform:rotate(5deg) scaleX(1.04)}}@media (prefers-reduced-motion:reduce){.canoa .fita{animation:none}}
+.canoa .fita{transform-box:fill-box;transform-origin:100% 40%;animation:fitav 1.5s ease-in-out infinite alternate}@keyframes fitav{from{transform:rotate(-4deg) scaleX(.96)}to{transform:rotate(5deg) scaleX(1.04)}}@media (prefers-reduced-motion:reduce){.canoa .fita{animation:none}}.canoa .rema{transform-box:view-box;transform-origin:27px 23.8px;animation:rema 6s ease-in-out infinite}@keyframes rema{0%,30%{transform:rotate(0)}42%{transform:rotate(-9deg)}85%{transform:rotate(4deg)}100%{transform:rotate(0)}}@media (prefers-reduced-motion:reduce){.canoa .rema{animation:none}}
 
 /* Como ler as fichas (#legenda) */
 .lgl{margin:4px 0 0;padding-left:20px;line-height:1.6}.lgl li+li{margin-top:6px}.lgc p{display:flex;gap:12px;margin:0;padding:9px 0;border-top:1px solid var(--line)}.lgc p:first-child{border-top:0}.lgc b{flex:none;min-width:104px;font-family:ui-monospace,Menlo,monospace;font-size:14px}.lgd .fbx:last-child{margin-bottom:0}
