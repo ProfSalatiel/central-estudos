@@ -2627,7 +2627,10 @@ function soberanoLeao(uid){
   }
   return s;
 }
-const FRASE_SOB="O edital inteiro é seu";let sobN=0;const SOBERANO=()=>{const u="sb"+(++sobN);try{return soberanoLeao(u)}catch(e){return desperto6(u)}};
+/* visual do Soberano (31/12, pedido dele): a armadura é uma skin a mais; o de antes (Clássico) continua e é o padrão. Escolha fica no aparelho. */
+const SOBSK=[["classico","Clássico"],["leao","Armadura de leão"]],sobSk=()=>le("central-estudos:sobsk")==="leao"?"leao":"classico";
+const FRASE_SOB="O edital inteiro é seu";let sobN=0;const SOBERANO=(k=sobSk())=>{const u="sb"+(++sobN);if(k==="leao")try{return soberanoLeao(u)}catch(e){}return desperto6(u)};
+const sobSkHTML=()=>`<div class="sobsk" role="group" aria-label="Visual do Teimoso Soberano"><p>Visual do Soberano</p>${SOBSK.map(([k,t])=>`<button type="button" id="b_sobsk_${k}" data-sobsk="${k}" aria-pressed="${sobSk()===k}"><span class="sbki">${SOBERANO(k).replace(/viewBox="[^"]*"/,'viewBox="44 -5 210 210"')}</span><b>${t}</b></button>`).join("")}</div>`;
 const fichasTodas=()=>[...new Set(MAT.map(mid).filter(id=>/^(NC|MG|FT)\d\d$/.test(id)))];
 
 /* o texugo do Teimoso Supremo: desenho nosso, com aura e raios. Com menos movimento no aparelho, tudo parado. */
@@ -2699,7 +2702,7 @@ const conqHTML=()=>{
     return`<div class="nv">${evIm(n,true)}<div class="grow"><strong>${esc(nomeF(c))}</strong><span class="muted">${NIV[n].n}${px?p.p>=px.p&&n===4?`: falta chegar a 80% de acerto (agora ${p.pc??0}%)`:`, ${p.p} de ${px.p} pontos para ${px.n}`:""}</span>${px?barraP(pc,"Caminho até "+px.n):""}</div>${n>1?botSh("nivel-"+c,NIV[n].n+" em "+nomeF(c)):""}</div>`};
   const cel=medCel;
   const b=r.sob;return`<div class="card sup ${s.ok?"ok":""}">${SUPREMO}<div><h2>Teimoso Supremo</h2><p>${s.ok?FRASE+".":"O título dourado. Chegue a Lenda em todas as matérias da sua próxima prova do cronograma."}</p>${s.ok?`<p class="muted">${s.em?"Desde "+br(diaLocal(s.em)):""}</p>${botSh("teimoso-supremo","Teimoso Supremo")}`:s.m?`${barraP(Math.round(s.v/s.m*100),"Matérias no nível Lenda")}<p class="muted">${s.v} de ${s.m} matérias${r.mp.g?" de "+esc(r.mp.g.curto||r.mp.g.nome):""}</p>`:""}</div></div>
-  <div class="card sob ${b.ok?"ok vazio":""}">${GX.sob(SOBERANO())}<div><h2>Teimoso Soberano</h2><p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Pede cinco coisas:"}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}<button type="button" class="btn sm gxbexp" data-gxexp="1">Expansão de domínio</button>`:`<ul class="gxreg">${b.reg.map(x=>`<li class="${x.ok?"ok":""}"><span aria-hidden="true">${x.ok?"✓":"○"}</span><span>${esc(x.t)}${x.s&&!x.ok?`<small>${esc(x.s)}</small>`:""}</span><span class="sr">${x.ok?"feito":"falta"}</span></li>`).join("")}</ul>`}</div></div>
+  <div class="card sob ${b.ok?"ok vazio":""}">${GX.sob(SOBERANO())}<div><h2>Teimoso Soberano</h2>${sobSkHTML()}<p>${b.ok?FRASE_SOB+".":"O título roxo, acima do Supremo. Pede cinco coisas:"}</p>${b.ok?`<p class="muted">${b.em?"Desde "+br(diaLocal(b.em)):""}</p>${botSh("teimoso-soberano","Teimoso Soberano")}<button type="button" class="btn sm gxbexp" data-gxexp="1">Expansão de domínio</button>`:`<ul class="gxreg">${b.reg.map(x=>`<li class="${x.ok?"ok":""}"><span aria-hidden="true">${x.ok?"✓":"○"}</span><span>${esc(x.t)}${x.s&&!x.ok?`<small>${esc(x.s)}</small>`:""}</span><span class="sr">${x.ok?"feito":"falta"}</span></li>`).join("")}</ul>`}</div></div>
   <button type="button" class="btn main duo semb" data-sh="semana">Compartilhar minha semana <small>imagem pronta para status e stories</small></button>
   <div class="card"><h2>Medalhas <span class="nc">${ok} de ${mm.length}</span></h2><p class="muted medh">Toque numa medalha para ver os detalhes.</p><ul class="meds v${MEDV.toLowerCase()}">${mm.slice().sort((a,b)=>b.ok-a.ok).map(cel).join("")}</ul></div>
   <div class="card"><h2>Insígnias <span class="nc">${ins.filter(m=>m.ok).length} de ${ins.length}</span></h2><p class="muted">Dias seguidos de estudo. A folga do cronograma não quebra a sequência.</p><ul class="insl">${ins.map(m=>`<li>${insignia(m,m.ok)}<b>${esc(m.t)}</b><span>${m.m} dias seguidos</span>${m.ok?`<em>${m.em?br(diaLocal(m.em)):"agora"}</em>`:`<em>${m.v} de ${m.m}</em>`}</li>`).join("")}</ul></div>
@@ -3004,6 +3007,7 @@ app.addEventListener("click", e => {
   if (ds.mtv) return mtVai(ds.mtv);
   if (ds.mtab) return mtAba(ds.mtab);
   if (ds.skin && !play) { guarda("central-estudos:skin", ds.skin); return render(); }
+  if (ds.sobsk && !play) { guarda("central-estudos:sobsk", ds.sobsk); return render(); }
   if (ds.ev && !play) { evSel = +ds.ev; const e = document.getElementById("evs"); if (e) e.innerHTML = evPalco(evSel); app.querySelectorAll("[data-ev]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
   if (ds.med && !play) return void abreMed(ds.med);
   if (ds.sh && !play) return void abreImagem(ds.sh);
