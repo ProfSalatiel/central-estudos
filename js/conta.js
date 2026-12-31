@@ -260,7 +260,13 @@
 #gbconta p{margin:0}#gbconta svg{width:18px;height:18px;flex:none}#gbconta .gbtopo{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 #gbconta .gbtit{display:block;font-size:1.02rem}#gbconta .gbtopo p,#gbconta .gbmail{font-size:.88rem;opacity:.82;line-height:1.4}
 #gbconta .gbtx{width:52px;height:52px;flex:none;border-radius:50%;background:radial-gradient(#5A2672,#2B1034);border:2px solid #FFC94D;overflow:hidden;display:grid;place-items:center}#gbconta .gbtx svg{width:100%;height:100%}
-#gbconta .gbav{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+#gbconta .gbav{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.3rem;overflow:hidden}#gbconta .gbav img{width:100%;height:100%;object-fit:cover;display:block}
+#gbconta .gbavw{position:relative;flex:none}#gbconta .gbmini{width:28px;height:28px;border-radius:50%;padding:0;flex:none}#gbconta .gbmini svg{width:15px;height:15px}
+#gbconta .gbmini svg path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#gbconta .gbavlap{position:absolute;right:-6px;bottom:-4px;width:26px;height:26px}
+#gbconta .gbquem{min-width:0;flex:1}#gbconta .gbnomel{display:flex;align-items:center;gap:6px}#gbconta .gbnomel .gbtit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gbconta .gbnomef{display:flex;gap:6px;align-items:center;margin-bottom:6px}#gbconta .gbnomef input:focus{outline:2px solid #FFE08A;outline-offset:1px}#gbconta .gbnomef input{flex:1;min-width:0;font:inherit;font-weight:700;border-radius:10px;padding:6px 10px}
+#gbconta .gbmail{display:block;overflow:hidden;text-overflow:ellipsis}#gbconta .gbtirafoto{background:none;border:0;padding:4px 0 0;font-size:.8rem;text-decoration:underline;color:inherit;opacity:.8}
 #gbconta button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
 #gbconta .gbentrar{width:100%;min-height:50px;border-radius:999px;font-weight:700;font-size:1rem}
 #gbconta .gbg{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}#gbconta .gbg svg{width:18px;height:18px}
@@ -278,7 +284,9 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
 #gbconta .gbconta{background:linear-gradient(160deg,#5B2A70,#2E1538);border:1.5px solid #FFC94D;box-shadow:inset 0 0 0 3px #2B1932}
 #gbconta .gbentrar,#gbconta .gbprim{background:#FFC94D;border:0;color:#3A2400;box-shadow:0 4px 0 #B8821E}
 #gbconta .gbsec{background:#2B1932;border:0;color:#FFC94D}
-#gbconta .gbav{background:#FFC94D;color:#4C215D}
+#gbconta .gbav{background:#FFC94D;color:#4C215D;box-shadow:0 0 0 2px #FFC94D}
+#gbconta .gblap{background:#0000;border:0;color:#FFE08A;opacity:.85}#gbconta .gbavlap{background:#FFC94D;color:#3A2400;border:2px solid #2E1538}
+#gbconta .gbnomef input{background:#0004;border:1.5px solid #FFC94D;color:#fff}#gbconta .gbnomef .gbmini{background:#FFC94D;border:0;color:#3A2400}
 #gbconta .gbpill{background:#0003;color:#FFE08A}
 `;
   document.head.append(css);
@@ -286,15 +294,22 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
   const G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg>';
   const IC = { sinc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M18 2.8v4h-4M6 21.2v-4h4"/></svg>',
     sair: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg>',
+    lapis: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     lixo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>',
     nuvem: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.2A3.5 3.5 0 0 0 7 18.5z"/><path class="ok" d="M9.3 13.6l2 2 3.6-3.8"/></svg>' };
   function secao() {
-    const txg = () => { const t = document.querySelector("#gxeng-f .gxtxc"); return t ? t.innerHTML : ""; };
+    const txg = () => { const t = document.querySelector("#gxeng-f .gxtxc"); return t ? t.innerHTML.replace(/viewBox="[^"]*"/, 'viewBox="66 112 178 178"') : ""; };
     const rodapeLinks = `<a class="gbpriv" href="privacidade.html">O que o Ganbá guarda</a>`;
     if (!usuario) return `<div id="gbconta"><h3>Conta</h3><section class="gbconta gbfora"><div class="gbtopo"><span class="gbtx" aria-hidden="true">${txg()}</span><div><b class="gbtit">Guarde seu progresso</b><p>Entre com o Google e continue de onde parou em qualquer aparelho. Sem entrar, tudo fica só neste aparelho.</p></div></div>
       <button type="button" class="gbentrar" data-gbc="entrar"><span class="gbg">${G}</span><span>Entrar com o Google</span></button><p class="gbst" id="gbst" aria-live="polite">${xe(status)}</p>${rodapeLinks}</section></div>`;
-    const nome = usuario.displayName || "você", ini = (nome.trim()[0] || "G").toUpperCase();
-    return `<div id="gbconta"><h3>Conta</h3><section class="gbconta gbdentro"><div class="gbtopo"><span class="gbav" aria-hidden="true">${xe(ini)}</span><div><b class="gbtit">${xe(nome)}</b><span class="gbmail">${xe(usuario.email || "")}</span></div></div>
+    const pf = perfilLocal(), nome = pf.nome || usuario.displayName || "você", ini = (nome.trim()[0] || "G").toUpperCase();
+    const foto = pf.foto || usuario.photoURL || "";
+    const av = foto ? `<img src="${xe(foto)}" alt="" referrerpolicy="no-referrer">` : xe(ini);
+    const nomeHtml = editandoNome
+      ? `<form class="gbnomef" data-gbf="nome"><input id="gbnomei" maxlength="40" value="${xe(nome)}" aria-label="Seu nome" autocomplete="name"><button type="submit" class="gbmini" aria-label="Salvar nome">${IC.ok}</button></form>`
+      : `<span class="gbnomel"><b class="gbtit">${xe(nome)}</b><button type="button" class="gbmini gblap" data-gbe="nome" aria-label="Editar nome">${IC.lapis}</button></span>`;
+    return `<div id="gbconta"><h3>Conta</h3><section class="gbconta gbdentro"><div class="gbtopo"><span class="gbavw"><span class="gbav">${av}</span><button type="button" class="gbmini gbavlap" data-gbe="foto" aria-label="Trocar foto">${IC.lapis}</button><input type="file" accept="image/*" id="gbfotoi" hidden></span><div class="gbquem">${nomeHtml}<span class="gbmail">${xe(usuario.email || "")}</span>${pf.foto ? `<button type="button" class="gbtirafoto" data-gbe="tirafoto">Usar a foto do Google</button>` : ""}</div></div>
       <p class="gbst gbpill" id="gbst" aria-live="polite">${IC.nuvem}<span>${xe(status || "Seu progresso fica guardado na conta.")}</span></p>
       <div class="gbacoes"><button type="button" class="gbb gbprim" data-gbc="sinc">${IC.sinc}<span>Sincronizar agora</span></button><button type="button" class="gbb gbsec" data-gbc="sair">${IC.sair}<span>Sair</span></button></div>
       <div class="gbpe"><button type="button" class="gbx" data-gbc="apagar">${IC.lixo}<span>Apagar minha conta</span></button>${rodapeLinks}</div></section></div>`;
@@ -307,6 +322,30 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
     s.querySelectorAll("[data-gbc]").forEach(b => b.onclick = () => { const a = b.dataset.gbc; b.disabled = true;
       const f = a === "entrar" ? entrar : a === "sinc" ? () => sincroniza(true) : a === "sair" ? sair : apagarConta;
       Promise.resolve().then(f).catch(erro).finally(() => { b.disabled = false; poe(); }); });
+    s.querySelectorAll("[data-gbe]").forEach(b => b.onclick = () => {
+      const a = b.dataset.gbe;
+      if (a === "nome") { editandoNome = true; poe(); const i = document.getElementById("gbnomei"); if (i) { i.focus(); i.select(); } }
+      else if (a === "foto") document.getElementById("gbfotoi")?.click();
+      else if (a === "tirafoto") { const pf = perfilLocal(); delete pf.foto; salvaPerfil(pf); poe(); }
+    });
+    const fi = s.querySelector("#gbfotoi"); if (fi) fi.onchange = () => { const f = fi.files && fi.files[0]; if (!f) return;
+      fotoQuadrada(f).then(url => { const pf = perfilLocal(); pf.foto = url; salvaPerfil(pf); poe(); avisa("Foto trocada."); }).catch(() => avisa("Não deu para usar essa imagem. Tente outra.")); };
+    const nf = s.querySelector("[data-gbf=nome]"); if (nf) {
+      const i = nf.querySelector("input");
+      nf.onsubmit = ev => { ev.preventDefault(); const v = i.value.replace(/\s+/g, " ").trim().slice(0, 40); const pf = perfilLocal(); if (v && v !== (usuario.displayName || "")) pf.nome = v; else delete pf.nome; salvaPerfil(pf); editandoNome = false; poe(); };
+      i.onkeydown = ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); editandoNome = false; poe(); } };
+    }
+  }
+  /* perfil que a pessoa escolhe (nome e foto): fica em central-estudos:perfil e vai junto com as preferências para a conta */
+  let editandoNome = false;
+  const PERFIL = PRE + "perfil";
+  function perfilLocal() { try { const v = JSON.parse(localStorage.getItem(PERFIL) || "null"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
+  function salvaPerfil(pf) { if (Object.keys(pf).length) localStorage.setItem(PERFIL, JSON.stringify(pf)); else localStorage.removeItem(PERFIL); }
+  function fotoQuadrada(f) {
+    return new Promise((ok, nao) => { const u = URL.createObjectURL(f), im = new Image();
+      im.onload = () => { const l = Math.min(im.width, im.height), t = 160, c = document.createElement("canvas"); c.width = c.height = t;
+        c.getContext("2d").drawImage(im, (im.width - l) / 2, (im.height - l) / 2, l, l, 0, 0, t, t); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.82)); };
+      im.onerror = () => { URL.revokeObjectURL(u); nao(); }; im.src = u; });
   }
   new MutationObserver(() => { const d = document.getElementById("gxeng-f"); if (d && d.open && !d.querySelector("#gbconta")) poe(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });
   function avisa(t) {
