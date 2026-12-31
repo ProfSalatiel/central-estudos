@@ -35,10 +35,13 @@ const GX=(()=>{
     backup:"",cronograma:"Aqui ficam todos os dias do seu cronograma. Toque num dia para mudar o que estudar.",
     prazos:"Inscrições, pagamentos e provas, em ordem de data."};
   const tut=()=>lj("tut",{v:[]});
+  /* caminho no menu com setinha dourada (pedido dele, 31/12): "Mais, Conquistas" vira "Mais ➜ Conquistas" */
+  const SETA='<svg class="gxseta" viewBox="0 0 20 12" role="img" aria-label="depois"><path d="M1 6h15M11 1.5L16.5 6 11 10.5"/></svg>';
+  const seta=t=>t.replace(/Mais, ([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)/g,(_,x)=>`<b class="gxcam">Mais ${SETA} ${x}</b>`);
   function boasVindas(i=0){
     const P=PASSOS(),[t,x]=P[i];let d=document.getElementById("gxtut");
     if(!d){d=el(`<dialog id="gxtut" class="gxtut" aria-labelledby="gxtt"></dialog>`);document.body.append(d);d.addEventListener("cancel",e=>{e.preventDefault();fimTut()})}
-    d.innerHTML=`<div class="gxtx">${i===0?`<span class="gxtxu" aria-hidden="true">${C.texugo?C.texugo():""}</span>`:`<span class="gxnum" aria-hidden="true">${i+1}</span>`}</div><h2 id="gxtt">${xe(t)}</h2><p>${xe(x)}</p><div class="gxpts" aria-hidden="true">${P.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><p class="sr">Passo ${i+1} de ${P.length}</p><div class="gxbt"><button type="button" class="btn" data-gxt="fim">${i<P.length-1?"Pular":"Fechar"}</button><button type="button" class="btn main" data-gxt="${i<P.length-1?i+1:"fim"}">${i<P.length-1?"Próximo":"Começar"}</button></div>`;
+    d.innerHTML=`<div class="gxtx">${i===0?`<span class="gxtxu" aria-hidden="true">${C.texugo?C.texugo():""}</span>`:`<span class="gxnum" aria-hidden="true">${i+1}</span>`}</div><h2 id="gxtt">${xe(t)}</h2><p>${seta(xe(x))}</p><div class="gxpts" aria-hidden="true">${P.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><p class="sr">Passo ${i+1} de ${P.length}</p><div class="gxbt"><button type="button" class="btn" data-gxt="fim">${i<P.length-1?"Pular":"Fechar"}</button><button type="button" class="btn main" data-gxt="${i<P.length-1?i+1:"fim"}">${i<P.length-1?"Próximo":"Começar"}</button></div>`;
     d.querySelectorAll("[data-gxt]").forEach(b=>b.onclick=()=>b.dataset.gxt==="fim"?fimTut():boasVindas(+b.dataset.gxt));
     if(!d.open)d.showModal();d.querySelector(".btn.main").focus();
   }
