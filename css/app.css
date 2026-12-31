@@ -703,3 +703,15 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .mtpulos{position:sticky;top:var(--hh,118px);z-index:3;display:flex;gap:8px;margin:-2px 0 14px;padding:8px 0;background:var(--bg)}
 .mtpulos button{flex:1;min-height:40px;padding:8px 6px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px/1 Poppins,sans-serif}.mtpulos button:first-child{background:light-dark(#4C215D,#FFC94D);color:light-dark(#fff,#2B1034);border-color:transparent}
 .mtsec{margin:26px 2px 12px}.mtsec h3{margin:0;font:800 14px/1.2 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#7A3796,#FFC94D)}.mtsec p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+
+/* desafio do nome no Sobre e a história (#historia) */
+.nmc{display:flex;gap:14px;align-items:flex-start}
+.nmc h2{margin:0 0 4px}
+.nmc p{margin:0}
+.nmc .row{margin-top:12px}
+.nmi{flex:0 0 56px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#FFE3A3,#F0A02C);overflow:hidden}
+.nmi svg{width:100%;height:100%}
+.nmi.tr svg{width:26px;height:26px;fill:none;stroke:#4C215D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hist .hx{width:150px;margin:0 auto}
+.hist .hx svg{width:100%;height:auto}
+.nmok{margin-top:12px}

@@ -7,7 +7,7 @@ const KEY = "central-estudos:v1";
 const L = "ABCDE", MINQ = 4, INT = [1, 7, 30];
 const METAS0 = { barra: 4, abdominal: 35, flexao: 20, corrida: 2200 };
 const TESTES = [["barra", "Barra fixa", "rep."], ["abdominal", "Abdominal em 1 min", "rep."], ["flexao", "Flexão de braço", "rep."], ["corrida", "Corrida em 12 min", "m"]];
-const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "texugo", "desempenho", "conquistas", "cronograma", "prazos", "taf", "backup", "sobre", "legenda"];
+const TABS = ["inicio", "materiais", "quizzes", "revisoes", "erros", "texugo", "desempenho", "conquistas", "cronograma", "prazos", "taf", "backup", "sobre", "historia", "legenda"];
 
 const app = document.getElementById("app");
 /* desenhos (js/visual.js). Se o navegador guardou um index.html antigo, sem esse arquivo, o app funciona sem os desenhos até a próxima visita */
@@ -35,7 +35,7 @@ let semStorage = false;
 const limpaObj = x => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 50).trim() : "";
 const EXOBJ = ["Passar na PM", "Meu primeiro concurso", "Estar em dia quando sair o edital"];
 const MARCOS = { 25: "Já saiu da margem. O rio é seu.", 50: "Metade do rio ficou para trás.", 75: "Já dá para ver a outra margem." };
-function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], consigo: {}, conquistas: [] }; }
+function vazio() { return { versao: 1, progresso: {}, tentativas: [], erros: [], taf: { metas: { ...METAS0 }, registros: [] }, crono: null, estudos: [], flash: {}, leituras: {}, grifos: [], missoes: [], consigo: {}, conquistas: [], nomeOk: false }; }
 function normaliza(d) {
   const v = vazio();
   if (!d || typeof d !== "object") return v;
@@ -52,6 +52,7 @@ function normaliza(d) {
     conquistas: Array.isArray(d.conquistas) ? d.conquistas.filter(x => x && typeof x.id === "string" && /^[\w-]+$/.test(x.id) && (typeof x.em === "string" || x.em && typeof x.em === "object")) : [],
     missoes: Array.isArray(d.missoes) ? d.missoes.filter(m => m && /^\d{4}-\d{2}-\d{2}$/.test(m.id || "") && Array.isArray(m.alvos)).map(m => ({ ...m, ganhos: m.ganhos && typeof m.ganhos === "object" ? m.ganhos : {} })) : [],
     grifos: Array.isArray(d.grifos) ? d.grifos.filter(g => g && typeof g.id === "string" && /^[\w-]+$/.test(g.id) && typeof g.c === "string" && Array.isArray(g.p) && g.p.length && g.p.every(x => x && typeof x.t === "string" && x.t && Number.isInteger(x.b) && Number.isInteger(x.o) && x.o >= 0)).map(g => ({ ...g, n: typeof g.n === "string" ? g.n : "" })) : [],
+    nomeOk: d.nomeOk === true,
     crono: d.crono && typeof d.crono === "object" && d.crono.dias && typeof d.crono.dias === "object"
       ? { modelo: d.crono.modelo || "", dias: d.crono.dias, feitos: d.crono.feitos && typeof d.crono.feitos === "object" ? d.crono.feitos : {}, ...(d.crono.auto && typeof d.crono.auto === "object" ? { auto: d.crono.auto } : {}), ...(limpaObj(d.crono.objetivo) ? { objetivo: limpaObj(d.crono.objetivo) } : {}), ...(Array.isArray(d.crono.marcos) ? { marcos: d.crono.marcos.filter(n => MARCOS[n]) } : {}) } : null
   };
@@ -191,7 +192,7 @@ function telaQuestao() {
   if (it.flash) return telaFlash(it, i);
   const an = motAntes(i), a = play.ans[i], corrigida = corrigeNaHora() && a !== null, risc = play.risc[i] || [];
   const alvo = its.length * play.minq * 60;
-  const rot = play.sim ? "Treino" : play.modo === "revisao" ? play.rot || "Revisão rápida" : play.modo === "refazer" ? "Revanche" : play.modo === "prova" ? "Modo prova" : "Modo estudo";
+  const rot = play.sim ? "Treino" : play.modo === "revisao" ? play.rot || "Revisão rápida" : play.modo === "refazer" ? "Revanche" : play.modo === "prova" ? "Modo prova" : play.nome ? "Desafio do nome" : "Modo estudo";
   const respondidas = play.ans.filter(x => x !== null).length;
   let h = `<div class="card"><div class="qhead"><span>${play.sim ? `<b>${esc(play.sim.blocos[it.b]?.nome || "")}</b>` : `${cod(it.s || it.qid)}${esc(it.t || "")}`}</span>
     <span>${rot} · ${i + 1} de ${its.length}${prova() ? ` · <span class="timer ${tempo() > alvo ? "over" : ""}" id="timer">${mm(tempo())} de ${mm(alvo)}</span>` : ""}</span></div>
@@ -245,6 +246,7 @@ function finaliza() {
   play.elapsed = tempo(); play.t0 = null; play.fim = true; clearInterval(tick);
   const its = play.items;
   play.ok = its.map((it, k) => it.flash ? !!play.flashOk?.[k] : play.ans[k] === it.c);
+  if (play.nome && !D.nomeOk) { D.nomeOk = true; salva(); }
   if (play.rv) salvaRev();
   if (play.salvar && !play.gravado) {
     const d = hoje(), secoes = {};
@@ -281,7 +283,7 @@ function telaResultado() {
   const refazer = its.map((_, k) => k).filter(k => !its[k].flash && (!ok[k] || play.chute[k]));
   const t = play.elapsed, alvo = tot * play.minq * 60;
   let h = `<div class="card"><div class="qhead"><span>${play.qid === "REV-DIA" ? "" : cod(play.qid)}${esc(play.titulo)}</span><span>Resultado${prova() ? " · modo prova" : ""}</span></div>
-  <div class="row" style="align-items:baseline;gap:14px"><div class="big">${n}/${tot}</div><div class="muted">${tot ? Math.round(n / tot * 100) : 0}% de acerto</div></div>
+  <div class="row" style="align-items:baseline;gap:14px"><div class="big">${n}/${tot}</div><div class="muted">${tot ? Math.round(n / tot * 100) : 0}% de acerto</div></div>${play.nome ? `<div class="box good nmok"><strong>Desafio cumprido!</strong> A história do nome Ganbá está liberada.</div>` : ""}
   <div class="grid" style="margin:14px 0 0">
    <div class="stat"><b>${mm(t)}</b><span>tempo${play.modo !== "revisao" ? " · " + virg((t / 60 / tot).toFixed(1)) + " min/questão" : ""}</span></div>
    <div class="stat"><b>${n - nchOk}</b><span>acertos sem chute</span></div>
@@ -291,8 +293,8 @@ function telaResultado() {
   ${play.sim ? simResultado(ok) : ""}
   ${play.salvar ? `<p class="muted">${refazer.length || branco ? "Erros, chutes e questões em branco foram para o caderno de erros e voltam 1, 7 e 30 dias depois, nunca depois da sua prova." : "Nenhum erro: nada foi para o caderno."}</p>` : ""}
   ${play.rv ? revFim() : play.modo === "revisao" ? `<p class="muted">${play.rot ? "O que estava no dia e você acertou avança para a próxima revisão. Antes do dia, acertar não muda a data." : "O que você acertou avança para a próxima revisão."} O que errou volta para amanhã.</p>` : ""}
-  <div class="row">${refazer.length && play.modo !== "revisao" ? `<button class="btn main" data-act="refazer">Refazer erradas e chutadas (${refazer.length})</button>` : ""}
-   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}${play.sim ? `<a class="btn" href="#materiais-${esc(play.sim.gid)}" data-act="sairlink">Voltar ao concurso</a>` : play.yFicha !== undefined ? `<button class="btn main" data-act="sair">Voltar à ficha</button>` : play.volta ? `<a class="btn main" href="${esc(play.volta[0])}" data-act="sairlink">${esc(play.volta[1])}</a>` : `<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a>`}</div></div>`;
+  <div class="row">${refazer.length && play.modo !== "revisao" && !play.nome ? `<button class="btn main" data-act="refazer">Refazer erradas e chutadas (${refazer.length})</button>` : ""}
+   ${QUIZ[play.qid] ? `<a class="btn" href="#quiz-${esc(play.qid.toLowerCase())}" data-act="sairlink">Fazer de novo</a>` : ""}${play.sim ? `<a class="btn" href="#materiais-${esc(play.sim.gid)}" data-act="sairlink">Voltar ao concurso</a>` : play.yFicha !== undefined ? `<button class="btn main" data-act="sair">Voltar à ficha</button>` : play.volta ? `<a class="btn main" href="${esc(play.volta[0])}" data-act="sairlink">${esc(play.volta[1])}</a>` : `<a class="btn" href="#quizzes" data-act="sairlink">Voltar aos quizzes</a>`}${play.nome && refazer.length ? `<button class="btn" data-act="refazer">Refazer erradas e chutadas (${refazer.length})</button>` : ""}</div></div>`;
   if (play.modo !== "revisao" || play.rv) {
     h += `<div class="card"><h2>Correção completa</h2>${its.map((it, k) => {
       const a = play.ans[k]; if (it.flash) return "";
@@ -1171,12 +1173,36 @@ V.materiais = (gid) => {
 /* aba Sobre (no fim do Mais): o que é, objetivo, quem fez, como usar e dados. Texto aprovado por ele em 30/12/2026; mudar só com o sim dele. */
 V.sobre = () => {
   app.innerHTML = `<div class="sobre"><div class="card" style="text-align:center"><img src="img/icone.svg" width="72" height="72" alt="" style="border-radius:16px"><h2 style="margin:10px 0 2px">Sobre o Ganbá</h2><p class="muted" style="margin:0">Remando até a posse</p></div>
+  ${nomeCard()}
   <div class="card"><h2>O que é</h2><p>O Ganbá reúne fichas, mapas, quizzes, revisões espaçadas e caderno de erros para concursos, com matérias comuns que valem para vários editais.</p></div>
   <div class="card"><h2>Objetivo</h2><p>Ajudar quem estuda sozinho a saber o que estudar em cada dia, revisar na hora certa e chegar à prova sabendo onde ainda erra.</p></div>
   <div class="card"><h2>Quem fez</h2><p>O Ganbá foi criado pelo professor <b>Salatiel Sousa</b>, graduado em Letras - Língua Portuguesa pela Universidade Federal do Pará (UFPA) e especialista em Metodologia do Ensino da Língua Portuguesa pela Faculdade Famart.</p><p>Professor de Língua Portuguesa da rede pública no Pará, ele junta a experiência de sala de aula com o estudo para concursos para fazer um material claro, direto e pensado para quem estuda sozinho.</p></div>
   <div class="card"><h2>Como usar</h2><ol style="margin:4px 0 0;padding-left:20px;line-height:1.6"><li>Crie o cronograma automático no Início.</li><li>Leia a ficha no botão dourado.</li><li>Faça o quiz. O que errar vai para o Caderno de erros.</li><li>Volte todo dia para as Revisões e a Revanche.</li></ol></div>
   <div class="card"><h2>Seus dados</h2><p>Ficam só neste aparelho. Faça backup de vez em quando na aba Backup.</p><h2 style="margin-top:14px">Achou um erro?</h2><p>Use o Avisar erro na questão ou na ficha.</p></div>
   <div class="card"><p class="muted" style="margin:0">Material de estudo independente, sem vínculo com bancas ou órgãos públicos. Confira sempre o edital oficial.</p></div></div>`;
+};
+/* Desafio do nome (31/12, aprovado por ele): no Sobre, "Quer saber por que o nosso nome é Ganbá?". 10 questões sorteadas das matérias comuns, modo estudo,
+   sessão avulsa (não vai para o caderno nem conta tentativa). Basta terminar as 10, sem nota mínima. Fica em D.nomeOk (vai no backup) e abre #historia. Igual na Central. */
+const CADEADO = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+function nomeCard() {
+  return D.nomeOk
+    ? `<div class="card nmc"><div class="nmi">${evo(1, true)}</div><div><h2>Por que Ganbá?</h2><p class="muted">Desafio cumprido. A história está liberada.</p><div class="row"><a class="btn main" href="#historia">Ler a história</a></div></div></div>`
+    : `<div class="card nmc"><div class="nmi tr">${CADEADO}</div><div><h2>Quer saber por que o nosso nome é Ganbá?</h2><p class="muted">Responda 10 questões das matérias comuns. Terminou, a história se abre.</p><div class="row"><button class="btn main" data-act="nomedesafio">Topar o desafio</button></div></div></div>`;
+}
+function comecaNome() {
+  const comum = gruposTodos().find(x => x.tipo === "comum"), ids = new Set(comum ? fichasDe(comum).map(f => mid(f.m)) : []), pool = [];
+  for (const q of LISTA) if (!q.ordemFixa && (!ids.size || ids.has(base(q.id)))) q.questoes.forEach((it, j) => { if (Array.isArray(it.o) && it.o.length > 1) pool.push({ ...it, qid: q.id, j, _k: q.id + ":" + j }); });
+  if (!pool.length) return aviso("As questões ainda estão carregando. Tente de novo em instantes.");
+  const s = sorteia(pool, Math.min(10, pool.length), {}), its = embaralha(s.length).map(i => s[i]);
+  abre({ ...sessaoAvulsa("Desafio do nome", "estudo", its, "NOME"), nome: true, volta: ["#historia", "Ler a história"] });
+}
+V.historia = () => {
+  if (!D.nomeOk) { location.hash = "#sobre"; return; }
+  app.innerHTML = `<div class="sobre hist"><div class="card" style="text-align:center"><div class="hx">${evo(1)}</div><h2 style="margin:6px 0 2px">Por que Ganbá?</h2><p class="muted" style="margin:0">A história do nome</p></div>
+  <div class="card"><h2>Do japonês</h2><p>Ganbá vem de <b>ganbatte</b>, palavra japonesa que se diz para quem está no meio de uma luta. Quer dizer algo como "força", "aguenta firme", "dá o seu melhor".</p><p>Aportuguesado e escrito com N, virou <b>Ganbá</b>. E sim, é um trocadilho com gambá.</p></div>
+  <div class="card"><h2>O texugo</h2><p>O símbolo é um <b>texugo do mel</b>, bicho pequeno conhecido pela resistência.</p><p>Aqui ele usa chapéu de palha e rema numa canoa, bem do jeito do nosso rio. Quando vence, ganha a faixa.</p></div>
+  <div class="card"><h2>Remando até a posse</h2><p>Por isso o lema do Ganbá: remando até a posse.</p></div>
+  <div class="row" style="justify-content:center"><a class="btn" href="#sobre">‹ Voltar ao Sobre</a></div></div>`;
 };
 /* Como ler as fichas (#legenda): no lugar do documento 00 do Drive, sem o que era só dele (calendário, Gran, banco de ilustrações). Pedido dele em 30/12/2026; igual na Central. */
 V.legenda = () => {
@@ -2855,6 +2881,7 @@ app.addEventListener("click", e => {
   if (ds.apaga) { if (confirm("Apagar este registro do caderno?")) { D.erros = D.erros.filter(x => x.id !== ds.apaga); salva(); render(); } return; }
   if (ds.deltaf) { D.taf.registros = D.taf.registros.filter(x => x.id !== ds.deltaf); salva(); render(); return; }
   if (ds.act === "baixar") return baixar();
+  if (ds.act === "nomedesafio") return comecaNome();
   if (ds.mapa && !play) { mapaPg = +ds.mapa; const f = ds.mapa; render(); (app.querySelector(`[data-mapa="${+f + (b.nextElementSibling ? -1 : 1)}"]:not(:disabled)`) || app.querySelector("[data-mapa]:not(:disabled)"))?.focus({ preventScroll: true }); return; }
   if (ds.dia !== undefined && !play) { if (!ds.dia) return; if (ds.dia === hoje()) mapaPg = null; diaSel = ds.dia === hoje() ? null : ds.dia; const sobe = ds.sobe; if (view === "desempenho" || view === "texugo") { view = hashAqui = "inicio"; history.replaceState(null, "", "#inicio"); } render(); const c = sobe && app.querySelector(".dia"); if (c) scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 10) }); return; }
   if (ds.obj) return cliqueObj(ds.obj);
