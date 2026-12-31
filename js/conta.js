@@ -1,0 +1,309 @@
+/* ---------- Conta do Ganbá: login com Google e progresso guardado no Firebase (31/12/2026) ----------
+   Decisões dele: Firebase grátis (Spark); guarda só nome, e-mail e progresso; no app sai a aba Backup
+   e o progresso do celular vai para o banco no primeiro login; a escolha 10/15 min das Revisões e as
+   outras marcas do aparelho também vão para a conta.
+
+   Como funciona:
+   - Com js/firebase-config.js vazio, este arquivo não faz nada (o site segue só no aparelho).
+   - O progresso continua no localStorage (chave central-estudos:v1), que é o que o app lê. Este arquivo
+     só copia para a conta e traz de volta. Não precisa mexer no js/app.js.
+   - Cada campo do progresso vira uma "parte" (progresso, tentativas, erros, crono...) e as outras chaves
+     central-estudos:* do aparelho viram a parte "preferencias". No banco: usuarios/{uid}/progresso/{parte}.{n}
+     com o texto em JSON (partes grandes são cortadas em pedaços de até 300 mil caracteres).
+   - Sincronizar: compara o aparelho, a conta e o que foi sincronizado da última vez (chave central-estudos:conta).
+     Mudou só aqui: sobe. Mudou só na conta: desce. Mudou nos dois: pergunta qual guardar.
+     Antes de trocar o progresso do aparelho, guarda uma cópia em central-estudos:conta-copia.
+   - No app Android (window.GanbaApp), o Google não deixa fazer login dentro do WebView. O app nativo faz o login
+     e chama window.GanbaConta.tokenGoogle(idToken). Enquanto o app não tiver isso, o botão avisa que chega na próxima versão.
+   - Interface: seção "Conta" na engrenagem (js/extras.js), com Entrar, Sincronizar agora, Sair e Apagar minha conta.
+   - Comprovante dos títulos Aprovado e Empossado: GanbaConta.guardaComprovante(id, tipo, arquivo) reduz o print
+     e guarda em usuarios/{uid}/comprovantes/{id} (o Storage do Firebase não existe mais no plano grátis). */
+(() => {
+  "use strict";
+  const CFG = window.GANBA_FIREBASE || {};
+  const LIGADO = !!(CFG.apiKey && CFG.projectId && CFG.appId);
+  const NOAPP = !!window.GanbaApp;
+  if (!LIGADO) { window.GanbaConta = { ligado: false }; return; }
+
+  const PRE = "central-estudos:", KEY = PRE + "v1", EST = PRE + "conta", COPIA = PRE + "conta-copia";
+  const PEDACO = 300000, MAXPED = 10, LOTE = 3000000;
+  const SDK = new URL("vendor/firebase-ganba.js?v=1", document.currentScript ? document.currentScript.src : location.href).href;
+  const daConta = k => k.startsWith(PRE + "conta"), fora = k => k === KEY || daConta(k);
+  const xe = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hash = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36) + ":" + s.length; };
+
+  /* ---------- aparelho ---------- */
+  const S = Storage.prototype, setO = S.setItem, remO = S.removeItem;
+  let aplicando = false;
+  const lsSet = (k, v) => setO.call(localStorage, k, v), lsRem = k => remO.call(localStorage, k);
+  const estado = () => { try { return JSON.parse(localStorage.getItem(EST) || "null") || {}; } catch (e) { return {}; } };
+  const salvaEstado = e => { try { lsSet(EST, JSON.stringify(e)); } catch (x) { } };
+  /* qualquer gravação do app numa chave central-estudos:* marca que tem coisa para subir */
+  S.setItem = function (k, v) { setO.call(this, k, v); if (this === localStorage && !aplicando && String(k).startsWith(PRE) && !daConta(String(k))) mudou(); };
+  S.removeItem = function (k) { remO.call(this, k); if (this === localStorage && !aplicando && String(k).startsWith(PRE) && !daConta(String(k))) mudou(); };
+
+  function lerLocal() {
+    let d = {}; try { d = JSON.parse(localStorage.getItem(KEY) || "null") || {}; } catch (e) { d = {}; }
+    const prefs = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(PRE) && !fora(k)) prefs[k.slice(PRE.length)] = localStorage.getItem(k); }
+    return { d, prefs };
+  }
+  function partesLocais() {
+    const { d, prefs } = lerLocal(), out = {};
+    for (const [k, v] of Object.entries(d)) if (/^[a-zA-Z]{1,20}$/.test(k) && k !== "preferencias") out[k] = JSON.stringify(v);
+    out.preferencias = JSON.stringify(prefs);
+    return out;
+  }
+  const temProgresso = d => !!d && ((d.tentativas || []).length || (d.erros || []).length || (d.estudos || []).length || (d.grifos || []).length || (d.conquistas || []).length || (d.crono && Object.keys(d.crono.feitos || {}).length) || Object.keys(d.progresso || {}).length);
+  const resumo = d => { d = d || {}; const dias = new Set((d.estudos || []).map(e => e && e.data).filter(Boolean)); return `${dias.size} dia(s) estudado(s), ${(d.tentativas || []).length} quiz(zes) feito(s) e ${(d.erros || []).length} registro(s) no caderno de erros`; };
+
+  /* ---------- Firebase (só carrega quando precisa) ---------- */
+  let F = null, app = null, auth = null, db = null, usuario = null, pronto = null;
+  function carrega() {
+    if (pronto) return pronto;
+    pronto = import(SDK).then(async m => {
+      F = m; app = F.initializeApp(CFG); auth = F.getAuth(app); db = F.getFirestore(app);
+      if (CFG.emulador) { F.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); F.connectFirestoreEmulator(db, "127.0.0.1", 8080); }
+      try { await F.setPersistence(auth, F.browserLocalPersistence); } catch (e) { }
+      if (!NOAPP) { try { await F.getRedirectResult(auth); } catch (e) { erro(e); } }
+      await new Promise(ok => { let v = false; F.onAuthStateChanged(auth, u => { const antes = usuario && usuario.uid; usuario = u; if (!v) { v = true; ok(); } else if ((u && u.uid) !== antes) entrouOuSaiu(); }); });
+      return F;
+    });
+    pronto.catch(() => { pronto = null; });
+    return pronto;
+  }
+
+  /* ---------- banco ---------- */
+  const ref = (...p) => F.doc(db, "usuarios", usuario.uid, ...p);
+  async function lerNuvem(uid) {
+    const snap = await F.getDocs(F.collection(db, "usuarios", uid, "progresso"));
+    const g = {};
+    snap.forEach(s => { const x = s.data(); if (!x || typeof x.p !== "string") return; (g[x.p] = g[x.p] || []).push(x); });
+    const out = {};
+    for (const [p, ls] of Object.entries(g)) {
+      const n = ls[0].n, h = ls[0].h, pe = ls.filter(x => x.h === h).sort((a, b) => a.i - b.i);
+      if (pe.length !== n || pe.some((x, i) => x.i !== i)) { out[p] = { quebrada: true, n: Math.max(...ls.map(x => x.n || 1)) }; continue; }
+      out[p] = { h, n, json: pe.map(x => x.json).join("") };
+    }
+    return out;
+  }
+  /* sobe as partes pedidas; apaga pedaços que sobraram e partes que não existem mais aqui (se apagaSobra) */
+  async function enviar(partes, nuvem, apagaSobra) {
+    const st = estado(), u = usuario, ops = [];
+    for (const [p, json] of Object.entries(partes)) {
+      const n = Math.max(1, Math.ceil(json.length / PEDACO)); if (n > MAXPED) throw new Error("A parte " + p + " ficou grande demais para guardar na conta.");
+      const h = hash(json);
+      for (let i = 0; i < n; i++) ops.push({ set: ["usuarios", u.uid, "progresso", p + "." + i], dados: { p, i, n, h, json: json.slice(i * PEDACO, (i + 1) * PEDACO) }, tam: Math.min(PEDACO, json.length - i * PEDACO) });
+      const antes = Math.max(nuvem[p]?.n || 0, (st.n || {})[p] || 0);
+      for (let i = n; i < antes; i++) ops.push({ del: ["usuarios", u.uid, "progresso", p + "." + i] });
+    }
+    if (apagaSobra) for (const [p, x] of Object.entries(nuvem)) if (!(p in partes)) for (let i = 0; i < (x.n || 1); i++) ops.push({ del: ["usuarios", u.uid, "progresso", p + "." + i] });
+    const perfil = { nome: (u.displayName || "").slice(0, 80), email: u.email || "", versao: 1, mudadoEm: F.serverTimestamp() };
+    if (!st.criado || st.uid !== u.uid) { const s = await F.getDoc(ref()); if (!s.exists()) perfil.criadoEm = F.serverTimestamp(); }
+    let b = F.writeBatch(db), cont = 0, tam = 0;
+    b.set(ref(), perfil, { merge: true });
+    for (const o of ops) {
+      if (cont >= 450 || tam + (o.tam || 0) > LOTE) { await b.commit(); b = F.writeBatch(db); cont = 0; tam = 0; }
+      if (o.set) b.set(F.doc(db, ...o.set), { ...o.dados, em: F.serverTimestamp() }); else b.delete(F.doc(db, ...o.del));
+      cont++; tam += o.tam || 0;
+    }
+    await b.commit();
+    const e2 = estado(); e2.uid = u.uid; e2.criado = true; e2.h = e2.h || {}; e2.n = e2.n || {};
+    if (e2.uid !== st.uid) { e2.h = {}; e2.n = {}; }
+    for (const [p, json] of Object.entries(partes)) { e2.h[p] = hash(json); e2.n[p] = Math.max(1, Math.ceil(json.length / PEDACO)); }
+    if (apagaSobra) for (const p of Object.keys(e2.h)) if (!(p in partes)) { delete e2.h[p]; delete e2.n[p]; }
+    e2.em = new Date().toISOString(); salvaEstado(e2);
+  }
+  /* põe no aparelho as partes que vieram da conta e recarrega a página para o app ler de novo */
+  function aplicar(nuvem, partes, tudo) {
+    guardaCopia();
+    const { d } = lerLocal(), novo = tudo ? {} : { ...d };
+    let prefs = null;
+    for (const p of partes) { const x = nuvem[p]; if (!x || x.quebrada) continue; const v = JSON.parse(x.json); if (p === "preferencias") prefs = v; else novo[p] = v; }
+    aplicando = true;
+    try {
+      lsSet(KEY, JSON.stringify(novo));
+      if (prefs && typeof prefs === "object") {
+        const tira = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(PRE) && !fora(k) && !((k.slice(PRE.length)) in prefs)) tira.push(k); }
+        tira.forEach(lsRem);
+        for (const [k, v] of Object.entries(prefs)) if (typeof v === "string" && !fora(PRE + k)) lsSet(PRE + k, v);
+      }
+    } finally { aplicando = false; }
+    const e = estado(); e.uid = usuario.uid; e.h = e.h || {}; e.n = e.n || {};
+    for (const p of partes) if (nuvem[p] && !nuvem[p].quebrada) { e.h[p] = nuvem[p].h; e.n[p] = nuvem[p].n; }
+    e.em = new Date().toISOString(); e.recarregou = true; salvaEstado(e);
+    sessionStorage.setItem("ganba-conta-aviso", "Seu progresso da conta foi trazido para este aparelho.");
+    location.reload();
+  }
+  function guardaCopia() { try { lsSet(COPIA, JSON.stringify({ em: new Date().toISOString(), ...lerLocal() })); } catch (e) { } }
+
+  /* ---------- sincronizar ---------- */
+  let ocupado = null, sujo = false, timer = 0, status = "", ultimaPuxada = 0;
+  function mudou() { sujo = true; if (!usuario) return; clearTimeout(timer); timer = setTimeout(() => sincroniza(false).catch(erro), 5000); mostra("Salvando na conta…"); }
+  function sincroniza(perguntar) {
+    if (ocupado) return ocupado.then(() => sujo ? sincroniza(perguntar) : null);
+    ocupado = (async () => {
+      if (!usuario) return;
+      if (!navigator.onLine) { mostra("Sem internet. O progresso fica no aparelho e sobe quando a internet voltar."); return; }
+      sujo = false; mostra("Salvando na conta…");
+      const st = estado(), uid = usuario.uid, loc = partesLocais(), lh = {}; for (const [p, j] of Object.entries(loc)) lh[p] = hash(j);
+      const nuvem = await lerNuvem(uid); ultimaPuxada = Date.now();
+      const temNuvem = Object.values(nuvem).some(x => !x.quebrada);
+      const { d } = lerLocal();
+      if (!temNuvem) { await enviar(loc, nuvem, false); if (temProgresso(d)) avisa("Seu progresso deste aparelho agora está guardado na sua conta."); return fim(); }
+      if (st.uid !== uid) {
+        const dn = { estudos: pj(nuvem.estudos), tentativas: pj(nuvem.tentativas), erros: pj(nuvem.erros) };
+        const iguais = [...new Set([...Object.keys(lh), ...Object.keys(nuvem)])].every(p => nuvem[p] && !nuvem[p].quebrada && nuvem[p].h === lh[p]);
+        if (iguais) { const e = estado(); e.uid = uid; e.criado = true; e.h = {}; e.n = {}; for (const [p, x] of Object.entries(nuvem)) { e.h[p] = x.h; e.n[p] = x.n; } salvaEstado(e); return fim(); }
+        if (!temProgresso(d)) return aplicar(nuvem, Object.keys(nuvem), true);
+        const qual = await escolhe(resumo(d), resumo(dn));
+        if (qual === "conta") return aplicar(nuvem, Object.keys(nuvem), true);
+        if (qual === "aparelho") { await enviar(loc, nuvem, true); avisa("O progresso deste aparelho ficou guardado na conta."); return fim(); }
+        mostra("Sincronização parada até você escolher."); return;
+      }
+      const subir = {}, descer = [], briga = [];
+      for (const p of new Set([...Object.keys(lh), ...Object.keys(nuvem)])) {
+        const b = (st.h || {})[p], l = lh[p], nx = nuvem[p], n = nx && !nx.quebrada ? nx.h : undefined;
+        if (nx && nx.quebrada) { if (l !== undefined) subir[p] = loc[p]; continue; }
+        if (l === n) continue;
+        if (n === b || n === undefined) { if (l !== undefined) subir[p] = loc[p]; }
+        else if (l === b || l === undefined) descer.push(p);
+        else briga.push(p);
+      }
+      if (briga.length) {
+        const qual = await escolhe(resumo(d), resumo({ estudos: pj(nuvem.estudos) ?? d.estudos, tentativas: pj(nuvem.tentativas) ?? d.tentativas, erros: pj(nuvem.erros) ?? d.erros }), true);
+        if (qual === "conta") descer.push(...briga); else if (qual === "aparelho") briga.forEach(p => subir[p] = loc[p]); else { mostra("Sincronização parada até você escolher."); return; }
+      }
+      if (Object.keys(subir).length) await enviar(subir, nuvem, false);
+      if (descer.length) return aplicar(nuvem, descer, false);
+      fim();
+    })().catch(e => { erro(e); }).finally(() => { ocupado = null; });
+    return ocupado;
+  }
+  const pj = x => { try { return x && !x.quebrada ? JSON.parse(x.json) : undefined; } catch (e) { return undefined; } };
+  function fim() { const h = new Date(); mostra("Tudo salvo na conta às " + String(h.getHours()).padStart(2, "0") + ":" + String(h.getMinutes()).padStart(2, "0") + "."); }
+
+  /* ---------- entrar, sair, apagar ---------- */
+  async function entrar() {
+    await carrega();
+    if (NOAPP) {
+      if (typeof window.GanbaApp.entrarComGoogle === "function") { mostra("Abrindo o login do Google…"); window.GanbaApp.entrarComGoogle(); }
+      else avisa("O login no app chega na próxima versão do Ganbá para Android.");
+      return;
+    }
+    const p = new F.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+    try { await F.signInWithPopup(auth, p); }
+    catch (e) { if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) return F.signInWithRedirect(auth, p); if (e && e.code === "auth/popup-closed-by-user") return; throw e; }
+  }
+  /* o app Android chama isto depois do login nativo do Google */
+  async function tokenGoogle(idToken) {
+    try { await carrega(); const c = F.GoogleAuthProvider.credential(idToken); if (pedeReauth) { const r = pedeReauth; pedeReauth = null; await F.reauthenticateWithCredential(usuario, c); r(); } else await F.signInWithCredential(auth, c); }
+    catch (e) { erro(e); }
+  }
+  let pedeReauth = null;
+  async function sair() {
+    if (!usuario) return;
+    if (sujo || ocupado) { try { await sincroniza(false); } catch (e) { } }
+    if (sujo && !confirm("Ainda tem progresso que não subiu para a conta (talvez falte internet). Sair mesmo assim? Ele continua neste aparelho.")) return;
+    await F.signOut(auth); const e = estado(); delete e.uid; delete e.h; delete e.n; delete e.criado; salvaEstado(e);
+    avisa("Você saiu da conta. O progresso continua neste aparelho.");
+  }
+  async function apagarConta() {
+    if (!usuario) return;
+    if (!confirm("Apagar a sua conta do Ganbá e todo o progresso guardado nela? Isso não tem volta. O progresso deste aparelho continua aqui.")) return;
+    mostra("Apagando a conta…");
+    try {
+      await reautentica();
+      const uid = usuario.uid;
+      for (const sub of ["progresso", "comprovantes"]) { const sn = await F.getDocs(F.collection(db, "usuarios", uid, sub)); let b = F.writeBatch(db), c = 0; for (const s of sn.docs) { b.delete(s.ref); if (++c >= 450) { await b.commit(); b = F.writeBatch(db); c = 0; } } await b.commit(); }
+      await F.deleteDoc(F.doc(db, "usuarios", uid));
+      await F.deleteUser(usuario);
+      salvaEstado({}); avisa("Sua conta e o progresso guardado nela foram apagados.");
+    } catch (e) { erro(e); }
+  }
+  /* o Firebase pede um login recente para apagar a conta */
+  async function reautentica() {
+    const t = usuario.metadata && usuario.metadata.lastSignInTime ? Date.parse(usuario.metadata.lastSignInTime) : 0;
+    if (Date.now() - t < 4 * 60 * 1000) return;
+    if (NOAPP) { if (typeof window.GanbaApp.entrarComGoogle !== "function") throw new Error("Atualize o app para apagar a conta por aqui, ou mande um e-mail como explica a página de privacidade."); await new Promise(ok => { pedeReauth = ok; window.GanbaApp.entrarComGoogle(); }); return; }
+    await F.reauthenticateWithPopup(usuario, new F.GoogleAuthProvider());
+  }
+
+  /* ---------- comprovante dos títulos (print da lista de aprovados ou do termo de posse) ---------- */
+  async function guardaComprovante(id, tipo, arquivo, concurso) {
+    if (!usuario) throw new Error("Entre com a sua conta para guardar o comprovante.");
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(id) || !["aprovado", "empossado"].includes(tipo)) throw new Error("Comprovante inválido.");
+    const img = await reduz(arquivo);
+    await F.setDoc(F.doc(db, "usuarios", usuario.uid, "comprovantes", id), { tipo, concurso: String(concurso || "").slice(0, 120), img, em: F.serverTimestamp() });
+    return true;
+  }
+  async function reduz(arquivo) {
+    const bm = await createImageBitmap(arquivo);
+    for (const [lado, q] of [[1400, .72], [1200, .6], [1000, .5], [800, .45]]) {
+      const k = Math.min(1, lado / Math.max(bm.width, bm.height)), c = document.createElement("canvas");
+      c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+      const url = c.toDataURL("image/jpeg", q); if (url.length < 700000) return url;
+    }
+    throw new Error("A imagem ficou grande demais. Tente um print menor.");
+  }
+
+  /* ---------- tela ---------- */
+  const css = document.createElement("style");
+  css.textContent = `.gbconta{border:1px solid var(--line,#E3DAE6);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
+.gbconta p{margin:0 0 8px}.gbconta .gbst{font-size:.88rem;opacity:.8}.gbconta .row{display:flex;flex-wrap:wrap;gap:8px}
+.gbconta .gbg{display:inline-flex;align-items:center;gap:8px}.gbconta .gbg svg{width:18px;height:18px}
+.gbconta .gbx{background:none;border:0;color:#FF7A70;text-decoration:underline;padding:4px 0;font:inherit;cursor:pointer}
+.gbconta a{font-size:.88rem;color:inherit;opacity:.85}html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
+#gbesc{max-width:420px;border:0;border-radius:16px;padding:18px}#gbesc::backdrop{background:#0008}#gbesc .row{display:flex;flex-direction:column;gap:8px;margin-top:12px}`;
+  document.head.append(css);
+  if (NOAPP) document.documentElement.classList.add("gbsemback");
+  const G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg>';
+  function secao() {
+    if (!usuario) return `<div id="gbconta"><h3>Conta</h3><section class="gbconta"><p>Entre com a sua conta Google para guardar o progresso e usar o Ganbá em mais de um aparelho. Sem entrar, tudo continua só neste aparelho.</p>
+      <div class="row"><button type="button" class="btn main gbg" data-gbc="entrar">${G}Entrar com Google</button></div><p class="gbst" id="gbst">${xe(status)}</p><a href="privacidade.html">O que o Ganbá guarda</a></section></div>`;
+    return `<div id="gbconta"><h3>Conta</h3><section class="gbconta"><p>Conectado como <b>${xe(usuario.displayName || "você")}</b><br><span class="gbst">${xe(usuario.email || "")}</span></p>
+      <p class="gbst" id="gbst" aria-live="polite">${xe(status || "Seu progresso fica guardado na conta.")}</p>
+      <div class="row"><button type="button" class="btn gxbl" data-gbc="sinc">Sincronizar agora</button><button type="button" class="btn gxbl" data-gbc="sair">Sair</button></div>
+      <p style="margin-top:10px"><button type="button" class="gbx" data-gbc="apagar">Apagar minha conta</button></p><a href="privacidade.html">O que o Ganbá guarda</a></section></div>`;
+  }
+  function poe() {
+    const d = document.getElementById("gxeng-f"); if (!d || !d.open) return;
+    const velho = d.querySelector("#gbconta"), novo = document.createElement("div"); novo.innerHTML = secao(); const s = novo.firstChild;
+    if (velho) velho.replaceWith(s); else { const alvo = d.querySelector(".gxcab"); if (!alvo) return; alvo.after(s); }
+    s.querySelectorAll("[data-gbc]").forEach(b => b.onclick = () => { const a = b.dataset.gbc; b.disabled = true;
+      const f = a === "entrar" ? entrar : a === "sinc" ? () => sincroniza(true) : a === "sair" ? sair : apagarConta;
+      Promise.resolve().then(f).catch(erro).finally(() => { b.disabled = false; poe(); }); });
+  }
+  new MutationObserver(() => { const d = document.getElementById("gxeng-f"); if (d && d.open && !d.querySelector("#gbconta")) poe(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });
+  function mostra(t) { status = t; const el = document.getElementById("gbst"); if (el) el.textContent = t; }
+  function avisa(t) {
+    mostra(t); let el = document.getElementById("gbtoast");
+    if (!el) { el = document.createElement("div"); el.id = "gbtoast"; el.className = "aviso"; el.setAttribute("role", "status"); el.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:600px;margin:0 auto"; document.body.append(el); }
+    el.textContent = t; clearTimeout(avisa.t); avisa.t = setTimeout(() => el.remove(), 6000);
+  }
+  const MSG = { "auth/network-request-failed": "Sem internet agora. Tente de novo quando a internet voltar.", "auth/unauthorized-domain": "Este endereço ainda não foi liberado no Firebase (Domínios autorizados).", "permission-denied": "O banco recusou a gravação. Confira as regras do Firestore.", "auth/requires-recent-login": "Entre de novo para confirmar que é você e tente outra vez." };
+  function erro(e) { console.warn("Ganbá conta:", e); avisa(MSG[e && e.code] || (e && e.message && !e.code ? e.message : "Não deu para falar com a conta agora. Seu progresso continua neste aparelho.")); }
+  function escolhe(aqui, conta, briga) {
+    return new Promise(ok => {
+      let d = document.getElementById("gbesc"); if (!d) { d = document.createElement("dialog"); d.id = "gbesc"; document.body.append(d); }
+      d.innerHTML = `<h2>Qual progresso guardar?</h2><p>${briga ? "O progresso mudou neste aparelho e em outro aparelho com a mesma conta." : "Este aparelho e a sua conta têm progressos diferentes."}</p>
+        <p><b>Neste aparelho:</b> ${xe(aqui)}.</p><p><b>Na conta:</b> ${xe(conta)}.</p><p class="gbst">O que não for escolhido fica numa cópia guardada neste aparelho.</p>
+        <div class="row"><button type="button" class="btn main" data-q="conta">Ficar com o da conta</button><button type="button" class="btn" data-q="aparelho">Ficar com o deste aparelho</button><button type="button" class="btn" data-q="">Decidir depois</button></div>`;
+      d.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { d.close(); ok(b.dataset.q || null); });
+      d.oncancel = () => ok(null); d.showModal();
+    });
+  }
+  function rodape() { const p = document.querySelector("footer > p"); if (!p) return; if (!rodape.orig) rodape.orig = p.textContent; p.textContent = usuario ? "Seu progresso fica guardado na sua conta Google do Ganbá e também neste aparelho." : rodape.orig; }
+  function entrouOuSaiu() { rodape(); poe(); if (usuario) sincroniza(false); }
+
+  /* começa: se a pessoa já entrou antes, carrega o Firebase e sincroniza ao abrir */
+  const aviso0 = sessionStorage.getItem("ganba-conta-aviso"); if (aviso0) { sessionStorage.removeItem("ganba-conta-aviso"); setTimeout(() => avisa(aviso0), 800); }
+  if (estado().uid || NOAPP) carrega().then(() => { rodape(); if (usuario) sincroniza(false); poe(); }).catch(() => { });
+  addEventListener("online", () => { if (usuario && sujo) sincroniza(false); });
+  document.addEventListener("visibilitychange", () => {
+    if (!usuario) return;
+    if (document.visibilityState === "hidden" && sujo) { clearTimeout(timer); sincroniza(false); }
+    if (document.visibilityState === "visible" && Date.now() - ultimaPuxada > 120000) sincroniza(false);
+  });
+  window.GanbaConta = { ligado: true, entrar, sair, apagarConta, sincroniza: () => sincroniza(true), tokenGoogle, guardaComprovante, usuario: () => usuario && { nome: usuario.displayName, email: usuario.email } };
+})();
