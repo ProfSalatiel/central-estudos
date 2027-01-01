@@ -7,5 +7,6 @@ window.GANBA_FIREBASE = {
   storageBucket: "ganba-teimoso.firebasestorage.app",
   messagingSenderId: "851497062598",
   appId: "1:851497062598:web:4508dd08af61d9c29847c7",
+  camposNovos: false, /* painel do administrador: false = chave de e-mail e campos novos só com ?conta=novos; true = para todos (atualizar a privacidade antes) */
   soTeste: false  /* lançado para todos em 31/12/2026; true volta a esconder (só com ?conta=teste) */
 };

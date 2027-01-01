@@ -24,6 +24,8 @@
   const LIGADO = !!(CFG.apiKey && CFG.projectId && CFG.appId);
   const NOAPP = !!window.GanbaApp;
   if (!LIGADO) { window.GanbaConta = { ligado: false }; return; }
+  /* "Ver como" do painel do administrador: nesta aba o progresso é de mentira (js/vercomo.js), então a conta fica desligada e nada sobe */
+  if (window.GANBA_VERCOMO) { window.GanbaConta = { ligado: false, vercomo: true }; return; }
   /* modo de teste: enquanto CFG.soTeste for true, a Conta só aparece para quem abrir o site com ?conta=teste (e some com ?conta=fora) */
   if (CFG.soTeste && !NOAPP) {
     const q = new URLSearchParams(location.search).get("conta"), CT = "central-estudos:conta-teste";
@@ -106,6 +108,7 @@
     }
     if (apagaSobra) for (const [p, x] of Object.entries(nuvem)) if (!(p in partes)) for (let i = 0; i < (x.n || 1); i++) ops.push({ del: ["usuarios", u.uid, "progresso", p + "." + i] });
     const perfil = { nome: (u.displayName || "").slice(0, 80), email: u.email || "", versao: 1, mudadoEm: F.serverTimestamp() };
+    Object.assign(perfil, extrasPerfil());
     if (!st.criado || st.uid !== u.uid) { const s = await F.getDoc(ref()); if (!s.exists()) perfil.criadoEm = F.serverTimestamp(); }
     let b = F.writeBatch(db), cont = 0, tam = 0;
     b.set(ref(), perfil, { merge: true });
@@ -142,6 +145,33 @@
     sessionStorage.setItem("ganba-conta-aviso", "Seu progresso da conta foi trazido para este aparelho.");
     location.reload();
   }
+  /* o que o painel do administrador vê além de nome e e-mail: se a pessoa aceita e-mails (desligado até ela ligar),
+     os concursos do cronograma e o último dia em que estudou. Nada do progresso em si. */
+  const ACEITA = PRE + "aceita-email";
+  /* teste do painel: enquanto CFG.camposNovos não for true, a chave de e-mail e os campos novos só valem para quem abrir o site com ?conta=novos (some com ?conta=velhos) */
+  const NOVOS = (() => { if (CFG.camposNovos) return true; const q = new URLSearchParams(location.search).get("conta"), K = PRE + "conta-novos";
+    try { if (q === "novos") localStorage.setItem(K, "1"); else if (q === "velhos") localStorage.removeItem(K); return localStorage.getItem(K) === "1"; } catch (e) { return false; } })();
+  function extrasPerfil() {
+    if (!NOVOS) return {};
+    const { d, prefs } = lerLocal(), a = (d.crono && d.crono.auto) || {}, lista = x => Array.isArray(x) ? x : [];
+    const concursos = [...new Set([...lista(a.grupos), a.grupo].filter(x => typeof x === "string" && /^[\w-]{1,40}$/.test(x)))].slice(0, 20);
+    const dias = lista(d.estudos).map(e => e && e.data).filter(x => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
+    const ex = { aceitaEmail: prefs["aceita-email"] === "1", concursos };
+    if (dias.length) ex.ultimoDia = dias[dias.length - 1];
+    return ex;
+  }
+  /* quem toca em "Não quero mais receber" num e-mail fica com saiuEm no perfil (o script do Gmail do Ganbá grava).
+     Se isso for mais novo que a última vez que a pessoa ligou a chave, a chave desliga também no aparelho. */
+  let saidaVista = false;
+  async function confereSaida() {
+    if (saidaVista || !NOVOS) return; saidaVista = true;
+    try {
+      if (localStorage.getItem(ACEITA) !== "1") return;
+      const s = await F.getDoc(ref()), x = s.exists() ? s.data() : null;
+      const saiu = x && x.saiuEm && x.saiuEm.toMillis ? x.saiuEm.toMillis() : 0, ligou = Date.parse(localStorage.getItem(ACEITA + "-em") || "") || 0;
+      if (saiu && saiu > ligou) localStorage.setItem(ACEITA, "0");
+    } catch (e) { }
+  }
   function guardaCopia() { try { lsSet(COPIA, JSON.stringify({ em: new Date().toISOString(), ...lerLocal() })); } catch (e) { } }
 
   /* ---------- sincronizar ---------- */
@@ -155,6 +185,7 @@
       sujo = false; mostra("Salvando na conta…");
       const st = estado(), uid = usuario.uid, loc = partesLocais(), lh = {}; for (const [p, j] of Object.entries(loc)) lh[p] = hash(j);
       const nuvem = await lerNuvem(uid); ultimaPuxada = Date.now();
+      await confereSaida();
       const temNuvem = Object.values(nuvem).some(x => !x.quebrada);
       const { d } = lerLocal();
       if (!temNuvem) { await enviar(loc, nuvem, false); if (temProgresso(d)) avisa("Seu progresso deste aparelho agora está guardado na sua conta."); return fim(); }
@@ -288,6 +319,9 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
 #gbconta .gblap{background:#0000;border:0;color:#FFE08A;opacity:.85}#gbconta .gbavlap{background:#FFC94D;color:#3A2400;border:2px solid #2E1538}
 #gbconta .gbnomef input{background:#0004;border:1.5px solid #FFC94D;color:#fff}#gbconta .gbnomef .gbmini{background:#FFC94D;border:0;color:#3A2400}
 #gbconta .gbpill{background:#0003;color:#FFE08A}
+#gbconta .gbemail{display:flex;gap:10px;align-items:flex-start;margin:12px 0 2px;padding:10px 12px;border-radius:12px;background:#0003;color:#fff;cursor:pointer}
+#gbconta .gbemail input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#FFC94D}
+#gbconta .gbemail b{display:block;font-size:.95rem}#gbconta .gbemail small{display:block;font-size:.82rem;opacity:.85;line-height:1.35;margin-top:2px}
 `;
   document.head.append(css);
   if (NOAPP) document.documentElement.classList.add("gbsemback");
@@ -311,6 +345,7 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
       : `<span class="gbnomel"><b class="gbtit">${xe(nome)}</b><button type="button" class="gbmini gblap" data-gbe="nome" aria-label="Editar nome">${IC.lapis}</button></span>`;
     return `<div id="gbconta"><h3>Conta</h3><section class="gbconta gbdentro"><div class="gbtopo"><span class="gbavw"><span class="gbav">${av}</span><button type="button" class="gbmini gbavlap" data-gbe="foto" aria-label="Trocar foto">${IC.lapis}</button><input type="file" accept="image/*" id="gbfotoi" hidden></span><div class="gbquem">${nomeHtml}<span class="gbmail">${xe(usuario.email || "")}</span>${pf.foto ? `<button type="button" class="gbtirafoto" data-gbe="tirafoto">Usar a foto do Google</button>` : ""}</div></div>
       <p class="gbst gbpill" id="gbst" aria-live="polite">${IC.nuvem}<span>${xe(status || "Seu progresso fica guardado na conta.")}</span></p>
+      ${NOVOS ? "" : "<!--"}<label class="gbemail"><input type="checkbox" id="gbemaili"${localStorage.getItem(ACEITA) === "1" ? " checked" : ""}><span><b>Quero receber e-mails do Ganbá</b><small>Materiais novos, prazos e avisos. Dá para desligar quando quiser.</small></span></label>${NOVOS ? "" : "-->"}
       <div class="gbacoes"><button type="button" class="gbb gbprim" data-gbc="sinc">${IC.sinc}<span>Sincronizar agora</span></button><button type="button" class="gbb gbsec" data-gbc="sair">${IC.sair}<span>Sair</span></button></div>
       <div class="gbpe"><button type="button" class="gbx" data-gbc="apagar">${IC.lixo}<span>Apagar minha conta</span></button>${rodapeLinks}</div></section></div>`;
   }
@@ -328,6 +363,7 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
       else if (a === "foto") document.getElementById("gbfotoi")?.click();
       else if (a === "tirafoto") { const pf = perfilLocal(); delete pf.foto; salvaPerfil(pf); poe(); }
     });
+    const em = s.querySelector("#gbemaili"); if (em) em.onchange = () => { localStorage.setItem(ACEITA + "-em", new Date().toISOString()); localStorage.setItem(ACEITA, em.checked ? "1" : "0"); avisa(em.checked ? "Pronto, você vai receber os e-mails do Ganbá." : "Pronto, não mandamos mais e-mails para você."); };
     const fi = s.querySelector("#gbfotoi"); if (fi) fi.onchange = () => { const f = fi.files && fi.files[0]; if (!f) return;
       fotoQuadrada(f).then(url => { const pf = perfilLocal(); pf.foto = url; salvaPerfil(pf); poe(); avisa("Foto trocada."); }).catch(() => avisa("Não deu para usar essa imagem. Tente outra.")); };
     const nf = s.querySelector("[data-gbf=nome]"); if (nf) {

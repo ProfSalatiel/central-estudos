@@ -2,6 +2,8 @@ rules_version = '2';
 // Regras do banco do Ganbá (Cloud Firestore). Colar em: console do Firebase > Firestore Database > Regras > Publicar.
 // Ideia: cada pessoa só lê e grava as próprias coisas; ninguém lê as de outra pessoa; o resto do banco fica fechado.
 // A Tripulação ganha as regras dela quando for feita (o desenho está em ganba/tripulacao/banco-de-dados.md).
+// Administrador: quem tem um documento em admins/{uid}, criado à mão no console do Firebase. Nenhum e-mail fica escrito aqui.
+// O administrador lê só o perfil das pessoas (nome, e-mail, datas, concursos, se aceita e-mails), nunca o progresso.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -11,12 +13,29 @@ service cloud.firestore {
     function dados() {
       return request.resource.data;
     }
+    function admin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function opcional(campo) {
+      return !(campo in dados());
+    }
 
-    // Perfil: só nome, e-mail e datas. O e-mail tem que ser o mesmo da conta Google que entrou.
+    // Cada pessoa só consegue ver se ela mesma é administradora. Ninguém grava aqui pelo site.
+    match /admins/{uid} {
+      allow get: if dono(uid);
+    }
+
+    // Perfil: nome, e-mail, datas e, se a pessoa quiser, os concursos, o último dia de estudo e se aceita e-mails do Ganbá.
+    // O e-mail tem que ser o mesmo da conta Google que entrou.
     match /usuarios/{uid} {
-      allow read, delete: if dono(uid);
+      allow get, list: if dono(uid) || admin();
+      allow delete: if dono(uid);
       allow create, update: if dono(uid)
-        && dados().keys().hasOnly(['nome', 'email', 'versao', 'criadoEm', 'mudadoEm'])
+        && dados().keys().hasOnly(['nome', 'email', 'versao', 'criadoEm', 'mudadoEm', 'aceitaEmail', 'concursos', 'ultimoDia', 'saiuEm'])
+        && (opcional('aceitaEmail') || dados().aceitaEmail is bool)
+        && (opcional('concursos') || (dados().concursos is list && dados().concursos.size() <= 20))
+        && (opcional('saiuEm') || dados().saiuEm is timestamp)
+        && (opcional('ultimoDia') || (dados().ultimoDia is string && dados().ultimoDia.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
         && dados().nome is string && dados().nome.size() <= 80
         && dados().email == request.auth.token.email
         && dados().versao is int
@@ -47,6 +66,24 @@ service cloud.firestore {
           && dados().img is string && dados().img.size() <= 700000
           && dados().em == request.time;
       }
+    }
+
+    // E-mails do painel do administrador: o painel põe o envio na fila e o script do Gmail do Ganbá manda.
+    // Só o administrador vê e cria. Teste vai só para o e-mail da própria conta dele.
+    match /envios/{id} {
+      allow get, list, delete: if admin();
+      allow create: if admin()
+        && id.matches('^[A-Za-z0-9_-]{1,40}$')
+        && dados().keys().hasOnly(['modelo', 'assunto', 'html', 'para', 'concurso', 'testePara', 'pessoas', 'estado', 'criadoEm'])
+        && dados().modelo is string && dados().modelo.size() <= 40
+        && dados().assunto is string && dados().assunto.size() >= 1 && dados().assunto.size() <= 150
+        && dados().html is string && dados().html.size() <= 100000
+        && dados().para in ['todos', 'concurso', 'teste']
+        && (dados().para != 'concurso' || (dados().concurso is string && dados().concurso.size() >= 1 && dados().concurso.size() <= 40))
+        && (dados().para != 'teste' || dados().testePara == request.auth.token.email)
+        && dados().pessoas is int
+        && dados().estado == 'fila'
+        && dados().criadoEm == request.time;
     }
 
     // Todo o resto fica fechado.

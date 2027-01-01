@@ -3561,5 +3561,15 @@ V.cronograma = () => {
   app.querySelectorAll(".card h2").forEach(h => { const k = ic[h.textContent.trim()]; if (k) { h.classList.add("mkh2"); h.insertAdjacentHTML("afterbegin", mkI(k, "p")); } });
 };
 
-carregaConteudo().then(rota);
+/* "Ver como: tudo liberado" do painel do administrador (js/vercomo.js): destrava níveis, medalhas, títulos, Supremo e Soberano
+   só na memória desta aba. O vercomo.js impede que isso grave no aparelho, e a conta fica desligada nesta aba. */
+function vcLibera(){
+  const em=new Date().toISOString(),h=hoje(),add=x=>{D.conquistas=D.conquistas.filter(y=>y.id!==x.id).concat(x)};
+  for(const m of MED)add({id:m.id,em});
+  for(const c of new Set(MAT.map(mid)))add({id:"nivel-"+c,n:5,em:{2:em,3:em,4:em,5:em}});
+  for(const id of ["teimoso-supremo","teimoso-soberano","revanche-zerada"])add({id,em});
+  if(!lista(D.aprov).length)D.aprov=[{id:"vercomo",c:"Concurso de exemplo",cargo:"",ap:h,po:h}];
+  D.nomeOk=true;salva();
+}
+carregaConteudo().then(()=>{if(window.GANBA_VERCOMO==="livre")try{vcLibera()}catch(e){console.warn(e)}rota()});
 })();
