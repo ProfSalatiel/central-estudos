@@ -48,7 +48,7 @@
 body.vcon header{top:var(--vch,52px)}`;
     document.head.append(css);
     const d = document.createElement("div"); d.id = "vcfaixa"; d.setAttribute("role", "status");
-    d.innerHTML = `<span class="vcx"><b>${modo === "livre" ? "Tudo liberado" : "Tudo bloqueado"}</b><small>Modo administrador</small></span><span class="vcb"><button type="button" class="vct" data-vc="${modo === "livre" ? "bloq" : "livre"}">${modo === "livre" ? "Ver bloqueado" : "Ver liberado"}</button><button type="button" class="vcs" data-vc="fora">Voltar</button></span>`;
+    d.innerHTML = `<span class="vcx"><b>${modo === "livre" ? "Tudo liberado" : "Tudo bloqueado"}</b><small>Modo administrador</small></span><span class="vcb"><button type="button" class="vct" data-vc="${modo === "livre" ? "bloq" : "livre"}">${modo === "livre" ? "Ver bloqueado" : "Ver liberado"}</button><a class="vct" href="admin.html">Painel</a><button type="button" class="vcs" data-vc="fora">Voltar</button></span>`;
     d.addEventListener("click", ev => { const b = ev.target.closest("[data-vc]"); if (!b) return; const v = b.dataset.vc; try { if (v === "fora") sessionStorage.removeItem(CH); else sessionStorage.setItem(CH, v); } catch (e) { } if (location.search) history.replaceState(history.state, "", location.pathname + location.hash); location.reload(); });
     document.body.prepend(d); document.body.classList.add("vcon");
     const mede = () => document.body.style.setProperty("--vch", d.offsetHeight + "px"); mede(); addEventListener("resize", mede);

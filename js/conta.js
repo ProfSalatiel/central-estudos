@@ -319,6 +319,8 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
 #gbconta .gblap{background:#0000;border:0;color:#FFE08A;opacity:.85}#gbconta .gbavlap{background:#FFC94D;color:#3A2400;border:2px solid #2E1538}
 #gbconta .gbnomef input{background:#0004;border:1.5px solid #FFC94D;color:#fff}#gbconta .gbnomef .gbmini{background:#FFC94D;border:0;color:#3A2400}
 #gbconta .gbpill{background:#0003;color:#FFE08A}
+#gbconta .gbadm{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:44px;border-radius:12px;background:#FFC94D;color:#4C215D;font-weight:800;text-decoration:none}
+#gbconta .gbadm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
 #gbconta .gbemail{display:flex;gap:10px;align-items:flex-start;margin:12px 0 2px;padding:10px 12px;border-radius:12px;background:#0003;color:#fff;cursor:pointer}
 #gbconta .gbemail input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#FFC94D}
 #gbconta .gbemail b{display:block;font-size:.95rem}#gbconta .gbemail small{display:block;font-size:.82rem;opacity:.85;line-height:1.35;margin-top:2px}
@@ -347,11 +349,13 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
       <p class="gbst gbpill" id="gbst" aria-live="polite">${IC.nuvem}<span>${xe(status || "Seu progresso fica guardado na conta.")}</span></p>
       ${NOVOS ? "" : "<!--"}<label class="gbemail"><input type="checkbox" id="gbemaili"${localStorage.getItem(ACEITA) === "1" ? " checked" : ""}><span><b>Quero receber e-mails do Ganbá</b><small>Materiais novos, prazos e avisos. Dá para desligar quando quiser.</small></span></label>${NOVOS ? "" : "-->"}
       <div class="gbacoes"><button type="button" class="gbb gbprim" data-gbc="sinc">${IC.sinc}<span>Sincronizar agora</span></button><button type="button" class="gbb gbsec" data-gbc="sair">${IC.sair}<span>Sair</span></button></div>
+      ${admin.uid === usuario.uid && admin.sim ? `<a class="gbadm" href="admin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/></svg><span>Área do administrador</span></a>` : ""}
       <div class="gbpe"><button type="button" class="gbx" data-gbc="apagar">${IC.lixo}<span>Apagar minha conta</span></button>${rodapeLinks}</div></section></div>`;
   }
   function mostra(t) { status = t; const el = document.getElementById("gbst"); if (el) { const sp = el.querySelector("span"); (sp || el).textContent = t; } }
   function poe() {
     const d = document.getElementById("gxeng-f"); if (!d || !d.open) return;
+    if (usuario && admin.uid !== usuario.uid) { const u = usuario.uid; admin = { uid: u, sim: false }; F.getDoc(F.doc(db, "admins", u)).then(x => { if (admin.uid === u && x.exists()) { admin.sim = true; poe(); } }).catch(() => { }); }
     const velho = d.querySelector("#gbconta"), novo = document.createElement("div"); novo.innerHTML = secao(); const s = novo.firstChild;
     if (velho) velho.replaceWith(s); else { const alvo = d.querySelector(".gxcab"); if (!alvo) return; alvo.after(s); }
     s.querySelectorAll("[data-gbc]").forEach(b => b.onclick = () => { const a = b.dataset.gbc; b.disabled = true;
@@ -374,6 +378,8 @@ html.gbsemback #nlista li:has(a[href="#backup"]){display:none}
   }
   /* perfil que a pessoa escolhe (nome e foto): fica em central-estudos:perfil e vai junto com as preferências para a conta */
   let editandoNome = false;
+  /* botão da Área do administrador: só aparece para quem tem admins/{uid} no banco (as regras deixam cada um ver só o próprio) */
+  let admin = { uid: null, sim: false };
   const PERFIL = PRE + "perfil";
   function perfilLocal() { try { const v = JSON.parse(localStorage.getItem(PERFIL) || "null"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
   function salvaPerfil(pf) { if (Object.keys(pf).length) localStorage.setItem(PERFIL, JSON.stringify(pf)); else localStorage.removeItem(PERFIL); }
