@@ -3001,6 +3001,7 @@ function iconeFase() {
   const l = document.querySelector('link[rel="icon"]'); if (l) l.href = "img/icone" + (f ? "-" + f : "") + ".svg?v=39";
 }
 function render() {
+  queueMicrotask(() => { try { document.dispatchEvent(new Event("ganba:tela")); } catch (e) {} });
   try { iconeFase(); } catch (e) {}
   try { conqConfere(); } catch (e) {}
   ouveFim();
@@ -3043,6 +3044,18 @@ function rota() {
   view = nv; hashAqui = h; objEdit = false;
   menuMais(false); render(); scrollTo({ top: y });
 }
+/* ---------- colunas do computador (pedido dele, 31/12): o js/desktop.js lê só isto; a partir de 1200 px ele monta o menu em pé e os painéis da direita ---------- */
+window.GANBA_LADO = {
+  view: () => view, lendo: () => lendo(), ficha: () => fichaSel,
+  provas: () => provasConta(), prazos: () => (meus() || {}).prazos || prazosFuturos(),
+  diasAte: d => diasAte(d), br: d => br(d), fogo: () => fogo(), diasEstudo: () => diasEstudo().length,
+  nivel: () => { const r = resumo(), b = mtNivel(r), t = btxTit(r); return { n: b.n, nome: t === "sob" ? "Teimoso Soberano" : t === "sup" ? "Teimoso Supremo" : NIV[b.n].n }; },
+  poder: () => { const g = proxG(), x = g && estima(g); if (!x) return null; const d = mdHoje(g, x); return { id: g.id, nome: g.curto || g.nome, nivel: PWLV[pwNv(pwPoder(x))].n, missao: d ? { ganho: !!d.ganho, mat: pwCurto(nomeMat(d.c)) } : null }; },
+  semana: () => { const m = missaoDe(semHoje()); if (!m || !lista(m.alvos).length) return null; const l = missaoAnda(m); return { pt: l.reduce((n, a) => n + a.n * a.v, 0), tot: l.reduce((n, a) => n + a.meta * a.v, 0), ok: l.every(a => a.ok) }; },
+  quiz: c => !!quizPorHash(String(c).toLowerCase() + "-q"),
+  secoes: c => lista((FICHAS.find(y => y && y.id === c) || {}).secoes), leitura: c => D.leituras[c] || null,
+  grifos: c => gDe(c).map(g => ({ t: gTxt(g), s: (lista(g.p)[0] || {}).s || "", n: g.n || "" }))
+};
 addEventListener("hashchange", rota);
 nav.addEventListener("click", e => { const a = e.target.closest("a"); if (a) peloMenu = true; if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); rota(); } });
 function abre(s) { play = s; render(); scrollTo({ top: 0 }); }
