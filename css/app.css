@@ -1096,3 +1096,4 @@ h2 .nc{display:block;margin-top:2px;font:600 14px/1.35 Inter,system-ui,sans-seri
 .mkib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mkdel{color:light-dark(#B3261E,#FF8A7E)!important;border-color:light-dark(#F2B8AC,#7A3A30)!important}
 
+.mkhero .cdw,.mkgc .cdw{position:static;flex:none}
