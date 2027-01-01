@@ -35,6 +35,9 @@ Firebase > Firestore Database > Regras: apagar tudo, colar o arquivo `firestore.
 1. Abra `admin.html` no site. Deve aparecer o painel.
 2. Em E-mails, toque em **Mandar teste para mim**. Em até uns 10 minutos o e-mail chega na sua conta.
 
+## Boas-vindas automáticas
+Quem cria a conta depois que o script foi instalado recebe uma vez o e-mail `email/boas-vindas-automatico.html`, com o nome trocado. Quem já recebeu fica na coleção `boasVindas` (fechada para o site). As escolhas do que receber ficam na Conta, na engrenagem, e começam desligadas.
+
 ## Limites
 - Gmail comum pelo script: 100 pessoas por dia. O que passar sai no dia seguinte, sem repetir ninguém.
 - O script olha a fila a cada 10 minutos e manda até 40 por vez.

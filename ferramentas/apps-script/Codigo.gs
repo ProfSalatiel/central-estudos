@@ -5,12 +5,16 @@
    só para quem ligou "Quero receber e-mails do Ganbá", e anota quem já recebeu.
    Limite do Gmail comum: 100 pessoas por dia. O que passar disso sai no dia seguinte, sem repetir ninguém.
    O link "Não quero mais receber" de cada e-mail abre este script como página (doGet) e desliga os e-mails da pessoa.
+   Boas-vindas: quem cria a conta depois da instalação recebe uma vez o e-mail de boas-vindas (email/boas-vindas-automatico.html do site).
+   Quem já recebeu fica anotado na coleção boasVindas (fechada para o site; só este script mexe nela).
 
    Passo a passo para instalar: docs/painel-admin.md */
 
 const PROJETO = "ganba-teimoso";
 const BASE = "https://firestore.googleapis.com/v1/projects/" + PROJETO + "/databases/(default)/documents";
 const POR_RODADA = 40; // uma rodada não pode passar de 6 minutos
+const SITE = "https://profsalatiel.github.io/central-estudos/";
+const ASSUNTO_BOAS = "Bora remar até a posse, [nome]!";
 
 /* ---------- rodar uma vez, à mão ---------- */
 function instalar() {
@@ -18,6 +22,7 @@ function instalar() {
   ScriptApp.newTrigger("rodar").timeBased().everyMinutes(10).create();
   const p = PropertiesService.getScriptProperties();
   if (!p.getProperty("SEGREDO")) p.setProperty("SEGREDO", Utilities.getUuid() + Utilities.getUuid());
+  if (!p.getProperty("INICIO")) p.setProperty("INICIO", new Date().toISOString()); // boas-vindas só para quem entrar daqui em diante
   testar();
   Logger.log("Pronto: o script vai olhar a fila a cada 10 minutos.");
 }
@@ -35,6 +40,7 @@ function rodar() {
   try {
     const fila = consulta("envios", { fieldFilter: { field: { fieldPath: "estado" }, op: "IN", value: { arrayValue: { values: [{ stringValue: "fila" }, { stringValue: "enviando" }] } } } })
       .sort((a, b) => String(a.dados.criadoEm).localeCompare(String(b.dados.criadoEm)));
+    try { boasVindas(); } catch (e) { console.warn("Boas-vindas: " + e); }
     if (!fila.length) return;
     let pessoas = null;
     for (const e of fila) {
@@ -66,6 +72,27 @@ function rodar() {
   } finally { trava.releaseLock(); }
 }
 
+/* ---------- boas-vindas automáticas ---------- */
+function boasVindas() {
+  const inicio = PropertiesService.getScriptProperties().getProperty("INICIO");
+  if (!inicio) return;
+  const novos = consulta("usuarios", { fieldFilter: { field: { fieldPath: "criadoEm" }, op: "GREATER_THAN", value: { timestampValue: inicio } } });
+  if (!novos.length) return;
+  const ja = new Set(consulta("boasVindas", null).map(x => x.id));
+  const falta = novos.filter(x => !ja.has(x.id) && x.dados.email);
+  if (!falta.length) return;
+  const r = UrlFetchApp.fetch(SITE + "email/boas-vindas-automatico.html?v=" + Date.now(), { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) throw new Error("Não achei o modelo de boas-vindas no site");
+  const modelo = r.getContentText();
+  for (const x of falta) {
+    if (MailApp.getRemainingDailyQuota() <= 0) return;
+    const nome = (x.dados.nome || "").trim().split(/\s+/)[0] || "você";
+    MailApp.sendEmail({ to: x.dados.email, subject: ASSUNTO_BOAS.split("[nome]").join(nome), htmlBody: modelo.split("[nome]").join(escapa(nome)), body: "Boas-vindas ao Ganbá! Abra este e-mail num aplicativo que mostre imagens para ver o recado.", name: "Ganbá" });
+    const c = fs("PATCH", "/boasVindas/" + x.id, { fields: { em: { timestampValue: new Date().toISOString() } } });
+    if (c.getResponseCode() !== 200) throw new Error("Banco: " + c.getResponseCode());
+  }
+}
+
 /* ---------- "Não quero mais receber" ---------- */
 function linkSair(uid) {
   const url = ScriptApp.getService().getUrl();
@@ -95,7 +122,8 @@ function fs(metodo, caminho, corpo) {
   return UrlFetchApp.fetch(BASE + caminho, op);
 }
 function consulta(colecao, where) {
-  const r = fs("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: colecao }], where: where } });
+  const q = { from: [{ collectionId: colecao }] }; if (where) q.where = where;
+  const r = fs("POST", ":runQuery", { structuredQuery: q });
   if (r.getResponseCode() !== 200) throw new Error("Banco: " + r.getResponseCode() + " " + r.getContentText().slice(0, 200));
   return JSON.parse(r.getContentText()).filter(x => x.document).map(x => ({ id: x.document.name.split("/").pop(), dados: de(x.document.fields || {}) }));
 }
