@@ -83,6 +83,7 @@ const GX=(()=>{
   const SELO_DATAS='<path d="M10.5 5.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/><path class="b2" d="M17 3.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/><circle class="b3" cx="6.2" cy="6" r="1.3"/>';
   const corTema=()=>{const v=ls("tema");return v==="light"||v==="dark"?v:""};
   function corAplica(v){const h=document.documentElement;if(v)h.dataset.theme=v;else delete h.dataset.theme}
+  const gxAb=new Set();
   function folha(){
     let d=document.getElementById("gxeng-f");
     if(!d){d=el(`<dialog id="gxeng-f" class="gxeng-f" aria-labelledby="gxet"></dialog>`);document.body.append(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
@@ -90,18 +91,22 @@ const GX=(()=>{
     const linha=(k,t,on,arr)=>`<li class="gxit" data-gxk="${xe(k)}">${arr?`<button type="button" class="gxarr" aria-label="Mudar a ordem de ${xe(t)}: arraste, ou use as setas do teclado"><i></i><i></i><i></i></button>`:""}<span class="gxic" aria-hidden="true">${ic(icDe(t))}</span><span class="gxnm">${xe(t)}</span><label class="gxsw2"><input type="checkbox" role="switch" data-gxk="${xe(k)}" ${on?"checked":""} aria-label="Mostrar ${xe(t)}"><i aria-hidden="true"></i></label></li>`;
     const lc=cs.map(e=>{const k=chaveCard(v,e);if(vist.has(k))return"";vist.add(k);return linha(k,nomeCard(e),!s.has(k),ini)}).join("");
     const abas=[...document.querySelectorAll("#nlista li")].map(li=>{const a=li.querySelector("[data-v],a");if(!a)return"";const id=a.dataset.v||a.getAttribute("href").slice(1);if(ABAS_FIXAS.has(id))return"";const t=(a.querySelector(".nl")||a).textContent.trim();return linha("aba|"+id,t,!s.has("aba|"+id),false)}).join("");
+    /* grupos que recolhem com setinha e mostram quantos aparecem (01/01, ele: "Pôr no ar") */
+    const grupo=(k,t,h)=>{const n=(h.match(/role="switch"/g)||[]).length,on=(h.match(/role="switch"[^>]*checked/g)||[]).length;return`<details class="gxgr" data-gxg="${k}" ${gxAb.has(k)?"open":""}><summary><h3>${t}</h3><em class="gxpill">${on} de ${n} aparecendo</em><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></summary>${h}</details>`};
     const o=ouro(),tem=temaHoje(),temOn=ls("temas")!=="0",temOrd=lj("ordem",[]).length;
     const cad=ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>');
     d.innerHTML=`<div class="gxal" aria-hidden="true"></div><div class="gxcab"><span class="gxtxc" aria-hidden="true">${C.texugo?C.texugo(true):""}</span><div><h2 id="gxet">Do seu jeito</h2><p>O que você não usa some. Nada é apagado.</p></div><button type="button" class="gxx" aria-label="Fechar" data-gxe="x">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
-      <h3>Visual</h3><div class="gxtm" role="group" aria-label="Tema">${TEMAS_COR.map(([k,n,d])=>`<button type="button" data-gxe="cor" data-cor="${k}" aria-pressed="${corTema()===k}">${ic(d)}<b>${n}</b></button>`).join("")}</div>
+      <h3>Aparência</h3><div class="gxtm" role="group" aria-label="Tema">${TEMAS_COR.map(([k,n,d])=>`<button type="button" data-gxe="cor" data-cor="${k}" aria-pressed="${corTema()===k}">${ic(d)}<b>${n}</b></button>`).join("")}</div>
       <div class="gxvis">
         <button type="button" class="gxvb ouro ${o.on?"on":""}" data-gxe="ouro" ${o.ganho?`aria-pressed="${o.on}"`:'aria-disabled="true"'}><span class="gxvt"><i class="gxselo" aria-hidden="true">${ic(SELO_OURO)}${o.ganho?"":`<span class="gxcad">${cad}</span>`}</i><em class="gxpill">${o.ganho?(o.on?"Ligado":"Desligado"):"Bloqueado"}</em></span><b>Modo dourado</b><small>${o.ganho?(o.on?"Toque para desligar":"Toque para ligar"):"Sai na primeira conquista grande"}</small></button>
         <button type="button" class="gxvb roxo ${temOn?"on":""}" data-gxe="temas" aria-pressed="${temOn}"><span class="gxvt"><i class="gxselo" aria-hidden="true">${ic(SELO_DATAS)}</i><em class="gxpill">${temOn?"Ligado":"Desligado"}</em></span><b>Datas comemorativas</b><small>${temOn?(tem?"Agora: "+xe(tem.n):"Ligadas"):"Toque para ligar"}</small></button></div>
-      ${lc?`<h3>${ini?"No Início":"Em "+xe(nomeAba)}</h3><ul class="gxlista" id="gxlc">${lc}</ul>${ini?`<p class="gxnota">Segure e arraste pelos risquinhos para mudar a ordem dos cartões no Início.</p>`:""}`:""}
-      ${abas?`<h3>Menu Mais</h3><ul class="gxlista">${abas}</ul>`:""}
+      ${lc?grupo("lc",ini?"No Início":"Em "+xe(nomeAba),`<ul class="gxlista" id="gxlc">${lc}</ul>${ini?`<p class="gxnota">Segure e arraste pelos risquinhos para mudar a ordem dos cartões no Início.</p>`:""}`):""}
+      ${abas?grupo("abas","Menu Mais",`<ul class="gxlista">${abas}</ul>`):""}
       ${s.size||temOrd?`<p class="gxlinks">${s.size?`<button type="button" data-gxe="tudo">Mostrar tudo de novo</button>`:""}${temOrd?`<button type="button" data-gxe="ordem">Ordem original do Início</button>`:""}</p>`:""}
       <div class="gxbt"><button type="button" class="btn gxbl" data-gxe="tut">Rever o tutorial</button><button type="button" class="btn gxbo" data-gxe="x">Pronto</button></div>`;
-    d.querySelectorAll("input[data-gxk]").forEach(i=>i.onchange=()=>{const k=i.dataset.gxk,s=esc_();i.checked?s.delete(k):s.add(k);sj("esconde",[...s]);depois()});
+    d.querySelectorAll("input[data-gxk]").forEach(i=>i.onchange=()=>{const k=i.dataset.gxk,s=esc_();i.checked?s.delete(k):s.add(k);sj("esconde",[...s]);depois();
+      const g=i.closest(".gxgr"),p=g&&g.querySelector(":scope>summary .gxpill");if(p){const l=g.querySelectorAll('input[role="switch"]');p.textContent=[...l].filter(x=>x.checked).length+" de "+l.length+" aparecendo"}});
+    d.querySelectorAll("details.gxgr[data-gxg]").forEach(g=>g.ontoggle=()=>{g.open?gxAb.add(g.dataset.gxg):gxAb.delete(g.dataset.gxg)});
     d.querySelectorAll("[data-gxe]").forEach(b=>b.onclick=()=>{const a=b.dataset.gxe;if(a==="x")return d.close();
       if(a==="cor"){const v=b.dataset.cor;ls("tema",v||null);corAplica(v);return folha()}
       if(a==="ouro"){if(!ouro().ganho)return;ouroLiga(!ouro().on);C.render();return folha()}

@@ -185,3 +185,14 @@ html.gxdom #app h1,html.gxdom #app h2,html.gxdom #app h3{color:#E9C9FF}
 .gxvb.roxo.on b{color:#FFE3A3}
 .gxvb.roxo.on .gxselo{background:#7A28A0;border-color:#C88CFF;color:#FFC94D}
 .gxvb.on .gxpill{background:#FFC94D;color:#3A1649}
+
+/* engrenagem (01/01, ele: "Pôr no ar"): grupos que recolhem com setinha e contagem; Avisos do celular (app) no mesmo estilo */
+.gxgr>summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;margin:16px 0 6px;min-height:34px;-webkit-tap-highlight-color:transparent}
+.gxgr>summary::-webkit-details-marker{display:none}
+.gxeng-f .gxgr>summary h3{margin:0;flex:1}
+.gxgr>summary .gxpill{margin:0;background:#3A2443;color:#E6D3EE}
+.gxgr>summary .gxpill.on{background:#FFC94D;color:#3A1649}
+.gxgr>summary .chev{width:14px;height:10px;fill:none;stroke:#FFC94D;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .2s}
+.gxgr[open]>summary .chev{transform:rotate(180deg)}
+.gxgr>summary:focus-visible{outline:2px solid #FFC94D;outline-offset:2px;border-radius:8px}
+.gxgr+.gxgr>summary{margin-top:6px}
